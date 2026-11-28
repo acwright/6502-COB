@@ -1,0 +1,11 @@
+{
+ "_about": "Footprints whose JLCPCB rotation the plugin's transformations.csv gets wrong, and the rotation to add to it. production.py --sync writes each row's value as the plugin's FT Rotation Offset field onto every matching part of every revision not yet made, in its schematic symbol and its PCB footprint; production.py --check requires it there and fails on it anywhere else. A pattern is matched against the footprint's name without its library, as the plugin's own rows are; the first matching row counts. A new row is a reviewed change: see README.md, \"Rotations the plugin's table gets wrong\".",
+ "field": "FT Rotation Offset",
+ "rows": [
+  {
+   "footprint": "^SOT-23-5(_HandSoldering)?$",
+   "rotation": 90,
+   "why": "Owner, 2026-11-28, ordering the ACE SD Adapter Top 1.1 with JLCPCB assembly: its U5, an AP2112K-3.3 (LCSC C51118) on Package_TO_SOT_SMD:SOT-23-5 at KiCad 0 degrees with pad 1 at top left, was sent at the table's 180 degrees (row ^SOT-23). JLCPCB's placement preview then showed its pin-1 dot at top right; one turn left (90 degrees counter-clockwise, to 270) put it at top left, on pad 1. So JLCPCB needs KiCad's angle plus 270 degrees for this footprint, 90 more than the table gives. The _HandSoldering version has the same pads in the same order, pin 1 at top left."
+  }
+ ]
+}

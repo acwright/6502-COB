@@ -226,6 +226,19 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "90"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7eea4f7c-23ef-5c89-b5e9-70f18b6200d0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SOT?23?5*")
 		(path "/a3e22dbf-d323-4c4e-a27b-d38a63d810f3")
 		(sheetname "/")
