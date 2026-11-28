@@ -169,7 +169,6 @@
   "COB|PS2 Helper|1.1",
   "COB|Prototype Card|1.1",
   "COB|RAM Card|1.1",
-  "COB|RTC Adapter|1.1",
   "COB|RTC Card|1.1",
   "COB|Serial Card Pro|1.1",
   "COB|Serial Card|1.1",
@@ -183,7 +182,9 @@
  "never": [
   "COB|CPU Card Pro|1.1"
  ],
- "ordered": {},
+ "ordered": {
+  "COB|RTC Adapter|1.1": "JLCPCB order Y103, 2026-11-28 (PCBs only); not yet arrived"
+ },
  "made_unchecked": {},
  "notes": {
   "COB|Keyboard Encoder Helper|1.0": "to fit the COB plate, drill plate holes 9 and 21 out to 5 mm: see the README",
