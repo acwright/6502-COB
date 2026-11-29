@@ -9,8 +9,8 @@ exports, Tools/work/ and the audit it runs. Exit 1 on any fault.
 
 Fast when little has changed: every check is cached by its own inputs, the files it reads, which git names by their
 content hashes (tracked files from the index, changed and untracked ones hashed here), so an unchanged run reuses every
-result. Every check's inputs include the shared Tools/ (but Tools/bench/ and this file), so editing a tool reruns them
-all. This file's own checks carry a version in their keys (V below): bump it when their logic changes. The checks run
+result. Every check's inputs include the shared Tools/ (but Tools/bench/, its Markdown and this file), so editing a tool
+reruns them all. This file's own checks carry a version in their keys (V below): bump it when their logic changes. The checks run
 in parallel after the audit, and each one's time is printed."""
 import os,re,glob,json,subprocess,sys,tempfile,zipfile,shutil,collections,hashlib,time
 from concurrent.futures import ThreadPoolExecutor
@@ -45,13 +45,13 @@ def tree(r):
     return _trees[r]
 def inputs(*prefixes,repos=None,extra=()):
     """The hash of what a check reads: the files under prefixes in each repository it covers, every repository's
-    Tools/data/, this repository's shared Tools/ (but Tools/bench/ and this file), and any extra files (outside git)."""
+    Tools/data/, this repository's shared Tools/ (but Tools/bench/, its Markdown and this file), and any extra files (outside git)."""
     h=hashlib.sha1(' '.join(SCOPE).encode())
     for r in (repos or SCOPE):
         for p,s in sorted(tree(r).items()):
             if p.startswith(prefixes) or p.startswith('Tools/data/'): h.update(f'{r}/{p} {s}\n'.encode())
     for p,s in sorted(tree(HERE).items()):
-        if p.startswith('Tools/') and not p.startswith(('Tools/bench/','Tools/data/')) and p!='Tools/derived-check.py': h.update(f'{p} {s}\n'.encode())
+        if p.startswith('Tools/') and not p.startswith(('Tools/bench/','Tools/data/')) and p!='Tools/derived-check.py' and not p.endswith('.md'): h.update(f'{p} {s}\n'.encode())
     for f in extra: h.update(digest(f).encode())
     return h.hexdigest()
 
