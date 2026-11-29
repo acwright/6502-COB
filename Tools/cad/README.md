@@ -4,9 +4,10 @@ The base plates, the top panels and the helper enclosures' tops are laser-cut fr
 how a machine is put together from its assembly file, `CAD/Assembly.json`, and place every board on the plate from
 its own PCB, so a plate, its mounting drawing and its tops can be generated and checked instead of drawn by hand.
 
-**Status (2026-11-28).** Every machine's plate, mounting drawing and STL are generated from its assembly file, and
-so are the KIM's tops. The other machines' tops are generated too, but a top that differs from the one drawn in Fusion
-360 by more than a ruled standard is marked draft and waits for the owner's approval; until then the Fusion file stays.
+**Status (2026-11-29).** Every machine's plate, mounting drawing and STL are generated from its assembly file, and
+so is every top and enclosure top, each approved by the owner from a mock-up of it over the board's render. A new
+top, or one whose change the owner hasn't seen, can be marked draft (`"draft": true`), and `make.py` leaves it alone
+until it is approved.
 
 ## What's here
 
