@@ -32,8 +32,7 @@ python3 Tools/cad/make.py --check     # are they current? derived-check.py runs 
 python3 Tools/cad/assembly.py -v      # check the assembly file, and list every plate hole and what uses it
 ```
 
-Add `--all` to any of them for every repository. When `Plate.svg` changes, `make.py` says so: remake `Plate.lbrn2` in
-LightBurn from the new SVG; the same goes for a top. `Plate.stl`'s header names the `Plate.svg` it was made from, and
+Add `--all` to any of them for every repository. `Plate.stl`'s header names the `Plate.svg` it was made from, and
 a generated top names the sha1 of everything it was made from, so the check needs no 3D tools.
 
 ## The assembly file
@@ -232,5 +231,6 @@ the same holes and openings as the board's own top.
   show through a notch while every opening inside the outline is drawn white. A white shape over the notch would add
   a cut line across its mouth, and holes drawn into the outline would leave the Shaper style; the style adds nothing
   LightBurn or `fusion.py` reads. Browsers paint it; `rsvg-convert` doesn't, so render with `-b white`.
-- **LightBurn files are the owner's**, and git doesn't track them (`.lbrn2`, with the slicer's `.3mf`
-  and `.bgcode`, are in `.gitignore`): when a cut file changes, say which `.lbrn2` needs remaking.
+- **LightBurn files aren't kept** (owner, 2026-11-29): they are made from the SVGs on the computer that does the
+  cutting, so nothing here tracks which needs remaking. `.lbrn2`, with the slicer's `.3mf` and `.bgcode`, are in
+  `.gitignore`.
