@@ -55,6 +55,7 @@ computer is used: x to the right and y towards the front, from the plate's back-
   at the top of its 3D model. `also` lists the other revisions of the board that get the same top in their folders.
   `enclosure` also draws the top of the board's enclosure, in `CAD/Enclosures/<board>/Rev X/Top.svg`, and
   `"board_top": false` draws only that, for a board that has no top of its own (the COB's Keyboard Helper).
+  `draft` holds back the board's top and `enclosure_draft` its enclosure's, each until the owner approves it.
 - **A board's own keys**: `hide_refs` names its holes by the board alone, where their references mean nothing to a
   builder (`REF**`). `nested` marks a board that sits in another's cut-out (the ACE's storage adapter in the ACE
   Board): their boxes overlap, so the check looks at their outlines instead, which mustn't meet. `stack` is a board

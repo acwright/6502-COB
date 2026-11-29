@@ -23,7 +23,7 @@
     {"board": "Backplane Helper", "rev": "1.1", "at": [230, 10], "rot": 180, "hide_refs": true,
      "top": {"generated": true, "draft": true, "also": ["1.0"]}},
     {"board": "Keyboard Encoder Helper", "rev": "1.1", "at": [290, 10], "rot": 270, "hide_refs": true,
-     "top": {"generated": true, "draft": true, "enclosure": true, "also": ["1.0"]}}
+     "top": {"generated": true, "enclosure_draft": true, "enclosure": true, "also": ["1.0"]}}
    ]
   }
  ],
@@ -32,12 +32,12 @@
    "top": {"generated": true, "draft": true, "also": ["1.0"]}}
  ],
  "off_plate": [
-  {"board": "Clock Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "draft": true, "enclosure": true, "also": ["1.0"],
+  {"board": "Clock Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "draft": true, "enclosure_draft": true, "enclosure": true, "also": ["1.0"],
    "holes": [{"ref": "SW1", "d": 8, "why": "the CYCLE/INSTR switch, which stands through the top"},
              {"ref": "SW2", "d": 8, "why": "the RUN/STOP switch, which stands through the top"},
              {"ref": "SW3", "d": 8, "why": "the STEP switch, which stands through the top"}]}},
-  {"board": "DB25 Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "draft": true, "enclosure": true, "also": ["1.0"]}},
-  {"board": "GPIO Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "draft": true, "enclosure": true, "also": ["1.0"],
+  {"board": "DB25 Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "enclosure": true, "also": ["1.0"]}},
+  {"board": "GPIO Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "draft": true, "enclosure_draft": true, "enclosure": true, "also": ["1.0"],
    "holes": [{"ref": "SW1", "d": 11, "why": "a push switch, under a printed Button"},
              {"ref": "SW2", "d": 11, "why": "a push switch, under a printed Button"},
              {"ref": "SW3", "d": 11, "why": "a push switch, under a printed Button"},
@@ -46,9 +46,9 @@
              {"ref": "SW6", "d": 11, "why": "a push switch, under a printed Button"},
              {"ref": "SW7", "d": 11, "why": "a push switch, under a printed Button"},
              {"ref": "SW8", "d": 11, "why": "a push switch, under a printed Button"}]}},
-  {"board": "Joystick Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "draft": true, "enclosure": true, "also": ["1.0"]}},
-  {"board": "PS2 Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "draft": true, "enclosure": true, "also": ["1.0"]}},
-  {"board": "Keyboard Helper", "rev": "1.0", "rot": 180, "top": {"generated": true, "draft": true, "enclosure": true, "board_top": false}}
+  {"board": "Joystick Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "enclosure": true, "also": ["1.0"]}},
+  {"board": "PS2 Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "enclosure": true, "also": ["1.0"]}},
+  {"board": "Keyboard Helper", "rev": "1.0", "rot": 180, "top": {"generated": true, "enclosure_draft": true, "enclosure": true, "board_top": false}}
  ],
  "printed_parts": [
   {"name": "Corner", "holes": "corners", "builds": ["COB"], "note": "Corners go on all four corners of the plate."},

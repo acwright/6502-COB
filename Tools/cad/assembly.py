@@ -317,12 +317,12 @@ def generated_tops(a, enclosures=False):
     for b in a['builds'] + [{'_placed': a.get('_alternatives', []) + a.get('_also', [])}]:
         for q in b['_placed']:
             t = q.spec.get('top') or {}
-            if not t.get('generated') or t.get('draft') or q.repo != a['_repo'] or (q.name, q.rev) in seen:
+            if not t.get('generated') or (t.get('draft') and not t.get('enclosure')) or q.repo != a['_repo'] or (q.name, q.rev) in seen:
                 continue
             seen.add((q.name, q.rev))
-            if t.get('board_top', True):
+            if t.get('board_top', True) and not t.get('draft'):
                 out.append((q, top_path(a['_repo'], q.spec), False))
-            if enclosures and t.get('enclosure'):
+            if enclosures and t.get('enclosure') and not t.get('enclosure_draft'):
                 out.append((q, enclosure_path(a['_repo'], q.spec), True))
     return out if enclosures else [(q, p) for q, p, _ in out]
 
