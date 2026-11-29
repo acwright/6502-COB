@@ -303,6 +303,23 @@ def top_inputs(a, q):
     return h.hexdigest()
 
 
+def mockup_path(top):
+    """A top's mock-up, beside it: <board> Top Mockup.png, or Top Mockup.png for an enclosure's top."""
+    return top[:-len('.svg')] + ' Mockup.png'
+
+
+def mockup_inputs(a, q, svg):
+    """The sha1 of everything a top's mock-up depends on: the top itself, the board's PCB (KiCad renders it) and STEP
+    model (the parts it marks), mockup.py, tops.py and bodies.py, and KiCad's version. The mock-up's PNG carries it."""
+    import hashlib
+    from cache import kicad_version
+    h = hashlib.sha1(kicad_version().encode())
+    for p in (svg, q.pcb, step_path(a['_repo'], q.spec), os.path.join(CAD, 'mockup.py'), os.path.join(CAD, 'tops.py'),
+              os.path.join(CAD, 'bodies.py')):
+        h.update(open(p, 'rb').read())
+    return h.hexdigest()
+
+
 def enclosure_path(repo, b):
     """A board's enclosure top: CAD/Enclosures/<board>/Rev <rev>/Top.svg in the board's own repository."""
     return f"{repo_dir(b.get('repo', repo))}/CAD/Enclosures/{b['board']}/Rev {b['rev']}/Top.svg"

@@ -45,7 +45,7 @@ cached in `Tools/work/cache.json`, keyed by the bytes of every file they depend 
 | `schematic/` | Draws and checks the 6502 bus, cart and card connectors (`busfix.py`, `check.py`), and sets each global label's shape from the signal's flow (`flow.py`). |
 | `library/` | Checks the KiCad libraries are the same in all five repositories, and renames parts across them. |
 | `board-images/` | Renders the board images in `CAD/Images/`. |
-| `cad/` | Reads each machine's `CAD/Assembly.json`, which places its boards on the plate, and checks it against the PCBs and today's plate. The family's standards for plates and tops are in its README. |
+| `cad/` | Reads each machine's `CAD/Assembly.json`, which places its boards on the plate, and generates the plate, its mounting drawing, the tops and each top's mock-up over the board's render, checking them against the PCBs. The family's standards for plates and tops are in its README. |
 | `consistency/` | `table.py --all` prints every board's newest revision against the family's rules. |
 | `firmware/` | `twins.json` lists the firmware kept as copies in more than one repository, such as the Storage Card Pro's SCP Controller (6502-COB) and the ACE SD Adapter's ASDA Controller (6502-ACE). `twins.py` fails if a copy differs from its twin anywhere but the files it may differ in, or if a tracked `.uf2` wasn't built from the sources beside it. |
 | `cardedge/` | `standard.json` is the one card edge every card and cart shares: the outline, a cart's shell holes, no mask on the tab and no paste on the fingers. `cardedge.py` applies it to a revision not yet made, and checks every newest revision against it; revisions still waiting for their fix are listed in `Tools/data/cardedge.json`. |

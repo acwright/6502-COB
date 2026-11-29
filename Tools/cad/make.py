@@ -11,7 +11,8 @@ What it writes, in CAD/Bases/:
   Plate.stl                     one layer as a 3D model (needs Tools/work/venv: run Tools/cad/setup.sh once)
 and in CAD/Tops/<board>/Rev X/, the top of each of this repository's boards whose top the assembly file marks
 generated (tops.py, which needs the venv too), and in CAD/Enclosures/<board>/Rev X/Top.svg the top of each enclosure
-it marks. A top marked draft is left alone until the owner approves it.
+it marks. Beside each top, its mock-up (mockup.py): <board> Top Mockup.png, or Top Mockup.png, the board rendered by
+KiCad with the top over it. A top marked draft is left alone until the owner approves it.
 """
 import hashlib, os, subprocess, sys, tempfile
 CAD = os.path.dirname(os.path.abspath(__file__))
@@ -73,15 +74,29 @@ def top_digest(path):
     return head.split('inputs sha1 ')[1].split()[0] if 'inputs sha1 ' in head else None
 
 
+def mockup_meta(path):
+    """(inputs sha1, covered) a mock-up carries; (None, None) for one missing or not made here."""
+    try:
+        from PIL import Image
+        t = Image.open(path).text
+    except (OSError, ImportError):
+        return None, None
+    return t.get('inputs sha1'), t.get('covered')
+
+
 def make_tops(a):
+    root = repo_dir(a['_repo'])
     for q, path, enc in assembly.generated_tops(a, enclosures=True):
-        if top_digest(path) == assembly.top_inputs(a, q):
-            continue
-        if not os.path.exists(VENV):
-            raise SystemExit('the tops need build123d: run zsh Tools/cad/setup.sh once, then make.py again')
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        subprocess.run([VENV, os.path.join(CAD, 'tops.py'), a['_repo'], q.name, q.rev, path] + (['--enclosure'] if enc else []), check=True)
-        print(a['_repo'], 'wrote', os.path.relpath(path, repo_dir(a['_repo'])))
+        if top_digest(path) != assembly.top_inputs(a, q):
+            if not os.path.exists(VENV):
+                raise SystemExit('the tops need build123d: run zsh Tools/cad/setup.sh once, then make.py again')
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            subprocess.run([VENV, os.path.join(CAD, 'tops.py'), a['_repo'], q.name, q.rev, path] + (['--enclosure'] if enc else []), check=True)
+            print(a['_repo'], 'wrote', os.path.relpath(path, root))
+        mock = assembly.mockup_path(path)
+        if mockup_meta(mock)[0] != assembly.mockup_inputs(a, q, path):
+            subprocess.run([VENV, os.path.join(CAD, 'mockup.py'), a['_repo'], q.name, q.rev, path, mock] + (['--enclosure'] if enc else []), check=True)
+            print(a['_repo'], 'wrote', os.path.relpath(mock, root))
 
 
 def check(a):
@@ -103,6 +118,13 @@ def check(a):
     for q, path, _ in assembly.generated_tops(a, enclosures=True):
         if top_digest(path) != assembly.top_inputs(a, q):
             bad.append(f"{a['_repo']}: {os.path.relpath(path, root)} is out of date: run Tools/cad/make.py")
+            continue
+        mock = assembly.mockup_path(path)
+        digest, covered = mockup_meta(mock)
+        if digest != assembly.mockup_inputs(a, q, path):
+            bad.append(f"{a['_repo']}: {os.path.relpath(mock, root)} is missing or out of date: run Tools/cad/make.py")
+        elif covered:
+            bad.append(f"{a['_repo']}: {os.path.relpath(path, root)} covers what it shouldn't: {covered} (see its mock-up)")
     return bad
 
 
