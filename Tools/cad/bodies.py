@@ -40,10 +40,16 @@ def bodies(step, sheet_z0, sheet_z1):
             prof = []
             z = math.floor(sheet_z0)
             while ztop + z < bb.max.Z:
-                cut = c & (Pos(0, 0, ztop + z + 0.5) * Box(5000, 5000, 1))
-                if cut is not None and cut.solids():
-                    cb = cut.bounding_box()
-                    prof.append([z, [cb.min.X, -cb.max.Y, cb.max.X, -cb.min.Y]])
+                slab = Pos(0, 0, ztop + z + 0.5) * Box(5000, 5000, 1)
+                cut = c & slab
+                hits = cut.solids() if cut is not None else []
+                if not hits:
+                    # some models (the RCA jack's) come back empty when cut whole, though their solids cut one by one
+                    # don't: cut each solid, so a part's band is never lost
+                    hits = [k for s in c.solids() for k in [s & slab] if k is not None and k.solids()]
+                if hits:
+                    bs = [h.bounding_box() for h in hits]
+                    prof.append([z, [min(b.min.X for b in bs), -max(b.max.Y for b in bs), max(b.max.X for b in bs), -min(b.min.Y for b in bs)]])
                 z += 1
             out.append([c.label, [bb.min.X, -bb.max.Y, bb.max.X, -bb.min.Y, bb.max.Z - ztop], prof, tb])
         return out

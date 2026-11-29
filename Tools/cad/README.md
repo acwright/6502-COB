@@ -49,11 +49,17 @@ computer is used: x to the right and y towards the front, from the plate's back-
 - **`top`**: the board has a top, at `CAD/Tops/<board>/Rev <rev>/<board> Top.svg` in its own repository.
   `"generated": true` marks a top these tools draw, and `"draft": true` one waiting for the owner's approval, which
   `make.py` leaves alone. A generated top lists what no rule gives: `openings`, each round parts (`refs`), a named
-  rule area (`zone`), a block (`block`, at and size from the board's back-left corner in its PCB file) or a lever's
-  swing (`lever`: the part, the height its knob stands above, the length and which way it swings), of a kind from
-  `standards.json`, with its own `margin` if it needs one; and round `holes` over a part, centred on the round feature
-  at the top of its 3D model, or, with `pads`, one over each of the part's pads drilled that size (the DEV LCD Board's
-  TFT screws). `also` lists the other revisions of the board that get the same top in their folders.
+  rule area (`zone`), a block (`block`, at and size from the board's back-left corner in its PCB file), a lever's
+  swing (`lever`, to override the ZIF rule: the part, and any of the height its knob stands above, the length and
+  which way it swings) or a D-pad's `cross` (its centre, span, arm width and inside corner radius), of a kind from
+  `standards.json`, with its own `margin` if it needs one. An opening round parts can give an `outline`, [short side,
+  long side], to go round in place of the part's 3D body, centred on its pads and lying along them: the board of a
+  module that plugs into its socket (the ACE's RTC Adapter), or the box header a revision should have had. `keep`
+  lists blocks of acrylic the keyboard's window doesn't take (the ACE keyboard's tab); `skip_holes`, mounting holes
+  the top has no hole for (`at`, from the board's back-left corner in its PCB file: the GPIO Helper's D-pad pivot).
+  An opening can say `revs`, the revisions it is for. And round `holes` over a part, centred on the round feature at the top of its 3D model, or, with `pads`,
+  one over each of the part's pads drilled that size (the DEV LCD Board's TFT screws). `also` lists the other
+  revisions of the board that get the same top in their folders.
   `enclosure` also draws the top of the board's enclosure, in `CAD/Enclosures/<board>/Rev X/Top.svg`, and
   `"board_top": false` draws only that, for a board that has no top of its own (the COB's Keyboard Helper).
   `draft` holds back the board's top and `enclosure_draft` its enclosure's, each until the owner approves it.
@@ -133,17 +139,28 @@ the top's outline, and wherever the builder **needs to reach a short part**.
 
 - **Tall parts.** Today's tops have an opening for every part that reaches into the sheet. The opening goes round
   the part as it is at the top's height, so a tab or pin at board level doesn't pull it off centre, and grows only if
-  something of the part above the top (a ZIF socket's lever, standing up) wouldn't pass through. The connectors at the
-  edges (DB9, DB25, PS/2, audio, the power jack, RJ45) stand taller than 10 mm only past the board's edge, so the
+  something of the part above the top (a ZIF socket's lever, standing up) wouldn't pass through. Most connectors at
+  the edges (DB9, DB25, PS/2, the power jack, RJ45) stand taller than 10 mm only past the board's edge, so the
   outline clears them. Two that reach in without an opening, the Backplane Pro 1.1 and 1.2's power jack and the DB9
-  under the Joystick Helper's enclosure top, get openings (owner).
-- **Short parts to reach**, on every top: every pin header and JST XH header, so every jumper
+  under the Joystick Helper's enclosure top, get openings (owner). The RCA jacks stand about 13 mm high inside the
+  edge too, flush with the top's face, and get notches (owner, 2026-11-29): their 3D model came back empty when
+  sliced whole, so `bodies.py` slices a part solid by solid when that happens.
+- **Short parts to reach**, on every top: every upright pin header and JST XH header, so every jumper
   (`Tools/data/jumpers.json`) and off-board header (`Tools/data/offboard.json`); every box header for a ribbon
   cable, bus or GPIO, whose plug comes up through the top (owner, 2026-11-07: the Fusion tops of the Keypad Helper
   and Keypad LCD Helper had none, and needed them); and the reset button.
 - **Short parts never reached:** plain IC sockets, the oscillator can, the power switch at the board's edge.
 - **The owner's own choices**, named in the assembly file because no rule gives them: the sockets of chips a builder
-  swaps, LCDs and keyboards.
+  swaps, LCDs and keyboards. A socket that carries a module (the pico9918, the SID or ARMSID, the RTC Adapter) is a
+  `module` opening, with 2.0 mm round it for breathing room (owner, 2026-11-29); where the module's board is larger
+  than its socket, the opening goes round the board's `outline`.
+- **The keyboard keeps its tab** (owner, 2026-11-29): on the ACE and the COB Keyboard Helper the keyboard window
+  leaves acrylic where no key is, beside the right-hand keys, so no gap shows between the keycaps. The tab is in the
+  assembly file as `keep` blocks, taken from Fusion's tops.
+- **A right-angle pin header stays covered** (owner, 2026-11-29): it plugs in from the side, so nothing reaches it
+  from above (the ACE CF Adapter's header into the ACE Board).
+- **A Rev 1.0 drawn with a pin header where a box header goes** (the COB Backplane Pro and the VCS Main Board) gets
+  the box header's opening, so the ribbon cable fits (owner, 2026-11-29).
 
 **Margins are nominal, and round outward (owner).** A little extra room round a part is a good thing, and measuring
 too precisely causes problems. Each margin below is the least clearance round the part's 3D body. The opening's sides
@@ -154,6 +171,7 @@ every opening has round-number sizes.
 |---|---|---|---|
 | Pin headers, JST XH headers, LCD headers | 1.0 mm | 0.5 mm | 46 openings, each 1.00 on all four sides |
 | Card slots, DIP switches, ZIF and swapped-chip sockets, box headers for ribbon cables | 1.5 mm | 1.0 mm | 29 openings, each 1.50 on all four sides |
+| A socket that carries a module | 2.0 mm | 1.0 mm | owner, 2026-11-29: breathing room |
 | An HC-49 crystal | 0.5 mm, as a slot with round ends | half the slot's width | 0.35–0.48 on 8 tops; 0.5 was meant (owner) |
 | An LCD window | 1.0 mm | 1.0 mm | KIM Keypad LCD Helper |
 | A keyboard window, round all its keys | 1.9 mm across, 1.6 mm front to back | 1.0 mm | ACE, COB Keyboard Helper (owner: to be tried on the KIM Board) |
@@ -166,8 +184,9 @@ window.
 and the standoff have something to bear on. Where that costs an opening less than a quarter of itself, its side is
 pulled straight back; otherwise a round bite is cut from it.
 
-**A lever needs room to swing:** a ZIF socket's lever gets a window along its swing, from the centre of its knob, as
-long as the assembly file says, with 2 mm round it so it can be worked with fingers, pliers or tweezers (owner).
+**A lever needs room to swing:** every ZIF socket's lever gets a window along its swing, from the centre of its knob
+20 mm on past the socket's end (`lever` in `standards.json`), with 2 mm round it so it can be worked with
+fingers, pliers or tweezers (owner; a rule for every ZIF socket since 2026-11-29, when the VCS's had none).
 
 **A part at the board's edge** that reaches into the top gets a notch in the outline, as the ACE's DB9s and power jack
 have.
@@ -186,10 +205,10 @@ acrylic at the edge.
 
 | Hole | Over |
 |---|---|
-| Ø3.3 | a reset button, under the ACE's printed Reset Button. The family's standard (owner): the COB's printed Button, over a Ø2.5 hole, had a stem too thin |
+| Ø3.3 | a reset button, or any other push button, under the ACE's printed Reset Button: the family's one button standard (owner; the DEV Board's four buttons too, 2026-11-29). The COB's printed Button, over a Ø2.5 hole, had a stem too thin. The two exceptions are below |
 | Ø5.5 | an LCD's contrast trimmer |
 | Ø8 | the COB Clock Helper's 5.8 mm push switches, which stand through the top |
-| Ø11 | the COB GPIO Helper's 6 mm push switches, under printed Buttons |
+| Ø11 | the COB GPIO Helper's 6 mm push switches, under printed Buttons; its other four sit under the printed D-pad, in a cross-shaped opening round its pivot, the board's centre hole |
 | Ø3.0 | the DEV LCD Board's TFT mounting screws |
 
 ### Enclosure tops

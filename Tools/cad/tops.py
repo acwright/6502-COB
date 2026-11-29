@@ -13,12 +13,16 @@ The top is drawn as the board sits on the plate, seen from above, with its back-
     board (the ACE's VGA Adapter), where nothing comes up to the top;
   - an opening round every part that reaches into the top's sheet: its 3D body, cut at the height of the sheet
     (standoff to standoff + sheet), lies inside the outline. The opening goes round the part's whole body;
-  - an opening round every part a builder needs to reach: pin headers and JST XH headers, card slots, box headers
+  - an opening round every part a builder needs to reach: pin headers (not right-angle ones, which plug in from the
+    side) and JST XH headers, card slots, box headers
     for ribbon cables (bus and GPIO) and DIP switches, by footprint; a Ø3.3 hole over a reset button; and whatever the assembly file names;
   - a crystal gets a slot with round ends, and keys a window round them;
+  - a ZIF socket gets a window along its lever's swing, from the centre of its knob on past the socket's end;
   - a round hole the assembly file names is centred on the round feature at the top of the part's 3D model (a
     trimmer's rotor), or on its body if it has none;
-  - each opening is the part's 3D body grown by its kind's margin, then grown again to whole 0.5 mm, centred;
+  - each opening is the part's 3D body grown by its kind's margin, then grown again to whole 0.5 mm, centred; an
+    opening the assembly file gives an outline goes round that instead (a module's board, a box header);
+  - acrylic the assembly file keeps (the keyboard's tab) stays, whatever opening it lies in;
   - openings that would leave less than 3 mm of acrylic between them become one: the narrow acrylic is cut away, and
     each keeps its own shape elsewhere;
   - no opening comes within keep_round_holes of a mounting hole: the screw head and standoff need the acrylic;
@@ -37,8 +41,9 @@ from shapely.ops import unary_union  # noqa: E402
 # every opening inside the outline does, and LightBurn imports no extra line. See the README's "The generated files".
 BACKGROUND = 'background-color:rgb(255,255,255)'
 
-RULES = [  # (text in the footprint's name, kind)
+RULES = [  # (text in the footprint's name, kind): the first that matches
     ('Crystal_HC49', 'crystal'),
+    ('_Horizontal', None),        # a right-angle header plugs in from the side: nothing reaches it from above (owner)
     ('SW_Cherry_MX', 'keys'),
     ('PinHeader', 'access'),
     ('JST_XH', 'access'),
@@ -130,6 +135,15 @@ class Top:
         self.outline = Polygon([P(x, y) for x, y in q.data['outlines'][0]])
         self.radius = q.data['radius']
         self.mount = [P(h['x'], h['y']) for h in assembly.top_mount(a, q)]
+        # a mounting hole the top leaves out, at (x, y) from the board's back-left corner in its PCB file: the GPIO
+        # Helper's centre hole, the D-pad's pivot, which the D-pad's opening goes round
+        e = q.data['edge_box']
+        for s in spec.get('skip_holes', []):
+            sx, sy = P(e[0] + s['at'][0], e[1] + s['at'][1])
+            near = [m for m in self.mount if math.hypot(m[0] - sx, m[1] - sy) < 0.5]
+            if not near:
+                raise SystemExit(f'{q.name} Rev {q.rev}: skip_holes names no mounting hole at {s["at"]}')
+            self.mount = [m for m in self.mount if m not in near]
         self.openings, self.holes, self.notes = [], [], []
         self.build()
 
@@ -152,17 +166,32 @@ class Top:
                 b = grow(b, u)
         return b
 
-    def lever(self, o):
-        """A window for a lever that swings down: from the centre of what of the part stands above 'above' mm (its
-        knob), 'length' mm towards 'towards' (back, front, left or right, as the board sits on the plate)."""
-        lv = o['lever']
-        p = next(p for p in self.q.data['parts'] if p['ref'] == lv['ref'])
+    def lever(self, p, lv):
+        """A window for a ZIF socket's lever, whose knob swings out past the socket's end: from the centre of what of
+        the part stands above lv['above'] mm (its knob), lv['length'] mm along the socket's long side, away from the
+        socket (or towards lv['towards']: back, front, left or right, as the board sits on the plate)."""
         k = self.tb(band(p, lv['above']))
         cx, cy = (k[0] + k[2]) / 2, (k[1] + k[3]) / 2
+        towards = lv.get('towards')
+        if towards is None:
+            b = self.tb(p['body'])
+            bx, by = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+            if b[2] - b[0] > b[3] - b[1]:
+                towards = 'right' if bx < cx else 'left'
+            else:
+                towards = 'front' if by < cy else 'back'
         L = lv['length']
         box = {'back': [k[0], cy - L, k[2], k[3]], 'front': [k[0], k[1], k[2], cy + L],
-               'left': [cx - L, k[1], k[2], k[3]], 'right': [k[0], k[1], cx + L, k[3]]}[lv['towards']]
+               'left': [cx - L, k[1], k[2], k[3]], 'right': [k[0], k[1], cx + L, k[3]]}[towards]
         return box
+
+    def outline_box(self, p, size):
+        """A box of size [short, long] centred on the part's pads and lying along them, in place of its 3D body: the
+        board of a module that plugs into the part's socket, or the box header a revision should have had."""
+        c = self.tb(p['pads'])
+        cx, cy = (c[0] + c[2]) / 2, (c[1] + c[3]) / 2
+        w, h = (size[1], size[0]) if c[2] - c[0] > c[3] - c[1] else (size[0], size[1])
+        return [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2]
 
     def add(self, refs, kind, box, why, **kw):
         o = self.std['openings']
@@ -181,11 +210,16 @@ class Top:
 
     def build(self):
         q, spec = self.q, self.spec
+        # an entry with revs is for those revisions only (Rev 1.0's pin header where its box header should be)
+        mine = lambda xs: [x for x in xs if q.rev in x.get('revs', [q.rev])]
+        self.spec_openings = mine(spec.get('openings', []))
         named = {}
-        for o in spec.get('openings', []):
+        for o in self.spec_openings:
             for r in o.get('refs', []):
                 named[r] = o
         holes_named = {h['ref']: h for h in spec.get('holes', [])}
+        lever = self.std['openings']['lever']
+        levers = {o['lever']['ref'] for o in self.spec_openings if 'lever' in o}
         keys = []
         parts = {p['ref']: p for p in q.data['parts']}
         for p in q.data['parts']:
@@ -205,14 +239,22 @@ class Top:
                                    'why': 'the reset button, under the printed Reset Button'})
             elif reaches:
                 self.add([p['ref']], 'tall', self.through(p), f"{p['value']}: {p['height']:.1f} mm tall, reaches into the top")
+        # every ZIF socket's lever, by rule
+        for p in q.data['parts']:
+            if p['side'] == 'F' and p['ref'] not in levers and any('ZIF Socket' in m for m in p['models']) and band(p, lever['above']):
+                self.add([p['ref'] + ' lever'], lever['kind'], self.lever(p, lever), "the ZIF socket's lever, which swings out "
+                         "past the socket's end, with room round it for fingers, pliers or tweezers", margin=lever['margin'])
         # one window per key; the merge rule below joins keys that sit together into one window
         for p in keys:
             self.add([p['ref']], 'keys', self.tb(p['body']), 'the keys')
         e = q.data['edge_box']
-        for o in spec.get('openings', []):
+        for o in self.spec_openings:
             if 'lever' in o:
-                self.add([o['lever']['ref'] + ' lever'], o['kind'], self.lever(o), o.get('why', 'a lever'),
+                self.add([o['lever']['ref'] + ' lever'], o['kind'], self.lever(parts[o['lever']['ref']], {**lever, **o['lever']}), o.get('why', 'a lever'),
                          margin=o.get('margin', self.std['openings'][o['kind']]['margin']))
+                continue
+            if 'cross' in o:
+                self.add_cross(o)
                 continue
             if o.get('body') == 'through':
                 self.add(o['refs'], o['kind'], self.through(parts[o['refs'][0]]), o.get('why', o['kind']))
@@ -226,8 +268,12 @@ class Top:
                 z = next(z for z in q.data['zones'] if z['name'] == o['zone'])
                 self.add([o['zone']], o['kind'], self.tb(z['box']), o.get('why', o['zone']), margin=o.get('margin', self.std['openings'][o['kind']]['margin']))
                 continue
-            bs = [self.tb(parts[r]['body'] or parts[r]['courtyard']) for r in o['refs']]
-            self.add(o['refs'], o['kind'], [min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)], o.get('why', o['kind']))
+            if 'outline' in o:
+                bs = [self.outline_box(parts[r], o['outline']) for r in o['refs']]
+            else:
+                bs = [self.tb(parts[r]['body'] or parts[r]['courtyard']) for r in o['refs']]
+            self.add(o['refs'], o['kind'], [min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)], o.get('why', o['kind']),
+                     margin=o.get('margin', self.std['openings'][o['kind']].get('margin', 0)))
         for h in spec.get('holes', []):
             p = parts[h['ref']]
             if 'pads' in h:
@@ -241,6 +287,7 @@ class Top:
             self.holes.append({'refs': [h['ref']], 'x': (c[0] + c[2]) / 2, 'y': (c[1] + c[3]) / 2, 'd': h['d'], 'why': h.get('why', '')})
         self.clear_holes()
         self.merge()
+        self.keep()
         if self.enclosure:
             # an enclosure's top: the edge rules work on its own outline, the board's grown on every side, so an
             # opening at the board's edge runs on out through the enclosure's rim
@@ -322,6 +369,44 @@ class Top:
                     o['box'] = best
                     self.notes.append(f"{'+'.join(o['refs'][:3])}: one side pulled back {area(b) and round(max(abs(p - q) for p, q in zip(b, best)), 2)} mm to keep {R} mm round a mounting hole")
 
+    def add_cross(self, o):
+        """A cross of two slots with round ends, for a printed D-pad: 'span' end to end, each arm 'arm' wide, centred at
+        'at' from the board's back-left corner in its PCB file, its inside corners rounded 'inner_radius'."""
+        c = o['cross']
+        e = self.q.data['edge_box']
+        cx, cy = self.P(e[0] + c['at'][0], e[1] + c['at'][1])
+        a, s, r = c['arm'] / 2, c['span'] / 2, c.get('inner_radius', 0)
+        g = unary_union([sbox(cx - s + a, cy, cx + s - a, cy).buffer(a, quad_segs=32),
+                         sbox(cx, cy - s + a, cx, cy + s - a).buffer(a, quad_segs=32)])
+        if r:
+            g = g.buffer(r, quad_segs=32).buffer(-r, quad_segs=32)
+        self.openings.append({'refs': [c.get('name', 'cross')], 'kind': o['kind'], 'box': list(g.bounds), 'radius': None,
+                              'why': o.get('why', ''), 'poly': g})
+
+    def keep(self):
+        """Acrylic the assembly file keeps, each a block from the board's back-left corner in its PCB file, is taken
+        back out of the keyboard's window (the ACE keyboard's tab, which fills the gap beside the keys), and the
+        window's corners against it are rounded as its own are. An opening merged with the keys keeps its own shape."""
+        ks = self.spec.get('keep', [])
+        if not ks:
+            return
+        e = self.q.data['edge_box']
+        blocks = unary_union([sbox(*self.tb([e[0] + k['at'][0], e[1] + k['at'][1], e[0] + k['at'][0] + k['size'][0],
+                                              e[1] + k['at'][1] + k['size'][1]])) for k in ks])
+        r = self.std['openings']['keys']['radius']
+        for o in self.openings:
+            s = self.shape(o)
+            kinds = o.get('member_kinds') or [o['kind']]
+            if 'keys' not in kinds or not s.intersects(blocks):
+                continue
+            s = s.difference(blocks).buffer(-r, quad_segs=32).buffer(r, quad_segs=32)
+            others = [m for m, k in zip(o.get('members') or [], kinds) if k != 'keys']
+            if others:
+                s = unary_union([s] + others)
+            o['poly'] = s
+            o['box'] = list(s.bounds)
+            self.notes.append(f"{'+'.join(o['refs'][:3])}: keeps acrylic for {', '.join(k.get('name', 'a block') for k in ks)}")
+
     def shape(self, o):
         if o.get('poly') is not None:
             return o['poly']
@@ -340,7 +425,9 @@ class Top:
         out = []
         for g in groups:
             members = [o for o, s in shapes if s.intersects(g)]
-            if len(members) == 1 and self.shape(members[0]).symmetric_difference(g).area < 0.05:
+            if not members:
+                continue   # no openings at all: the union is empty
+            if len(members) == 1 and (members[0].get('poly') is not None or self.shape(members[0]).symmetric_difference(g).area < 0.05):
                 out.append(members[0])
                 continue
             kinds = {o['kind'] for o in members}
@@ -367,7 +454,7 @@ class Top:
             g = Polygon(g.exterior) if g.geom_type == 'Polygon' else g
             out.append({'refs': [r for o in members for r in o['refs']], 'kind': kinds.pop() if len(kinds) == 1 else 'merged',
                         'box': list(g.bounds), 'radius': None, 'why': '; '.join(whys), 'poly': g,
-                        'members': [self.shape(o) for o in members]})
+                        'members': [self.shape(o) for o in members], 'member_kinds': [o['kind'] for o in members]})
         self.openings = out
 
     def geometry(self):
@@ -428,11 +515,15 @@ class Top:
                 d = (f'M{f(x0 + rad)},{f(y0)} L{f(x1 - rad)},{f(y0)} A{f(rad)},{f(rad)} 0 0,1 {f(x1)},{f(y0 + rad)} L{f(x1)},{f(y1 - rad)} '
                      f'A{f(rad)},{f(rad)} 0 0,1 {f(x1 - rad)},{f(y1)} L{f(x0 + rad)},{f(y1)} A{f(rad)},{f(rad)} 0 0,1 {f(x0)},{f(y1 - rad)} '
                      f'L{f(x0)},{f(y0 + rad)} A{f(rad)},{f(rad)} 0 0,1 {f(x0 + rad)},{f(y0)}z')
+                out.append(f'<path d="{d}" {white} />')
             else:
+                # one path for each piece, in the Shaper style: an opening the kept acrylic splits (the keyboard's
+                # right-hand column) is two cut-outs
                 polys = list(s.geoms) if s.geom_type == 'MultiPolygon' else [s]
-                rings = [r for p in polys for r in [p.exterior] + list(p.interiors)]
-                d = ' '.join('M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in list(r.coords)[:-1]) + 'z' for r in rings)
-            out.append(f'<path d="{d}" {white} />')
+                for p in polys:
+                    rings = [p.exterior] + list(p.interiors)
+                    d = ' '.join('M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in list(r.coords)[:-1]) + 'z' for r in rings)
+                    out.append(f'<path d="{d}" {white} />')
         for x, y, dd in holes:
             rr_ = dd / 2
             out.append(f'<path d="M{f(x - rr_)},{f(y)} a{f(rr_)},{f(rr_)} 0 1,1 {f(2 * rr_)},0 a{f(rr_)},{f(rr_)} 0 1,1 {f(-2 * rr_)},0z" {white} />')
@@ -476,7 +567,7 @@ class Top:
         self.svg()
         g = self.std['top']['enclosure_grow'] if self.enclosure else 0
         return {'board': f'{self.q.name} Rev {self.q.rev}' + (' enclosure' if g else ''), 'size': [round(self.W + 2 * g, 3), round(self.H + 2 * g, 3)],
-                'openings': [{k: (v if k != 'box' else [round(x + g, 3) for x in v]) for k, v in o.items() if k != 'poly'} for o in self.openings],
+                'openings': [{k: (v if k != 'box' else [round(x + g, 3) for x in v]) for k, v in o.items() if k not in ('poly', 'members')} for o in self.openings],
                 'holes': [{'at': [round(h['x'] + g, 3), round(h['y'] + g, 3)], 'd': h['d'], 'refs': h['refs'], 'why': h['why']} for h in self.holes],
                 'mount': [[round(x + g, 3), round(y + g, 3)] for x, y in self.mount], 'notes': self.notes}
 

@@ -26,6 +26,10 @@
    "margin": 1.5,
    "radius": 1.0
   },
+  "module": {
+   "margin": 2.0,
+   "radius": 1.0
+  },
   "crystal": {
    "margin": 0.5
   },
@@ -47,6 +51,12 @@
   "window": {
    "margin": 1.0,
    "radius": 1.0
+  },
+  "lever": {
+   "kind": "tall",
+   "above": 16,
+   "length": 20,
+   "margin": 2.0
   }
  },
  "stacks": {
