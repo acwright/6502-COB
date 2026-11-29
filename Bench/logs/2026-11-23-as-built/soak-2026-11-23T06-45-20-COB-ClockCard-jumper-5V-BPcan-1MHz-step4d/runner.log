@@ -1,0 +1,9 @@
+06:45:20  holding /dev/cu.usbserial-FTDMBHZ7; logs in logs/soak-2026-11-23T06-45-20-COB-ClockCard-jumper-5V-BPcan-1MHz-step4d
+06:45:20  expect ROM 9B9B ED; 0.05 h once the loader starts
+06:45:20  waiting for the loader banner (power on, or reset)
+06:46:14  loader is up
+06:47:29  step4d: FAIL - 21 failures, 16 passes (VIAON build)
+06:48:44  step4d: FAIL - 25 failures, 16 passes (VIAON build)
+06:49:58  step4d: FAIL - 22 failures, 16 passes (VIAON build)
+06:49:58  soak time is up
+06:49:58  report: logs/soak-2026-11-23T06-45-20-COB-ClockCard-jumper-5V-BPcan-1MHz-step4d/SOAK.md

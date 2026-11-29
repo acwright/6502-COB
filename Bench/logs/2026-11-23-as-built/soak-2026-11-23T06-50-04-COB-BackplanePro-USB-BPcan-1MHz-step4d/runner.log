@@ -1,0 +1,9 @@
+06:50:04  holding /dev/cu.usbserial-FTDMBHZ7; logs in logs/soak-2026-11-23T06-50-04-COB-BackplanePro-USB-BPcan-1MHz-step4d
+06:50:04  expect ROM 9B9B ED; 0.05 h once the loader starts
+06:50:04  waiting for the loader banner (power on, or reset)
+06:52:45  loader is up
+06:54:00  step4d: clean - 0 failures, 16 passes (VIAON build)
+06:55:14  step4d: clean - 0 failures, 16 passes (VIAON build)
+06:56:29  step4d: clean - 0 failures, 16 passes (VIAON build)
+06:56:29  soak time is up
+06:56:29  report: logs/soak-2026-11-23T06-50-04-COB-BackplanePro-USB-BPcan-1MHz-step4d/SOAK.md

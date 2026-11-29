@@ -1,0 +1,5 @@
+06:30:15  holding /dev/cu.usbserial-FTDMBHZ7; logs in logs/soak-2026-11-23T06-30-14-COB-as-built-ClockCard-5V-1MHz-step4d
+06:30:15  expect ROM 9B9B ED; 0.05 h once the loader starts
+06:30:15  waiting for the loader banner (power on, or reset)
+06:34:35  loader is up
+06:34:41  step4d: runner error - XMODEM block 4 refused ten times
