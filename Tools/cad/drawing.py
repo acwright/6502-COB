@@ -39,16 +39,27 @@ def hardware(a):
     counts = {b['name']: collections.Counter() for b in a['builds']}
     optional = {b['name']: collections.Counter() for b in a['builds']}
     W, H = plate_size(a)
+    own = False   # does any hole take the normal stack, or only boards' own stacks?
     for h in holes(a) + positions(a):
+        if getattr(h, 'spec', {}).get('count') is False:
+            continue
         for build, uses in h.uses.items():
             for what, kind in uses:
+                if kind == 'spare':
+                    continue
                 if kind == 'part':
                     part = next(p for p in a['printed_parts'] if what.startswith(p['name']))
                     c = optional[build] if part.get('optional') else counts[build]
                     for item, n in st['part']['each']:
                         c[(part['name'] if part.get('optional') else '', item)] += n
                     continue
-                for item, n in st[kind]['below'] + st['above']:
+                stack = h.stacks.get(what)
+                if stack:
+                    items = stack['below'] + stack['above']
+                else:
+                    items = st[kind]['below'] + st[kind].get('above', st['above'])
+                    own = own or kind == 'screwed'
+                for item, n in items:
                     counts[build][('', item)] += n
     for b in a['builds']:
         for q in b['_placed']:
@@ -73,15 +84,22 @@ def hardware(a):
                 okeys.append(k)
     rows += [[f'Optional {k[0]}: {k[1]}'] + [str(optional[b['name']][k]) for b in a['builds']] for k in okeys]
     # how a hole goes together
-    stack = [st['screwed']['text']]
+    stack = [st['screwed']['text']] if own else []
+    for h in holes(a):
+        for st_ in h.stacks.values():
+            if st_['text'] not in stack:
+                stack.append(st_['text'])
     groups = {}
     for p in positions(a):
+        if p.spec.get('count') is False:
+            continue
         for build, kind in p.spec['builds'].items():
             groups.setdefault((build, kind, p.spec.get('part', '')), []).append(p.name)
     for (build, kind, part), names in groups.items():
         phrase = next(b.get('phrase', 'the ' + b['name']) for b in a['builds'] if b['name'] == build)
         stack.append(st[kind]['text'].format(name=' and '.join(names), build=phrase, part=part).replace('on the the ', 'on the '))
-    parts = [('Corners' if p['name'] == 'Corner' else 'the ' + p['name']) for p in a.get('printed_parts', [])]
+    parts = [('Corners' if p['name'] == 'Corner' else 'the ' + p['name']) for p in a.get('printed_parts', [])
+             if p['holes'] and not p.get('spare')]
     if parts:
         listed = parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' and ' + parts[-1]
         stack.append(st['part']['text'].format(parts=listed[0].upper() + listed[1:]))
@@ -113,7 +131,7 @@ def board_drawing(q):
             continue
         xs, ys = [], []
         for p in d['parts']:
-            if p['ref'] not in ft['refs']:
+            if p['ref'] not in ft.get('refs', []) and not ('fpid_has' in ft and ft['fpid_has'] in p['fpid']):
                 continue
             for bx in (p['pads'], p['courtyard'], p['drawn']):
                 if bx:
@@ -184,7 +202,7 @@ def svg(a):
                     t((x0 + x1) / 2, (y0 + y1) / 2 + 1.2, lab, 3.4, 'middle', '#2c6e49')
             bx = q.box
             lp = q.spec.get('label', [(bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2])
-            t(lp[0], lp[1], q.name, 3.8, 'middle', '#1d5236', 'bold')
+            t(lp[0], lp[1], q.spec.get('title', q.name), 3.8, 'middle', '#1d5236', 'bold')
             t(lp[0], lp[1] + 4.3, f"{bx[2] - bx[0]:g} × {bx[3] - bx[1]:g}" + (f", {turned(q.rot)}" if q.rot else ''), 2.9, 'middle', '#2c6e49')
         for sp in b.get('space', []):
             t(sp['at'][0] + sp['size'][0] / 2, sp['at'][1] + sp['size'][1] / 2, sp['text'], 3.4, 'middle', GREY)
@@ -208,6 +226,9 @@ def svg(a):
             elif 'part' in kinds:
                 circ(h.x, h.y, h.d / 2, '#fff', PUR, 0.5)
                 col = PUR
+            elif 'spare' in kinds:
+                circ(h.x, h.y, h.d / 2, '#fff', GREY, 0.3)
+                col = GREY
             else:
                 circ(h.x, h.y, h.d / 2, '#fff', GREY, 0.3)
                 col = GREY
@@ -220,7 +241,7 @@ def svg(a):
             kind = p.spec['builds'].get(name)
             if not kind or not p.uses.get(name):
                 continue
-            c = PUR if kind == 'on_part' else GRN
+            c = PUR if kind in ('on_part', 'holds_part') else GRN
             circ(p.x, p.y, 1.85, '#fff', c, 0.55)
             circ(p.x, p.y, 0.45, c, c, 0)
             t(p.x + 2.7, p.y - 1.5, p.name, 2.8, 'start', c, 'bold')
@@ -256,6 +277,10 @@ def svg(a):
                 out.append(f'{what} (resting)')
             elif kind == 'on_part':
                 out.append(f"{what}, to the {h.spec.get('part', 'printed part')}")
+            elif kind == 'holds_part':
+                out.append(f"{what}, holds the {h.spec.get('part', 'printed part')}")
+            elif kind == 'spare':
+                out.append(f'{what}, not used')
             else:
                 out.append(what)
         return '; '.join(out)
@@ -283,7 +308,7 @@ def svg(a):
     for b in builds:
         for q in b['_placed']:
             bx = q.box
-            t(rx, ry, f'{q.name} Rev {q.rev}', 3)
+            t(rx, ry, q.spec['title'] if 'title' in q.spec else f'{q.name} Rev {q.rev}', 3)
             t(rx + 62, ry, f'{bx[2] - bx[0]:g} × {bx[3] - bx[1]:g}', 3)
             t(rx + 84, ry, f'({bx[0]:g}, {bx[1]:g})', 3)
             t(rx + 116, ry, turned(q.rot) if q.rot else 'as drawn', 3)
@@ -298,11 +323,15 @@ def svg(a):
     for p in ps:
         if 'on_part' in p.spec['builds'].values() and not any(k == 'onpart' for k, _ in key):
             key.append(('onpart', f"On the {p.spec['part']}: the board has a hole here and the plate doesn't. The board screws to the {p.spec['part']}, not the plate."))
+        if 'holds_part' in p.spec['builds'].values() and not any(s_ == p.spec['part'] for k, s_ in key if k == 'holds'):
+            key.append(('holds', p.spec['part']))
     if 'resting' in kinds:
         key.append(('rest', "Resting: the board has a hole here and the plate doesn't. The standoff stands on the plate."))
     for h in hs:
         if h.added:
             key.append(('new', h.added))
+    key = [(k, f"Holds the {s_}: the board has a hole here and the plate doesn't. The {s_} bolts to the board, with nothing to the plate or the top.")
+           if k == 'holds' else (k, s_) for k, s_ in key]
     for kind, s in key:
         cx, cy = rx + 3, ry - 1
         if kind == 'used':
@@ -310,7 +339,7 @@ def svg(a):
             circ(cx, cy, 0.45, BLUE, BLUE, 0)
         elif kind == 'part':
             circ(cx, cy, 1.6, '#fff', PUR, 0.5)
-        elif kind == 'onpart':
+        elif kind in ('onpart', 'holds'):
             circ(cx, cy, 1.85, '#fff', PUR, 0.55)
             circ(cx, cy, 0.45, PUR, PUR, 0)
         elif kind == 'free':
@@ -327,6 +356,8 @@ def svg(a):
         ry += len(ls) * 3.9 + 2.2
     ry += 3
     notes = [p['note'] for p in a.get('printed_parts', []) if p.get('note')]
+    notes += [alt['note'] for alt in a.get('alternatives', []) if alt.get('note')]
+    notes += dr.get('notes', [])
     notes += [f"The plate is a stack of {WORDS[a['plate']['layers']]} {a['_std']['sheet']:g} mm {a['_std']['material']} layers, each cut from Plate.svg.",
               'The SVG is drawn 1:1, so it can be printed at full size to check a plate.']
     t(rx, ry, 'Notes', 4.2, weight='bold')

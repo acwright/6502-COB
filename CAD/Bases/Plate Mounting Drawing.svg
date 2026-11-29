@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 348.2" width="648mm" height="348.2mm" font-family="Helvetica, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9z" fill="#1f5fbf"/></marker></defs><rect width="648" height="348.2" fill="#fff"/><text x="42" y="44" font-size="5" text-anchor="start" fill="#16202c" font-weight="bold">COB</text>
-<g transform="translate(42 62)">
+<g transform="translate(42.0 62)">
 <rect x="0" y="0" width="350" height="120" rx="5" fill="#f4f5f7" stroke="#16202c" stroke-width="0.5"/>
-<rect x="10" y="10" width="100" height="100" rx="0" fill="#e4f1e6" stroke="#2c6e49" stroke-width="0.45"/>
-<rect x="120" y="10" width="100" height="100" rx="0" fill="#e4f1e6" stroke="#2c6e49" stroke-width="0.45"/>
-<rect x="230" y="10" width="50" height="100" rx="0" fill="#e4f1e6" stroke="#2c6e49" stroke-width="0.45"/>
-<rect x="290.07" y="10" width="50" height="100" rx="0" fill="#e4f1e6" stroke="#2c6e49" stroke-width="0.45"/>
-<text x="60" y="40" font-size="3.8" text-anchor="middle" fill="#1d5236" font-weight="bold">Backplane 1</text>
-<text x="60" y="44.3" font-size="2.9" text-anchor="middle" fill="#2c6e49" font-weight="normal">100 × 100, turned 180°</text>
-<text x="170" y="34" font-size="3.8" text-anchor="middle" fill="#1d5236" font-weight="bold">Backplane 2</text>
-<text x="170" y="38.3" font-size="2.9" text-anchor="middle" fill="#2c6e49" font-weight="normal">100 × 100, turned 180°</text>
-<text x="255" y="58" font-size="3.8" text-anchor="middle" fill="#1d5236" font-weight="bold">Backplane Helper</text>
-<text x="255" y="62.3" font-size="2.9" text-anchor="middle" fill="#2c6e49" font-weight="normal">50 × 100, turned 180°</text>
-<text x="315" y="58" font-size="3.8" text-anchor="middle" fill="#1d5236" font-weight="bold">Keyboard Encoder Helper</text>
-<text x="315" y="62.3" font-size="2.9" text-anchor="middle" fill="#2c6e49" font-weight="normal">50 × 100, turned 90° anticlockwise</text>
+<polygon points="14.782,109.998 14.347,109.960 13.917,109.884 13.496,109.771 13.086,109.622 12.690,109.437 12.312,109.219 11.955,108.969 11.620,108.688 11.312,108.380 11.031,108.045 10.781,107.688 10.563,107.310 10.378,106.914 10.229,106.504 10.116,106.083 10.040,105.653 10.002,105.218 10.000,105.000 10.000,15.000 10.002,14.782 10.040,14.347 10.116,13.917 10.229,13.496 10.378,13.086 10.563,12.690 10.781,12.312 11.031,11.955 11.312,11.620 11.620,11.312 11.955,11.031 12.312,10.781 12.690,10.563 13.086,10.378 13.496,10.229 13.917,10.116 14.347,10.040 14.782,10.002 15.000,10.000 105.000,10.000 105.218,10.002 105.653,10.040 106.083,10.116 106.504,10.229 106.914,10.378 107.310,10.563 107.688,10.781 108.045,11.031 108.380,11.312 108.688,11.620 108.969,11.955 109.219,12.312 109.437,12.690 109.622,13.086 109.771,13.496 109.884,13.917 109.960,14.347 109.998,14.782 110.000,15.000 110.000,105.000 109.998,105.218 109.960,105.653 109.884,106.083 109.771,106.504 109.622,106.914 109.437,107.310 109.219,107.688 108.969,108.045 108.688,108.380 108.380,108.688 108.045,108.969 107.688,109.219 107.310,109.437 106.914,109.622 106.504,109.771 106.083,109.884 105.653,109.960 105.218,109.998 105.000,110.000 15.000,110.000" fill="#e4f1e6" stroke="#2c6e49" stroke-width="0.45"/>
+<polygon points="124.782,109.998 124.347,109.960 123.917,109.884 123.496,109.771 123.086,109.622 122.690,109.437 122.312,109.219 121.955,108.969 121.620,108.688 121.312,108.380 121.031,108.045 120.781,107.688 120.563,107.310 120.378,106.914 120.229,106.504 120.116,106.083 120.040,105.653 120.002,105.218 120.000,105.000 120.000,15.000 120.002,14.782 120.040,14.347 120.116,13.917 120.229,13.496 120.378,13.086 120.563,12.690 120.781,12.312 121.031,11.955 121.312,11.620 121.620,11.312 121.955,11.031 122.312,10.781 122.690,10.563 123.086,10.378 123.496,10.229 123.917,10.116 124.347,10.040 124.782,10.002 125.000,10.000 215.000,10.000 215.218,10.002 215.653,10.040 216.083,10.116 216.504,10.229 216.914,10.378 217.310,10.563 217.688,10.781 218.045,11.031 218.380,11.312 218.688,11.620 218.969,11.955 219.219,12.312 219.437,12.690 219.622,13.086 219.771,13.496 219.884,13.917 219.960,14.347 219.998,14.782 220.000,15.000 220.000,105.000 219.998,105.218 219.960,105.653 219.884,106.083 219.771,106.504 219.622,106.914 219.437,107.310 219.219,107.688 218.969,108.045 218.688,108.380 218.380,108.688 218.045,108.969 217.688,109.219 217.310,109.437 216.914,109.622 216.504,109.771 216.083,109.884 215.653,109.960 215.218,109.998 215.000,110.000 125.000,110.000" fill="#e4f1e6" stroke="#2c6e49" stroke-width="0.45"/>
+<polygon points="234.782,109.998 234.347,109.960 233.917,109.884 233.496,109.771 233.086,109.622 232.690,109.437 232.312,109.219 231.955,108.969 231.620,108.688 231.312,108.380 231.031,108.045 230.781,107.688 230.563,107.310 230.378,106.914 230.229,106.504 230.116,106.083 230.040,105.653 230.002,105.218 230.000,105.000 230.000,15.000 230.002,14.782 230.040,14.347 230.116,13.917 230.229,13.496 230.378,13.086 230.563,12.690 230.781,12.312 231.031,11.955 231.312,11.620 231.620,11.312 231.955,11.031 232.312,10.781 232.690,10.563 233.086,10.378 233.496,10.229 233.917,10.116 234.347,10.040 234.782,10.002 235.000,10.000 275.000,10.000 275.218,10.002 275.653,10.040 276.083,10.116 276.504,10.229 276.914,10.378 277.310,10.563 277.688,10.781 278.045,11.031 278.380,11.312 278.688,11.620 278.969,11.955 279.219,12.312 279.437,12.690 279.622,13.086 279.771,13.496 279.884,13.917 279.960,14.347 279.998,14.782 280.000,15.000 280.000,105.000 279.998,105.218 279.960,105.653 279.884,106.083 279.771,106.504 279.622,106.914 279.437,107.310 279.219,107.688 278.969,108.045 278.688,108.380 278.380,108.688 278.045,108.969 277.688,109.219 277.310,109.437 276.914,109.622 276.504,109.771 276.083,109.884 275.653,109.960 275.218,109.998 275.000,110.000 235.000,110.000" fill="#e4f1e6" stroke="#2c6e49" stroke-width="0.45"/>
+<polygon points="290.002,14.782 290.040,14.347 290.116,13.917 290.229,13.496 290.378,13.086 290.563,12.690 290.781,12.312 291.031,11.955 291.312,11.620 291.620,11.312 291.955,11.031 292.312,10.781 292.690,10.563 293.086,10.378 293.496,10.229 293.917,10.116 294.347,10.040 294.782,10.002 295.000,10.000 335.000,10.000 335.218,10.002 335.653,10.040 336.083,10.116 336.504,10.229 336.914,10.378 337.310,10.563 337.688,10.781 338.045,11.031 338.380,11.312 338.688,11.620 338.969,11.955 339.219,12.312 339.437,12.690 339.622,13.086 339.771,13.496 339.884,13.917 339.960,14.347 339.998,14.782 340.000,15.000 340.000,42.200 340.000,105.000 339.998,105.218 339.960,105.653 339.884,106.083 339.771,106.504 339.622,106.914 339.437,107.310 339.219,107.688 338.969,108.045 338.688,108.380 338.380,108.688 338.045,108.969 337.688,109.219 337.310,109.437 336.914,109.622 336.504,109.771 336.083,109.884 335.653,109.960 335.218,109.998 335.000,110.000 295.000,110.000 294.782,109.998 294.347,109.960 293.917,109.884 293.496,109.771 293.086,109.622 292.690,109.437 292.312,109.219 291.955,108.969 291.620,108.688 291.312,108.380 291.031,108.045 290.781,107.688 290.563,107.310 290.378,106.914 290.229,106.504 290.116,106.083 290.040,105.653 290.002,105.218 290.000,105.000 290.000,15.000" fill="#e4f1e6" stroke="#2c6e49" stroke-width="0.45"/>
+<text x="60" y="60" font-size="3.8" text-anchor="middle" fill="#1d5236" font-weight="bold">Backplane or Backplane Pro</text>
+<text x="60" y="64.3" font-size="2.9" text-anchor="middle" fill="#2c6e49" font-weight="normal">100 × 100, turned 180°</text>
+<text x="175" y="32" font-size="3.8" text-anchor="middle" fill="#1d5236" font-weight="bold">Backplane or Backplane Pro</text>
+<text x="175" y="36.3" font-size="2.9" text-anchor="middle" fill="#2c6e49" font-weight="normal">100 × 100, turned 180°</text>
+<text x="255" y="60" font-size="3.8" text-anchor="middle" fill="#1d5236" font-weight="bold">Backplane Helper</text>
+<text x="255" y="64.3" font-size="2.9" text-anchor="middle" fill="#2c6e49" font-weight="normal">50 × 100, turned 180°</text>
+<text x="315" y="60" font-size="3.8" text-anchor="middle" fill="#1d5236" font-weight="bold">Keyboard Encoder Helper</text>
+<text x="315" y="64.3" font-size="2.9" text-anchor="middle" fill="#2c6e49" font-weight="normal">50 × 100, turned 90° anticlockwise</text>
 <rect x="162.5" y="47.5" width="25" height="25" rx="0.6" fill="none" stroke="#7b3fbf" stroke-width="0.3" stroke-dasharray="1.6 1"/>
 <text x="175" y="76.5" font-size="2.9" text-anchor="middle" fill="#7b3fbf" font-weight="normal">Center Support</text>
 <circle cx="5" cy="5" r="1.6" fill="#fff" stroke="#7b3fbf" stroke-width="0.5"/>
@@ -89,7 +89,7 @@
 <text x="-8.3" y="60" font-size="3.2" text-anchor="middle" fill="#1f5fbf" font-weight="normal" transform="rotate(-90 -8.3 60)">120</text>
 </g>
 <text x="42" y="198" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">Plate holes</text>
-<text x="84" y="198" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">x and y in mm from the plate's top-left corner, as the computer is used</text>
+<text x="84" y="198" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">x and y in mm from the plate's back-left corner, as the computer is used</text>
 <text x="42" y="205" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Hole</text>
 <text x="55" y="205" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">x</text>
 <text x="69" y="205" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">y</text>
@@ -110,22 +110,22 @@
 <text x="55" y="221.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
 <text x="69" y="221.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
 <text x="83" y="221.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">3.2</text>
-<text x="94" y="221.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane 1</text>
+<text x="94" y="221.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane</text>
 <text x="42" y="226.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">4</text>
 <text x="55" y="226.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">104</text>
 <text x="69" y="226.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
 <text x="83" y="226.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">3.2</text>
-<text x="94" y="226.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane 1</text>
+<text x="94" y="226.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane</text>
 <text x="42" y="231.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">5</text>
 <text x="55" y="231.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">126</text>
 <text x="69" y="231.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
 <text x="83" y="231.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">3.2</text>
-<text x="94" y="231.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane 2</text>
+<text x="94" y="231.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane</text>
 <text x="42" y="236.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">6</text>
 <text x="55" y="236.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">214</text>
 <text x="69" y="236.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
 <text x="83" y="236.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">3.2</text>
-<text x="94" y="236.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane 2</text>
+<text x="94" y="236.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane</text>
 <text x="42" y="241.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">7</text>
 <text x="55" y="241.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">236</text>
 <text x="69" y="241.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
@@ -170,22 +170,22 @@
 <text x="55" y="281.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
 <text x="69" y="281.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">104</text>
 <text x="83" y="281.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">3.2</text>
-<text x="94" y="281.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane 1</text>
+<text x="94" y="281.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane</text>
 <text x="42" y="286.75" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">16</text>
 <text x="55" y="286.75" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">104</text>
 <text x="69" y="286.75" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">104</text>
 <text x="83" y="286.75" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">3.2</text>
-<text x="94" y="286.75" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane 1</text>
+<text x="94" y="286.75" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane</text>
 <text x="42" y="291.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">17</text>
 <text x="55" y="291.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">126</text>
 <text x="69" y="291.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">104</text>
 <text x="83" y="291.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">3.2</text>
-<text x="94" y="291.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane 2</text>
+<text x="94" y="291.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane</text>
 <text x="42" y="296.85" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">18</text>
 <text x="55" y="296.85" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">214</text>
 <text x="69" y="296.85" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">104</text>
 <text x="83" y="296.85" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">3.2</text>
-<text x="94" y="296.85" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane 2</text>
+<text x="94" y="296.85" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane</text>
 <text x="42" y="301.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">19</text>
 <text x="55" y="301.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">236</text>
 <text x="69" y="301.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">104</text>
@@ -219,24 +219,24 @@
 <text x="418" y="44" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">Boards</text>
 <text x="418" y="51" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Board</text>
 <text x="480" y="51" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Size</text>
-<text x="502" y="51" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Top-left on plate</text>
+<text x="502" y="51" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Back-left on plate</text>
 <text x="534" y="51" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">As mounted</text>
 <line x1="418" y1="52.4" x2="560" y2="52.4" stroke="#16202c" stroke-width="0.25"/>
-<text x="418" y="57" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane 1 or Backplane Pro</text>
+<text x="418" y="57" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane or Backplane Pro</text>
 <text x="480" y="57" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">100 × 100</text>
 <text x="502" y="57" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">(10, 10)</text>
 <text x="534" y="57" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">turned 180°</text>
-<text x="418" y="62.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane 2 or Backplane Pro</text>
+<text x="418" y="62.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane or Backplane Pro</text>
 <text x="480" y="62.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">100 × 100</text>
 <text x="502" y="62.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">(120, 10)</text>
 <text x="534" y="62.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">turned 180°</text>
-<text x="418" y="67.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane Helper Rev 1.0</text>
+<text x="418" y="67.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane Helper Rev 1.1</text>
 <text x="480" y="67.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">50 × 100</text>
 <text x="502" y="67.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">(230, 10)</text>
 <text x="534" y="67.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">turned 180°</text>
 <text x="418" y="72.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Keyboard Encoder Helper Rev 1.1</text>
 <text x="480" y="72.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">50 × 100</text>
-<text x="502" y="72.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">(290.07, 10)</text>
+<text x="502" y="72.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">(290, 10)</text>
 <text x="534" y="72.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">turned 90° anticlockwise</text>
 <text x="418" y="83.2" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">Key</text>
 <circle cx="421" cy="88.7" r="1.85" fill="#fff" stroke="#1f5fbf" stroke-width="0.55"/>
@@ -248,44 +248,43 @@
 <text x="427" y="101.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Plate hole this build doesn't use.</text>
 <text x="418" y="111" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">Notes</text>
 <text x="418" y="117.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Corners go on all four corners of the plate.</text>
-<text x="418" y="123.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The Center Support goes under the plate, with the Center Support Retainer on top, under Backplane 2. The</text>
-<text x="418" y="127.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">boards stand clear of the retainer on their standoffs.</text>
+<text x="418" y="123.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The Center Support goes under the plate, with the Center Support Retainer on top, under the second</text>
+<text x="418" y="127.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Backplane. The boards stand clear of the retainer on their standoffs.</text>
 <text x="418" y="132.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Each Backplane position takes a Backplane or a Backplane Pro. They have the same size and the same holes, in</text>
 <text x="418" y="136.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">every revision. The Backplanes and the Backplane Helper are turned 180° from their PCB files, with their bus</text>
 <text x="418" y="140.6" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">connectors to the left and their card slots toward the front.</text>
-<text x="418" y="146.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Keyboard Encoder Helper Rev 1.0, the board on sale, has 88 × 39 mm holes. To fit one, drill holes 9 and 21</text>
-<text x="418" y="150.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">out to 5 mm, and put their screws 1 mm to the left of center.</text>
-<text x="418" y="155.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The plate is a stack of three 3 mm acrylic layers, each cut from Plate.svg. Plate.svg is drawn turned 180°</text>
-<text x="418" y="159.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">from this view.</text>
-<text x="418" y="165.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The SVG is drawn 1:1, so it can be printed at full size to check a plate.</text>
-<text x="418" y="175.2" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">Hardware</text>
-<text x="418" y="182.2" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Part</text>
-<text x="510" y="182.2" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Count</text>
-<line x1="418" y1="183.6" x2="614" y2="183.6" stroke="#16202c" stroke-width="0.25"/>
-<text x="418" y="188.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 10 standoff, female-male</text>
-<text x="510" y="188.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
-<text x="418" y="193.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 10 standoff, female-female</text>
-<text x="510" y="193.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
-<text x="418" y="198.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 12 pan head</text>
-<text x="510" y="198.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
-<text x="418" y="203.35" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 6 pan head</text>
-<text x="510" y="203.35" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
-<text x="418" y="208.4" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 16 countersunk</text>
-<text x="510" y="208.4" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">8</text>
-<text x="418" y="213.45" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 nut</text>
-<text x="510" y="213.45" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">8</text>
-<text x="418" y="218.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Rubber foot, Ø10</text>
-<text x="510" y="218.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">5</text>
-<text x="418" y="229.55" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">How a hole goes together</text>
-<text x="418" y="236.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">A normal hole, from the bottom up: an M3 × 12 pan head through the back of the plate, a female-male</text>
-<text x="418" y="239.95" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">standoff, the board, a female-female standoff, the top, and an M3 × 6 pan head.</text>
-<text x="418" y="245.65" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Corners: an M3 × 16 countersunk screw from the top, through the plate, into a nut in the Corner's lower</text>
-<text x="418" y="249.55" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">jaw.</text>
-<text x="418" y="255.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Center Support: an M3 × 16 countersunk screw from the top, through the retainer and the plate, into a</text>
-<text x="418" y="259.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">nut in the Center Support. Four of these.</text>
-<text x="418" y="264.85" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Rubber feet: one in the Ø10 recess under each Corner and under the Center Support.</text>
+<text x="418" y="146.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The Keyboard Encoder Helper is turned 90° anticlockwise from its PCB file, with its ribbon connectors to the</text>
+<text x="418" y="150.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">left.</text>
+<text x="418" y="155.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Keyboard Encoder Helper Rev 1.0, the board on sale, has 88 × 39 mm holes. To fit one, drill holes 9 and 21</text>
+<text x="418" y="159.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">out to 5 mm, and put their screws 1 mm to the left of center.</text>
+<text x="418" y="165.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The plate is a stack of three 3 mm clear acrylic layers, each cut from Plate.svg.</text>
+<text x="418" y="171.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The SVG is drawn 1:1, so it can be printed at full size to check a plate.</text>
+<text x="418" y="180.9" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">Hardware</text>
+<text x="418" y="187.9" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Part</text>
+<text x="510" y="187.9" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Used by</text>
+<line x1="418" y1="189.3" x2="614" y2="189.3" stroke="#16202c" stroke-width="0.25"/>
+<text x="418" y="193.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 10 standoff, female-male</text>
+<text x="510" y="193.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
+<text x="418" y="198.95" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 10 standoff, female-female</text>
+<text x="510" y="198.95" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
+<text x="418" y="204" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 12 pan head</text>
+<text x="510" y="204" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
+<text x="418" y="209.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 6 pan head</text>
+<text x="510" y="209.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
+<text x="418" y="214.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 16 countersunk</text>
+<text x="510" y="214.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">8</text>
+<text x="418" y="219.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 nut</text>
+<text x="510" y="219.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">8</text>
+<text x="418" y="224.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Rubber foot, Ø10</text>
+<text x="510" y="224.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">5</text>
+<text x="418" y="235.25" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">How a hole goes together</text>
+<text x="418" y="241.75" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">A normal hole, from the bottom up: an M3 × 12 pan head through the back of the plate, a female-male</text>
+<text x="418" y="245.65" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">standoff, the board, a female-female standoff, the top, and an M3 × 6 pan head.</text>
+<text x="418" y="251.35" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Corners and the Center Support: an M3 × 16 countersunk screw from the top, through the plate, into a nut</text>
+<text x="418" y="255.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">in the part below.</text>
+<text x="418" y="260.95" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Rubber feet: one in the Ø10 recess under each Corner and Center Support.</text>
 <text x="42" y="15" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">COB base plate: mounting drawing</text>
 <text x="42" y="23" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">Looking down on the plate, as the computer is used. All dimensions in mm.</text>
 <line x1="34" y1="337.2" x2="614" y2="337.2" stroke="#16202c" stroke-width="0.25"/>
-<text x="34" y="342.2" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">6502-COB · CAD/Bases/Plate.svg, Plate.stl · three 3 mm acrylic layers</text>
+<text x="34" y="342.2" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">6502-COB · CAD/Bases/Plate.svg, generated from CAD/Assembly.json · three layers of 3 mm clear acrylic</text>
 <text x="614" y="342.2" font-size="3" text-anchor="end" fill="#7b8794" font-weight="normal">© 2026 A.C. Wright Design</text></svg>

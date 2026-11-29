@@ -10,7 +10,8 @@ What it writes, in CAD/Bases/:
   Plate Mounting Drawing.svg    the drawing for builders, and its .png
   Plate.stl                     one layer as a 3D model (needs Tools/work/venv: run Tools/cad/setup.sh once)
 and in CAD/Tops/<board>/Rev X/, the top of each of this repository's boards whose top the assembly file marks
-generated (tops.py, which needs the venv too). A top marked draft is left alone until the owner approves it.
+generated (tops.py, which needs the venv too), and in CAD/Enclosures/<board>/Rev X/Top.svg the top of each enclosure
+it marks. A top marked draft is left alone until the owner approves it.
 
 When Plate.svg changes, the owner remakes Plate.lbrn2 in LightBurn from the new SVG.
 """
@@ -42,6 +43,16 @@ def files(a):
     return {f'{BASES}/Plate.svg': plate.svg(a), f'{BASES}/Plate Mounting Drawing.svg': drawing.svg(a)}
 
 
+def same_cut(old, new):
+    """Whether two cut files cut the same: equal but for their comments (the inputs sha1) and the <svg> element's
+    style (the white page), which LightBurn doesn't read. Then no .lbrn2 needs remaking."""
+    import re
+
+    def cut(t):
+        return [re.sub(r' style="[^"]*"', '', ln) for ln in (t or '').splitlines() if not ln.startswith('<!--')]
+    return old is not None and cut(old) == cut(new)
+
+
 def make(a):
     root = repo_dir(a['_repo'])
     for rel, text in files(a).items():
@@ -51,7 +62,10 @@ def make(a):
             open(p, 'w').write(text)
             print(a['_repo'], 'wrote', rel)
             if rel.endswith('Plate.svg'):
-                print(a['_repo'], '  the plate changed: remake CAD/Bases/Plate.lbrn2 in LightBurn from the new Plate.svg')
+                if same_cut(old, text):
+                    print(a['_repo'], '  the plate cuts the same: Plate.lbrn2 needs no remaking')
+                else:
+                    print(a['_repo'], '  the plate changed: remake CAD/Bases/Plate.lbrn2 in LightBurn from the new Plate.svg')
     d = f'{root}/{BASES}/Plate Mounting Drawing'
     with tempfile.TemporaryDirectory() as t:
         png(d + '.svg', t + '/d.png')
@@ -77,15 +91,19 @@ def top_digest(path):
 
 
 def make_tops(a):
-    for q, path in assembly.generated_tops(a):
+    for q, path, enc in assembly.generated_tops(a, enclosures=True):
         if top_digest(path) == assembly.top_inputs(a, q):
             continue
         if not os.path.exists(VENV):
             raise SystemExit('the tops need build123d: run zsh Tools/cad/setup.sh once, then make.py again')
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        subprocess.run([VENV, os.path.join(CAD, 'tops.py'), a['_repo'], q.name, q.rev, path], check=True)
+        old = open(path).read() if os.path.exists(path) else None
+        subprocess.run([VENV, os.path.join(CAD, 'tops.py'), a['_repo'], q.name, q.rev, path] + (['--enclosure'] if enc else []), check=True)
         print(a['_repo'], 'wrote', os.path.relpath(path, repo_dir(a['_repo'])))
-        print(a['_repo'], f'  remake its .lbrn2 in LightBurn from the new SVG')
+        if same_cut(old, open(path).read()):
+            print(a['_repo'], '  it cuts the same: its .lbrn2 needs no remaking')
+        else:
+            print(a['_repo'], '  remake its .lbrn2 in LightBurn from the new SVG')
 
 
 def check(a):
@@ -104,7 +122,7 @@ def check(a):
     svg = f'{root}/{BASES}/Plate.svg'
     if os.path.exists(svg) and stl_source(f'{root}/{BASES}/Plate.stl') != hashlib.sha1(open(svg, 'rb').read()).hexdigest():
         bad.append(f"{a['_repo']}: {BASES}/Plate.stl wasn't made from today's Plate.svg: run Tools/cad/make.py")
-    for q, path in assembly.generated_tops(a):
+    for q, path, _ in assembly.generated_tops(a, enclosures=True):
         if top_digest(path) != assembly.top_inputs(a, q):
             bad.append(f"{a['_repo']}: {os.path.relpath(path, root)} is out of date: run Tools/cad/make.py")
     return bad

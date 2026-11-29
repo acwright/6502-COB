@@ -4,10 +4,9 @@ The base plates, the top panels and the helper enclosures' tops are laser-cut fr
 how a machine is put together from its assembly file, `CAD/Assembly.json`, and place every board on the plate from
 its own PCB, so a plate, its mounting drawing and its tops can be generated and checked instead of drawn by hand.
 
-**Status (2026-11-07).** The KIM's plate, its mounting drawing, its STL and its boards' tops are generated from its
-assembly file (`CAD.md` C4, C5). The KIM Board's new top is a draft until the owner approves it (C6). The other machines get their assembly files when their parts are generated
-(C7); until then their plates are Fusion's and their mounting drawings come from an older script kept outside the
-repositories.
+**Status (2026-11-28).** Every machine's plate, mounting drawing and STL are generated from its assembly file, and
+so are the KIM's tops. The other machines' tops are generated too, but a top that differs from the one drawn in Fusion
+360 by more than a ruled standard is marked draft and waits for the owner's approval; until then the Fusion file stays.
 
 ## What's here
 
@@ -54,19 +53,37 @@ computer is used: x to the right and y towards the front, from the plate's back-
   swing (`lever`: the part, the height its knob stands above, the length and which way it swings), of a kind from
   `standards.json`, with its own `margin` if it needs one; and round `holes` over a part, centred on the round feature
   at the top of its 3D model. `also` lists the other revisions of the board that get the same top in their folders.
+  `enclosure` also draws the top of the board's enclosure, in `CAD/Enclosures/<board>/Rev X/Top.svg`, and
+  `"board_top": false` draws only that, for a board that has no top of its own (the COB's Keyboard Helper).
+- **A board's own keys**: `hide_refs` names its holes by the board alone, where their references mean nothing to a
+  builder (`REF**`). `nested` marks a board that sits in another's cut-out (the ACE's storage adapter in the ACE
+  Board): their boxes overlap, so the check looks at their outlines instead, which mustn't meet. `stack` is a board
+  that goes together its own way (the ACE SD Adapter, two boards stacked): its sentence for the drawing and the
+  hardware `below` and `above` each of its holes, in place of the normal stack.
+- **`alternatives`**: a board that fits in a placed board's place, on the same holes (`in_place_of`), such as the ACE
+  CF Adapter for the ACE SD Adapter. It isn't drawn on the plate; the check makes sure its holes match, its `top` is
+  generated like any other, and its `note` goes in the drawing's notes.
+- **`off_plate`**: a board with a top of its own that isn't on the plate, such as the DEV LCD Board, on a bus cable.
+  Its top is generated as it's drawn in its PCB file, turned by `rot`.
 - **`gap`, `gap_y`**: a build's own gaps between boards side by side and one behind the other, when it doesn't keep
   the family's 10 mm.
 - **`positions`**: a board hole with no plate hole under it, named as the mounting drawing names it (S1, S2): for each
-  build that uses it, its kind, `resting` (a standoff stands on the plate) or `on_part` (the board screws to the
-  printed part `part` names).
+  build that uses it, its kind, `resting` (a standoff stands on the plate), `on_part` (the board screws to the
+  printed part `part` names) or `holds_part` (the printed part `part` names bolts to the board, as the ACE's VGA
+  Adapter does: nothing goes to the plate, and the top has no hole there). `"count": false` leaves a position's
+  hardware out of the drawing's count, for a part not made yet.
 - **`printed_parts`**: the printed parts that screw to the plate, with their holes (`"corners"` for the Corners),
-  the builds they're in, and a note for the drawing.
+  the builds they're in, and a note for the drawing. A part with no holes (the ACE's VGA Adapter) is only outlined.
+  `spare` marks holes nothing goes in, such as the ACE's two M2 holes under the keyboard, and `hole` gives a
+  diameter other than the plate's Ø3.2.
 - **`plate.added`**: a hole added to the plate after plates were made, with the note the drawing shows for it.
 - **`hardware`**, **`notes`**: what the drawing's hardware table and notes need beyond the stacks, which are in
   `standards.json`.
-- **Drawing hints**, which only place text: `drawing` (title, subtitle), a build's `short` (its table column) and
-  `phrase` ("the four-board build"), and a board's `label` (where its name goes) and `features` (parts and named rule
-  areas outlined on the drawing).
+- **Drawing hints**, which only place text: `drawing` (title, subtitle, and `notes` for the drawing's notes), a
+  build's `short` (its table column) and `phrase` ("the four-board build"), and a board's `label` (where its name
+  goes), `title` (its name on the drawing, where another board can take its place: "Backplane or Backplane Pro")
+  and `features` (parts, by `refs` or by text in their footprint's name, `fpid_has`, and named rule areas
+  outlined on the drawing).
 
 Keys that start with `_` are notes for the reader, such as why a build keeps its own gap.
 
@@ -187,5 +204,11 @@ the same holes and openings as the board's own top.
 - **`Plate.stl`** is one layer, in the frame Fusion exported the KIM's in: centred, x to the right, z towards the
   front, y up, from y 6 to 9.
 - **In millimetres**, at 1:1, in the Shaper export's style (a black outline, white holes), so LightBurn imports them
-  as it does today. LightBurn files are the owner's, and git doesn't track them (`.lbrn2`, with the slicer's `.3mf`
+  as it does today.
+- **On a white page.** Every file sets a white background on its `<svg>` element, as a style and not a shape. A
+  notch, an opening that runs out through the edge, is cut out of the black outline, so without it the page would
+  show through a notch while every opening inside the outline is drawn white. A white shape over the notch would add
+  a cut line across its mouth, and holes drawn into the outline would leave the Shaper style; the style adds nothing
+  LightBurn or `fusion.py` reads. Browsers paint it; `rsvg-convert` doesn't, so render with `-b white`.
+- **LightBurn files are the owner's**, and git doesn't track them (`.lbrn2`, with the slicer's `.3mf`
   and `.bgcode`, are in `.gitignore`): when a cut file changes, say which `.lbrn2` needs remaking.

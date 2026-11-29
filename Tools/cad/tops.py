@@ -5,9 +5,12 @@ and shapely: run it with Tools/work/venv (make.py does).
   tops.py REPO BOARD REV OUT.svg     write the top of that board, as the assembly file in REPO describes it
   tops.py --report REPO BOARD REV    print the openings and why each is there, as JSON
   tops.py --compare REPO BOARD REV OLD.svg   how the generated top differs from another (today's, from Fusion)
+  add --enclosure to any of them for the top of the board's enclosure: the board's outline grown by enclosure_grow
+  on every side, its corner radius grown to match, with the same openings and holes
 
 The top is drawn as the board sits on the plate, seen from above, with its back-left corner at (0, 0). What goes in it:
-  - the board's outline, and a Ø3.2 hole at every M3 mounting hole;
+  - the board's outline, and a Ø3.2 hole at every M3 mounting hole, except one that holds a printed part to the
+    board (the ACE's VGA Adapter), where nothing comes up to the top;
   - an opening round every part that reaches into the top's sheet: its 3D body, cut at the height of the sheet
     (standoff to standoff + sheet), lies inside the outline. The opening goes round the part's whole body;
   - an opening round every part a builder needs to reach: pin headers and JST XH headers, card slots, box headers
@@ -29,6 +32,10 @@ import assembly  # noqa: E402
 from assembly import repo_dir  # noqa: E402
 from shapely.geometry import Point, Polygon, box as sbox  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
+
+# A white page behind the part, as a style and not a shape, so a notch (cut out of the black outline) shows white as
+# every opening inside the outline does, and LightBurn imports no extra line. See the README's "The generated files".
+BACKGROUND = 'background-color:rgb(255,255,255)'
 
 RULES = [  # (text in the footprint's name, kind)
     ('Crystal_HC49', 'crystal'),
@@ -98,8 +105,9 @@ def round_out(b, step):
 
 
 class Top:
-    def __init__(self, a, q):
+    def __init__(self, a, q, enclosure=False):
         self.a, self.q = a, q
+        self.enclosure = enclosure
         std = a['_std']
         self.std = std
         spec = q.spec.get('top') or {}
@@ -121,7 +129,7 @@ class Top:
         self.tb = tb
         self.outline = Polygon([P(x, y) for x, y in q.data['outlines'][0]])
         self.radius = q.data['radius']
-        self.mount = [P(h['x'], h['y']) for h in q.data['holes'] if 2.9 <= h['drill'] <= 3.6]
+        self.mount = [P(h['x'], h['y']) for h in assembly.top_mount(a, q)]
         self.openings, self.holes, self.notes = [], [], []
         self.build()
 
@@ -190,7 +198,7 @@ class Top:
                 keys.append(p)
             elif kind and body:
                 self.add([p['ref']], kind, body, f"{p['fpid'].split(':')[-1]}" + (', reaches into the top' if reaches else ''))
-            elif 'SW_PUSH' in p['fpid'] and 'RESET' in p['value'].upper():
+            elif ('SW_PUSH' in p['fpid'] or 'Tact Switch' in p['fpid']) and 'RESET' in p['value'].upper():
                 c = self.tb(p['pads'])
                 d = self.std['openings']['reset_button']['hole']
                 self.holes.append({'refs': [p['ref']], 'x': (c[0] + c[2]) / 2, 'y': (c[1] + c[3]) / 2, 'd': d,
@@ -225,13 +233,17 @@ class Top:
             self.holes.append({'refs': [h['ref']], 'x': (c[0] + c[2]) / 2, 'y': (c[1] + c[3]) / 2, 'd': h['d'], 'why': h.get('why', '')})
         self.clear_holes()
         self.merge()
+        if self.enclosure:
+            # an enclosure's top: the edge rules work on its own outline, the board's grown on every side, so an
+            # opening at the board's edge runs on out through the enclosure's rim
+            self.outline = self.outline.buffer(self.std['top']['enclosure_grow'], quad_segs=64)
         self.to_edge()
 
     def to_edge(self):
         """An opening that would leave less than merge_below of acrylic between it and the board's edge runs out through
         the edge instead, as a notch: the strip would be too thin to keep. It runs out at its full width, unless that
         would cut into a mounting hole's keep-out, which then keeps its strip."""
-        gap = self.std['openings']['merge_below']
+        gap = self.std['openings'].get('edge_below', self.std['openings']['merge_below'])
         keep = self.std['top']['keep_round_holes']
         keepout = unary_union([Point(x, y).buffer(keep, quad_segs=32) for x, y in self.mount])
         ob = self.outline.bounds
@@ -356,11 +368,22 @@ class Top:
     def svg(self, digest=''):
         outline, ops, holes = self.geometry()
         W, H, r = self.W, self.H, self.radius
+        if self.enclosure:
+            # an enclosure's top: the board's outline grown on every side, its corners rounded to match, with the
+            # board's own openings and holes, moved in by the growth
+            from shapely.affinity import translate
+            g = self.std['top']['enclosure_grow']
+            outline = translate(outline, g, g)
+            ops = [translate(s, g, g) for s in ops]
+            holes = [(x + g, y + g, d) for x, y, d in holes]
+            W, H, r = W + 2 * g, H + 2 * g, r + g
         f = lambda v: f'{round(v, 3):g}'
         out = ['<?xml version="1.0" encoding="utf-8"?>',
                f'<!-- Generated by Tools/cad/make.py from CAD/Assembly.json, the board\'s PCB and STEP model. Edit those, not this file. inputs sha1 {digest} -->',
-               f'<!-- {self.q.name} Rev {self.q.rev}: its top, as the board sits on the plate, seen from above. {self.std["sheet"]:g} mm {self.std["material"]}. -->',
-               f'<svg xmlns="http://www.w3.org/2000/svg" width="{f(W)}mm" height="{f(H)}mm" viewBox="0 0 {f(W)} {f(H)}" version="1.1">']
+               (f'<!-- {self.q.name} Rev {self.q.rev}: its enclosure\'s top, seen from above, as the board sits in it. {self.std["sheet"]:g} mm {self.std["material"]}. -->'
+                if self.enclosure else
+                f'<!-- {self.q.name} Rev {self.q.rev}: its top, as the board sits on the plate, seen from above. {self.std["sheet"]:g} mm {self.std["material"]}. -->'),
+               f'<svg xmlns="http://www.w3.org/2000/svg" width="{f(W)}mm" height="{f(H)}mm" viewBox="0 0 {f(W)} {f(H)}" version="1.1" style="{BACKGROUND}">']
         rr = sbox(r, r, W - r, H - r).buffer(r, quad_segs=64)
         notched = [s for s in ops if not outline.buffer(-0.01).contains(s)]
         if abs(rr.symmetric_difference(outline).area) < 1.0 and not notched:
@@ -369,7 +392,8 @@ class Top:
         else:
             shape = outline.difference(unary_union(notched)) if notched else outline
             shape = self.notch_corners(shape, outline, notched)
-            shape = self.held(shape)
+            g = self.std['top']['enclosure_grow'] if self.enclosure else 0
+            shape = self.held(shape, [(x + g, y + g) for x, y in self.mount])
             d = 'M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in list(shape.exterior.coords)[:-1]) + 'z'
         out.append(f'<path d="{d}" fill="rgb(0,0,0)" stroke-linecap="round" stroke-linejoin="round" />')
         white = 'fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.01" stroke-linecap="round" stroke-linejoin="round"'
@@ -377,7 +401,7 @@ class Top:
             if s in notched:
                 continue
             b, rad = o['box'], o['radius'] or 0
-            if s.equals(self.shape(o)) and rad:
+            if not self.enclosure and s.equals(self.shape(o)) and rad:
                 x0, y0, x1, y1 = b
                 d = (f'M{f(x0 + rad)},{f(y0)} L{f(x1 - rad)},{f(y0)} A{f(rad)},{f(rad)} 0 0,1 {f(x1)},{f(y0 + rad)} L{f(x1)},{f(y1 - rad)} '
                      f'A{f(rad)},{f(rad)} 0 0,1 {f(x1 - rad)},{f(y1)} L{f(x0 + rad)},{f(y1)} A{f(rad)},{f(rad)} 0 0,1 {f(x0)},{f(y1 - rad)} '
@@ -411,12 +435,12 @@ class Top:
         off = [p for p in pieces if not p.is_empty and p.intersects(near) and p.area < 2 * R * R]
         return shape.difference(unary_union(off)).simplify(0.001) if off else shape
 
-    def held(self, shape):
+    def held(self, shape, mount):
         """A piece of the top that holds no mounting hole would fall out, so it is dropped: the opening round it takes it
         in. Two pieces each with holes would be two tops, which nothing here draws yet."""
         if shape.geom_type != 'MultiPolygon':
             return shape
-        kept = [p for p in shape.geoms if any(p.contains(Point(x, y)) for x, y in self.mount)]
+        kept = [p for p in shape.geoms if any(p.contains(Point(x, y)) for x, y in mount)]
         for p in shape.geoms:
             if p not in kept:
                 b = p.bounds
@@ -427,12 +451,12 @@ class Top:
         return kept[0]
 
     def report(self):
-        self.geometry()
         self.svg()
-        return {'board': f'{self.q.name} Rev {self.q.rev}', 'size': [round(self.W, 3), round(self.H, 3)],
-                'openings': [{k: (v if k != 'box' else [round(x, 3) for x in v]) for k, v in o.items() if k != 'poly'} for o in self.openings],
-                'holes': [{'at': [round(h['x'], 3), round(h['y'], 3)], 'd': h['d'], 'refs': h['refs'], 'why': h['why']} for h in self.holes],
-                'mount': [[round(x, 3), round(y, 3)] for x, y in self.mount], 'notes': self.notes}
+        g = self.std['top']['enclosure_grow'] if self.enclosure else 0
+        return {'board': f'{self.q.name} Rev {self.q.rev}' + (' enclosure' if g else ''), 'size': [round(self.W + 2 * g, 3), round(self.H + 2 * g, 3)],
+                'openings': [{k: (v if k != 'box' else [round(x + g, 3) for x in v]) for k, v in o.items() if k != 'poly'} for o in self.openings],
+                'holes': [{'at': [round(h['x'] + g, 3), round(h['y'] + g, 3)], 'd': h['d'], 'refs': h['refs'], 'why': h['why']} for h in self.holes],
+                'mount': [[round(x + g, 3), round(y + g, 3)] for x, y in self.mount], 'notes': self.notes}
 
 
 def compare(t, path):
@@ -510,7 +534,7 @@ def compare(t, path):
 
 
 def find(a, board, rev):
-    for b in a['builds'] + [{'_placed': a.get('_also', [])}]:
+    for b in a['builds'] + [{'_placed': a.get('_alternatives', []) + a.get('_also', [])}]:
         for q in b['_placed']:
             if q.name == board and q.rev == rev:
                 return q
@@ -524,7 +548,7 @@ if __name__ == '__main__':
     args = [x for x in sys.argv[1:] if not x.startswith('--')]
     a = assembly.load(args[0])
     q = find(a, args[1], args[2])
-    t = Top(a, q)
+    t = Top(a, q, enclosure='--enclosure' in sys.argv)
     if '--report' in sys.argv:
         print(json.dumps(t.report(), indent=1))
     elif '--compare' in sys.argv:

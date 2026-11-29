@@ -1,0 +1,59 @@
+{
+ "_about": "How the COB is put together: which boards, at which revision, where each sits on the plate and which way round, which tops sit on them, and where the printed parts go. Tools/cad/ reads it, with the family's standards in Tools/cad/standards.json. Positions are mm, looking down on the plate as the computer is used: x to the right, y towards the front, from the plate's back-left corner. A board's position is its own back-left corner as it sits on the plate; rot turns it from its PCB file, clockwise looking down.",
+ "machine": "COB",
+ "drawing": {
+  "title": "COB base plate: mounting drawing",
+  "subtitle": "Looking down on the plate, as the computer is used. All dimensions in mm.",
+  "notes": [
+   "Each Backplane position takes a Backplane or a Backplane Pro. They have the same size and the same holes, in every revision. The Backplanes and the Backplane Helper are turned 180° from their PCB files, with their bus connectors to the left and their card slots toward the front.",
+   "The Keyboard Encoder Helper is turned 90° anticlockwise from its PCB file, with its ribbon connectors to the left.",
+   "Keyboard Encoder Helper Rev 1.0, the board on sale, has 88 × 39 mm holes. To fit one, drill holes 9 and 21 out to 5 mm, and put their screws 1 mm to the left of center."
+  ]
+ },
+ "builds": [
+  {
+   "name": "COB",
+   "phrase": "the COB",
+   "short": "Used by",
+   "boards": [
+    {"board": "Backplane", "rev": "1.1", "at": [10, 10], "rot": 180, "hide_refs": true, "title": "Backplane or Backplane Pro",
+     "top": {"generated": true, "draft": true, "also": ["1.0"]}},
+    {"board": "Backplane", "rev": "1.1", "at": [120, 10], "rot": 180, "hide_refs": true, "title": "Backplane or Backplane Pro", "label": [175, 32],
+     "top": {"generated": true, "draft": true, "also": ["1.0"]}},
+    {"board": "Backplane Helper", "rev": "1.1", "at": [230, 10], "rot": 180, "hide_refs": true,
+     "top": {"generated": true, "draft": true, "also": ["1.0"]}},
+    {"board": "Keyboard Encoder Helper", "rev": "1.1", "at": [290, 10], "rot": 270, "hide_refs": true,
+     "top": {"generated": true, "draft": true, "enclosure": true, "also": ["1.0"]}}
+   ]
+  }
+ ],
+ "alternatives": [
+  {"board": "Backplane Pro", "rev": "1.1", "in_place_of": "Backplane", "hide_refs": true,
+   "top": {"generated": true, "draft": true, "also": ["1.0"]}}
+ ],
+ "off_plate": [
+  {"board": "Clock Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "draft": true, "enclosure": true, "also": ["1.0"],
+   "holes": [{"ref": "SW1", "d": 8, "why": "the CYCLE/INSTR switch, which stands through the top"},
+             {"ref": "SW2", "d": 8, "why": "the RUN/STOP switch, which stands through the top"},
+             {"ref": "SW3", "d": 8, "why": "the STEP switch, which stands through the top"}]}},
+  {"board": "DB25 Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "draft": true, "enclosure": true, "also": ["1.0"]}},
+  {"board": "GPIO Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "draft": true, "enclosure": true, "also": ["1.0"],
+   "holes": [{"ref": "SW1", "d": 11, "why": "a push switch, under a printed Button"},
+             {"ref": "SW2", "d": 11, "why": "a push switch, under a printed Button"},
+             {"ref": "SW3", "d": 11, "why": "a push switch, under a printed Button"},
+             {"ref": "SW4", "d": 11, "why": "a push switch, under a printed Button"},
+             {"ref": "SW5", "d": 11, "why": "a push switch, under a printed Button"},
+             {"ref": "SW6", "d": 11, "why": "a push switch, under a printed Button"},
+             {"ref": "SW7", "d": 11, "why": "a push switch, under a printed Button"},
+             {"ref": "SW8", "d": 11, "why": "a push switch, under a printed Button"}]}},
+  {"board": "Joystick Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "draft": true, "enclosure": true, "also": ["1.0"]}},
+  {"board": "PS2 Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "draft": true, "enclosure": true, "also": ["1.0"]}},
+  {"board": "Keyboard Helper", "rev": "1.0", "rot": 180, "top": {"generated": true, "draft": true, "enclosure": true, "board_top": false}}
+ ],
+ "printed_parts": [
+  {"name": "Corner", "holes": "corners", "builds": ["COB"], "note": "Corners go on all four corners of the plate."},
+  {"name": "Center Support", "holes": [[167.5, 52.5], [182.5, 52.5], [167.5, 67.5], [182.5, 67.5]], "builds": ["COB"],
+   "outline": {"at": [162.5, 47.5], "size": [25, 25]},
+   "note": "The Center Support goes under the plate, with the Center Support Retainer on top, under the second Backplane. The boards stand clear of the retainer on their standoffs."}
+ ]
+}

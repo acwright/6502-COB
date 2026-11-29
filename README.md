@@ -351,6 +351,8 @@ The Rev 1.0 top panels for the Clock, DB25, GPIO, Joystick and Keyboard Encoder 
 
 The **[plate mounting drawing](CAD/Bases/Plate%20Mounting%20Drawing.png)** ([SVG](CAD/Bases/Plate%20Mounting%20Drawing.svg)) shows where the two Backplanes (each a Backplane or a Backplane Pro), the Backplane Helper and the Keyboard Encoder Helper mount on the base plate, with every hole's position and the hardware the build needs. The plate is a stack of three 3 mm acrylic layers.
 
+**`CAD/Assembly.json`** says how the COB is put together: which boards it uses, at which revision, where each sits on the plate and which way round, which tops sit on them, and where the printed parts go. `Tools/cad/make.py` generates the plate (`CAD/Bases/Plate.svg` and `Plate.stl`), its mounting drawing, the boards' and helpers' tops in `CAD/Tops/` and the helpers' enclosure tops in `CAD/Enclosures/` from it, and checks it against the boards' PCBs and 3D models. Edit the assembly file, not the generated files. A top whose first line names Fusion 360 is still the hand-drawn one. The SVGs are what a laser cutter takes. LightBurn and slicer files (`.lbrn2`, `.3mf`, `.bgcode`) are set up for one maker's machines and aren't kept in this repository.
+
 ## Production
 `Production/`
 
