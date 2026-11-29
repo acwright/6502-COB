@@ -1361,7 +1361,7 @@ Cart files: [digikey.csv](BOM/Serial%20Card%20Pro/Rev%201.1/digikey.csv), [mouse
 Pin headers are cut from strips, and the cart files count whole strips.
 
 - **D1:** A 1N914 also works.
-- **U4:** Rockwell R6551AP, out of production. Do not substitute a W65C51. A Rockwell R65C51P1 or R65C51P2 also works, but only where the board has the ACIA's crystal jumpers and they are closed: the Serial Card and Serial Card Pro (JP2, JP3), the ACE Board 1.1 (JP1, JP2) and the KIM Board 1.1 (JP2, JP3). On a bare crystal it gives no serial.
+- **U4:** Rockwell R6551AP, out of production: fit this one, because the stock BIOS works with it. A Rockwell R65C51P1 or R65C51P2 also works, but only where the board has the ACIA's crystal jumpers and they are closed: the Serial Card and Serial Card Pro (JP2, JP3), the ACE Board 1.1 (JP1, JP2) and the KIM Board 1.1 (JP2, JP3). On a bare crystal it gives no serial. A WDC W65C51 fits the same boards with the jumpers closed, at the builder's risk: its transmit-empty status bit doesn't work, so the stock BIOS doesn't work with it.
 
 ### Serial Card Pro Rev 1.0
 
@@ -1389,7 +1389,7 @@ Cart files: [digikey.csv](BOM/Serial%20Card%20Pro/Rev%201.0/digikey.csv), [mouse
 Pin headers are cut from strips, and the cart files count whole strips.
 
 - **D1:** A 1N914 also works.
-- **U4:** Rockwell R6551AP, out of production. Do not substitute a W65C51. A Rockwell R65C51P1 or R65C51P2 also works, but only where the board has the ACIA's crystal jumpers and they are closed: the Serial Card and Serial Card Pro (JP2, JP3), the ACE Board 1.1 (JP1, JP2) and the KIM Board 1.1 (JP2, JP3). On a bare crystal it gives no serial.
+- **U4:** Rockwell R6551AP, out of production: fit this one, because the stock BIOS works with it. A Rockwell R65C51P1 or R65C51P2 also works, but only where the board has the ACIA's crystal jumpers and they are closed: the Serial Card and Serial Card Pro (JP2, JP3), the ACE Board 1.1 (JP1, JP2) and the KIM Board 1.1 (JP2, JP3). On a bare crystal it gives no serial. A WDC W65C51 fits the same boards with the jumpers closed, at the builder's risk: its transmit-empty status bit doesn't work, so the stock BIOS doesn't work with it.
 
 
 ## Serial Card
@@ -1420,7 +1420,7 @@ Cart files: [digikey.csv](BOM/Serial%20Card/Rev%201.1/digikey.csv), [mouser.csv]
 Pin headers are cut from strips, and the cart files count whole strips.
 
 - **D1:** A 1N914 also works.
-- **U3:** Rockwell R6551AP, out of production. Do not substitute a W65C51. A Rockwell R65C51P1 or R65C51P2 also works, but only where the board has the ACIA's crystal jumpers and they are closed: the Serial Card and Serial Card Pro (JP2, JP3), the ACE Board 1.1 (JP1, JP2) and the KIM Board 1.1 (JP2, JP3). On a bare crystal it gives no serial.
+- **U3:** Rockwell R6551AP, out of production: fit this one, because the stock BIOS works with it. A Rockwell R65C51P1 or R65C51P2 also works, but only where the board has the ACIA's crystal jumpers and they are closed: the Serial Card and Serial Card Pro (JP2, JP3), the ACE Board 1.1 (JP1, JP2) and the KIM Board 1.1 (JP2, JP3). On a bare crystal it gives no serial. A WDC W65C51 fits the same boards with the jumpers closed, at the builder's risk: its transmit-empty status bit doesn't work, so the stock BIOS doesn't work with it.
 
 ### Serial Card Rev 1.0
 
@@ -1448,7 +1448,7 @@ Cart files: [digikey.csv](BOM/Serial%20Card/Rev%201.0/digikey.csv), [mouser.csv]
 Pin headers are cut from strips, and the cart files count whole strips.
 
 - **D1:** A 1N914 also works.
-- **U3:** Rockwell R6551AP, out of production. Do not substitute a W65C51. A Rockwell R65C51P1 or R65C51P2 also works, but only where the board has the ACIA's crystal jumpers and they are closed: the Serial Card and Serial Card Pro (JP2, JP3), the ACE Board 1.1 (JP1, JP2) and the KIM Board 1.1 (JP2, JP3). On a bare crystal it gives no serial.
+- **U3:** Rockwell R6551AP, out of production: fit this one, because the stock BIOS works with it. A Rockwell R65C51P1 or R65C51P2 also works, but only where the board has the ACIA's crystal jumpers and they are closed: the Serial Card and Serial Card Pro (JP2, JP3), the ACE Board 1.1 (JP1, JP2) and the KIM Board 1.1 (JP2, JP3). On a bare crystal it gives no serial. A WDC W65C51 fits the same boards with the jumpers closed, at the builder's risk: its transmit-empty status bit doesn't work, so the stock BIOS doesn't work with it.
 
 
 ## Sound Card
