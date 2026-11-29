@@ -27,6 +27,8 @@ V='2'   # bump when the per-revision, zip or STEP checks below change what they 
 HERE=os.path.basename(os.path.dirname(H)).split('-')[-1]
 
 _trees={}
+# a file's hash as git names it, so a changed file keeps its key once it's committed
+blob=lambda b:hashlib.sha1(b'blob %d\0'%len(b)+b).hexdigest()
 def tree(r):
     """{path: content hash} of every file in repository r that git tracks or would track: the index's blob hashes,
     and for a changed, staged-and-changed or untracked file, the hash of what's on disk."""
@@ -38,7 +40,7 @@ def tree(r):
         for p in subprocess.run(['git','-C',d,'ls-files','-m','-o','--exclude-standard','-z'],capture_output=True).stdout.split(b'\0'):
             if p:
                 p=p.decode();fp=f'{d}/{p}'
-                out[p]=hashlib.sha1(open(fp,'rb').read()).hexdigest() if os.path.isfile(fp) else 'gone'
+                out[p]=blob(open(fp,'rb').read()) if os.path.isfile(fp) else 'gone'
         _trees[r]=out
     return _trees[r]
 def inputs(*prefixes,repos=None,extra=()):
