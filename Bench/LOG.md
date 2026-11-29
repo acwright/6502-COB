@@ -56,6 +56,9 @@ repository has a one-line pointer under *Sessions on other machines*. How the fo
 
 Sessions logged in another machine's repository that used a board from this one, newest first.
 
+- **2026-11-19 · RTC Adapter (the part check for its design):** the DS1511Y from the ACE's U18 has no pin at 2, 3,
+  21 or 25, so the adapter ties 21 and 25 to ground and always fits its crystal. See 6502-ACE
+  [`Bench/LOG.md`](https://github.com/acwright/6502-ACE/blob/main/Bench/LOG.md#2026-11-19--the-ds1511ys-pins-2-3-21-and-25).
 - **2026-11-15 · Clock Card Rev 1.0:** in today's KIM, on its clock and power: it worked, and was recorded as Tested.
   See 6502-KIM [`Bench/LOG.md`](https://github.com/acwright/6502-KIM/blob/main/Bench/LOG.md#2026-11-15--the-clock-card-rev-10).
 - **2026-11-11 · Serial Card Rev 1.0:** in the ACE at IO5, with an R65C51P2 and JP2 and JP3 closed: clean. See
