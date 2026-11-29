@@ -1,0 +1,15 @@
+{
+  "_about": "A bench session's setup, for --setup: copy it, fill it in, and give it to the first run of the session. Every field but title and machine may be left out. machine picks the repository the session is logged in (ACE, KIM, COB, VCS or DEV); for a board tested on its own, give repo instead. Each board from another repository gets a pointer in that repository's Bench/LOG.md. conclusion goes into the log entry; until it's set, the entry says it's still to be written. Chips moved on or off a board are logged by date, never by time.",
+  "title": "romreads at 2 MHz, the Hitachi in U7",
+  "machine": "ACE",
+  "boards": [
+    { "board": "ACE Board", "rev": "1.0", "repo": "ACE", "note": "with the ACE RAM Patch Rev 1.1" },
+    { "board": "Flash Cart", "rev": "1.0", "repo": "VCS", "note": "1 MB build, CartReads-1M.crt" }
+  ],
+  "parts": "U7 the Hitachi HM62256LP-70 (JAPAN 0432); U14 TI SN74HC00N 54AG5VM G4; U1 W65C02S6TPG-14 A6F180.2",
+  "supply": "the ACE's own brick, 5.15 V at TP1-TP2",
+  "jumpers": "J1 at 2 MHz; every SW69 position closed",
+  "clock": "2 MHz",
+  "rom": "BIOS 2.2.0",
+  "conclusion": null
+}
