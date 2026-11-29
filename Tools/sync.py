@@ -11,7 +11,7 @@ sync.py there, and commit all five."""
 import os,sys,hashlib
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import K,THIS,present
-ONE_REPO={'build-notes':'ACE'}   # Tools/<folder> that lives in one repository only
+ONE_REPO={}   # Tools/<folder> that lives in one repository only
 SKIP_DIRS={'data','work','__pycache__'}
 SKIP_FILES={'.env','.DS_Store'}
 def shared(r):

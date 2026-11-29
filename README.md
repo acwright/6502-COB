@@ -36,6 +36,7 @@ An **AC6502** retro-style 8-bit computer based on the **65C02** microprocessor.
 - [Extra pins: `EXP0`–`EXP3` and `HRDB`](#extra-pins-exp0exp3-and-hrdb)
 - [Jumpers](#jumpers)
 - [Off-board headers](#off-board-headers)
+- [Docs](#docs)
 - [Bench](#bench)
 - [Checking the schematics](#checking-the-schematics)
 - [Libraries](#libraries)
@@ -571,6 +572,15 @@ The table lists every off-board header on each board's newest revision, read fro
 | Storage Card Pro | 1.1 | J1 | `ACT LED` | JST XH, 2 pins | An activity LED on the case: anode to pin 1, cathode to pin 2, which runs through R2, the LED's own resistor. | Nothing. D1, the board's own activity LED, has its own resistor, so both light. |
 
 <!-- End of off-board headers -->
+
+## Docs
+`Docs/`
+
+**Build guides** (PDF, for printing), one for each revision of the COB, for the computer you are assembling:
+- **[COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf)**: every COB board at Rev 1.0, by its part in the machine, with the twelve changes the Rev 1.0 boards take beyond their parts lists: the Backplane Pro's `RESB` pull-up and box header, the Breadboard Helper's box header, the Clock Card's wire link, the CPU Card's pull-ups, the RAM Card's window jumpers, the Video Card's interrupt, the VGA Card's and VERA Helper's interrupt jumpers, and the optional ones. Then the jumpers, the programmed parts and the first power-on.
+- **[COB Rev 1.1 Build Guide](Docs/Build%20Guide/Rev%201.1/COB%20Build%20Guide.pdf)**: every COB board at Rev 1.1. Rev 1.1 needs no hand work, and the guide says so: it gives the parts that matter, the RTC Adapter's build, the jumpers, the programmed parts and the first power-on.
+
+`Tools/build-notes/make.py` builds both from the boards' PCB files and the guides' sources in `Tools/data/build-notes/`.
 
 ## Bench
 

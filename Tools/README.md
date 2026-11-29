@@ -50,6 +50,7 @@ cached in `Tools/work/cache.json`, keyed by the bytes of every file they depend 
 | `firmware/` | `twins.json` lists the firmware kept as copies in more than one repository, such as the Storage Card Pro's SCP Controller (6502-COB) and the ACE SD Adapter's ASDA Controller (6502-ACE). `twins.py` fails if a copy differs from its twin anywhere but the files it may differ in, or if a tracked `.uf2` wasn't built from the sources beside it. |
 | `cardedge/` | `standard.json` is the one card edge every card and cart shares: the outline, a cart's shell holes, no mask on the tab and no paste on the fingers. `cardedge.py` applies it to a revision not yet made, and checks every newest revision against it; revisions still waiting for their fix are listed in `Tools/data/cardedge.json`. |
 | `logos/` | `standard.json` is where a board's logo goes: on a card or cart, reading bottom to top on the left, 2.5 mm from the edge and centred on the body; on a breadboard helper, flat under the pin rows and centred on them; on any other board, along an edge on the line of its corner holes. `placement.py` moves the logo of a revision not yet made to its place, and checks every newest revision not yet made; logos still waiting for their move, and the owner's exceptions, are listed in `Tools/data/logos.json`. `generate.py` draws a logo, "6502" and the board's name in Bebas Neue (`OFL.txt`), from the font's outlines to the design in `design.json`: `generate.py "Board" H --png` writes the footprint `6502 <Board> Logo <H>mm` and its picture in `CAD/Logos/`, and `--check` compares every footprint in the `6502 Logos` libraries with the logo drawn from its name. KiCad copies a footprint into the PCB when it is placed, so a redrawn logo reaches a board only through `embed.py`: `embed.py --apply` puts the library's logo into every revision not yet made, keeping the print's centre (run `placement.py --check` after), and `--check` fails on any whose embedded logo differs from the library's. Made revisions keep the logo they were made with. |
+| `build-notes/` | Builds the printed build guides, one for each computer and revision line, into `Docs/Build Guide/Rev X/<computer> Build Guide.pdf`. A guide's pages are written in `Tools/data/build-notes/rev10.py` and `rev11.py`, with the blocks in `guide.py` and figures drawn from the boards' PCB files (`figs.py`, `pcb.py`); its jumper table comes from `jumpers.json` and its labels from `BOM.md`. `make.py` builds the guides that are out of date, through KiCad and Google Chrome, and `make.py --check` fails on a guide that is missing or older than anything it was built from, by the digests in `Tools/data/build-notes/built.json`. |
 
 ## Data
 
@@ -67,6 +68,7 @@ repositories:
 | `tindie.json` | Stock on each board's Tindie listing, as last read. |
 | `cardedge.json` | Newest revisions that don't meet the card edge standard yet, and the item that fixes each. Only in the repositories with cards or carts. |
 | `logos.json` | Newest revisions not yet made whose logo isn't in its place yet, with the item that moves each (`pending`), and the boards the owner ruled keep their logo where it is, with the reason (`exceptions`). |
+| `build-notes/` | This repository's build guides: `rev10.py` and `rev11.py`, the pages of each revision line's guide, with any helpers named `_<computer>_*.py`, and `built.json`, the digest each guide was last built from. |
 
 A change to one board's records is a commit to this repository only. `Tools/work/` holds generated files, such as
 the audit and the cache, and git ignores it.
@@ -80,7 +82,6 @@ python3 Tools/sync.py           # copy this repository's shared files to the fou
 python3 Tools/sync.py --check   # are all five the same? derived-check.py runs this
 ```
 
-`build-notes/`, in 6502-ACE only, builds that repository's ACE Board build notes PDF.
 
 ## Scripting a board with pcbnew
 

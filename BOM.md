@@ -115,6 +115,8 @@ How to build each board, where it needs more than its parts list.
 
 <!-- Build notes: hand-written. Tools/bom/gen_bom.py keeps everything between these two markers. -->
 
+**Build guides:** each revision of the COB has a printed guide for the whole computer, in `Docs/Build Guide/`: the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf) and the [COB Rev 1.1 Build Guide](Docs/Build%20Guide/Rev%201.1/COB%20Build%20Guide.pdf). Each follows these notes, step by step, with figures, the jumpers, the meter checks and the first power-on.
+
 **Backplane**
 
 **Building a Rev 1.0:** nothing to do. Rev 1.1 changes only the silkscreen: JLCPCB's order-number marker is gone, and the logo moves to its place; a Rev 1.0 is built and used the same way.
@@ -125,13 +127,13 @@ How to build each board, where it needs more than its parts list.
 
 **Backplane Pro**
 
-**Building a board made as Rev 1.1** (order Y93, the boards on sale):
+**Building a board made as Rev 1.1** (order Y93, the boards on sale): The [COB Rev 1.1 Build Guide](Docs/Build%20Guide/Rev%201.1/COB%20Build%20Guide.pdf) says the same.
 - **Leave R5 unfitted.** R5 is a 1kΩ pull-up on `RESB`, in parallel with the CPU Card's. The CPU Card's pull-up is the only one a COB needs, and the Backplane Pro's reset circuit only pulls `RESB` low, through Q1. Without a CPU Card on the bus, `RESB` then has no pull-up, so whatever drives the bus instead (a [Mega Helper](#mega-helper), for example) must hold `RESB` high itself.
 - **Use a centre-positive 5 V supply only.** Nothing on the board protects it from a reversed supply; today's Rev 1.1 is the same.
 - **Parts:** today's Rev 1.1 parts list. R5 isn't on it, so there's nothing to leave out.
 
 **Building a Rev 1.0:**
-- **R3:** leave it unfitted, or remove it from a built board. R3 is a 1kΩ pull-up on `RESB`, in parallel with the CPU Card's, and the CPU Card's pull-up is the only one a COB needs. The Rev 1.1 notes above explain what that means for a machine without a CPU Card.
+- **R3:** leave it unfitted, or remove it from a built board. R3 is a 1kΩ pull-up on `RESB`, in parallel with the CPU Card's, and the CPU Card's pull-up is the only one a COB needs. The Rev 1.1 notes above explain what that means for a machine without a CPU Card. The [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf) has R3 and D1 as changes 1 and 3, and J10's box header as change 2.
 - **D1, if the machine needs a full 5 V:** remove D1 and bridge its two pads with solder. D1 is the 1N5819 that JLCPCB fits between the USB-C port and `VCC`, and it drops `VCC` to about 4.6 V. With D1 bridged, power the machine from one USB port at a time: a board that feeds `VCC` from its own USB, such as a [Mega Helper](#mega-helper)'s Arduino, would otherwise feed back into the backplane's USB supply.
 
 **Blinkenlights Card**
@@ -140,15 +142,15 @@ How to build each board, where it needs more than its parts list.
 
 **Breadboard Helper**
 
-**Building a Rev 1.0:** fit a box header for J1, as the parts list says. The silkscreen shows a plain 2×20 header, but the holes are the same. The box header runs 1.3 mm past the top of the board and 1.8 mm past the bottom, which does no harm. Rev 1.1's changes need nothing on a built board: its silkscreen draws the box header, its outline is 5 mm longer so the header fits inside it, and its logo lies under the pin rows.
+**Building a Rev 1.0:** fit a box header for J1, as the parts list says. The silkscreen shows a plain 2×20 header, but the holes are the same. The box header runs 1.3 mm past the top of the board and 1.8 mm past the bottom, which does no harm. Rev 1.1's changes need nothing on a built board: its silkscreen draws the box header, its outline is 5 mm longer so the header fits inside it, and its logo lies under the pin rows. It is change 4 in the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf).
 
 **CPU Card**
 
-**Building a Rev 1.0:** fit 10kΩ (0805) for R1–R6, not the 1kΩ in Rev 1.0's files; Rev 1.1 has 10kΩ. With a 1kΩ pull-up, a device that pulls `IRQB` low sinks 5 mA, more than the 3.2 mA that the W65C22's and W65C21's IRQ outputs are rated for. Rev 1.1's other changes, its rerouted tracks, its silkscreen and its bare card edge, need nothing on a built board.
+**Building a Rev 1.0:** fit 10kΩ (0805) for R1–R6, not the 1kΩ in Rev 1.0's files; Rev 1.1 has 10kΩ. With a 1kΩ pull-up, a device that pulls `IRQB` low sinks 5 mA, more than the 3.2 mA that the W65C22's and W65C21's IRQ outputs are rated for. Rev 1.1's other changes, its rerouted tracks, its silkscreen and its bare card edge, need nothing on a built board. It is change 6 in the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf), with a figure.
 
 **Clock Card**
 
-**Building a Rev 1.0:** fit a wire link in D2's place, from one pad to the other, not a 1N5819: the diode dropped `VCC` to about 4.6 V, and Rev 1.1 has none. On a card already built with the diode, remove it and fit the link. Use a centre-positive 5 V supply: nothing on the card protects it from a reversed one. Rev 1.1's other changes, its card edge, which has no solder mask on its tab, and its silkscreen, need nothing; a Rev 1.0's masked edge works in the slot.
+**Building a Rev 1.0:** fit a wire link in D2's place, from one pad to the other, not a 1N5819: the diode dropped `VCC` to about 4.6 V, and Rev 1.1 has none. On a card already built with the diode, remove it and fit the link. Use a centre-positive 5 V supply: nothing on the card protects it from a reversed one. Rev 1.1's other changes, its card edge, which has no solder mask on its tab, and its silkscreen, need nothing; a Rev 1.0's masked edge works in the slot. It is change 5 in the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf), with a figure.
 
 **Clock Helper**
 
@@ -176,7 +178,7 @@ How to build each board, where it needs more than its parts list.
 
 **Keyboard Encoder Helper**
 
-**Building a Rev 1.0:** fit the parts in Rev 1.0's parts list; the board needs nothing else. Rev 1.1 moves the four mounting holes to the family's standard, 6 mm from each edge, so they are 88 × 38 mm apart where a Rev 1.0's are 88 × 39 mm. Mount a Rev 1.0 with its own enclosure and top panel, in `CAD/Enclosures/Keyboard Encoder Helper/Rev 1.0/` and `CAD/Tops/Keyboard Encoder Helper/Rev 1.0/`. The COB's base plate is drilled for Rev 1.1, so a Rev 1.0 on it needs two plate holes drilled wider: see [CAD](README.md#cad). Rev 1.1's silkscreen says `ATmega1284` at U1, where a Rev 1.0's says `ATmega1284-P`: fit the ATmega1284 the parts list orders on either. C2 and C3 are 22 pF on both revisions. Rev 1.1 adds `R2` and `R3`, 10kΩ pull-ups from `PS2CLK` and `PS2DATA` to VCC; a Rev 1.0 needs nothing with the KEH Controller firmware from this repository, which ignores the false clock edges they guard against. To add them anyway, solder a 10kΩ on the underside across J3's pins 5 and 4 (`PS2CLK` to VCC) and another across pins 1 and 4 (`PS2DATA` to VCC), the same circuit; untried.
+**Building a Rev 1.0:** fit the parts in Rev 1.0's parts list; the board needs nothing else. Rev 1.1 moves the four mounting holes to the family's standard, 6 mm from each edge, so they are 88 × 38 mm apart where a Rev 1.0's are 88 × 39 mm. Mount a Rev 1.0 with its own enclosure and top panel, in `CAD/Enclosures/Keyboard Encoder Helper/Rev 1.0/` and `CAD/Tops/Keyboard Encoder Helper/Rev 1.0/`. The COB's base plate is drilled for Rev 1.1, so a Rev 1.0 on it needs two plate holes drilled wider: see [CAD](README.md#cad). Rev 1.1's silkscreen says `ATmega1284` at U1, where a Rev 1.0's says `ATmega1284-P`: fit the ATmega1284 the parts list orders on either. C2 and C3 are 22 pF on both revisions. Rev 1.1 adds `R2` and `R3`, 10kΩ pull-ups from `PS2CLK` and `PS2DATA` to VCC; a Rev 1.0 needs nothing with the KEH Controller firmware from this repository, which ignores the false clock edges they guard against. To add them anyway, solder a 10kΩ on the underside across J3's pins 5 and 4 (`PS2CLK` to VCC) and another across pins 1 and 4 (`PS2DATA` to VCC), the same circuit; untried. The optional pull-ups are change 12 in the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf).
 
 **Keyboard Helper**
 
@@ -202,7 +204,7 @@ How to build each board, where it needs more than its parts list.
 
 **PS2 Helper**
 
-**Building a Rev 1.0:** nothing to do on the board. Rev 1.1 stands R2–R9 upright in a tidier layout, with the same parts and values, and drops their `R2-R9` silkscreen label. It also moves the four mounting holes to the family's standard, 6 mm from each edge, so they are 88 × 38 mm apart where a Rev 1.0's are 88 × 39 mm. Mount a Rev 1.0 with its own enclosure and top panel, in `CAD/Enclosures/PS2 Helper/Rev 1.0/` and `CAD/Tops/PS2 Helper/Rev 1.0/`: Rev 1.1's don't fit its holes. C4 and C5 are 22 pF on both revisions. Rev 1.1 adds `R10` and `R11`, 10kΩ pull-ups from `PS2CLK` and `PS2DATA` to VCC, so few spikes reach the lines; a Rev 1.0, tested without them, needs nothing. To add them anyway, solder a 10kΩ on the underside across J3's pins 5 and 4 (`PS2CLK` to VCC) and another across pins 1 and 4 (`PS2DATA` to VCC), the same circuit; untried.
+**Building a Rev 1.0:** nothing to do on the board. Rev 1.1 stands R2–R9 upright in a tidier layout, with the same parts and values, and drops their `R2-R9` silkscreen label. It also moves the four mounting holes to the family's standard, 6 mm from each edge, so they are 88 × 38 mm apart where a Rev 1.0's are 88 × 39 mm. Mount a Rev 1.0 with its own enclosure and top panel, in `CAD/Enclosures/PS2 Helper/Rev 1.0/` and `CAD/Tops/PS2 Helper/Rev 1.0/`: Rev 1.1's don't fit its holes. C4 and C5 are 22 pF on both revisions. Rev 1.1 adds `R10` and `R11`, 10kΩ pull-ups from `PS2CLK` and `PS2DATA` to VCC, so few spikes reach the lines; a Rev 1.0, tested without them, needs nothing. To add them anyway, solder a 10kΩ on the underside across J3's pins 5 and 4 (`PS2CLK` to VCC) and another across pins 1 and 4 (`PS2DATA` to VCC), the same circuit; untried. The optional pull-ups are change 12 in the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf).
 
 **RAM Card**
 
@@ -212,13 +214,13 @@ How to build each board, where it needs more than its parts list.
 - **J4, `BANK ADDR`, is an untested experiment, and nothing in the family uses it.** It carries the latch's outputs, the bank number both windows show, so a logic analyser can watch it. It was meant for a ribbon to the [CPU Card Pro](#cpu-card-pro)'s J2, which has the same pinout: with the latch off, the 65816's bank byte would pick the bank, so `$NN:8000` and `$NN:8400` would reach bank `$NN` of each half without a write to the bank register. That works on paper but isn't offered: the banks are still 1 KB, not 64 KB; a 65816 can already use the bank register as a 65C02 does; and neither the BIOS nor the emulators support it. **Never join the two with JP1 bridged**, as shipped: both 74HC573s would drive the same eight lines. Cutting JP1 doesn't turn the latch off either: it leaves U2's `OE` floating, and J2 can only ground it. To try it, cut JP1 and wire J2 pin 2 to VCC (J4 pin 9).
 - **The data bus reaches the latch bit-reversed** (`D0` drives the latch's `D7`). That only renumbers the banks, and no program can tell.
 
-**Building a Rev 1.0:** as above. Rev 1.1's circuit can't be added to a Rev 1.0: it needs a second latch, a 74HC02 and two diodes that a Rev 1.0 has no pads for.
+**Building a Rev 1.0:** as above. Rev 1.1's circuit can't be added to a Rev 1.0: it needs a second latch, a 74HC02 and two diodes that a Rev 1.0 has no pads for. The jumpers are change 7 in the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf).
 
 **Building a Rev 1.1:** fit one jumper per window on J3, never two and never none: 1–2 for IO 1 (`$8000`) and 3–4 for IO 2 (`$8400`) is the setting the BIOS expects. The window selects have no pull-ups, as on every other card, so a window left without its jumper floats and can select the RAM at random. Each window has its own bank latch: a write to `$83FF` sets window 0's bank and a write to `$87FF` window 1's, so the two windows can show different banks.
 
 **RTC Adapter**
 
-**Building it:** solder U1 first, the DS1501 in SOIC at 1.27 mm pitch. Then `Y1`, laid flat with its can soldered to its pad, and C1; clip their leads short underneath. The plug, `J1`, is two 14-pin pieces of the machined pin strip, one per row, with their plastic under the board: push them into a spare DIP-28 socket, set the board on them face up, and solder them from the top, so the rows stay straight and 15.24 mm apart. Fit the adapter in the DS1511Y's socket with its notch, on the silkscreen, where the DS1511Y's notch goes.
+**Building it:** solder U1 first, the DS1501 in SOIC at 1.27 mm pitch. Then `Y1`, laid flat with its can soldered to its pad, and C1; clip their leads short underneath. The plug, `J1`, is two 14-pin pieces of the machined pin strip, one per row, with their plastic under the board: push them into a spare DIP-28 socket, set the board on them face up, and solder them from the top, so the rows stay straight and 15.24 mm apart. Fit the adapter in the DS1511Y's socket with its notch, on the silkscreen, where the DS1511Y's notch goes. The [COB Rev 1.1 Build Guide](Docs/Build%20Guide/Rev%201.1/COB%20Build%20Guide.pdf) has these steps, with a figure.
 
 **RTC:** with the adapter in place of a DS1511Y:
 - **Keep the board's CR2032 fitted.** It is the DS1501's only backup, so taking it out loses the time and the NVRAM. A DS1511Y has its own cell as well.
@@ -253,11 +255,11 @@ How to build each board, where it needs more than its parts list.
 
 **VERA Helper**
 
-**Building a Rev 1.0: cut JP2 before fitting a shunt on J5.** The VERA module drives its interrupt high as well as low. JP2, bridged on the board as made, shorts across D1, so with a shunt on J5 the module holds `IRQB` (or `NMIB`) high against every other interrupt source. Cut the trace between JP2's pads, and check with a meter that they no longer connect; Rev 1.1 ships JP2 open. Without a shunt on J5 the interrupt reaches neither line, and JP2 doesn't matter. Leave JP1 and JP3 as shipped: Rev 1.1 drops them and is wired the way they ship. Rev 1.1's other changes, its mounting holes and capacitor pitch, need nothing on a built board.
+**Building a Rev 1.0: cut JP2 before fitting a shunt on J5.** The VERA module drives its interrupt high as well as low. JP2, bridged on the board as made, shorts across D1, so with a shunt on J5 the module holds `IRQB` (or `NMIB`) high against every other interrupt source. Cut the trace between JP2's pads, and check with a meter that they no longer connect; Rev 1.1 ships JP2 open. Without a shunt on J5 the interrupt reaches neither line, and JP2 doesn't matter. Leave JP1 and JP3 as shipped: Rev 1.1 drops them and is wired the way they ship. Rev 1.1's other changes, its mounting holes and capacitor pitch, need nothing on a built board. It is change 11 in the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf).
 
 **VGA Card**
 
-**Building a Rev 1.0: cut JP1.** The pico9918 drives its `/INT` (U1 pin 16) high as well as low. D1 is meant to let it only pull `IRQB` (or `NMIB`, through J2) low, but JP1, a solder jumper bridged on the board as made, shorts across D1. With JP1 bridged, the pico9918 holds `IRQB` high against every other interrupt source, and the keyboard and serial input stop working. Cut the trace between JP1's pads, and check with a meter that they no longer connect. The COB Video Card's JP7 is a different case: a real TMS9918A's `/INT` is open-drain, so it doesn't matter whether JP7 is open or bridged.
+**Building a Rev 1.0: cut JP1.** The pico9918 drives its `/INT` (U1 pin 16) high as well as low. D1 is meant to let it only pull `IRQB` (or `NMIB`, through J2) low, but JP1, a solder jumper bridged on the board as made, shorts across D1. With JP1 bridged, the pico9918 holds `IRQB` high against every other interrupt source, and the keyboard and serial input stop working. Cut the trace between JP1's pads, and check with a meter that they no longer connect. The COB Video Card's JP7 is a different case: a real TMS9918A's `/INT` is open-drain, so it doesn't matter whether JP7 is open or bridged. Cutting JP1 is change 9 in the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf), and the optional `A1` wire below is change 10, each with a figure.
 
 Leave JP2 and JP3 as shipped: Rev 1.1 drops them and is wired the way they ship.
 
@@ -270,7 +272,7 @@ Rev 1.1's other changes need nothing on a built board: its card edge has no sold
 
 **Video Card**
 
-**Building a Rev 1.0: fit D1, or bridge JP7, and fit J1's shunt.** JP7 is open on the board as made, so the TMS9918A's interrupt reaches J1 only through D1, which the BOM lists: a card built without D1 never interrupts. Bridging JP7 with solder, as Rev 1.1 ships it, does the same job without D1, because the TMS9918A's interrupt output is open-drain. Then fit J1's shunt on `IRQB`, where the BIOS expects the interrupt. Leave JP1–JP6 as shipped: Rev 1.1 drops them and is wired the way they ship. Rev 1.1's other changes, its sockets, its silkscreen and its bare card edge, need nothing on a built board.
+**Building a Rev 1.0: fit D1, or bridge JP7, and fit J1's shunt.** JP7 is open on the board as made, so the TMS9918A's interrupt reaches J1 only through D1, which the BOM lists: a card built without D1 never interrupts. Bridging JP7 with solder, as Rev 1.1 ships it, does the same job without D1, because the TMS9918A's interrupt output is open-drain. Then fit J1's shunt on `IRQB`, where the BIOS expects the interrupt. Leave JP1–JP6 as shipped: Rev 1.1 drops them and is wired the way they ship. Rev 1.1's other changes, its sockets, its silkscreen and its bare card edge, need nothing on a built board. It is change 8 in the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf), with a figure.
 
 <!-- End of build notes. -->
 
