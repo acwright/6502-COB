@@ -4,45 +4,98 @@ Usage: derived-check.py [--all] [--no-cache]. This repository, or all five with 
 exports, Tools/work/ and the audit it runs. Exit 1 on any fault.
   Revisions not yet made: production zip against the PCB. Every revision: positions.csv, bom.csv and designators against the PCB,
   images older than a visible change, STEP files that lack a part, 3D model paths that lead nowhere, each repo's own tests, the revision audit, the production files' settings and placement rotations (KICAD.md K38), the BOM checker, the library checker, the bus connector schematic check, the label shape check (KICAD.md K25), the off-board headers (K19), REVISIONS.md and the revision labels (K15, K16),
-  each machine's CAD/Assembly.json against its boards and plate and the plate files generated from it (CAD.md C3, C4), every card and cart's card edge against the standard (K28), every board logo's place (K40) and that every board not yet made prints the library's logo (K32b), that firmware kept in two repositories is the same in both (firmware/twins.py), every computer's build guides against what they were built from (build-notes/make.py), and that Tools/ is the same in every
-  repository (sync.py --check)."""
-import os,re,glob,json,subprocess,sys,tempfile,zipfile,shutil,collections,hashlib
+  each machine's CAD/Assembly.json against its boards and plate and the plate files, tops and mock-ups generated from it (CAD.md C3, C4, C11), every card and cart's card edge against the standard (K28), every board logo's place (K40) and that every board not yet made prints the library's logo (K32b), that firmware kept in two repositories is the same in both (firmware/twins.py), every computer's build guides against what they were built from (build-notes/make.py), and that Tools/ is the same in every
+  repository (sync.py --check).
+
+Fast when little has changed: every check is cached by its own inputs, the files it reads, which git names by their
+content hashes (tracked files from the index, changed and untracked ones hashed here), so an unchanged run reuses every
+result. Every check's inputs include the shared Tools/ (but Tools/bench/ and this file), so editing a tool reruns them
+all. This file's own checks carry a version in their keys (V below): bump it when their logic changes. The checks run
+in parallel after the audit, and each one's time is printed."""
+import os,re,glob,json,subprocess,sys,tempfile,zipfile,shutil,collections,hashlib,time
+from concurrent.futures import ThreadPoolExecutor
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H+'/bom');sys.path.insert(0,H);os.chdir(H+'/bom')
 from common import K,SCOPE,ALLFLAG,files,load,present
 from apply import footprints,fp_ref,status,gen_bom
 sys.path.insert(0,H+'/board-images');from render import visible
 KC='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli';E=[];n=collections.Counter()
-sys.path.insert(0,H);from cache import Cache,digest
-CACHE=Cache('derived-check',os.path.abspath(__file__))  # slow results, reused while their input files are unchanged
+TIME=collections.Counter();_t0=time.time()
+from cache import Cache,digest
+# salted by cache.py and KiCad's version, not by this file: its own checks' keys carry V instead
+CACHE=Cache('derived-check',H+'/cache.py')
+V='2'   # bump when the per-revision, zip or STEP checks below change what they find
+HERE=os.path.basename(os.path.dirname(H)).split('-')[-1]
+
+_trees={}
+def tree(r):
+    """{path: content hash} of every file in repository r that git tracks or would track: the index's blob hashes,
+    and for a changed, staged-and-changed or untracked file, the hash of what's on disk."""
+    if r not in _trees:
+        d=f'{K}6502-{r}';out={}
+        for line in subprocess.run(['git','-C',d,'ls-files','-s','-z'],capture_output=True).stdout.split(b'\0'):
+            if line:
+                meta,path=line.split(b'\t',1);out[path.decode()]=meta.split()[1].decode()
+        for p in subprocess.run(['git','-C',d,'ls-files','-m','-o','--exclude-standard','-z'],capture_output=True).stdout.split(b'\0'):
+            if p:
+                p=p.decode();fp=f'{d}/{p}'
+                out[p]=hashlib.sha1(open(fp,'rb').read()).hexdigest() if os.path.isfile(fp) else 'gone'
+        _trees[r]=out
+    return _trees[r]
+def inputs(*prefixes,repos=None,extra=()):
+    """The hash of what a check reads: the files under prefixes in each repository it covers, every repository's
+    Tools/data/, this repository's shared Tools/ (but Tools/bench/ and this file), and any extra files (outside git)."""
+    h=hashlib.sha1(' '.join(SCOPE).encode())
+    for r in (repos or SCOPE):
+        for p,s in sorted(tree(r).items()):
+            if p.startswith(prefixes) or p.startswith('Tools/data/'): h.update(f'{r}/{p} {s}\n'.encode())
+    for p,s in sorted(tree(HERE).items()):
+        if p.startswith('Tools/') and not p.startswith(('Tools/bench/','Tools/data/')) and p!='Tools/derived-check.py': h.update(f'{p} {s}\n'.encode())
+    for f in extra: h.update(digest(f).encode())
+    return h.hexdigest()
+
 norm=lambda x:{l for l in re.sub(rb'[^\n]*(CreationDate|Created by|GenerationSoftware|TF\.ProjectId|Generated by)[^\n]*\n',b'',x).split(b'\n') if not l.startswith((b'%ADD',b'G04',b'D1',b'D2',b'D3',b'D4',b'D5',b'D6',b'D7',b'D8',b'D9'))}
 VIS=re.compile(r'(_Cu|Silkscreen|_Mask|Edge_Cuts)')
 R=load('rendered.json')
-# the audit first: the checks below read what it writes to Tools/work/audit.json
-subprocess.run(['python3',H+'/revision-audit/audit.py',*ALLFLAG],capture_output=True,cwd=H+'/revision-audit');n['audit']+=1
-for f in files('Hardware/*/Rev */*.kicad_pcb'):
-    p=f.split('/');repo=p[-5];b=p[-3];rv=p[-2];r=rv[4:];short=repo.split('-')[-1];tag=f'{short} {b} {r}';d=K+repo;pd=f'{d}/Production/{b}/{rv}';t=open(f,encoding='utf-8',newline='').read();st=status(short,b,r);n['revisions']+=1
+
+# the audit first: the checks below read what it writes to each repository's Tools/work/audit.json, which a cached
+# run puts back as the audit wrote it
+_t=time.time()
+def _audit():
+    subprocess.run(['python3',H+'/revision-audit/audit.py',*ALLFLAG],capture_output=True,cwd=H+'/revision-audit')
+    return {r:(open(f'{K}6502-{r}/Tools/work/audit.json').read() if os.path.exists(f'{K}6502-{r}/Tools/work/audit.json') else None) for r in SCOPE}
+_aud=CACHE.get('audit '+inputs('Hardware/','Production/','CAD/','Schematics/','BOM.md','README.md','REVISIONS.md'),_audit)
+for r,text in _aud.items():
+    p=f'{K}6502-{r}/Tools/work/audit.json'
+    if text is not None and (not os.path.exists(p) or open(p).read()!=text):
+        os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w').write(text)
+n['audit']+=1;TIME['audit']+=time.time()-_t
+
+def revision(f):
+    """The faults of one revision's files: its BOM, positions, sockets, zip, STEP, models, schematic PDF and images."""
+    out=[]
+    p=f.split('/');repo=p[-5];b=p[-3];rv=p[-2];r=rv[4:];short=repo.split('-')[-1];tag=f'{short} {b} {r}';d=K+repo;pd=f'{d}/Production/{b}/{rv}';t=open(f,encoding='utf-8',newline='').read();st=status(short,b,r)
     # bom and positions
-    if os.path.exists(pd+'/bom.csv') and open(pd+'/bom.csv',encoding='utf-8',newline='').read()!=gen_bom(t): E.append(f'{tag}: bom.csv out of date')
+    if os.path.exists(pd+'/bom.csv') and open(pd+'/bom.csv',encoding='utf-8',newline='').read()!=gen_bom(t): out.append(f'{tag}: bom.csv out of date')
     F={};
     for s,e in footprints(t):
         x=t[s:e];a=re.search(r'\n\t\t\(attr ([^)]*)\)',x);F[fp_ref(x).upper()]=a.group(1).split() if a else []
     want={k for k,a in F.items() if 'exclude_from_pos_files' not in a and 'dnp' not in a and '**' not in k}
     if os.path.exists(pd+'/positions.csv'):
         have={l.split(',')[0].lstrip('﻿') for l in open(pd+'/positions.csv',encoding='utf-8').read().splitlines()[1:]}
-        if have-want: E.append(f'{tag}: positions.csv lists {sorted(have-want)[:5]}, which aren\'t placed')
+        if have-want: out.append(f'{tag}: positions.csv lists {sorted(have-want)[:5]}, which aren\'t placed')
     # a revision not yet made: every chip in a DIP footprint sits in a socket. A connector (J) on a DIP footprint is a
     # plug, whose pins go into a chip's socket or holes on the board below (the ACE RAM Patch's J1 and J2, the ACE
     # Alliance RAM Patch's J1), so it never takes a socket of its own.
     if st!='made':
         for s_,e_ in footprints(t):
             x=t[s_:e_];nm=re.match(r'\n\t\(footprint "([^"]*)"',x).group(1)
-            if nm.startswith('Package_DIP:') and 'Socket' not in nm and not fp_ref(x).startswith('J'): E.append(f'{tag} {fp_ref(x)}: {nm} has no socket; a revision not yet made takes Socket_LongPads')
+            if nm.startswith('Package_DIP:') and 'Socket' not in nm and not fp_ref(x).startswith('J'): out.append(f'{tag} {fp_ref(x)}: {nm} has no socket; a revision not yet made takes Socket_LongPads')
     # a revision not yet made: its zip must be what the PCB exports today
     if st=='drawn':
         z=glob.glob(pd+'/*.zip')
-        if not z: E.append(f'{tag}: no production zip');continue
+        if not z: out.append(f'{tag}: no production zip');return out
         def zipcmp(f=f,z=z,tag=tag):
-            out=[]
+            res=[]
             tmp=tempfile.mkdtemp();subprocess.run([KC,'pcb','export','gerbers','-o',tmp+'/',f,'--subtract-soldermask','--no-x2'],capture_output=True);Z=zipfile.ZipFile(z[0])
             for name in Z.namelist():
                 m=re.search(r'-(F_Cu|B_Cu|F_Silkscreen|B_Silkscreen|F_Mask|B_Mask|Edge_Cuts|Top|Bottom)\.',name)
@@ -50,64 +103,76 @@ for f in files('Hardware/*/Rev */*.kicad_pcb'):
                 alt=[x for x in os.listdir(tmp) if re.search(r'-'+m.group(1).replace('Top','F_Cu').replace('Bottom','B_Cu')+r'\.',x) and not x.endswith('gbrjob')]
                 if alt:
                     A=norm(Z.read(name));B=norm(open(f'{tmp}/{alt[0]}','rb').read())
-                    if len(A^B)>0: out.append(f'{tag}: {name} in the zip differs from the PCB ({len(A^B)} lines)')
+                    if len(A^B)>0: res.append(f'{tag}: {name} in the zip differs from the PCB ({len(A^B)} lines)')
             shutil.rmtree(tmp)
-            return out
-        zc=CACHE.get('zip '+digest(f,z[0]),zipcmp);n['zips compared']+=1;E.extend(zc)
+            return res
+        out.extend(CACHE.get(f'zip {V} '+digest(f,z[0]),zipcmp))
     stf=f'{d}/CAD/Models/{b}/{rv}/{b}.step'
-    if not os.path.exists(stf): E.append(f'{tag}: no STEP')
+    if not os.path.exists(stf): out.append(f'{tag}: no STEP')
     else:
-        T=set(CACHE.get('step '+digest(stf),lambda:sorted(set(re.findall(r"NEXT_ASSEMBLY_USAGE_OCCURRENCE\('[^']*','([^']*)'",open(stf,errors='replace').read())))));miss=[]
+        T=set(CACHE.get(f'step {V} '+digest(stf),lambda:sorted(set(re.findall(r"NEXT_ASSEMBLY_USAGE_OCCURRENCE\('[^']*','([^']*)'",open(stf,errors='replace').read())))));miss=[]
         for s_,e_ in footprints(t):
             x=t[s_:e_];rf=fp_ref(x)
             for q in re.findall(r'\(model "([^"]+)"',x):
                 rs=q.replace('${KIPRJMOD}',os.path.dirname(f)).replace('${KICAD10_3DMODEL_DIR}','/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels')
-                if not os.path.exists(rs): E.append(f'{tag} {rf}: 3D model not found: {os.path.basename(q)}')
+                if not os.path.exists(rs): out.append(f'{tag} {rf}: 3D model not found: {os.path.basename(q)}')
             if '(model "' in x and '**' not in rf and not re.search(r'\(model[^\n]*\n\s*\(hide yes\)',x) and rf not in T: miss.append(rf)
-        if miss: E.append(f'{tag}: STEP lacks {sorted(miss)[:6]}')
-    if not os.path.exists(f'{d}/Schematics/{b}/{rv}/{b}.pdf'): E.append(f'{tag}: no schematic PDF')
-    if not os.path.exists(f'{d}/CAD/Images/{b}/{rv}/Front.png'): E.append(f'{tag}: no images')
+        if miss: out.append(f'{tag}: STEP lacks {sorted(miss)[:6]}')
+    if not os.path.exists(f'{d}/Schematics/{b}/{rv}/{b}.pdf'): out.append(f'{tag}: no schematic PDF')
+    if not os.path.exists(f'{d}/CAD/Images/{b}/{rv}/Front.png'): out.append(f'{tag}: no images')
     # images and STEP against the PCB's visible content: footprints and their positions, silk text, dnp flags
     vis=visible(t)
-    if R and R.get(f'{short}|{b}|{r}')!=vis: E.append(f'{tag}: images were rendered from an older PCB; run Tools/board-images/render.py')
-for r in [x for x in ('ACE','COB','KIM') if x in SCOPE]:
-    rc=CACHE.get('tests '+digest(f'{K}6502-{r}/Tests/check-schematics.mjs',*sorted(glob.glob(f'{K}6502-{r}/Hardware/*/Rev */*.kicad_sch'))),lambda r=r:subprocess.run(['node','Tests/check-schematics.mjs'],cwd=f'{K}6502-{r}',capture_output=True,text=True).returncode)
-    if rc: E.append(f'{r}: Tests/check-schematics.mjs failed')
-    n['test suites']+=1
-for name,cmd in (('Tools sync check',['python3',H+'/sync.py','--check']),('BOM check',['python3',H+'/bom/check.py']),('CAD check',['python3',H+'/revision-audit/cadcheck.py']),('library check',['python3',H+'/library/check.py']),('schematic check',['python3',H+'/schematic/check.py']),('label shape check',['python3',H+'/schematic/flow.py','--check']),('CAD assembly check',['python3',H+'/cad/assembly.py']),('CAD files check',['python3',H+'/cad/make.py','--check']),('card edge check',['python3',H+'/cardedge/cardedge.py','--check']),('logo check',['python3',H+'/logos/placement.py','--check']),('logo footprint check',['python3',H+'/logos/embed.py','--check']),('production check',['python3',H+'/production/production.py','--check']),('firmware twins check',['python3',H+'/firmware/twins.py'])):
-    x=subprocess.run(cmd+ALLFLAG,capture_output=True,text=True,cwd=os.path.dirname(cmd[1]))
-    if x.returncode: E.append(f'{name} failed: '+x.stdout[-200:])
-    n[name]+=1
+    if R and R.get(f'{short}|{b}|{r}')!=vis: out.append(f'{tag}: images were rendered from an older PCB; run Tools/board-images/render.py')
+    return out
+_t=time.time()
+for f in files('Hardware/*/Rev */*.kicad_pcb'):
+    p=f.split('/');repo=p[-5].split('-')[-1];b=p[-3];rv=p[-2]
+    # what one revision reads: its own folders, the repository's 3D models and libraries, and the tools' data
+    key=inputs(f'Hardware/{b}/{rv}/',f'Production/{b}/{rv}/',f'CAD/Models/{b}/{rv}/',f'Schematics/{b}/{rv}/',f'CAD/Images/{b}/{rv}/','Models/','Libraries/',repos=[repo])
+    E.extend(CACHE.get(f'revision {V} {f} {key}',lambda f=f:revision(f)));n['revisions']+=1
+TIME['revisions']+=time.time()-_t
+
+# the other checks, each cached by its inputs and run in parallel
+def run(cmd,cwd=None):
+    x=subprocess.run(cmd,capture_output=True,text=True,cwd=cwd)
+    return [x.returncode,x.stdout[-400:]]
 _data=lambda name:[f'{K}6502-{r}/Tools/data/{name}' for r in present()]
-# board logos: every footprint in 6502 Logos is the logo generate.py draws from its name (KICAD.md K32)
-_lin=files('Libraries/6502 Logos.pretty/*.kicad_mod')+_data('logos.json')+[H+'/logos/'+x for x in ('generate.py','kicad_poly.py','design.json','BebasNeue-Regular.woff2')]
-_lr=CACHE.get('logo shapes '+' '.join(SCOPE)+' '+digest(*_lin),lambda:(lambda x:[x.returncode,x.stdout[-400:]])(subprocess.run(['python3',H+'/logos/generate.py','--check',*ALLFLAG],capture_output=True,text=True)))
-if _lr[0]: E.append('logo shapes check failed: '+_lr[1])
-n['logo shapes check']+=1
-# jumpers: every jumper documented, the READMEs' tables current (Tools/jumpers/gen.py --check)
-_jin=files('Hardware/*/Rev */*.kicad_sch')+files('Hardware/*/Rev */*.kicad_pcb')+files('README.md')+_data('jumpers.json')+[H+'/jumpers/gen.py',H+'/jumpers/find.py',H+'/common.py']
-_jr=CACHE.get('jumpers '+' '.join(SCOPE)+' '+digest(*_jin),lambda:(lambda x:[x.returncode,x.stdout[-400:]])(subprocess.run(['python3',H+'/jumpers/gen.py','--check',*ALLFLAG],capture_output=True,text=True)))
-if _jr[0]: E.append('jumpers check failed: '+_jr[1])
-n['jumpers check']+=1
-# stock BIOS: every revision has an entry, the READMEs' sections current (KICAD.md K34; Tools/bios/gen.py --check)
-_bin=files('Hardware/*/Rev */*.kicad_pcb')+files('README.md')+_data('bios.json')+[H+'/bios/gen.py',H+'/common.py']
-_br=CACHE.get('bios '+' '.join(SCOPE)+' '+digest(*_bin),lambda:(lambda x:[x.returncode,x.stdout[-400:]])(subprocess.run(['python3',H+'/bios/gen.py','--check',*ALLFLAG],capture_output=True,text=True)))
-if _br[0]: E.append('stock BIOS check failed: '+_br[1])
-n['stock BIOS check']+=1
-# build guides: each computer's printed guide for each revision line, current with everything it was built from (build-notes/make.py)
-_gr=subprocess.run(['python3',H+'/build-notes/make.py','--check',*ALLFLAG],capture_output=True,text=True)
-if _gr.returncode: E.append('build guide check failed: '+_gr.stdout[-400:])
-n['build guide check']+=1
-# off-board headers: every header on a newest revision classified, on the right connector, the READMEs' tables current (KICAD.md K19)
-_oin=files('Hardware/*/Rev */*.kicad_pcb')+files('README.md')+files('Tools/work/audit.json')+_data('offboard.json')+_data('jumpers.json')+[H+'/offboard/offboard.json',H+'/offboard/gen.py',H+'/common.py']
-_or=CACHE.get('offboard '+' '.join(SCOPE)+' '+digest(*_oin),lambda:(lambda x:[x.returncode,x.stdout[-400:]])(subprocess.run(['python3',H+'/offboard/gen.py','--check',*ALLFLAG],capture_output=True,text=True)))
-if _or[0]: E.append('off-board headers check failed: '+_or[1])
-n['off-board headers check']+=1
-# REVISIONS.md, the README's "Which revision to make" and the labels (KICAD.md K15, K16): current with audit.json and orders.json
-_rr=subprocess.run(['python3',H+'/revision-audit/register.py','--check',*ALLFLAG],capture_output=True,text=True,cwd=H+'/revision-audit')
-if _rr.returncode: E.append('register check failed: '+_rr.stdout[-400:])
-n['register check']+=1
+_audits=[f'{K}6502-{r}/Tools/work/audit.json' for r in SCOPE if os.path.exists(f'{K}6502-{r}/Tools/work/audit.json')]
+CHECKS=[  # (name, command, working folder, what it reads)
+    ('Tools sync check',['python3',H+'/sync.py','--check',*ALLFLAG],H,dict(prefixes=('Tools/',),repos=present())),
+    ('BOM check',['python3',H+'/bom/check.py',*ALLFLAG],H+'/bom',dict(prefixes=('Hardware/','BOM.md','BOM/','README.md'))),
+    # the CAD checks read every repository: a machine's assembly can use another's boards (the KIM's, the COB's and VCS's)
+    ('CAD check',['python3',H+'/revision-audit/cadcheck.py',*ALLFLAG],H+'/revision-audit',dict(prefixes=('Hardware/','CAD/'),repos=present())),
+    ('library check',['python3',H+'/library/check.py',*ALLFLAG],H+'/library',dict(prefixes=('Hardware/','Libraries/','Models/'),repos=present())),
+    ('schematic check',['python3',H+'/schematic/check.py',*ALLFLAG],H+'/schematic',dict(prefixes=('Hardware/',))),
+    ('label shape check',['python3',H+'/schematic/flow.py','--check',*ALLFLAG],H+'/schematic',dict(prefixes=('Hardware/',))),
+    ('CAD assembly check',['python3',H+'/cad/assembly.py',*ALLFLAG],H+'/cad',dict(prefixes=('Hardware/','CAD/'),repos=present())),
+    ('CAD files check',['python3',H+'/cad/make.py','--check',*ALLFLAG],H+'/cad',dict(prefixes=('Hardware/','CAD/'),repos=present())),
+    ('card edge check',['python3',H+'/cardedge/cardedge.py','--check',*ALLFLAG],H+'/cardedge',dict(prefixes=('Hardware/','Libraries/'))),
+    ('logo check',['python3',H+'/logos/placement.py','--check',*ALLFLAG],H+'/logos',dict(prefixes=('Hardware/','Libraries/'))),
+    ('logo footprint check',['python3',H+'/logos/embed.py','--check',*ALLFLAG],H+'/logos',dict(prefixes=('Hardware/','Libraries/'))),
+    ('production check',['python3',H+'/production/production.py','--check',*ALLFLAG],H+'/production',dict(prefixes=('Hardware/','Production/'))),
+    ('firmware twins check',['python3',H+'/firmware/twins.py',*ALLFLAG],H+'/firmware',dict(prefixes=('Firmware/',),repos=present())),
+    ('logo shapes check',['python3',H+'/logos/generate.py','--check',*ALLFLAG],None,dict(prefixes=('Libraries/6502 Logos.pretty/',),repos=present())),
+    ('jumpers check',['python3',H+'/jumpers/gen.py','--check',*ALLFLAG],None,dict(prefixes=('Hardware/','README.md'))),
+    ('stock BIOS check',['python3',H+'/bios/gen.py','--check',*ALLFLAG],None,dict(prefixes=('Hardware/','README.md'))),
+    ('build guide check',['python3',H+'/build-notes/make.py','--check',*ALLFLAG],None,dict(prefixes=('Hardware/','Docs/Build Guide/','BOM.md'))),
+    ('off-board headers check',['python3',H+'/offboard/gen.py','--check',*ALLFLAG],None,dict(prefixes=('Hardware/','README.md'),extra=_audits)),
+    ('register check',['python3',H+'/revision-audit/register.py','--check',*ALLFLAG],H+'/revision-audit',dict(prefixes=('Hardware/','Production/','CAD/','BOM.md','README.md','REVISIONS.md'),extra=_audits)),
+]
+for r in [x for x in ('ACE','COB','KIM') if x in SCOPE]:
+    CHECKS.append((f'test suite {r}',['node','Tests/check-schematics.mjs'],f'{K}6502-{r}',dict(prefixes=('Hardware/','Tests/'),repos=[r])))
+def one(c):
+    name,cmd,cwd,ins=c;t=time.time()
+    key=inputs(*ins['prefixes'],repos=ins.get('repos'),extra=ins.get('extra',()))
+    res=CACHE.get(f'{name} {key}',lambda:run(cmd,cwd))
+    return name,res,time.time()-t
+for r in set(present())|set(SCOPE): tree(r)   # read once, before the threads share them
+with ThreadPoolExecutor(max_workers=min(8,os.cpu_count() or 4)) as ex:
+    for name,res,dt in ex.map(one,CHECKS):
+        TIME[name]+=dt;n[name]+=1
+        if res[0]: E.append(f'{name} failed: '+res[1][-300:])
 for a in load('audit.json'):
     if a['repo'] in SCOPE and a['issues']: E.append(f"audit: {a['repo']} {a['board']} {a['rev']}: {a['issues']}")
 CACHE.save();n['cache reused']=CACHE.hits;n['computed']=CACHE.misses
-print(dict(n));print('faults',len(E));[print(' ',x) for x in E[:40]];sys.exit(1 if E else 0)
+print(dict(n));print(f'time {time.time()-_t0:.1f} s: '+', '.join(f'{k} {v:.1f}' for k,v in TIME.most_common()));print('faults',len(E));[print(' ',x) for x in E[:40]];sys.exit(1 if E else 0)

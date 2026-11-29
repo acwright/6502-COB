@@ -29,8 +29,12 @@ python3 Tools/revision-audit/register.py  # REVISIONS.md and the README's "Which
 python3 Tools/derived-check.py            # everything derived from the KiCad files is current: 0 faults
 ```
 
-`derived-check.py` runs the revision audit and every other check, and lists anything out of date. Slow results are
-cached in `Tools/work/cache.json`, keyed by the bytes of every file they depend on; `--no-cache` recomputes them.
+`derived-check.py` runs the revision audit and every other check, and lists anything out of date. Each check is
+cached in `Tools/work/cache.json` by its own inputs, the files it reads, by their content as git hashes them (with the
+shared `Tools/`, so editing a tool reruns them all), and the checks run in parallel after the audit, each one's time
+printed. A run with nothing changed takes about a second; an edit reruns only the checks that read the edited files.
+`--no-cache` recomputes everything. The checks `derived-check.py` makes itself carry a version, `V`: bump it when
+their logic changes.
 
 ## What's here
 

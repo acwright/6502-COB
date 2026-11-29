@@ -31,6 +31,12 @@ class Cache:
         if not self.off and k in self.d: self.hits+=1;return self.d[k]
         self.misses+=1;v=fn();self.d[k]=v;return v
     def save(self):
-        try: cur=json.load(open(FILE))
-        except (OSError,ValueError): cur={}
-        cur[self.name]=self.d;os.makedirs(os.path.dirname(FILE),exist_ok=True);json.dump(cur,open(FILE+'.tmp','w'));os.replace(FILE+'.tmp',FILE)
+        """Merges this cache's results into the file under a lock, so checks run in parallel don't lose each other's."""
+        import fcntl
+        os.makedirs(os.path.dirname(FILE),exist_ok=True)
+        with open(FILE+'.lock','w') as lk:
+            fcntl.flock(lk,fcntl.LOCK_EX)
+            try: cur=json.load(open(FILE))
+            except (OSError,ValueError): cur={}
+            mine=cur.setdefault(self.name,{});mine.update(self.d);self.d=mine
+            tmp=f'{FILE}.{os.getpid()}.tmp';json.dump(cur,open(tmp,'w'));os.replace(tmp,FILE)
