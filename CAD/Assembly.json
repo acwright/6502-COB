@@ -23,7 +23,7 @@
     {"board": "Backplane Helper", "rev": "1.1", "at": [230, 10], "rot": 180, "hide_refs": true,
      "top": {"generated": true, "draft": true, "also": ["1.0"]}},
     {"board": "Keyboard Encoder Helper", "rev": "1.1", "at": [290, 10], "rot": 270, "hide_refs": true,
-     "top": {"generated": true, "enclosure_draft": true, "enclosure": true, "also": ["1.0"]}}
+     "top": {"generated": true, "enclosure": true, "also": ["1.0"]}}
    ]
   }
  ],

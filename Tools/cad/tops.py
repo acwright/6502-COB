@@ -219,7 +219,8 @@ class Top:
                 continue
             if 'block' in o:
                 (bx, by), (bw, bh) = o['block']['at'], o['block']['size']
-                self.add([o['block'].get('name', 'block')], o['kind'], self.tb([e[0] + bx, e[1] + by, e[0] + bx + bw, e[1] + by + bh]), o.get('why', ''))
+                self.add([o['block'].get('name', 'block')], o['kind'], self.tb([e[0] + bx, e[1] + by, e[0] + bx + bw, e[1] + by + bh]), o.get('why', ''),
+                         margin=o.get('margin', self.std['openings'][o['kind']].get('margin', 0)))
                 continue
             if 'zone' in o:
                 z = next(z for z in q.data['zones'] if z['name'] == o['zone'])
@@ -229,6 +230,13 @@ class Top:
             self.add(o['refs'], o['kind'], [min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)], o.get('why', o['kind']))
         for h in spec.get('holes', []):
             p = parts[h['ref']]
+            if 'pads' in h:
+                # a hole over each of the part's drilled pads of that size: a module's own mounting holes
+                for x, y, d in p.get('drills', []):
+                    if abs(d - h['pads']) < 0.01:
+                        hx, hy = self.P(x, y)
+                        self.holes.append({'refs': [h['ref']], 'x': hx, 'y': hy, 'd': h.get('d', d), 'why': h.get('why', '')})
+                continue
             c = self.tb(p['top'] or p['body'] or p['pads'])
             self.holes.append({'refs': [h['ref']], 'x': (c[0] + c[2]) / 2, 'y': (c[1] + c[3]) / 2, 'd': h['d'], 'why': h.get('why', '')})
         self.clear_holes()
@@ -250,8 +258,11 @@ class Top:
         far = 5.0
         for o in self.openings:
             s = self.shape(o)
-            for side in range(4):
-                b = s.bounds
+            # each member of a merged opening is measured on its own, so one near an edge runs out through it
+            # even when another member already reaches past that edge
+            for side, src in [(side, m) for m in (o.get('members') or [None]) for side in range(4)]:
+                src = s if src is None else src
+                b = src.bounds
                 left = side < 2   # sides 0, 1: x0, y0 (towards the back-left); 2, 3: x1, y1
                 axis = side % 2
                 strip = (b[side] - ob[side]) if left else (ob[side] - b[side])
@@ -264,7 +275,7 @@ class Top:
                     cut = sbox(-1e3, b[1], 1e3, b[1] + d) if left else sbox(-1e3, b[3] - d, 1e3, b[3])
                 else:
                     cut = sbox(b[0], -1e3, b[0] + d, 1e3) if left else sbox(b[2] - d, -1e3, b[2], 1e3)
-                w = s.intersection(cut).bounds
+                w = src.intersection(cut).bounds
                 if axis == 1:
                     sweep = sbox(w[0], ob[1] - far, w[2], b[1] + d) if left else sbox(w[0], b[3] - d, w[2], ob[3] + far)
                 else:
@@ -344,8 +355,19 @@ class Top:
             for o in members:
                 if o['why'] not in whys:
                     whys.append(o['why'])
+            if 'keys' in kinds:
+                # keys merged with something else (the ACE's keyboard header): the keys' one window, with the rest
+                ks = [o for o in members if o['kind'] == 'keys']
+                kb = round_out([min(o['box'][0] for o in ks), min(o['box'][1] for o in ks),
+                                max(o['box'][2] for o in ks), max(o['box'][3] for o in ks)], self.std['openings']['round_to'])
+                kr = self.std['openings']['keys']['radius']
+                g = unary_union([sbox(kb[0] + kr, kb[1] + kr, kb[2] - kr, kb[3] - kr).buffer(kr, quad_segs=32)] +
+                                [self.shape(o) for o in members if o['kind'] != 'keys']).buffer(h, quad_segs=32).buffer(-h, quad_segs=32)
+            # an opening keeps no island of acrylic inside it: it would fall out
+            g = Polygon(g.exterior) if g.geom_type == 'Polygon' else g
             out.append({'refs': [r for o in members for r in o['refs']], 'kind': kinds.pop() if len(kinds) == 1 else 'merged',
-                        'box': list(g.bounds), 'radius': None, 'why': '; '.join(whys), 'poly': g})
+                        'box': list(g.bounds), 'radius': None, 'why': '; '.join(whys), 'poly': g,
+                        'members': [self.shape(o) for o in members]})
         self.openings = out
 
     def geometry(self):
@@ -554,7 +576,8 @@ if __name__ == '__main__':
     elif '--compare' in sys.argv:
         print('\n'.join(compare(t, args[3])))
     else:
-        open(args[3], 'w').write(t.svg(inputs_digest(a, q)))
+        text = t.svg(inputs_digest(a, q))   # drawn first, so a top that fails leaves the old file as it was
+        open(args[3], 'w').write(text)
         for n in t.notes:
             print(' ', n)
     assembly.save_cache()

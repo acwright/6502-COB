@@ -52,7 +52,8 @@ computer is used: x to the right and y towards the front, from the plate's back-
   rule area (`zone`), a block (`block`, at and size from the board's back-left corner in its PCB file) or a lever's
   swing (`lever`: the part, the height its knob stands above, the length and which way it swings), of a kind from
   `standards.json`, with its own `margin` if it needs one; and round `holes` over a part, centred on the round feature
-  at the top of its 3D model. `also` lists the other revisions of the board that get the same top in their folders.
+  at the top of its 3D model, or, with `pads`, one over each of the part's pads drilled that size (the DEV LCD Board's
+  TFT screws). `also` lists the other revisions of the board that get the same top in their folders.
   `enclosure` also draws the top of the board's enclosure, in `CAD/Enclosures/<board>/Rev X/Top.svg`, and
   `"board_top": false` draws only that, for a board that has no top of its own (the COB's Keyboard Helper).
   `draft` holds back the board's top and `enclosure_draft` its enclosure's, each until the owner approves it.

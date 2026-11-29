@@ -9,7 +9,7 @@ Everything is in mm, in the PCB file's own frame (x right, y down).
   radius    the largest arc on the outline: the corner radius
   zones     every named rule area: its name and box
   parts     every footprint: reference, value, side, position, rotation, the box round its pads, its courtyard's box,
-            and the box round everything it draws on the fab and silkscreen layers
+            the box round everything it draws on the fab and silkscreen layers, and every pad drilled over 2 mm
 """
 import json, sys
 import pcbnew
@@ -71,8 +71,10 @@ def main(path):
                     drawn = bb
                 else:
                     drawn.Merge(bb)
+        drills = [[round(q.GetPosition().x / 1e6, 4), round(q.GetPosition().y / 1e6, 4), round(q.GetDrillSize().x / 1e6, 4)]
+                  for q in pads if q.GetDrillSize().x > 2e6]
         p = f.GetPosition()
-        parts.append({'ref': ref, 'value': f.GetValue(), 'fpid': f.GetFPIDAsString(), 'side': 'B' if f.IsFlipped() else 'F',
+        parts.append({'ref': ref, 'value': f.GetValue(), 'fpid': f.GetFPIDAsString(), 'side': 'B' if f.IsFlipped() else 'F', 'drills': drills,
                       'x': round(p.x / 1e6, 4), 'y': round(p.y / 1e6, 4), 'rot': round(f.GetOrientationDegrees(), 3),
                       'pads': box(pb) if pb else None, 'courtyard': cy, 'drawn': box(drawn) if drawn else None,
                       'models': [m.m_Filename for m in f.Models() if m.m_Show]})
