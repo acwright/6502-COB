@@ -5,12 +5,15 @@
   make.py --check     write nothing: exit 1 if any file differs from what would be generated. derived-check.py runs it
   make.py --compare   how the generated plate differs from the plate as it is in git (HEAD), hole by hole
 
-What it writes, in CAD/Bases/:
+What it writes, in CAD/Parts/Plate/:
   Plate.svg                     the plate's cut file: one layer, cut three times
-  Plate Mounting Drawing.svg    the drawing for builders, and its .png
   Plate.stl                     one layer as a 3D model (needs Tools/work/venv: run Tools/cad/setup.sh once)
-and in CAD/Drawings/, the dimensioned drawing of each part CAD/Drawings/Drawings.json lists (dimensioned.py):
-  Plate Drawing.svg             the plate as it is cut, and its .png
+and in CAD/Drawings/:
+  Plate Mounting Drawing.svg    the drawing for builders, and its .png
+  Plate Drawing.svg             the plate as it is cut, and its .png: the dimensioned drawing of each part
+                                CAD/Drawings/Drawings.json lists (dimensioned.py)
+and in CAD/Parts/Keycaps/, each keycap legend sheet Keycaps.json lists (keycaps.py):
+  <Machine> Keycaps.svg         the sheet, and its .pdf to print
 and in CAD/Tops/<board>/Rev X/, the top of each of this repository's boards whose top the assembly file marks
 generated (tops.py, which needs the venv too), and in CAD/Enclosures/<board>/Rev X/Top.svg the top of each enclosure
 it marks. Beside each top, its mock-up (mockup.py): <board> Top Mockup.png, or Top Mockup.png, the board rendered by
@@ -19,12 +22,13 @@ KiCad with the top over it. A top marked draft is left alone until the owner app
 import hashlib, os, subprocess, sys, tempfile
 CAD = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, CAD)
-import assembly, plate, drawing, dimensioned  # noqa: E402
-from common import SCOPE, repo_dir  # noqa: E402
+import assembly, plate, drawing, dimensioned, keycaps  # noqa: E402
+from common import ALL, SCOPE, repo_dir  # noqa: E402
 
 VENV = os.path.join(os.path.dirname(CAD), 'work', 'venv', 'bin', 'python')
-BASES = 'CAD/Bases'
+PLATE = 'CAD/Parts/Plate'
 DRAWINGS = 'CAD/Drawings'
+KEYCAPS = 'CAD/Parts/Keycaps'
 
 
 def png(svg_path, out):
@@ -42,15 +46,27 @@ def stl_source(path):
 
 def files(a):
     """{path in the repository: generated text}"""
-    out = {f'{BASES}/Plate.svg': plate.svg(a), f'{BASES}/Plate Mounting Drawing.svg': drawing.svg(a)}
+    out = {f'{PLATE}/Plate.svg': plate.svg(a), f'{DRAWINGS}/Plate Mounting Drawing.svg': drawing.svg(a)}
     if 'plate' in dimensioned.listed(a):
         out[f'{DRAWINGS}/Plate Drawing.svg'] = dimensioned.plate_svg(a)
+    for sh in keycaps.sheets(a['_repo']):
+        out[f"{KEYCAPS}/{sh['name']} Keycaps.svg"] = keycaps.svg(a['_repo'], sh)
     return out
+
+
+def pdfs(a):
+    """The sheets each kept with a PDF beside it, to print, as paths without the extension."""
+    return [f"{KEYCAPS}/{sh['name']} Keycaps" for sh in keycaps.sheets(a['_repo'])]
+
+
+def pdf(svg_path, out):
+    """The same bytes each time: cairo dates the PDF from SOURCE_DATE_EPOCH."""
+    subprocess.run(['rsvg-convert', '-f', 'pdf', svg_path, '-o', out], check=True, env={**os.environ, 'SOURCE_DATE_EPOCH': '0'})
 
 
 def pngs(a):
     """The drawings each kept with a PNG beside it, as paths without the extension."""
-    out = [f'{BASES}/Plate Mounting Drawing']
+    out = [f'{DRAWINGS}/Plate Mounting Drawing']
     if 'plate' in dimensioned.listed(a):
         out.append(f'{DRAWINGS}/Plate Drawing')
     return out
@@ -72,13 +88,20 @@ def make(a):
             if not os.path.exists(d + '.png') or open(t + '/d.png', 'rb').read() != open(d + '.png', 'rb').read():
                 os.replace(t + '/d.png', d + '.png')
                 print(a['_repo'], 'wrote', f'{rel}.png')
-    svg = f'{root}/{BASES}/Plate.svg'
-    stl = f'{root}/{BASES}/Plate.stl'
+    for rel in pdfs(a):
+        d = f'{root}/{rel}'
+        with tempfile.TemporaryDirectory() as t:
+            pdf(d + '.svg', t + '/d.pdf')
+            if not os.path.exists(d + '.pdf') or open(t + '/d.pdf', 'rb').read() != open(d + '.pdf', 'rb').read():
+                os.replace(t + '/d.pdf', d + '.pdf')
+                print(a['_repo'], 'wrote', f'{rel}.pdf')
+    svg = f'{root}/{PLATE}/Plate.svg'
+    stl = f'{root}/{PLATE}/Plate.stl'
     if stl_source(stl) != hashlib.sha1(open(svg, 'rb').read()).hexdigest():
         if not os.path.exists(VENV):
             raise SystemExit('Plate.stl needs build123d: run zsh Tools/cad/setup.sh once, then make.py again')
         subprocess.run([VENV, os.path.join(CAD, 'solid.py'), svg, stl], check=True)
-        print(a['_repo'], 'wrote', f'{BASES}/Plate.stl')
+        print(a['_repo'], 'wrote', f'{PLATE}/Plate.stl')
 
 
 def top_digest(path):
@@ -115,9 +138,33 @@ def make_tops(a):
             print(a['_repo'], 'wrote', os.path.relpath(mock, root))
 
 
-def check(a):
+def shared(a):
+    """A part kept in more than one repository is the same part: every file under CAD/Parts/ (but the machine's own
+    Plate and Keycaps) and CAD/Jigs/ must have the same bytes as the file at the same path in every other repository that has it,
+    as the Corner, the Reset Button, the Center Support and the Keyboard Helper's jig do. Fix one copy and copy it to
+    the others."""
     root = repo_dir(a['_repo'])
     bad = []
+    for top in ('CAD/Parts', 'CAD/Jigs'):
+        for d, _, fs in os.walk(f'{root}/{top}'):
+            rel_d = os.path.relpath(d, root)
+            if rel_d.startswith(('CAD/Parts/Plate', 'CAD/Parts/Keycaps')):   # the machine's own
+                continue
+            for f in fs:
+                if f.startswith('.'):
+                    continue
+                rel = f'{rel_d}/{f}'
+                mine = open(f'{root}/{rel}', 'rb').read()
+                for r in ALL:
+                    other = f'{repo_dir(r)}/{rel}'
+                    if r != a['_repo'] and os.path.exists(other) and open(other, 'rb').read() != mine:
+                        bad.append(f"{a['_repo']}: {rel} differs from 6502-{r}'s: a part kept in more than one repository is the same part")
+    return bad
+
+
+def check(a):
+    root = repo_dir(a['_repo'])
+    bad = shared(a)
     for rel, text in files(a).items():
         p = f'{root}/{rel}'
         if not os.path.exists(p) or open(p).read() != text:
@@ -129,9 +176,17 @@ def check(a):
                 png(d + '.svg', t + '/d.png')
                 if not os.path.exists(d + '.png') or open(t + '/d.png', 'rb').read() != open(d + '.png', 'rb').read():
                     bad.append(f"{a['_repo']}: {rel}.png is out of date: run Tools/cad/make.py")
-    svg = f'{root}/{BASES}/Plate.svg'
-    if os.path.exists(svg) and stl_source(f'{root}/{BASES}/Plate.stl') != hashlib.sha1(open(svg, 'rb').read()).hexdigest():
-        bad.append(f"{a['_repo']}: {BASES}/Plate.stl wasn't made from today's Plate.svg: run Tools/cad/make.py")
+    for rel in pdfs(a):
+        d = f'{root}/{rel}'
+        if os.path.exists(d + '.svg'):
+            with tempfile.TemporaryDirectory() as t:
+                pdf(d + '.svg', t + '/d.pdf')
+                if not os.path.exists(d + '.pdf') or open(t + '/d.pdf', 'rb').read() != open(d + '.pdf', 'rb').read():
+                    bad.append(f"{a['_repo']}: {rel}.pdf is out of date: run Tools/cad/make.py")
+    bad += keycaps.check(a['_repo'])
+    svg = f'{root}/{PLATE}/Plate.svg'
+    if os.path.exists(svg) and stl_source(f'{root}/{PLATE}/Plate.stl') != hashlib.sha1(open(svg, 'rb').read()).hexdigest():
+        bad.append(f"{a['_repo']}: {PLATE}/Plate.stl wasn't made from today's Plate.svg: run Tools/cad/make.py")
     for q, path, _ in assembly.generated_tops(a, enclosures=True):
         if top_digest(path) != assembly.top_inputs(a, q):
             bad.append(f"{a['_repo']}: {os.path.relpath(path, root)} is out of date: run Tools/cad/make.py")
@@ -148,11 +203,11 @@ def check(a):
 def compare_head(a):
     """The generated plate against Plate.svg as committed (HEAD), which may still be Fusion's."""
     root = repo_dir(a['_repo'])
-    old = subprocess.run(['git', 'show', f'HEAD:{BASES}/Plate.svg'], cwd=root, capture_output=True, text=True)
+    old = subprocess.run(['git', 'show', f'HEAD:{PLATE}/Plate.svg'], cwd=root, capture_output=True, text=True)
     if old.returncode:
         print(a['_repo'], 'no Plate.svg in HEAD')
         return
-    p = f'{root}/{BASES}/Plate.svg'
+    p = f'{root}/{PLATE}/Plate.svg'
     cur = open(p).read()
     try:
         open(p, 'w').write(old.stdout)

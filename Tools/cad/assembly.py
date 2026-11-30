@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reads a machine's assembly file, CAD/Assembly.json, and places its boards on the plate.
 
-  assembly.py           check this repository's assembly file against its boards and today's CAD/Bases/Plate.svg
+  assembly.py           check this repository's assembly file against its boards and today's CAD/Parts/Plate/Plate.svg
   assembly.py --all     the same for every repository that has one
 
 The check: every mounting hole of every board, placed as the assembly file says, lands on a hole of today's plate or
@@ -123,7 +123,9 @@ def load(repo):
     a['_alternatives'] = []
     for alt in a.get('alternatives', []):
         q = next(q for b in a['builds'] for q in b['_placed'] if q.name == alt['in_place_of'])
-        a['_alternatives'].append(Placed(repo, {**alt, 'at': q.spec['at'], 'rot': q.spec.get('rot', 0)}))
+        # at its own back-left corner where it gives one: a revision whose outline sits a little off its holes
+        # (the Keypad LCD Helper 1.0's) has its corner elsewhere, its holes in the same place
+        a['_alternatives'].append(Placed(repo, {**alt, 'at': alt.get('at', q.spec['at']), 'rot': q.spec.get('rot', 0)}))
     # a board with a top that isn't on the plate (the DEV LCD Board, on a bus cable): placed as drawn, for its top
     a['_off_plate'] = [Placed(repo, {**b, 'at': [0, 0], 'rot': b.get('rot', 0)}) for b in a.get('off_plate', [])]
     a['_alternatives'] += a['_off_plate']
@@ -168,9 +170,9 @@ def plate_size(a):
 
 
 def today_plate(a):
-    """Today's CAD/Bases/Plate.svg: its holes turned into the plate's frame as used. Fusion's exports are sometimes
+    """Today's CAD/Parts/Plate/Plate.svg: its holes turned into the plate's frame as used. Fusion's exports are sometimes
     turned 180° and sometimes not, so the way round that puts the most board holes on plate holes is taken."""
-    p = fusion.read(f"{repo_dir(a['_repo'])}/CAD/Bases/Plate.svg")
+    p = fusion.read(f"{repo_dir(a['_repo'])}/CAD/Parts/Plate/Plate.svg")
     board = [(x, y) for b in a['builds'] for q in b['_placed'] for _, x, y, _ in q.holes()]
     best = None
     for turned in (0, 180):

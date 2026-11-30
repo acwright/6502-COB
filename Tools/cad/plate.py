@@ -3,7 +3,7 @@
   holes(a)        [Hole]: every plate hole, numbered in reading order (back to front, then left to right)
   positions(a)    [Hole]: the listed board holes with no plate hole under them (S1, S2), numbered after the plate's
   svg(a)          Plate.svg's text: drawn as the computer is used, seen from above, in millimetres
-  compare(a)      how the generated plate differs from today's CAD/Bases/Plate.svg
+  compare(a)      how the generated plate differs from today's CAD/Parts/Plate/Plate.svg
 
 A Hole has x, y, d (None for a listed position), its number or name, and uses: {build name: [(what, kind)]}, where
 kind is 'screwed' (a board screws to the plate here), 'resting' (a standoff stands on the plate, no plate hole),

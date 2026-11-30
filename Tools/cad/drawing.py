@@ -397,7 +397,7 @@ def svg(a):
     t(MARGIN + 8, 15, dr.get('title', f"{a['machine']} base plate: mounting drawing"), 7.2, weight='bold')
     t(MARGIN + 8, 23, dr.get('subtitle', 'Looking down on the plate, as the computer is used. All dimensions in mm.'), 3.6, fill=GREY)
     line(MARGIN, SH - 11, SW - MARGIN, SH - 11)
-    t(MARGIN, SH - 6, f"6502-{a['_repo']} · CAD/Bases/Plate.svg, generated from CAD/Assembly.json · {WORDS[a['plate']['layers']]} layers of {a['_std']['sheet']:g} mm {a['_std']['material']}", 3, fill=GREY)
+    t(MARGIN, SH - 6, f"6502-{a['_repo']} · CAD/Drawings/Plate Mounting Drawing.svg, generated from CAD/Assembly.json · {WORDS[a['plate']['layers']]} layers of {a['_std']['sheet']:g} mm {a['_std']['material']}", 3, fill=GREY)
     t(SW - MARGIN, SH - 6, '© ' + dr.get('year', '2026') + ' A.C. Wright Design', 3, 'end', GREY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
             f'font-family="Helvetica, Arial, sans-serif">'

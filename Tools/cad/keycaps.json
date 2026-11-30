@@ -1,0 +1,31 @@
+{
+ "_about": "The family's keycap legend sheets (CAD.md C12), read by Tools/cad/keycaps.py. A key's legend is its switch's value on the PCB; forms gives the printed form of a value that isn't printed as it is. A legend that is one printable character is a character key, printed black on white with its shifted character above it; any other is printed white on black (owner, 2026-11-29, from the ACE as built). A value whose form is empty has no legend and isn't on the sheet (the space bar).",
+ "forms": {
+  "BACKSPACE": "←",
+  "ENTER": "↵",
+  "ESCAPE": "ESC",
+  "INSERT": "INS",
+  "DELETE": "DEL",
+  "UP ARROW": "▲",
+  "DOWN ARROW": "▼",
+  "LEFT ARROW": "◀",
+  "RIGHT ARROW": "▶",
+  "UP": "▲",
+  "DOWN": "▼",
+  "LEFT": "◀",
+  "RIGHT": "▶",
+  "R ALT": "ALT",
+  "R CTRL": "CTRL",
+  "R SHIFT": "SHIFT",
+  "SPACE": ""
+ },
+ "legend": 12.5,
+ "_legend": "A 1u key's legend is 12.5 mm square, the KIM sheet's (owner, 2026-11-29); a wider key's is as much wider as the key: u × 19.05 − 6.55.",
+ "radius": 1.5,
+ "gap": 3.0,
+ "_gap": "The least space between two legends on the sheet, where the keyboard's own spacing has to be closed up to fit the page.",
+ "cap": {"one": 4.6, "two": 3.4, "word": 4.0, "arrow": 3.4},
+ "_cap": "Cap heights in mm: a legend on its own, each of a shifted and an unshifted one, a word (shrunk to fit its key), and an arrow.",
+ "page": {"size": [279.4, 215.9], "safe": [10, 13], "name": "US Letter, landscape",
+  "_about": "US Letter landscape, everything kept 10 mm in from its sides and 13 mm from its top and bottom, so a print at 100% on A4 loses nothing either."}
+}

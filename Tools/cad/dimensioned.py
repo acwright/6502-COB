@@ -227,7 +227,7 @@ def plate_svg(a):
     by = max(ry + 10, plan_bottom - 52)
     rows = [('Part', f"{a['machine']} base plate"),
             ('Material', f'{sheet:g} mm {mat}, {WORDS[layers]} layers'),
-            ('Cut file', 'CAD/Bases/Plate.svg'),
+            ('Cut file', 'CAD/Parts/Plate/Plate.svg'),
             ('Made from', 'CAD/Assembly.json, Tools/cad/standards.json'),
             ('Scale', '1:1 printed at full size'),
             ('Status', status(a, 'plate'))]

@@ -14,8 +14,9 @@ until it is approved.
 
 | File | What it does |
 |---|---|
-| `make.py` | Writes `CAD/Bases/Plate.svg`, `Plate Mounting Drawing.svg` and `.png`, and `Plate.stl`, and the dimensioned drawings `Drawings.json` lists. `--check` writes nothing and fails if any is out of date; `derived-check.py` runs it. `--compare` lists how the generated plate differs from the one in git. |
+| `make.py` | Writes `CAD/Parts/Plate/Plate.svg` and `Plate.stl`, and in `CAD/Drawings/` the mounting drawing (`Plate Mounting Drawing.svg` and `.png`) and the dimensioned drawings `Drawings.json` lists. `--check` writes nothing and fails if any is out of date, or if a part kept in more than one repository (a file under `CAD/Parts/`, but the Plate and the Keycaps, or `CAD/Jigs/`) differs from another repository's copy at the same path; `derived-check.py` runs it. `--compare` lists how the generated plate differs from the one in git. |
 | `dimensioned.py` | The dimensioned drawings of the parts (`CAD.md` C8), into `CAD/Drawings/`, each from the same data as its part: today the plate's, `Plate Drawing.svg` and `.png`, with its outline, its corner radius, every hole's position (ordinates from the back-left corner) and size, numbered as the mounting drawing numbers them, an edge view and a title block. `CAD/Drawings/Drawings.json` lists the drawings a repository has and the date the owner approved each; until then a drawing says it is a draft. It's kept apart from the assembly file so approving a drawing doesn't remake the tops. |
+| `keycaps.py` | The keycap legend sheets (`CAD.md` C12), `CAD/Parts/Keycaps/<Machine> Keycaps.svg` and `.pdf`, for each sheet `CAD/Parts/Keycaps/Keycaps.json` lists: one set laid out like the keyboard, every legend its key's true size (12.5 mm for 1u, `u × 19.05 − 6.55` wider), the keyboard's spacing closed up only as far as the page needs, every column kept in line. Each key's legend is its switch's value on the PCB, its width the footprint's; `keycaps.json` beside it holds the printed forms (BACKSPACE as ←) and sizes. A one-character legend is black on white with its shifted character above it, read from the keyboard firmware's shift table; any other is white on black (owner, 2026-11-29). The check fails when a listed revision's keys aren't the drawn one's (within 0.3 mm; an `unlabelled` revision by place only) or a value has no printed form. US Letter landscape, kept inside A4's page too, printed at 100%. |
 | `plate.py` | The plate from the assembly file: its outline, its holes and what uses each one in each build, and `Plate.svg`. |
 | `drawing.py` | The mounting drawing: both builds, the numbered holes, the boards, the hardware each build needs, counted from each hole's kind, and how a hole goes together. |
 | `bodies.py` | Reads the parts' 3D bodies from a board's STEP model: each part's box, a profile of it in 1 mm bands above the standoffs, and any round feature at its top. Slow, so cached by the STEP's bytes. |
@@ -38,6 +39,22 @@ python3 Tools/cad/assembly.py -v      # check the assembly file, and list every 
 Add `--all` to any of them for every repository. `Plate.stl`'s header names the `Plate.svg` it was made from, a
 generated top names the sha1 of everything it was made from, and a mock-up's PNG carries the same for itself and the
 parts it marks, so the check needs no 3D tools.
+
+## The CAD folder
+
+Each machine's `CAD/` holds, beside the assembly file:
+
+- **`Parts/<Part>/`**: the parts of the whole computer, a folder each: the `Plate` (generated here), the printed
+  `Corner`, `Reset Button`, `Center Support`, `Hanger`, `Cable Bridge` and `VGA Adapter` (a retainer with the part
+  it holds), the VCS's `Cart Shell`, and the `Keycaps` legend sheets (generated here, `keycaps.py`). Not versioned: they're the machine's, not a board's. A part kept in more
+  than one repository is the same file in each, and `make.py --check` fails if one copy differs.
+- **`Drawings/`**: the drawings people read: the plate's mounting drawing, and the dimensioned drawings
+  `Drawings.json` lists (`CAD.md` C8). A board's drawings go in `Drawings/<Board>/Rev X/`, as in `Models/`.
+- **`Tops/`, `Enclosures/`, `Jigs/`**: a board's parts, in `<Board>/Rev X/`, each revision complete.
+- **`Models/`, `Images/`, `Logos/`**: made from the boards' files.
+
+A Fusion 360 STEP export kept beside a part (an enclosure's, the Cart Shell's) is the reference its drawing is made
+from, until the part is generated here.
 
 ## The assembly file
 

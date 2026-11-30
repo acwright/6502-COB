@@ -46,7 +46,7 @@
   "notch_corner": 1.0,
   "reset_button": {
    "hole": 3.3,
-   "printed_part": "ACE: CAD/Bases/Reset Button"
+   "printed_part": "CAD/Parts/Reset Button"
   },
   "window": {
    "margin": 1.0,
