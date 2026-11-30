@@ -4,36 +4,98 @@
   "approved": "2026-11-29"
  },
  "tops": {
-  "Backplane/Rev 1.1": {},
-  "Backplane Helper/Rev 1.1": {},
-  "Keyboard Encoder Helper/Rev 1.1": {},
-  "Keyboard Encoder Helper/Rev 1.1 enclosure": {},
-  "Backplane Pro/Rev 1.1": {},
-  "Clock Helper/Rev 1.1": {},
-  "Clock Helper/Rev 1.1 enclosure": {},
-  "DB25 Helper/Rev 1.1": {},
-  "DB25 Helper/Rev 1.1 enclosure": {},
-  "GPIO Helper/Rev 1.1": {},
-  "GPIO Helper/Rev 1.1 enclosure": {},
-  "Joystick Helper/Rev 1.1": {},
-  "Joystick Helper/Rev 1.1 enclosure": {},
-  "PS2 Helper/Rev 1.1": {},
-  "PS2 Helper/Rev 1.1 enclosure": {},
-  "Keyboard Helper/Rev 1.0 enclosure": {},
-  "Backplane/Rev 1.0": {},
-  "Backplane Helper/Rev 1.0": {},
-  "Keyboard Encoder Helper/Rev 1.0": {},
-  "Keyboard Encoder Helper/Rev 1.0 enclosure": {},
-  "Backplane Pro/Rev 1.0": {},
-  "Clock Helper/Rev 1.0": {},
-  "Clock Helper/Rev 1.0 enclosure": {},
-  "DB25 Helper/Rev 1.0": {},
-  "DB25 Helper/Rev 1.0 enclosure": {},
-  "GPIO Helper/Rev 1.0": {},
-  "GPIO Helper/Rev 1.0 enclosure": {},
-  "Joystick Helper/Rev 1.0": {},
-  "Joystick Helper/Rev 1.0 enclosure": {},
-  "PS2 Helper/Rev 1.0": {},
-  "PS2 Helper/Rev 1.0 enclosure": {}
+  "Backplane/Rev 1.1": {
+   "approved": "2026-11-29"
+  },
+  "Backplane Helper/Rev 1.1": {
+   "approved": "2026-11-29"
+  },
+  "Keyboard Encoder Helper/Rev 1.1": {
+   "approved": "2026-11-29"
+  },
+  "Keyboard Encoder Helper/Rev 1.1 enclosure": {
+   "approved": "2026-11-29"
+  },
+  "Backplane Pro/Rev 1.1": {
+   "approved": "2026-11-29"
+  },
+  "Clock Helper/Rev 1.1": {
+   "approved": "2026-11-29"
+  },
+  "Clock Helper/Rev 1.1 enclosure": {
+   "approved": "2026-11-29"
+  },
+  "DB25 Helper/Rev 1.1": {
+   "approved": "2026-11-29"
+  },
+  "DB25 Helper/Rev 1.1 enclosure": {
+   "approved": "2026-11-29"
+  },
+  "GPIO Helper/Rev 1.1": {
+   "approved": "2026-11-29"
+  },
+  "GPIO Helper/Rev 1.1 enclosure": {
+   "approved": "2026-11-29"
+  },
+  "Joystick Helper/Rev 1.1": {
+   "approved": "2026-11-29"
+  },
+  "Joystick Helper/Rev 1.1 enclosure": {
+   "approved": "2026-11-29"
+  },
+  "PS2 Helper/Rev 1.1": {
+   "approved": "2026-11-29"
+  },
+  "PS2 Helper/Rev 1.1 enclosure": {
+   "approved": "2026-11-29"
+  },
+  "Keyboard Helper/Rev 1.0 enclosure": {
+   "approved": "2026-11-29"
+  },
+  "Backplane/Rev 1.0": {
+   "approved": "2026-11-29"
+  },
+  "Backplane Helper/Rev 1.0": {
+   "approved": "2026-11-29"
+  },
+  "Keyboard Encoder Helper/Rev 1.0": {
+   "approved": "2026-11-29"
+  },
+  "Keyboard Encoder Helper/Rev 1.0 enclosure": {
+   "approved": "2026-11-29"
+  },
+  "Backplane Pro/Rev 1.0": {
+   "approved": "2026-11-29"
+  },
+  "Clock Helper/Rev 1.0": {
+   "approved": "2026-11-29"
+  },
+  "Clock Helper/Rev 1.0 enclosure": {
+   "approved": "2026-11-29"
+  },
+  "DB25 Helper/Rev 1.0": {
+   "approved": "2026-11-29"
+  },
+  "DB25 Helper/Rev 1.0 enclosure": {
+   "approved": "2026-11-29"
+  },
+  "GPIO Helper/Rev 1.0": {
+   "approved": "2026-11-29"
+  },
+  "GPIO Helper/Rev 1.0 enclosure": {
+   "approved": "2026-11-29"
+  },
+  "Joystick Helper/Rev 1.0": {
+   "approved": "2026-11-29"
+  },
+  "Joystick Helper/Rev 1.0 enclosure": {
+   "approved": "2026-11-29"
+  },
+  "PS2 Helper/Rev 1.0": {
+   "approved": "2026-11-29"
+  },
+  "PS2 Helper/Rev 1.0 enclosure": {
+   "approved": "2026-11-29"
+  }
  }
 }
