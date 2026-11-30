@@ -299,7 +299,7 @@ def _parts_text(refs, values):
 def top_svg(a, q, report, top_text, enclosure=False):
     import re
     from assembly import board_data
-    W, H = report['size']
+    W, H = round(report['size'][0], 2), round(report['size'][1], 2)
     values = {p['ref']: p['value'] for p in board_data(q.pcb)['parts']}
     k = 1.0 if W >= 180 else (1.5 if W >= 110 else 2.0)   # the drawing's scale, so a small top reads
     paths = re.findall(r'<path d="([^"]*)"([^>]*)/>', top_text)
@@ -370,7 +370,8 @@ def top_svg(a, q, report, top_text, enclosure=False):
         cx, cy = P((cb[0] + cb[2]) / 2, (cb[1] + cb[3]) / 2)
         A(f'<circle cx="{cx:g}" cy="{cy:g}" r="2.6" fill="{DIM}"/>')
         t(cx, cy + 1.1, str(i + 1), 3, 'middle', '#fff', 'bold')
-    for j, h in enumerate(report['holes']):
+    for d_ in sorted({h['d'] for h in report['holes']}):
+        h = max((h for h in report['holes'] if h['d'] == d_), key=lambda h: (h['at'][0], -h['at'][1]))
         cx, cy = P(*h['at'])
         t(cx + h['d'] / 2 * k + 1.4, cy - 1.4, f"Ø{h['d']:g}", 2.8, fill=DIM, weight='bold')
     nm = len(report['mount'])
@@ -391,6 +392,9 @@ def top_svg(a, q, report, top_text, enclosure=False):
     line(RX, ry + 1.4, RX + 178, ry + 1.4)
     ry += 6
     std = a['_std']['openings']
+    if not ops:
+        t(RX + 9, ry, 'None: nothing on the board reaches the top or needs a builder to reach it.', 3)
+        ry += 5.05
     for n, op, cb, edges in ops:
         kinds = op.get('member_kinds') or [op['kind']]
         kinds = list(dict.fromkeys(kinds))
@@ -442,7 +446,8 @@ def top_svg(a, q, report, top_text, enclosure=False):
     part = f'{q.name} Rev {q.rev} ' + ('enclosure top' if enclosure else 'top')
     path = f"CAD/Enclosures/{q.name}/Rev {q.rev}/Top.svg" if enclosure else f"CAD/Tops/{q.name}/Rev {q.rev}/{q.name} Top.svg"
     rows = [('Part', part),
-            ('Material', f"{a['_std']['sheet']:g} mm {a['_std']['material']}, on {a['_std']['standoff']:g} mm standoffs"),
+            ('Material', f"{a['_std']['sheet']:g} mm {a['_std']['material']}, " + (f"the board's outline grown by {a['_std']['top']['enclosure_grow']:g} mm"
+                          if enclosure else f"on {a['_std']['standoff']:g} mm standoffs")),
             ('Cut file', path),
             ('Made from', "CAD/Assembly.json, the board's PCB and 3D model, Tools/cad/standards.json"),
             ('Scale', f'{k:g}:1 printed at full size' if k != 1 else '1:1 printed at full size'),
