@@ -14,7 +14,7 @@ until it is approved.
 
 | File | What it does |
 |---|---|
-| `make.py` | Writes `CAD/Parts/Plate/Plate.svg` and `Plate.stl`, and in `CAD/Drawings/` the mounting drawing (`Plate Mounting Drawing.svg` and `.png`) and the dimensioned drawings `Drawings.json` lists. `--check` writes nothing and fails if any is out of date, or if a part kept in more than one repository (a file under `CAD/Parts/`, but the Plate and the Keycaps, or `CAD/Jigs/`) differs from another repository's copy at the same path; `derived-check.py` runs it. `--compare` lists how the generated plate differs from the one in git. |
+| `make.py` | Writes `CAD/Parts/Plate/Plate.svg` and `Plate.stl`, and in `CAD/Drawings/` the mounting drawing (`Plate Mounting Drawing.svg` and `.png`) and the dimensioned drawings `Drawings.json` lists; and beside every plate and top, its STL (`solid.py`). `--check` writes nothing and fails if any is out of date, or if a part kept in more than one repository (a file under `CAD/Parts/`, but the Plate and the Keycaps, or `CAD/Jigs/`) differs from another repository's copy at the same path; `derived-check.py` runs it. `--compare` lists how the generated plate differs from the one in git. |
 | `dimensioned.py` | The dimensioned drawings of the parts (`CAD.md` C8), into `CAD/Drawings/`, each from the same data as its part: today the plate's, `Plate Drawing.svg` and `.png`, with its outline, its corner radius, every hole's position (ordinates from the back-left corner) and size, numbered as the mounting drawing numbers them, an edge view and a title block. `CAD/Drawings/Drawings.json` lists the drawings a repository has and the date the owner approved each; until then a drawing says it is a draft. It's kept apart from the assembly file so approving a drawing doesn't remake the tops. |
 | `keycaps.py` | The keycap legend sheets (`CAD.md` C12), `CAD/Parts/Keycaps/<Machine> Keycaps.svg` and `.pdf`, for each sheet `CAD/Parts/Keycaps/Keycaps.json` lists: one set laid out like the keyboard, every legend its key's true size (12.5 mm for 1u, `u × 19.05 − 6.55` wider), the keyboard's spacing closed up only as far as the page needs, every column kept in line. Each key's legend is its switch's value on the PCB, its width the footprint's; `keycaps.json` beside it holds the printed forms (BACKSPACE as ←) and sizes. A one-character legend is black on white with its shifted character above it, read from the keyboard firmware's shift table; any other is white on black (owner, 2026-11-29). The check fails when a listed revision's keys aren't the drawn one's (within 0.3 mm; an `unlabelled` revision by place only) or a value has no printed form. US Letter landscape, kept inside A4's page too, printed at 100%. |
 | `plate.py` | The plate from the assembly file: its outline, its holes and what uses each one in each build, and `Plate.svg`. |
@@ -22,7 +22,7 @@ until it is approved.
 | `bodies.py` | Reads the parts' 3D bodies from a board's STEP model: each part's box, a profile of it in 1 mm bands above the standoffs, and any round feature at its top. Slow, so cached by the STEP's bytes. |
 | `tops.py` | A board's top, from its PCB, its STEP model and the assembly file: the openings below, merged and kept clear of the mounting holes. `--report` lists every opening and why it's there; `--compare OLD.svg` lists how a top differs from another, such as Fusion's. Needs build123d. |
 | `mockup.py` | A top's mock-up, `<board> Top Mockup.png` beside it (`Top Mockup.png` for an enclosure's): the board rendered top-down by KiCad, to scale and turned as it sits, with the top over it as frosted acrylic. A part the top covers but shouldn't is marked, red if it's taller than the standoffs and orange if a builder reaches it, and `make.py --check` fails on it. A part screwed to the top through its own pads (the DEV LCD Board's TFT) sits against it on purpose and isn't marked. At most 2000 px wide, in 256 colours (owner, 2026-11-29). KiCad's renders are kept in `Tools/work/renders`, by the PCB's bytes. Needs the venv. |
-| `solid.py` | `Plate.stl`, one layer of the plate as a 3D model, from `Plate.svg`. Needs build123d. |
+| `solid.py` | A flat part's STL, one 3 mm layer as a 3D model, from its cut file: `Plate.stl` from `Plate.svg`, `<board> Top.stl` beside a board's top and `Top.stl` beside an enclosure's. For a builder who prints the part instead of cutting it (a slicer stretches it for a thicker part), and for the mock-ups. Needs build123d. |
 | `setup.sh` | Makes `Tools/work/venv`, the Python with build123d that `solid.py` (and the tops, to come) needs. Run it once. |
 | `assembly.py` | Reads `CAD/Assembly.json`, places each board from its PCB, and checks it: every board hole on a plate hole or a listed position, every plate hole used, the margin and gaps kept, every listed top present. `-v` lists every plate hole and what uses it. |
 | `standards.json` | The family's standards, below, as numbers. An assembly file can override one for its own machine, and says why. |
@@ -36,7 +36,7 @@ python3 Tools/cad/make.py --check     # are they current? derived-check.py runs 
 python3 Tools/cad/assembly.py -v      # check the assembly file, and list every plate hole and what uses it
 ```
 
-Add `--all` to any of them for every repository. `Plate.stl`'s header names the `Plate.svg` it was made from, a
+Add `--all` to any of them for every repository. An STL's header names the sha1 of its SVG and of `solid.py`, a
 generated top names the sha1 of everything it was made from, and a mock-up's PNG carries the same for itself and the
 parts it marks, so the check needs no 3D tools.
 
@@ -243,8 +243,10 @@ the same holes and openings as the board's own top.
   180° and sometimes not; `assembly.py` finds which way round a Fusion `Plate.svg` is by its holes.
 - **Plate holes to 0.01 mm.** A board's edge can sit a few micrometres off its holes (the COB Backplane Helper's
   does), and that shouldn't reach the plate.
-- **`Plate.stl`** is one layer, in the frame Fusion exported the KIM's in: centred, x to the right, z towards the
-  front, y up, from y 6 to 9.
+- **Every STL** (`Plate.stl`, a top's) is one 3 mm layer lying flat, as a slicer expects: z up from 0 to 3, x to
+  the right and y towards the back, seen from above as the SVG is, with the origin at the part's front-left corner.
+  A path in the cut file that doubles back on itself (a notch's rounded corner, then a line back to its sharp one)
+  is read as the area the laser leaves.
 - **In millimetres**, at 1:1, in the Shaper export's style (a black outline, white holes), so LightBurn imports them
   as it does today.
 - **On a white page.** Every file sets a white background on its `<svg>` element, as a style and not a shape. A

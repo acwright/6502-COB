@@ -1,35 +1,72 @@
 #!/usr/bin/env python3
-"""Writes Plate.stl, one layer of the plate as a 3D model, from Plate.svg. Needs build123d: run it with the venv that
-setup.sh makes (make.py does).
+"""Writes a flat part's STL, a 3D model of one 3 mm layer, from its cut file: the plate's Plate.svg, or a board's
+or an enclosure's Top.svg. Needs build123d: run it with the venv that setup.sh makes (make.py does).
 
-  solid.py PLATE.svg OUT.stl
+  solid.py PART.svg OUT.stl
 
-The model is in the frame Fusion exported the KIM's plate in: centred on the plate, x to the right as the computer is
-used, z towards the front, y up, and the layer from y 6 to 9, the top of the three. The STL's header names the sha1 of
-the Plate.svg it was made from, so make.py --check can tell a stale STL without build123d.
+It's for a builder who prints the part instead of laser-cutting it (a slicer stretches it for a thicker part), and
+for the mock-ups (CAD.md C17). The part is extruded 3 mm from its outline, less every round hole and every other
+opening, as fusion.read() finds them in the SVG.
+
+The model lies flat, as a slicer expects: z up, from 0 to 3; x to the right and y towards the back, so it reads as
+the SVG does seen from above; and the origin at the part's front-left corner (the SVG's bottom-left). The STL's
+header names the sha1 of the SVG and of this file, so make.py --check can tell a stale STL without build123d, and a
+change to how parts are made remakes every STL.
 """
 import hashlib, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fusion  # noqa: E402
-from build123d import Axis, BuildPart, BuildSketch, Circle, Locations, Mode, RectangleRounded, extrude  # noqa: E402
+
+THICK = 3.0   # mm, one layer
+
+
+def inputs(src):
+    """The digest an STL made from src carries: the SVG's bytes and this file's."""
+    return hashlib.sha1(open(src, 'rb').read() + open(os.path.abspath(__file__), 'rb').read()).hexdigest()
+
+
+def ring(points, H):
+    """A closed polygon from fusion, in this model's frame (y flipped), without repeated points."""
+    out = []
+    for x, y in points:
+        q = (round(x, 4), round(H - y, 4))
+        if not out or q != out[-1]:
+            out.append(q)
+    if len(out) > 1 and out[0] == out[-1]:
+        out.pop()
+    return out
+
+
+def area(points, H):
+    """The area a closed path in the cut file encloses, as the laser leaves it: [(exterior, [interiors])], each ring
+    a list of points. A path that doubles back on itself (the line back to a notch's sharp corner after its rounded
+    one, which the laser just cuts twice) is a polygon that crosses itself, which build123d can't extrude; shapely's
+    buffer(0) drops the zero-width spur and keeps the shape."""
+    from shapely.geometry import Polygon as Shape
+    g = Shape(ring(points, H)).buffer(0)
+    parts = list(g.geoms) if g.geom_type == 'MultiPolygon' else [g]
+    return [(list(p.exterior.coords)[:-1], [list(i.coords)[:-1] for i in p.interiors]) for p in parts if p.area > 0.01]
 
 
 def main(src, out):
+    from build123d import BuildPart, BuildSketch, Circle, Locations, Mode, Polygon, extrude
     p = fusion.read(src)
-    W, H = p.w, p.h
-    r = max(fusion.corner_radii(p.outline))
+    H = p.h
     with BuildPart() as part:
         with BuildSketch():
-            RectangleRounded(W, H, r)
-            # the sketch's y is up; the plate's y (towards the front) goes to -y here and becomes +z below
+            (outer, inner), = area(p.outline.points, H)   # one piece of acrylic
+            Polygon(*outer, align=None)
+            for r in inner:
+                Polygon(*r, align=None, mode=Mode.SUBTRACT)
             for h in p.holes:
-                with Locations((h.x - W / 2, -(h.y - H / 2))):
+                with Locations((h.x, H - h.y)):
                     Circle(h.d / 2, mode=Mode.SUBTRACT)
-        extrude(amount=3)
-    solid = part.part.rotate(Axis.X, -90).translate((0, 6, 0))
-    verts, tris = solid.tessellate(0.05, 0.2)
-    digest = hashlib.sha1(open(src, 'rb').read()).hexdigest()
-    head = f'Tools/cad/solid.py from Plate.svg sha1 {digest}'.encode().ljust(80, b' ')
+            for c in p.cutouts:
+                for outer, _ in area(c.points, H):
+                    Polygon(*outer, align=None, mode=Mode.SUBTRACT)
+        extrude(amount=THICK)
+    verts, tris = part.part.tessellate(0.05, 0.2)
+    head = f'Tools/cad/solid.py, inputs sha1 {inputs(src)}'.encode().ljust(80, b' ')
     body = bytearray()
     for a, b, c in tris:
         A, B, C = verts[a], verts[b], verts[c]
