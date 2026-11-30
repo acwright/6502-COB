@@ -285,6 +285,7 @@ class Top:
                 continue
             c = self.tb(p['top'] or p['body'] or p['pads'])
             self.holes.append({'refs': [h['ref']], 'x': (c[0] + c[2]) / 2, 'y': (c[1] + c[3]) / 2, 'd': h['d'], 'why': h.get('why', '')})
+        self.follow_placed()
         self.clear_holes()
         self.merge()
         self.keep()
@@ -293,6 +294,26 @@ class Top:
             # opening at the board's edge runs on out through the enclosure's rim
             self.outline = self.outline.buffer(self.std['top']['enclosure_grow'], quad_segs=64)
         self.to_edge()
+
+    def follow_placed(self):
+        """A revision that only gets the placed revision's top (also) puts each hole over a part where the placed
+        revision has it, when the part moved less than 1 mm between them, as assembly.top_mount does for the mounting
+        holes: so both revisions' tops have the same holes. The DEV Board 1.0's buttons sit up to 0.23 mm off Rev 1.1's
+        lined-up row (owner, 2026-11-30), and the printed Reset Button's flange still presses a switch that far off."""
+        q, placed = self.q, assembly.placed_rev(self.a, self.q)
+        if placed is None:
+            return
+        own = {p['ref']: p for p in q.data['parts']}
+        theirs = {p['ref']: p for p in placed.data['parts']}
+        mid = lambda r, b: r.place((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+        for h in self.holes:
+            p0, p1 = own.get(h['refs'][0]), theirs.get(h['refs'][0])
+            if not (p0 and p1 and p0['pads'] and p1['pads']):
+                continue
+            (x0, y0), (x1, y1) = mid(q, p0['pads']), mid(placed, p1['pads'])
+            if 0 < math.hypot(x1 - x0, y1 - y0) < 1.0:
+                h['x'] += x1 - x0
+                h['y'] += y1 - y0
 
     def to_edge(self):
         """An opening that would leave less than merge_below of acrylic between it and the board's edge runs out through

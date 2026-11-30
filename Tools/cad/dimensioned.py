@@ -414,12 +414,15 @@ def top_svg(a, q, report, top_text, enclosure=False):
     ry += 7
     t(RX, ry, 'Holes', 4.4, weight='bold')
     ry += 6.5
+    # a line for each size and purpose: holes of one size for different things (the DEV Board's reset button and its
+    # Run/Stop, Step and Clock buttons) each say what they are for
+    whys = {(round(h['at'][0], 3), round(h['at'][1], 3)): h.get('why', '') for h in report['holes']}
     groups = collections.OrderedDict()
     for x, y, d, kind in rounds:
-        groups.setdefault((kind, d), []).append((x, y))
-    for (kind, d), pts in groups.items():
-        what = 'the mounting holes, an M3 screw into each standoff' if kind == 'mount' else \
-            next(h['why'] for h in report['holes'] if h['d'] == d)
+        why = '' if kind == 'mount' else whys.get((round(x, 3), round(y, 3)), '')
+        groups.setdefault((kind, d, why), []).append((x, y))
+    for (kind, d, why), pts in groups.items():
+        what = 'the mounting holes, an M3 screw into each standoff' if kind == 'mount' else why
         t(RX, ry, f'{len(pts)} × Ø{d:g} through: {what}', 3)
         ry += 5.05
     ry += 7

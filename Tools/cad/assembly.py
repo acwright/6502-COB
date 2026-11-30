@@ -294,13 +294,23 @@ def step_path(repo, b):
     return f"{repo_dir(r)}/CAD/Models/{b['board']}/Rev {b['rev']}/{b['board']}.step"
 
 
+def placed_rev(a, q):
+    """For a revision that only gets the placed revision's top (also), the placed revision, placed in a build or as an
+    alternative; None for the placed revision itself."""
+    placed = next((r for b in a['builds'] for r in b['_placed'] if r.name == q.name), None) or \
+        next((r for r in a['_alternatives'] if r.name == q.name), None)
+    return None if placed is None or placed is q or placed.rev == q.rev else placed
+
+
 def top_inputs(a, q):
     """The sha1 of everything a generated top depends on: its PCB, its STEP model, the assembly file, the standards and
-    tops.py and bodies.py. A generated top carries it, so a stale top can be told without reading 3D models."""
+    tops.py and bodies.py, and for a revision that also gets the placed revision's top, that revision's PCB, whose
+    parts its holes follow. A generated top carries it, so a stale top can be told without reading 3D models."""
     import hashlib
     h = hashlib.sha1()
+    placed = placed_rev(a, q)
     for p in (q.pcb, step_path(a['_repo'], q.spec), a['_path'], os.path.join(CAD, 'standards.json'), os.path.join(CAD, 'tops.py'),
-              os.path.join(CAD, 'bodies.py')):
+              os.path.join(CAD, 'bodies.py')) + ((placed.pcb,) if placed else ()):
         h.update(open(p, 'rb').read())
     return h.hexdigest()
 
