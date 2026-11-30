@@ -45,7 +45,7 @@ parts it marks, so the check needs no 3D tools.
 Each machine's `CAD/` holds, beside the assembly file:
 
 - **`Parts/<Part>/`**: the parts of the whole computer, a folder each: the `Plate` (generated here), the printed
-  `Corner`, `Reset Button`, `Center Support`, `Hanger`, `Cable Bridge` and `VGA Adapter` (a retainer with the part
+  `Corner`, `Reset Button`, `Center Support`, `Cable Bridge` and `VGA Adapter` (a retainer with the part
   it holds), the VCS's `Cart Shell`, and the `Keycaps` legend sheets (generated here, `keycaps.py`). Not versioned: they're the machine's, not a board's. A part kept in more
   than one repository is the same file in each, and `make.py --check` fails if one copy differs.
 - **`Drawings/`**: the drawings people read: the plate's mounting drawing, and the dimensioned drawings
@@ -142,7 +142,7 @@ model, and confirmed by the owner the same day (`CAD.md` C2). The owner's ruling
 - **A printed Corner at each corner**, its hole 5 mm in from both edges.
 - **A Center Support**, where a plate needs one: four holes on a 15 mm square, centred on the plate (COB, VCS).
 - **Rubber feet**, Ø10, in the recess under each Corner and Center Support.
-- A machine's own holes are in its assembly file: the KIM's Hanger and Cable Bridge, the ACE's two spare M2 holes
+- A machine's own holes are in its assembly file: the KIM's Cable Bridge, the ACE's two spare M2 holes
   (Ø2.2) under the keyboard.
 
 ### Board tops
