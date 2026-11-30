@@ -334,7 +334,7 @@
 <text x="464" y="269.9" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">1:1 printed at full size</text>
 <line x1="438" y1="272.3" x2="556" y2="272.3" stroke="#16202c" stroke-width="0.2"/>
 <text x="440.5" y="277.3" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Status</text>
-<text x="464" y="277.3" font-size="3.3" text-anchor="start" fill="#b4561e" font-weight="normal">Draft, for the owner’s approval</text>
+<text x="464" y="277.3" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">Approved by the owner, 2026-11-29</text>
 <line x1="461.5" y1="235.3" x2="461.5" y2="279.7" stroke="#16202c" stroke-width="0.2"/>
 <text x="12" y="17" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">COB base plate: dimensioned drawing</text>
 <text x="12" y="25" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">The plate as it is cut. Where its holes are for, and how it goes together, is the mounting drawing.</text>

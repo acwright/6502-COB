@@ -1,4 +1,6 @@
 {
  "_about": "The dimensioned drawings Tools/cad/make.py generates into this folder (CAD.md C8), each from the same data as its part: the plate's from CAD/Assembly.json and the standards. A drawing is the owner's to approve: \"approved\" is the date they did, and until then the drawing says it is a draft. Kept apart from the assembly file so approving a drawing doesn't remake the tops.",
- "plate": {}
+ "plate": {
+  "approved": "2026-11-29"
+ }
 }
