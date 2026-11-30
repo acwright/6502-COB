@@ -478,3 +478,163 @@ def top_svg(a, q, report, top_text, enclosure=False):
             f'<path d="M0,1 L9,5 L0,9z" fill="{DIM}"/></marker></defs>'
             f'<rect width="{SW:g}" height="{SH:g}" fill="#fff"/>')
     return head + '\n'.join(o) + '</svg>\n'
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# A keyswitch jig (C18): drawn from jigs.py's geometry, the data its cut file and STL are made from.
+
+def jig_status(a, name):
+    ok = listed(a).get('parts', {}).get(name, {}).get('approved')
+    return f'Approved by the owner, {ok}' if ok else 'Draft, for the owner’s approval'
+
+
+def jig_svg(a, name, spec, g):
+    W, H, r = g['W'], g['H'], g['corner']
+    k = 1.0 if W >= 180 else (1.5 if W >= 110 else 2.0)
+    s = g['hole'] / 2
+    o = []
+    A = o.append
+
+    def t(x, y, s_, size=3.2, anchor='start', fill=INK, weight='normal', rot=None):
+        tr = f' transform="rotate({rot} {x:g} {y:g})"' if rot is not None else ''
+        A(f'<text x="{x:g}" y="{y:g}" font-size="{size:g}" text-anchor="{anchor}" fill="{fill}" font-weight="{weight}"{tr}>{esc(s_)}</text>')
+
+    def line(x0, y0, x1, y1, c=INK, w=0.25, extra=''):
+        A(f'<line x1="{x0:g}" y1="{y0:g}" x2="{x1:g}" y2="{y1:g}" stroke="{c}" stroke-width="{w:g}"{extra}/>')
+
+    def poly(pts, c=DIM, w=0.15):
+        A('<polyline points="' + ' '.join(f'{x:g},{y:g}' for x, y in pts) + f'" fill="none" stroke="{c}" stroke-width="{w:g}"/>')
+    ARW = ' marker-start="url(#a)" marker-end="url(#a)"'
+
+    L, T = 58, 66
+    PW, PH = W * k, H * k
+    P = lambda x, y: (L + x * k, T + y * k)
+    # the jig, as printed: the outline shaded, every hole white
+    A(f'<g transform="translate({L} {T}) scale({k:g})">')
+    A(f'<path d="{g["outline"]}" fill="#e9edf2" stroke="{INK}" stroke-width="{0.45 / k:g}"/>')
+    for x, y, _, _ in g['keys']:
+        A(f'<rect x="{x - s:g}" y="{y - s:g}" width="{2 * s:g}" height="{2 * s:g}" fill="#fff" stroke="{INK}" stroke-width="{0.3 / k:g}"/>')
+    for x, y, d, _ in g['mounts']:
+        A(f'<circle cx="{x:g}" cy="{y:g}" r="{d / 2:g}" fill="#fff" stroke="{INK}" stroke-width="{0.3 / k:g}"/>')
+    A('</g>')
+    # each switch hole numbered at its centre
+    for i, (x, y, _, _) in enumerate(g['keys']):
+        cx, cy = P(x, y)
+        A(f'<circle cx="{cx:g}" cy="{cy:g}" r="2.6" fill="{DIM}"/>')
+        t(cx, cy + 1.1, str(i + 1), 2.6 if i >= 99 else 3, 'middle', '#fff', 'bold')
+    # ordinates from the back-left corner: the mounting holes' centres and the outline's edges
+    for x, y, d, _ in g['mounts']:
+        cx, cy = P(x, y)
+        line(cx - d / 2 * k - 1, cy, cx + d / 2 * k + 1, cy, GREY, 0.12)
+        line(cx, cy - d / 2 * k - 1, cx, cy + d / 2 * k + 1, GREY, 0.12)
+        line(cx, cy, cx, T, FAINT, 0.12, ' stroke-dasharray="1 0.8"')
+        line(cx, cy, L, cy, FAINT, 0.12, ' stroke-dasharray="1 0.8"')
+    edges_x = {round(v, 2) for b in g['boxes'] for v in (b[0], b[2])} - {0, round(W, 2)}
+    edges_y = {round(v, 2) for b in g['boxes'] for v in (b[1], b[3])} - {0, round(H, 2)}
+    xs = sorted({round(m[0], 2) for m in g['mounts']} | edges_x)
+    ys = sorted({round(m[1], 2) for m in g['mounts']} | edges_y)
+    t(L, T - 14.5, '0', 3.2, 'middle', DIM, rot=-90)
+    line(L, T - 1, L, T - 12, DIM, 0.15)
+    for v, p in zip(xs, _spread([L + v * k for v in xs], 4.4)):
+        poly([(L + v * k, T - 1), (L + v * k, T - 6), (p, T - 9), (p, T - 12)])
+        t(p + 1.1, T - 13, f'{v:g}', 3.2, 'start', DIM, rot=-90)
+    t(L - 14, T + 1.1, '0', 3.2, 'end', DIM)
+    line(L - 1, T, L - 12, T, DIM, 0.15)
+    for v, p in zip(ys, _spread([T + v * k for v in ys], 4.4)):
+        poly([(L - 1, T + v * k), (L - 6, T + v * k), (L - 9, p), (L - 12, p)])
+        t(L - 13, p + 1.1, f'{v:g}', 3.2, 'end', DIM)
+    line(L, T - 16, L, T - 35.5, DIM, 0.15)
+    line(L + PW, T - 1, L + PW, T - 35.5, DIM, 0.15)
+    line(L, T - 34, L + PW, T - 34, DIM, 0.22, ARW)
+    t(L + PW / 2, T - 35.3, f'{W:g}', 3.4, 'middle', DIM)
+    line(L - 26, T, L - 41.5, T, DIM, 0.15)
+    line(L - 1, T + PH, L - 41.5, T + PH, DIM, 0.15)
+    line(L - 40, T, L - 40, T + PH, DIM, 0.22, ARW)
+    t(L - 41.3, T + PH / 2, f'{H:g}', 3.4, 'middle', DIM, rot=-90)
+    x0, y0, _, _ = g['mounts'][-1][0], g['mounts'][-1][1], 0, 0
+    cx, cy = P(x0, y0)
+    t(cx + g['mounts'][-1][2] / 2 * k + 1.4, cy - 1.4, f"Ø{g['mounts'][-1][2]:g}", 2.8, fill=DIM, weight='bold')
+    t(L + PW / 2, T + PH + 10, f'Seen from above, as it sits on the board. Scale {k:g}:1.', 3.2, 'middle', GREY)
+
+    # the right-hand column: the switch holes, the mounting holes, what it fits, the notes, the title block
+    RX = L + PW + 30
+    ry = T - 20
+    t(RX, ry, 'Switch holes', 4.4, weight='bold')
+    t(RX + 34, ry, f"{len(g['keys'])} × {g['hole']:g} square, each on its switch's centre hole; centres from the back-left corner", 3, fill=GREY)
+    ry += 7
+    per = -(-len(g['keys']) // 3) if len(g['keys']) > 24 else len(g['keys'])
+    ncol = -(-len(g['keys']) // per)
+    CW = 70
+    for c in range(ncol):
+        for cc, s_ in ((0, 'No.'), (9, 'Key'), (42, 'x'), (55, 'y')):
+            t(RX + c * CW + cc, ry, s_, 3.1, weight='bold')
+        line(RX + c * CW, ry + 1.4, RX + c * CW + 64, ry + 1.4)
+    for i, (x, y, u, v) in enumerate(g['keys']):
+        c, row = divmod(i, per)
+        yy = ry + 6 + row * 5.05
+        t(RX + c * CW, yy, str(i + 1), 3, weight='bold')
+        t(RX + c * CW + 9, yy, v + (f' {u:g}u' if u != 1 else ''), 3)
+        t(RX + c * CW + 42, yy, f'{x:.2f}', 3)
+        t(RX + c * CW + 55, yy, f'{y:.2f}', 3)
+    ry += 6 + per * 5.05 + 7
+    t(RX, ry, 'Holes', 4.4, weight='bold')
+    ry += 6.5
+    for x, y, d, who in g['mounts']:
+        boards = '; '.join(f"{b} {ref}" for b, ref in dict.fromkeys((b, ref) for b, _, ref in who))
+        t(RX, ry, f'Ø{d:g} through at {x:g}, {y:g}: {boards}', 3)
+        ry += 5.05
+    ry += 7
+    t(RX, ry, 'Fits', 4.4, weight='bold')
+    ry += 6.5
+    by_board = {}
+    for b, rev, worst in g['fits']:
+        by_board.setdefault(b, []).append((rev, worst))
+    for b, revs in by_board.items():
+        s_ = f"{b} Rev " + ' and '.join(sorted((r for r, _ in revs), reverse=True))
+        off = [f"Rev {r}'s keys up to {w:.2f} mm off the holes" for r, w in revs if w > 0.005]
+        t(RX, ry, s_ + (f" ({'; '.join(off)})" if off else ''), 3)
+        ry += 5.05
+    ry += 7
+    t(RX, ry, 'Notes', 4.4, weight='bold')
+    ry += 6.5
+    notes = [f"A tool for building the {'keyboard' if len(g['keys']) > 24 else 'keypad'}, not part of the computer: it holds the key switches square while they are soldered.",
+             f"Printed, {g['thickness']:g} mm thick, flat. Outside corners R{r:g}, inside corners sharp.",
+             f"A Cherry MX switch is 14 mm square: each hole leaves it {(g['hole'] - 14) / 2:g} mm a side."]
+    if len(g['boxes']) > 1:
+        notes.append("Its shape keeps it off the boards' taller parts: it sits on the switches about 5 mm above the board, "
+                     "and only the parts lying flat pass under it.")
+    notes.append('All dimensions in mm.')
+    for s_ in notes:
+        for i_, ln in enumerate(_wrap(s_, 96)):
+            t(RX, ry + i_ * 3.9, ln, 3)
+        ry += len(_wrap(s_, 96)) * 3.9 + 1.6
+    SW = RX + 3 * CW + 4 if ncol == 3 else RX + 190
+    bx, bw = RX, SW - 12 - RX
+    by = max(ry + 8, T + PH - 44)
+    rows = [('Part', name), ('Material', f"{g['thickness']:g} mm, 3D-printed"),
+            ('Print file', f'CAD/Parts/{name}/{name}.stl'),
+            ('Made from', f"CAD/Parts/{name}/{name}.json and the boards' PCBs"),
+            ('Scale', f'{k:g}:1 printed at full size' if k != 1 else '1:1 printed at full size'),
+            ('Status', jig_status(a, name))]
+    rh = 7.4
+    A(f'<rect x="{bx:g}" y="{by:g}" width="{bw:g}" height="{rh * len(rows):g}" fill="none" stroke="{INK}" stroke-width="0.4"/>')
+    for i, (kk, v) in enumerate(rows):
+        yy = by + rh * i
+        if i:
+            line(bx, yy, bx + bw, yy, INK, 0.2)
+        t(bx + 2.5, yy + 5, kk, 2.9, fill=GREY)
+        t(bx + 26, yy + 5, v, 3.3, weight='bold' if i == 0 else 'normal', fill='#b4561e' if kk == 'Status' and 'Draft' in v else INK)
+    line(bx + 23.5, by, bx + 23.5, by + rh * len(rows), INK, 0.2)
+    SH = max(by + rh * len(rows), T + PH + 12) + 20
+    t(L - 46, 17, f'{name}: dimensioned drawing', 7.2, weight='bold')
+    t(L - 46, 25, 'The jig as it is printed, each switch hole numbered, and the boards it fits.', 3.6, fill=GREY)
+    line(12, SH - 11, SW - 12, SH - 11)
+    t(12, SH - 6, f"6502-{a['_repo']} · CAD/Drawings/{name} Drawing.svg, generated from CAD/Parts/{name}/{name}.json and the boards' PCBs", 3, fill=GREY)
+    t(SW - 12, SH - 6, '© 2026 A.C. Wright Design', 3, 'end', GREY)
+    head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
+            f'font-family="Helvetica, Arial, sans-serif">'
+            f'<!-- Generated by Tools/cad/dimensioned.py from CAD/Parts/{name}/{name}.json and the boards\' PCBs (jigs.py). Edit those, not this file. -->'
+            '<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
+            f'<path d="M0,1 L9,5 L0,9z" fill="{DIM}"/></marker></defs>'
+            f'<rect width="{SW:g}" height="{SH:g}" fill="#fff"/>')
+    return head + '\n'.join(o) + '</svg>\n'

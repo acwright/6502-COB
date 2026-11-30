@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Writes a flat part's STL, a 3D model of one 3 mm layer, from its cut file: the plate's Plate.svg, or a board's
-or an enclosure's Top.svg. Needs build123d: run it with the venv that setup.sh makes (make.py does).
+"""Writes a flat part's STL from its cut file: the plate's Plate.svg, a board's or an enclosure's Top.svg, each one
+3 mm layer of acrylic; or a printed part drawn as a plan, a keyswitch jig's <Jig>.svg, at the thickness its <svg>
+names in data-thickness. Needs build123d: run it with the venv that setup.sh makes (make.py does).
 
   solid.py PART.svg OUT.stl
 
-It's for a builder who prints the part instead of laser-cutting it (a slicer stretches it for a thicker part), and
-for the mock-ups (CAD.md C17). The part is extruded 3 mm from its outline, less every round hole and every other
-opening, as fusion.read() finds them in the SVG.
+A plate's or a top's is for a builder who prints the part instead of laser-cutting it (a slicer stretches it for a
+thicker part), and for the mock-ups (CAD.md C17); a jig's is the part (C18). The part is extruded from its outline,
+less every round hole and every other opening, as fusion.read() finds them in the SVG.
 
-The model lies flat, as a slicer expects: z up, from 0 to 3; x to the right and y towards the back, so it reads as
+The model lies flat, as a slicer expects: z up, from 0 to its thickness; x to the right and y towards the back, so it reads as
 the SVG does seen from above; and the origin at the part's front-left corner (the SVG's bottom-left). The STL's
 header names the sha1 of the SVG and of this file, so make.py --check can tell a stale STL without build123d, and a
 change to how parts are made remakes every STL.
@@ -17,7 +18,7 @@ import hashlib, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fusion  # noqa: E402
 
-THICK = 3.0   # mm, one layer
+THICK = 3.0   # mm, one layer of acrylic, unless the SVG's data-thickness says otherwise
 
 
 def inputs(src):
@@ -50,8 +51,11 @@ def area(points, H):
 
 def main(src, out):
     from build123d import BuildPart, BuildSketch, Circle, Locations, Mode, Polygon, extrude
+    import re
     p = fusion.read(src)
     H = p.h
+    m = re.search(r'<svg[^>]*\sdata-thickness="([\d.]+)"', open(src).read())
+    thick = float(m.group(1)) if m else THICK
     with BuildPart() as part:
         with BuildSketch():
             (outer, inner), = area(p.outline.points, H)   # one piece of acrylic
@@ -64,7 +68,7 @@ def main(src, out):
             for c in p.cutouts:
                 for outer, _ in area(c.points, H):
                     Polygon(*outer, align=None, mode=Mode.SUBTRACT)
-        extrude(amount=THICK)
+        extrude(amount=thick)
     verts, tris = part.part.tessellate(0.05, 0.2)
     head = f'Tools/cad/solid.py, inputs sha1 {inputs(src)}'.encode().ljust(80, b' ')
     body = bytearray()

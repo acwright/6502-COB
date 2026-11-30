@@ -17,6 +17,9 @@ and in CAD/Drawings/<board>/Rev X/, the drawing of each top Drawings.json lists,
 (dimensioned.py, from the top and tops.py's report of it, which needs the venv);
 and in CAD/Parts/Keycaps/, each keycap legend sheet Keycaps.json lists (keycaps.py):
   <Machine> Keycaps.svg         the sheet, and its .pdf to print
+and in CAD/Parts/<Jig>/, each keyswitch jig whose <Jig>.json is there (jigs.py):
+  <Jig>.svg                     its plan, and <Jig>.stl at its thickness (solid.py); and its dimensioned drawing,
+                                CAD/Drawings/<Jig> Drawing.svg and .png, once Drawings.json lists it under parts
 and in CAD/Tops/<board>/Rev X/, the top of each of this repository's boards whose top the assembly file marks
 generated (tops.py, which needs the venv too), and in CAD/Enclosures/<board>/Rev X/Top.svg the top of each enclosure
 it marks. Beside each top, its mock-up (mockup.py): <board> Top Mockup.png, or Top Mockup.png, the board rendered by
@@ -26,7 +29,7 @@ instead of cutting or for a mock-up. A top marked draft is left alone until the 
 import hashlib, os, subprocess, sys, tempfile
 CAD = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, CAD)
-import assembly, plate, drawing, dimensioned, keycaps, solid  # noqa: E402
+import assembly, plate, drawing, dimensioned, keycaps, solid, jigs  # noqa: E402
 from common import ALL, SCOPE, repo_dir  # noqa: E402
 
 VENV = os.path.join(os.path.dirname(CAD), 'work', 'venv', 'bin', 'python')
@@ -55,6 +58,11 @@ def files(a):
         out[f'{DRAWINGS}/Plate Drawing.svg'] = dimensioned.plate_svg(a)
     for sh in keycaps.sheets(a['_repo']):
         out[f"{KEYCAPS}/{sh['name']} Keycaps.svg"] = keycaps.svg(a['_repo'], sh)
+    drawn = dimensioned.listed(a).get('parts', {})
+    for name, spec in jigs.jigs(a['_repo']):
+        out[f'{jigs.PARTS}/{name}/{name}.svg'] = jigs.svg(a['_repo'], name, spec)
+        if name in drawn:
+            out[f'{DRAWINGS}/{name} Drawing.svg'] = dimensioned.jig_svg(a, name, spec, jigs.geometry(a['_repo'], spec))
     return out
 
 
@@ -73,6 +81,8 @@ def pngs(a):
     out = [f'{DRAWINGS}/Plate Mounting Drawing']
     if 'plate' in dimensioned.listed(a):
         out.append(f'{DRAWINGS}/Plate Drawing')
+    drawn = dimensioned.listed(a).get('parts', {})
+    out += [f'{DRAWINGS}/{name} Drawing' for name, _ in jigs.jigs(a['_repo']) if name in drawn]
     return out
 
 
@@ -100,6 +110,8 @@ def make(a):
                 os.replace(t + '/d.pdf', d + '.pdf')
                 print(a['_repo'], 'wrote', f'{rel}.pdf')
     make_stl(a, f'{root}/{PLATE}/Plate.svg')
+    for name, _ in jigs.jigs(a['_repo']):
+        make_stl(a, f'{root}/{jigs.PARTS}/{name}/{name}.svg')
 
 
 def stl_path(svg):
@@ -253,6 +265,10 @@ def check(a):
                 if not os.path.exists(d + '.pdf') or open(t + '/d.pdf', 'rb').read() != open(d + '.pdf', 'rb').read():
                     bad.append(f"{a['_repo']}: {rel}.pdf is out of date: run Tools/cad/make.py")
     bad += keycaps.check(a['_repo'])
+    bad += jigs.check(a['_repo'])
+    for name, _ in jigs.jigs(a['_repo']):
+        if stl_stale(f'{root}/{jigs.PARTS}/{name}/{name}.svg'):
+            bad.append(f"{a['_repo']}: {jigs.PARTS}/{name}/{name}.stl is missing or wasn't made from today's {name}.svg and solid.py: run Tools/cad/make.py")
     for q, path, enc, d in top_drawings(a):
         if drawing_digest(d + '.svg') != top_drawing_inputs(a, q, path, enc):
             bad.append(f"{a['_repo']}: {os.path.relpath(d + '.svg', root)} is missing or out of date: run Tools/cad/make.py")

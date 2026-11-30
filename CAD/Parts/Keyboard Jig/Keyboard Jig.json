@@ -1,0 +1,14 @@
+{
+ "_about": "The Keyboard Jig (CAD.md C18), which Tools/cad/make.py generates here with jigs.py: a printed plate with a square hole for every key switch, that holds the switches square while the keyboard is soldered. The same part in 6502-ACE and 6502-COB. outline is the jig's box in the first board's frame (mm from its back-left corner): the board's width, from 20 mm behind its back row of keys to its front edge, clear of the connectors along its back. Every board is laid on the first by its keys; holes are the board's mounting holes the jig screws to it by. web is the least plastic between two holes or a hole and the edge.",
+ "kind": "keyswitch jig",
+ "name": "Keyboard Jig",
+ "thickness": 2,
+ "switch_hole": 14.5,
+ "corner": 5,
+ "web": 1,
+ "outline": [0, 20, 335, 125],
+ "boards": [
+  {"repo": "COB", "board": "Keyboard Helper", "revs": ["1.1", "1.0"], "holes": ["H4", "H6", "H1"]},
+  {"repo": "ACE", "board": "ACE Board", "revs": ["1.1", "1.0"], "holes": ["H4", "H13", "H1"]}
+ ]
+}
