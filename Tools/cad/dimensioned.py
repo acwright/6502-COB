@@ -45,6 +45,44 @@ def listed(a):
     return {k: v for k, v in json.load(open(p)).items() if not k.startswith('_')}
 
 
+def _callout_place(group, hs, taken, W, H, tw):
+    """(hole, side, dy, label box) for a callout to one of the group's holes: the first place, nearest the plate's
+    middle, where the label and its leader keep clear of every hole, every hole's number, the plate's edge and the
+    other callouts."""
+    def clear(h, side, dy):
+        tx, ty = h.x + side * 14, h.y + dy
+        x0, x1 = (tx - 1, tx + tw + 1) if side > 0 else (tx - tw - 1, tx + 1)
+        box = (x0, ty - 6.5, x1, ty + 0.5)
+        if box[0] < 4 or box[2] > W - 4 or box[1] < 4 or box[3] > H - 4:
+            return None
+        for o in hs:
+            # the hole, and its number up and to its right
+            if box[0] - 3 < o.x < box[2] + 3 and box[1] - 3 < o.y < box[3] + 3:
+                return None
+            if o is not h and box[0] - 8 < o.x < box[2] and box[1] < o.y - 1.8 < box[3] + 3:
+                return None
+            if o is not h and _seg_dist(o.x, o.y, h.x, h.y, tx, ty - 1.4) < o.d / 2 + 2.5:
+                return None
+        if any(not (box[2] < b[0] or box[0] > b[2] or box[3] < b[1] or box[1] > b[3]) for b in taken):
+            return None
+        return box
+    order = sorted(group, key=lambda h: abs(h.x - W / 2) + abs(h.y - H / 2))
+    for reach in (12, 20, 30):
+        for h in order:
+            for side, dy in ((1, reach), (-1, reach), (1, -reach + 6), (-1, -reach + 6)):
+                box = clear(h, side, dy)
+                if box:
+                    return h, side, dy, box
+    h = order[0]
+    return h, 1, 12, (h.x + 13, h.y + 5.5, h.x + 15 + tw, h.y + 12.5)
+
+
+def _seg_dist(px, py, x0, y0, x1, y1):
+    dx, dy = x1 - x0, y1 - y0
+    k = max(0, min(1, ((px - x0) * dx + (py - y0) * dy) / (dx * dx + dy * dy)))
+    return ((px - x0 - k * dx) ** 2 + (py - y0 - k * dy) ** 2) ** 0.5
+
+
 def status(a, part):
     """The drawing's status, from Drawings.json: approved on a date, or a draft."""
     ok = listed(a).get(part, {}).get('approved')
@@ -121,22 +159,27 @@ def plate_svg(a):
     hdim(0, W, -34, -16, f'{W:g}')
     vdim(0, H, -40, -26, f'{H:g}')
 
-    # the hole callouts: one leader to a hole of each size
+    # the hole callouts: one leader to a hole of each size, its label placed in clear plate
     by_d = collections.OrderedDict()
     for h in sorted(hs, key=lambda h: (-h.d, h.y, h.x)):
         by_d.setdefault(h.d, []).append(h)
+    taken = []
     for d, group in by_d.items():
-        # the hole nearest the plate's middle, for a leader into open plate
-        h = min(group, key=lambda h: abs(h.x - W / 2) + abs(h.y - H / 2))
-        tx, ty = h.x + 14, h.y + 12
-        line(tx - 1, ty - 1.4, h.x + d / 2 * 0.72, h.y + d / 2 * 0.72, INK, 0.2, ARW1.replace('url(#a)', 'url(#k)'))
-        line(tx - 1, ty - 1.4, tx + 24, ty - 1.4, INK, 0.2)
-        t(tx, ty - 2.4, f'{len(group)} × Ø{d:g} through', 3.2, weight='bold')
-    # the corner radius
-    cx, cy = W - R + R * 0.7071, R - R * 0.7071
-    line(cx + 9, cy - 9, cx, cy, INK, 0.2, ARW1.replace('url(#a)', 'url(#k)'))
-    line(cx + 9, cy - 9, cx + 22, cy - 9, INK, 0.2)
-    t(cx + 10, cy - 10, f'R{R:g}, 4 corners', 3.2, weight='bold')
+        label = f'{len(group)} × Ø{d:g} through'
+        h, side, dy, box = _callout_place(group, hs, taken, W, H, len(label) * 3.2 * 0.56)
+        taken.append(box)
+        tx, ty = h.x + side * 14, h.y + dy
+        tw = box[2] - box[0]
+        ux, uy = (tx - h.x, ty - 1.4 - h.y)
+        n = (ux * ux + uy * uy) ** 0.5
+        line(tx - side, ty - 1.4, h.x + ux / n * d / 2, h.y + uy / n * d / 2, INK, 0.2, ' marker-end="url(#k)"')
+        line(tx - side, ty - 1.4, tx + side * (tw + 1), ty - 1.4, INK, 0.2)
+        t(tx, ty - 2.4, label, 3.2, 'start' if side > 0 else 'end', weight='bold')
+    # the corner radius, at the front-right corner, its label below the plate
+    cx, cy = W - R + R * 0.7071, H - R + R * 0.7071
+    line(cx + 6, cy + 6, cx, cy, INK, 0.2, ' marker-end="url(#k)"')
+    line(cx + 6, cy + 6, cx - 18, cy + 6, INK, 0.2)
+    t(cx - 18, cy + 5, f'R{R:g}, 4 corners', 3.2, weight='bold')
     t(W / 2, H + 12, 'Plan, seen from above as the computer is used: front edge at the bottom. Scale 1:1.', 3.2, 'middle', GREY)
 
     # the edge view: one layer, seen from the front
