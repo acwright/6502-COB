@@ -268,3 +268,205 @@ def _wrap(s, width):
         else:
             ln = (ln + ' ' + w).strip()
     return lines + ([ln] if ln else [])
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# A board's top (C8, the tops): drawn from the top's own SVG, which is what's cut, and the generator's report of each
+# opening (its parts, its rule, its box), with the mounting and round holes dimensioned from the top's back-left corner.
+
+KIND = {'access': 'to reach a header or switch', 'tall': 'round a tall part', 'module': 'round a module',
+        'crystal': 'round a crystal', 'lcd': 'the LCD window', 'keys': 'the keyboard', 'window': 'a window',
+        'merged': 'openings joined'}
+
+
+def top_status(a, name, rev):
+    ok = listed(a).get('tops', {}).get(f'{name}/Rev {rev}', {}).get('approved')
+    return f'Approved by the owner, {ok}' if ok else 'Draft, for the owner’s approval'
+
+
+def _parts_text(refs, values):
+    """The parts an opening is for, as a builder reads them: a reference and its value, the keys counted."""
+    keys = [r for r in refs if r.startswith('SW') and values.get(r, '') not in ('', 'RESET')]
+    rest = [r for r in refs if r not in keys or len(keys) < 4]
+    out = [f"{r} {values.get(r, '')}".strip() if not r.endswith('lever') else r.replace('lever', "ZIF lever")
+           for r in rest]
+    if len(keys) >= 4:
+        out.append(f'the keyboard ({len(keys)} keys)')
+    s = ', '.join(out)
+    return s if len(s) <= 46 else s[:44].rsplit(',', 1)[0] + ' …'
+
+
+def top_svg(a, q, report, top_text, enclosure=False):
+    import re
+    from assembly import board_data
+    W, H = report['size']
+    values = {p['ref']: p['value'] for p in board_data(q.pcb)['parts']}
+    k = 1.0 if W >= 180 else (1.5 if W >= 110 else 2.0)   # the drawing's scale, so a small top reads
+    paths = re.findall(r'<path d="([^"]*)"([^>]*)/>', top_text)
+    o = []
+    A = o.append
+
+    def t(x, y, s, size=3.2, anchor='start', fill=INK, weight='normal', rot=None):
+        tr = f' transform="rotate({rot} {x:g} {y:g})"' if rot is not None else ''
+        A(f'<text x="{x:g}" y="{y:g}" font-size="{size:g}" text-anchor="{anchor}" fill="{fill}" font-weight="{weight}"{tr}>{esc(s)}</text>')
+
+    def line(x0, y0, x1, y1, c=INK, w=0.25, extra=''):
+        A(f'<line x1="{x0:g}" y1="{y0:g}" x2="{x1:g}" y2="{y1:g}" stroke="{c}" stroke-width="{w:g}"{extra}/>')
+
+    def poly(pts, c=DIM, w=0.15):
+        A('<polyline points="' + ' '.join(f'{x:g},{y:g}' for x, y in pts) + f'" fill="none" stroke="{c}" stroke-width="{w:g}"/>')
+    ARW = ' marker-start="url(#a)" marker-end="url(#a)"'
+
+    L, T = 58, 66
+    PW, PH = W * k, H * k
+    # the top, as cut: the outline shaded, every opening and hole white
+    A(f'<g transform="translate({L} {T}) scale({k:g})">')
+    for i, (d, attr) in enumerate(paths):
+        if i == 0:
+            A(f'<path d="{d}" fill="#e9edf2" stroke="{INK}" stroke-width="{0.45 / k:g}"/>')
+        else:
+            A(f'<path d="{d}" fill="#fff" stroke="{INK}" stroke-width="{0.3 / k:g}"/>')
+    A('</g>')
+    P = lambda x, y: (L + x * k, T + y * k)
+
+    # every round hole: the mounting holes and the others, centre marks and ordinates from the back-left corner
+    rounds = [(x, y, a['_std']['top']['hole'], 'mount') for x, y in report['mount']] + \
+             [(h['at'][0], h['at'][1], h['d'], 'hole') for h in report['holes']]
+    for x, y, d, _ in rounds:
+        cx, cy = P(x, y)
+        line(cx - d / 2 * k - 1, cy, cx + d / 2 * k + 1, cy, GREY, 0.12)
+        line(cx, cy - d / 2 * k - 1, cx, cy + d / 2 * k + 1, GREY, 0.12)
+        line(cx, cy, cx, T, FAINT, 0.12, ' stroke-dasharray="1 0.8"')
+        line(cx, cy, L, cy, FAINT, 0.12, ' stroke-dasharray="1 0.8"')
+    xs = sorted({round(x, 2) for x, _, _, _ in rounds})
+    ys = sorted({round(y, 2) for _, y, _, _ in rounds})
+    t(L, T - 14.5, '0', 3.2, 'middle', DIM, rot=-90)
+    line(L, T - 1, L, T - 12, DIM, 0.15)
+    for v, p in zip(xs, _spread([L + v * k for v in xs], 4.4)):
+        poly([(L + v * k, T - 1), (L + v * k, T - 6), (p, T - 9), (p, T - 12)])
+        t(p + 1.1, T - 13, f'{v:g}', 3.2, 'start', DIM, rot=-90)
+    t(L - 14, T + 1.1, '0', 3.2, 'end', DIM)
+    line(L - 1, T, L - 12, T, DIM, 0.15)
+    for v, p in zip(ys, _spread([T + v * k for v in ys], 4.4)):
+        poly([(L - 1, T + v * k), (L - 6, T + v * k), (L - 9, p), (L - 12, p)])
+        t(L - 13, p + 1.1, f'{v:g}', 3.2, 'end', DIM)
+    # the overall size
+    line(L, T - 16, L, T - 35.5, DIM, 0.15)
+    line(L + PW, T - 1, L + PW, T - 35.5, DIM, 0.15)
+    line(L, T - 34, L + PW, T - 34, DIM, 0.22, ARW)
+    t(L + PW / 2, T - 35.3, f'{W:g}', 3.4, 'middle', DIM)
+    line(L - 26, T, L - 41.5, T, DIM, 0.15)
+    line(L - 1, T + PH, L - 41.5, T + PH, DIM, 0.15)
+    line(L - 40, T, L - 40, T + PH, DIM, 0.22, ARW)
+    t(L - 41.3, T + PH / 2, f'{H:g}', 3.4, 'middle', DIM, rot=-90)
+
+    # the openings, numbered where each one is
+    ops = []
+    for i, op in enumerate(report['openings']):
+        b = op['box']
+        cb = [max(b[0], 0), max(b[1], 0), min(b[2], W), min(b[3], H)]
+        edges = [n for n, out in (('back', b[1] < 0), ('front', b[3] > H), ('left', b[0] < 0), ('right', b[2] > W)) if out]
+        ops.append((i + 1, op, cb, edges))
+        cx, cy = P((cb[0] + cb[2]) / 2, (cb[1] + cb[3]) / 2)
+        A(f'<circle cx="{cx:g}" cy="{cy:g}" r="2.6" fill="{DIM}"/>')
+        t(cx, cy + 1.1, str(i + 1), 3, 'middle', '#fff', 'bold')
+    for j, h in enumerate(report['holes']):
+        cx, cy = P(*h['at'])
+        t(cx + h['d'] / 2 * k + 1.4, cy - 1.4, f"Ø{h['d']:g}", 2.8, fill=DIM, weight='bold')
+    nm = len(report['mount'])
+    if nm:
+        x, y = report['mount'][0]
+        cx, cy = P(x, y)
+    t(L + PW / 2, T + PH + 10, f"Seen from above, as the board sits in the computer. Scale {k:g}:1.", 3.2, 'middle', GREY)
+
+    # the right-hand column: the openings, the holes, the notes, the title block
+    RX = L + PW + 30
+    ry = T - 20
+    t(RX, ry, 'Openings', 4.4, weight='bold')
+    t(RX + 26, ry, "box from the top's back-left corner; as drawn where joined", 3, fill=GREY)
+    ry += 7
+    cols = [(0, 'No.'), (9, 'For'), (82, 'Rule'), (120, 'x'), (134, 'y'), (148, 'w × h'), (170, 'r')]
+    for c, s in cols:
+        t(RX + c, ry, s, 3.1, weight='bold')
+    line(RX, ry + 1.4, RX + 178, ry + 1.4)
+    ry += 6
+    std = a['_std']['openings']
+    for n, op, cb, edges in ops:
+        kinds = op.get('member_kinds') or [op['kind']]
+        kinds = list(dict.fromkeys(kinds))
+        rule = ' + '.join(kinds)
+        t(RX, ry, str(n), 3, weight='bold')
+        t(RX + 9, ry, _parts_text(op['refs'], values), 3)
+        t(RX + 82, ry, rule + (f", out {'/'.join(edges)}" if edges else ''), 3)
+        t(RX + 120, ry, f'{cb[0]:.1f}', 3)
+        t(RX + 134, ry, f'{cb[1]:.1f}', 3)
+        t(RX + 148, ry, f'{cb[2] - cb[0]:.1f} × {cb[3] - cb[1]:.1f}', 3)
+        if op.get('radius') is not None:
+            r_ = f"{op['radius']:g}"
+        else:   # joined: each member keeps its own corners
+            r_ = '/'.join(dict.fromkeys(f"{std[kk]['radius']:g}" for kk in kinds if 'radius' in std.get(kk, {}))) or '—'
+        t(RX + 170, ry, r_, 3)
+        ry += 5.05
+    ry += 7
+    t(RX, ry, 'Holes', 4.4, weight='bold')
+    ry += 6.5
+    groups = collections.OrderedDict()
+    for x, y, d, kind in rounds:
+        groups.setdefault((kind, d), []).append((x, y))
+    for (kind, d), pts in groups.items():
+        what = 'the mounting holes, an M3 screw into each standoff' if kind == 'mount' else \
+            next(h['why'] for h in report['holes'] if h['d'] == d)
+        t(RX, ry, f'{len(pts)} × Ø{d:g} through: {what}', 3)
+        ry += 5.05
+    ry += 7
+    t(RX, ry, 'Rules', 4.4, weight='bold')
+    ry += 6.5
+    rules = []
+    for kind in sorted({kk for _, op, _, _ in ops for kk in (op.get('member_kinds') or [op['kind']])}):
+        s = std.get(kind, {})
+        if kind == 'keys':
+            rules.append(f"keys: {s['margin_x']:g} mm round the keys across, {s['margin_y']:g} mm front to back, corners R{s['radius']:g}")
+        elif 'margin' in s:
+            rules.append(f"{kind}: {s['margin']:g} mm round the part's 3D body" + (f", corners R{s['radius']:g}" if 'radius' in s else ''))
+    rules += [f"Every opening grows outward to whole {std['round_to']:g} mm; two closer than {std['merge_below']:g} mm become one, "
+              f"as does one closer than that to the edge, which runs out through it.",
+              f"No opening comes within {a['_std']['top']['keep_round_holes']:g} mm of a mounting hole's centre."]
+    for s in rules + list(dict.fromkeys(report['notes'])):
+        for i_, ln in enumerate(_wrap(s, 96)):
+            t(RX, ry + i_ * 3.9, ln, 3)
+        ry += len(_wrap(s, 96)) * 3.9 + 1.6
+    # the title block
+    SW = RX + 190
+    bx, bw = RX, SW - 12 - RX
+    by = max(ry + 8, T + PH - 44)
+    part = f'{q.name} Rev {q.rev} ' + ('enclosure top' if enclosure else 'top')
+    path = f"CAD/Enclosures/{q.name}/Rev {q.rev}/Top.svg" if enclosure else f"CAD/Tops/{q.name}/Rev {q.rev}/{q.name} Top.svg"
+    rows = [('Part', part),
+            ('Material', f"{a['_std']['sheet']:g} mm {a['_std']['material']}, on {a['_std']['standoff']:g} mm standoffs"),
+            ('Cut file', path),
+            ('Made from', "CAD/Assembly.json, the board's PCB and 3D model, Tools/cad/standards.json"),
+            ('Scale', f'{k:g}:1 printed at full size' if k != 1 else '1:1 printed at full size'),
+            ('Status', top_status(a, q.name, q.rev))]
+    rh = 7.4
+    A(f'<rect x="{bx:g}" y="{by:g}" width="{bw:g}" height="{rh * len(rows):g}" fill="none" stroke="{INK}" stroke-width="0.4"/>')
+    for i, (kk, v) in enumerate(rows):
+        yy = by + rh * i
+        if i:
+            line(bx, yy, bx + bw, yy, INK, 0.2)
+        t(bx + 2.5, yy + 5, kk, 2.9, fill=GREY)
+        t(bx + 26, yy + 5, v, 3.3, weight='bold' if i == 0 else 'normal', fill='#b4561e' if kk == 'Status' and 'Draft' in v else INK)
+    line(bx + 23.5, by, bx + 23.5, by + rh * len(rows), INK, 0.2)
+    SH = max(by + rh * len(rows), T + PH + 12) + 20
+    t(L - 46, 17, f'{part}: dimensioned drawing', 7.2, weight='bold')
+    t(L - 46, 25, 'The top as it is cut, each opening numbered with what it is for and the rule that sizes it.', 3.6, fill=GREY)
+    line(12, SH - 11, SW - 12, SH - 11)
+    rel = f"CAD/Drawings/{q.name}/Rev {q.rev}/{q.name} {'Enclosure ' if enclosure else ''}Top Drawing.svg"
+    t(12, SH - 6, f"6502-{a['_repo']} · {rel}, generated from the top and its generator's report", 3, fill=GREY)
+    t(SW - 12, SH - 6, '© 2026 A.C. Wright Design', 3, 'end', GREY)
+    head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
+            f'font-family="Helvetica, Arial, sans-serif">'
+            '<!-- Generated by Tools/cad/dimensioned.py from the top and Tools/cad/tops.py\'s report. Edit the assembly file or the standards, not this file. -->'
+            '<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
+            f'<path d="M0,1 L9,5 L0,9z" fill="{DIM}"/></marker></defs>'
+            f'<rect width="{SW:g}" height="{SH:g}" fill="#fff"/>')
+    return head + '\n'.join(o) + '</svg>\n'
