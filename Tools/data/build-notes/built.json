@@ -307,7 +307,7 @@
   "pages": 12,
   "pdf": "Docs/Build Guide/Rev 1.0/COB Build Guide.pdf",
   "read": [],
-  "sha1": "c84ee298d15441c72659dac2d755a2f3df2b4169"
+  "sha1": "4f12c335f0605cd559db35242d1b8da1678c629b"
  },
  "rev11": {
   "calls": [
@@ -647,6 +647,6 @@
   "pages": 8,
   "pdf": "Docs/Build Guide/Rev 1.1/COB Build Guide.pdf",
   "read": [],
-  "sha1": "434a8b3cb62b1fc6f8af5025060a7edc1e201e5b"
+  "sha1": "40fa096f02aaf91880559015c3a5779918f087c3"
  }
 }

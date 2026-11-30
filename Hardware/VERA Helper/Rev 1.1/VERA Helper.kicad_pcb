@@ -1636,13 +1636,14 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint ""
+	(footprint "MountingHole:MountingHole_4mm"
 		(layer "F.Cu")
 		(uuid "1bf3de06-61fd-4bbc-a080-7845685ef172")
 		(at 70.8011 129.3136)
-		(property "Reference" ""
+		(property "Reference" "H7"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "2c9a139d-78fc-480d-9eab-5884cb487508")
 			(effects
 				(font
@@ -1651,9 +1652,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "MountingHole_4mm"
 			(at 0 0 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "d9dc05f2-081c-4b29-9952-f91e83db637f")
 			(effects
 				(font
@@ -2585,8 +2587,6 @@
 			)
 		)
 		(property ki_fp_filters "MountingHole*")
-		(sheetname "/")
-		(sheetfile "Keyboard DB25 Helper.kicad_sch")
 		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -2631,13 +2631,14 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint ""
+	(footprint "MountingHole:MountingHole_4mm"
 		(layer "F.Cu")
 		(uuid "335a2d7b-cece-4754-b28b-822d8f5072f5")
 		(at 70.8011 107.8136)
-		(property "Reference" ""
+		(property "Reference" "H6"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "ada57b0c-ed06-4624-857a-5477c3a09e2c")
 			(effects
 				(font
@@ -2646,9 +2647,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "MountingHole_4mm"
 			(at 0 0 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "5721380f-a65d-4ca8-ab90-189a68ea4cf8")
 			(effects
 				(font
@@ -3832,13 +3834,14 @@
 			)
 		)
 	)
-	(footprint ""
+	(footprint "MountingHole:MountingHole_4mm"
 		(layer "F.Cu")
 		(uuid "45e6c0db-9847-482b-9821-de23b7275b53")
 		(at 160.3011 97.8136)
-		(property "Reference" ""
+		(property "Reference" "H5"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "73347f5c-5d2b-4d05-b256-620bc0076643")
 			(effects
 				(font
@@ -3847,9 +3850,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "MountingHole_4mm"
 			(at 0 0 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "a44884df-2d9f-4cd4-b808-a60e3703caa6")
 			(effects
 				(font
@@ -5169,8 +5173,6 @@
 			)
 		)
 		(property ki_fp_filters "MountingHole*")
-		(sheetname "/")
-		(sheetfile "Keyboard DB25 Helper.kicad_sch")
 		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -6263,8 +6265,6 @@
 			)
 		)
 		(property ki_fp_filters "MountingHole*")
-		(sheetname "/")
-		(sheetfile "Keyboard DB25 Helper.kicad_sch")
 		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -6900,13 +6900,14 @@
 			)
 		)
 	)
-	(footprint ""
+	(footprint "MountingHole:MountingHole_4mm"
 		(layer "F.Cu")
 		(uuid "da5ba942-700b-4b60-9956-b52d2d2115c7")
 		(at 160.3011 129.3136)
-		(property "Reference" ""
+		(property "Reference" "H8"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "9cb6d40d-9cab-4945-b093-c707818094ac")
 			(effects
 				(font
@@ -6915,9 +6916,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "MountingHole_4mm"
 			(at 0 0 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "b5626220-c54f-44a4-9740-4afd3a483279")
 			(effects
 				(font
@@ -7031,8 +7033,6 @@
 			)
 		)
 		(property ki_fp_filters "MountingHole*")
-		(sheetname "/")
-		(sheetfile "Keyboard DB25 Helper.kicad_sch")
 		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle

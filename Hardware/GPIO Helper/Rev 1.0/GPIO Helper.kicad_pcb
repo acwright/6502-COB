@@ -1484,9 +1484,6 @@
 			)
 		)
 		(property ki_fp_filters "MountingHole*")
-		(path "/00000000-0000-0000-0000-0000605fef09")
-		(sheetname "/")
-		(sheetfile "GPIO Helper.kicad_sch")
 		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -1875,9 +1872,6 @@
 			)
 		)
 		(property ki_fp_filters "MountingHole*")
-		(path "/14edd6da-3b19-4f96-9787-8530ac6b9717")
-		(sheetname "/")
-		(sheetfile "GPIO Helper.kicad_sch")
 		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -6115,9 +6109,6 @@
 			)
 		)
 		(property ki_fp_filters "MountingHole*")
-		(path "/00000000-0000-0000-0000-0000605ff343")
-		(sheetname "/")
-		(sheetfile "GPIO Helper.kicad_sch")
 		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -7202,9 +7193,6 @@
 			)
 		)
 		(property ki_fp_filters "MountingHole*")
-		(path "/00000000-0000-0000-0000-0000605fe4a5")
-		(sheetname "/")
-		(sheetfile "GPIO Helper.kicad_sch")
 		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -12259,9 +12247,6 @@
 			)
 		)
 		(property ki_fp_filters "MountingHole*")
-		(path "/00000000-0000-0000-0000-0000605ff14c")
-		(sheetname "/")
-		(sheetfile "GPIO Helper.kicad_sch")
 		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
