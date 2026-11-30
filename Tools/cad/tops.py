@@ -567,7 +567,13 @@ class Top:
         rest = shape.difference(rounded)
         pieces = list(rest.geoms) if hasattr(rest, 'geoms') else [rest]
         off = [p for p in pieces if not p.is_empty and p.intersects(near) and p.area < 2 * R * R]
-        return shape.difference(unary_union(off)).simplify(0.001) if off else shape
+        if not off:
+            return shape
+        # taking a piece off leaves a spike of no width along the edge it shared, from the rounded corner back to the
+        # sharp one: a path that doubles back on itself, which crosses itself once the SVG rounds it (CAD.md C17).
+        # Shrinking and growing by 0.001 mm, with mitred corners, drops the spike and leaves every real corner.
+        e = 0.001
+        return shape.difference(unary_union(off)).buffer(-e, join_style=2, mitre_limit=10).buffer(e, join_style=2, mitre_limit=10).simplify(0.001)
 
     def held(self, shape, mount):
         """A piece of the top that holds no mounting hole would fall out, so it is dropped: the opening round it takes it
