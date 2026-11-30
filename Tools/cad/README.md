@@ -14,7 +14,8 @@ until it is approved.
 
 | File | What it does |
 |---|---|
-| `make.py` | Writes `CAD/Bases/Plate.svg`, `Plate Mounting Drawing.svg` and `.png`, and `Plate.stl`. `--check` writes nothing and fails if any is out of date; `derived-check.py` runs it. `--compare` lists how the generated plate differs from the one in git. |
+| `make.py` | Writes `CAD/Bases/Plate.svg`, `Plate Mounting Drawing.svg` and `.png`, and `Plate.stl`, and the dimensioned drawings `Drawings.json` lists. `--check` writes nothing and fails if any is out of date; `derived-check.py` runs it. `--compare` lists how the generated plate differs from the one in git. |
+| `dimensioned.py` | The dimensioned drawings of the parts (`CAD.md` C8), into `CAD/Drawings/`, each from the same data as its part: today the plate's, `Plate Drawing.svg` and `.png`, with its outline, its corner radius, every hole's position (ordinates from the back-left corner) and size, numbered as the mounting drawing numbers them, an edge view and a title block. `CAD/Drawings/Drawings.json` lists the drawings a repository has and the date the owner approved each; until then a drawing says it is a draft. It's kept apart from the assembly file so approving a drawing doesn't remake the tops. |
 | `plate.py` | The plate from the assembly file: its outline, its holes and what uses each one in each build, and `Plate.svg`. |
 | `drawing.py` | The mounting drawing: both builds, the numbered holes, the boards, the hardware each build needs, counted from each hole's kind, and how a hole goes together. |
 | `bodies.py` | Reads the parts' 3D bodies from a board's STEP model: each part's box, a profile of it in 1 mm bands above the standoffs, and any round feature at its top. Slow, so cached by the STEP's bytes. |

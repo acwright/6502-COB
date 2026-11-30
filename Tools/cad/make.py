@@ -9,6 +9,8 @@ What it writes, in CAD/Bases/:
   Plate.svg                     the plate's cut file: one layer, cut three times
   Plate Mounting Drawing.svg    the drawing for builders, and its .png
   Plate.stl                     one layer as a 3D model (needs Tools/work/venv: run Tools/cad/setup.sh once)
+and in CAD/Drawings/, the dimensioned drawing of each part CAD/Drawings/Drawings.json lists (dimensioned.py):
+  Plate Drawing.svg             the plate as it is cut, and its .png
 and in CAD/Tops/<board>/Rev X/, the top of each of this repository's boards whose top the assembly file marks
 generated (tops.py, which needs the venv too), and in CAD/Enclosures/<board>/Rev X/Top.svg the top of each enclosure
 it marks. Beside each top, its mock-up (mockup.py): <board> Top Mockup.png, or Top Mockup.png, the board rendered by
@@ -17,11 +19,12 @@ KiCad with the top over it. A top marked draft is left alone until the owner app
 import hashlib, os, subprocess, sys, tempfile
 CAD = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, CAD)
-import assembly, plate, drawing  # noqa: E402
+import assembly, plate, drawing, dimensioned  # noqa: E402
 from common import SCOPE, repo_dir  # noqa: E402
 
 VENV = os.path.join(os.path.dirname(CAD), 'work', 'venv', 'bin', 'python')
 BASES = 'CAD/Bases'
+DRAWINGS = 'CAD/Drawings'
 
 
 def png(svg_path, out):
@@ -39,7 +42,18 @@ def stl_source(path):
 
 def files(a):
     """{path in the repository: generated text}"""
-    return {f'{BASES}/Plate.svg': plate.svg(a), f'{BASES}/Plate Mounting Drawing.svg': drawing.svg(a)}
+    out = {f'{BASES}/Plate.svg': plate.svg(a), f'{BASES}/Plate Mounting Drawing.svg': drawing.svg(a)}
+    if 'plate' in dimensioned.listed(a):
+        out[f'{DRAWINGS}/Plate Drawing.svg'] = dimensioned.plate_svg(a)
+    return out
+
+
+def pngs(a):
+    """The drawings each kept with a PNG beside it, as paths without the extension."""
+    out = [f'{BASES}/Plate Mounting Drawing']
+    if 'plate' in dimensioned.listed(a):
+        out.append(f'{DRAWINGS}/Plate Drawing')
+    return out
 
 
 def make(a):
@@ -48,14 +62,16 @@ def make(a):
         p = f'{root}/{rel}'
         old = open(p).read() if os.path.exists(p) else None
         if old != text:
+            os.makedirs(os.path.dirname(p), exist_ok=True)
             open(p, 'w').write(text)
             print(a['_repo'], 'wrote', rel)
-    d = f'{root}/{BASES}/Plate Mounting Drawing'
-    with tempfile.TemporaryDirectory() as t:
-        png(d + '.svg', t + '/d.png')
-        if not os.path.exists(d + '.png') or open(t + '/d.png', 'rb').read() != open(d + '.png', 'rb').read():
-            os.replace(t + '/d.png', d + '.png')
-            print(a['_repo'], 'wrote', f'{BASES}/Plate Mounting Drawing.png')
+    for rel in pngs(a):
+        d = f'{root}/{rel}'
+        with tempfile.TemporaryDirectory() as t:
+            png(d + '.svg', t + '/d.png')
+            if not os.path.exists(d + '.png') or open(t + '/d.png', 'rb').read() != open(d + '.png', 'rb').read():
+                os.replace(t + '/d.png', d + '.png')
+                print(a['_repo'], 'wrote', f'{rel}.png')
     svg = f'{root}/{BASES}/Plate.svg'
     stl = f'{root}/{BASES}/Plate.stl'
     if stl_source(stl) != hashlib.sha1(open(svg, 'rb').read()).hexdigest():
@@ -106,12 +122,13 @@ def check(a):
         p = f'{root}/{rel}'
         if not os.path.exists(p) or open(p).read() != text:
             bad.append(f"{a['_repo']}: {rel} is out of date: run Tools/cad/make.py")
-    d = f'{root}/{BASES}/Plate Mounting Drawing'
-    if os.path.exists(d + '.svg'):
-        with tempfile.TemporaryDirectory() as t:
-            png(d + '.svg', t + '/d.png')
-            if not os.path.exists(d + '.png') or open(t + '/d.png', 'rb').read() != open(d + '.png', 'rb').read():
-                bad.append(f"{a['_repo']}: {BASES}/Plate Mounting Drawing.png is out of date: run Tools/cad/make.py")
+    for rel in pngs(a):
+        d = f'{root}/{rel}'
+        if os.path.exists(d + '.svg'):
+            with tempfile.TemporaryDirectory() as t:
+                png(d + '.svg', t + '/d.png')
+                if not os.path.exists(d + '.png') or open(t + '/d.png', 'rb').read() != open(d + '.png', 'rb').read():
+                    bad.append(f"{a['_repo']}: {rel}.png is out of date: run Tools/cad/make.py")
     svg = f'{root}/{BASES}/Plate.svg'
     if os.path.exists(svg) and stl_source(f'{root}/{BASES}/Plate.stl') != hashlib.sha1(open(svg, 'rb').read()).hexdigest():
         bad.append(f"{a['_repo']}: {BASES}/Plate.stl wasn't made from today's Plate.svg: run Tools/cad/make.py")
