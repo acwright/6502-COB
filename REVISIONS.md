@@ -315,6 +315,7 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 - JLCPCB's order-number marker, `JLCJLCJLCJLC`, is gone from the silkscreen, as from every revision not yet made: JLCPCB stopped printing order numbers in May 2026 and asks for the text not to be there.
 - The board logo moves 0.00 mm across and 3.51 mm down, to its place on the left corner holes' line, 11.5 mm from the corner, as every logo on a revision not yet made sits.
 - The silkscreen's revision reads Rev 1.1.
+- The mounting holes' references are unique (2026-11-30). Rev 1.0 has three H2s and three H3s. Rev 1.1 keeps the corners' H1–H4, and the rest become H5 (back, middle), H6 (front, middle), H7 (M2, left) and H8 (M2, right). The references are hidden, so the board doesn't change.
 
 **Rev 1.0**
 
