@@ -1,5 +1,5 @@
 {
- "_about": "The family's keycap legend sheets (CAD.md C12), read by Tools/cad/keycaps.py. A key's legend is its switch's value on the PCB; forms gives the printed form of a value that isn't printed as it is. A legend that is one printable character is a character key, printed black on white with its shifted character above it; any other is printed white on black (owner, 2026-11-29, from the ACE as built). A value whose form is empty has no legend and isn't on the sheet (the space bar).",
+ "_about": "The family's keycap legend sheets, read by Tools/cad/keycaps.py. A key's legend is its switch's value on the PCB; forms gives the printed form of a value that isn't printed as it is. A legend that is one printable character is a character key, printed black on white with its shifted character above it; any other is printed white on black (owner, 2026-11-29, from the ACE as built). A value whose form is empty has no legend and isn't on the sheet (the space bar).",
  "forms": {
   "BACKSPACE": "←",
   "ENTER": "↵",

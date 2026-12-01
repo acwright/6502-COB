@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Global label shapes by signal flow (KICAD.md K25).
+"""Global label shapes by signal flow.
 
   flow.py SCHEMATIC... [--apply]     list (or set) the labels whose shape is off the rule
   flow.py --all [--apply]            every schematic in the five repos
@@ -24,13 +24,13 @@ Each pin's role comes from, in order:
 A microcontroller's or a VIA's port pin that lights an LED (on its net, or through one series resistor) drives it:
 an LED is only ever a load, whatever else shares the wire (owner, 2026-11-16).
 A pin none of these decides (a microcontroller's port pin, whose direction is the firmware's) keeps the owner's
-pre-K21 shape, or the present one if the label is newer; the report lists these as 'kept' for review.
+shape from before the connector redraw, or the present one if the label is newer; the report lists these as 'kept' for review.
 """
 import sys, os, re, glob, json, subprocess, tempfile, collections
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from labelpins import analyse
 sys.path.insert(0, os.path.dirname(H)); import common; from common import K, files, load, kicad
-K21 = {'ACE': '909629f', 'COB': 'f6838dff', 'DEV': '340cf97', 'KIM': '465d707', 'VCS': 'a12f5eb'}  # the connector redraw
+REDRAW = {'ACE': '909629f', 'COB': 'f6838dff', 'DEV': '340cf97', 'KIM': '465d707', 'VCS': 'a12f5eb'}  # the connector redraw
 POWER = re.compile(r'(VCC|GND|5V|\+5V|3V3|\+3V3|VDD|VSS)(_SD|_TOP)?')   # _SD: a rail for one part; _TOP: a stacked board's own
 BRIDGED = {'Jumper:SolderJumper_2_Bridged': {'1': '2', '2': '1'}, 'Jumper:SolderJumper_3_Bridged12': {'1': '2', '2': '1'}}   # pins joined as the board ships
 SUPPLY = re.compile(r'VBAUX|VBAT|VBATT|VDD|VEE')   # supplies other than the rails: the drawing says
@@ -132,7 +132,7 @@ BOARDS = {
     ('COB', 'Backplane'): dict(side='cpu', rules=[]),
     ('COB', 'Backplane Pro'): dict(side='cpu', rules=[]),
     ('COB', 'Backplane Helper'): dict(side='cpu', rules=[]),
-    # The SD controllers: a Pico 2's pins go the way the firmware sets them (the boards' pin map, K33)
+    # The SD controllers: a Pico 2's pins go the way the firmware sets them (the boards' pin map)
     ('ACE', 'ACE SD Adapter Bottom', '1.1'): dict(side='card', rules=PICO_SD),
     ('ACE', 'ACE SD Adapter Top', '1.1'): dict(side='card', rules=[]),   # the SD socket's board, stacked on the Bottom
     ('COB', 'Storage Card Pro', '1.1'): dict(side='card', rules=PICO_SD),
@@ -223,7 +223,7 @@ def roles(key, sch):
                      'input': 'rcv', 'bidirectional': 'bid'}.get(ty)
             R[(ref, pin)] = r
     # A pin no rule decides (a microcontroller's, a VIA port's) takes its direction from the owner's label on it, the
-    # pre-K21 one where K21 changed it, so the parts beyond it resolve too.
+    # one from before the connector redraw where the redraw changed it, so the parts beyond it resolve too.
     drawn = owner_roles(sch, key[0])
     for k, v in drawn.items():
         if k in R and R[k] is None: R[k] = v; OWNER.add((sch, k))
@@ -297,7 +297,7 @@ def partners(lib, pin, mine):
     return list({n for p, n in mine.items() if p != pin})
 def pre_shapes(sch, repo):
     rel = os.path.relpath(sch, K + f'6502-{repo}')
-    g = subprocess.run(['git', '-C', K + f'6502-{repo}', 'show', f'{K21[repo]}^:{rel}'], capture_output=True, text=True)
+    g = subprocess.run(['git', '-C', K + f'6502-{repo}', 'show', f'{REDRAW[repo]}^:{rel}'], capture_output=True, text=True)
     if g.returncode: return {}
     f = tempfile.mktemp(suffix='.kicad_sch'); open(f, 'w').write(g.stdout)
     try: return {(l['name'], tuple(sorted((q['ref'], q['pin']) for q in l['pins']))): l['shape'] for l in analyse(f)}
@@ -359,6 +359,6 @@ if __name__ == '__main__':
         kept = collections.Counter(l['name'] for l, w, how in out if how == 'kept')
         print(f"{sch.split('/Hardware/')[-1]}: {len(out)} labels, {len(off)} off the rule, side {cfg['side']}{' (guessed)' if cfg.get('auto') else ''}")
         for l, w, how in sorted(off, key=lambda x: x[0]['name']):
-            print(f"  {l['name']:12} {l['shape']:>13} -> {w:13} at {','.join(q['ref'] for q in l['pins'])}{'  (pre-K21)' if how == 'kept' else ''}")
+            print(f"  {l['name']:12} {l['shape']:>13} -> {w:13} at {','.join(q['ref'] for q in l['pins'])}{'  (before the redraw)' if how == 'kept' else ''}")
         if kept: print('  kept, no rule decides:', ' '.join(sorted(kept)))
         if '--apply' in sys.argv and off: print('  set', apply(sch, {l['uuid']: w for l, w, how in out}))

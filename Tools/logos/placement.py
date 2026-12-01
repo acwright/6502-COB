@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Where a board's logo goes (KICAD.md K40). The standard is standard.json, beside this file.
+"""Where a board's logo goes. The standard is standard.json, beside this file.
 
   placement.py --check [--all]     check the logo on every newest revision not yet made; exit 1 on any fault.
                                    forge check runs it.
@@ -7,20 +7,20 @@
   placement.py REPO "Board" REV    move the logo of one revision not yet made to its place, in place
 
 The logo is the board's footprint from the 6502 Logos library, named "6502 <Board> Logo <H>mm" and drawn by
-generate.py (K32). Distances are measured on its printed shapes and on the
+generate.py. Distances are measured on its printed shapes and on the
 board's outline, so they don't depend on where a footprint's origin sits.
 
   A card or cart    (it has the 6502 Card Edge footprint) The logo reads bottom to top, at 90°, its left edge
                     card.edge_gap from the board's left edge, centred on the body (the card.body above the tab).
   A breadboard      (two straight 1xN pin headers of one length, breadboard.row_pitch apart, side by side) The logo
   helper            lies flat, at 0°, under the lower row: centred on the rows, its top breadboard.gap below the
-                    lower row's pad centres (K41).
+                    lower row's pad centres.
   Any other board   The logo runs along the edge it is nearest. If that edge has corner mounting holes, its centre
                     line is on their line, and along the edge it is centred or has its end board.end_gap from the
                     corner. If not, it takes the card rule, centred on the board's whole height.
 
 Moving a logo edits the footprint's (at …) as text and nothing else. It is silk only: no copper moves, and a label
-stays as it is (K16). On a board the owner routed, agents propose the move and the owner approves it (K36).
+stays as it is. On a board the owner routed, agents propose the move and the owner approves it.
 
 A newest revision waiting for its move is listed in Tools/data/logos.json under "pending", with the item that moves it.
 It is reported but doesn't fail the check, and an entry that is no longer needed fails the check until it is removed.

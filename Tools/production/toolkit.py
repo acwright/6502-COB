@@ -1,7 +1,7 @@
 #!/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
 """Runs the Fabrication Toolkit headlessly: toolkit.py BOARD.kicad_pcb
 
-Writes production/ beside the board (run it on a scratch copy, as Tools/regen.py does): the zip, named by the plugin
+Writes production/ beside the board (run it on a scratch copy, as production/revision.py does): the zip, named by the plugin
 from the title block, and bom.csv, positions.csv, designators.csv and netlist.ipc.
 
 It runs exactly what the plugin's window runs: the copy KiCad 10 uses, with the settings in options.json, which is

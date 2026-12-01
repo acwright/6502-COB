@@ -1,6 +1,6 @@
 """Drawing the build guides' figures, from the boards' own PCB files.
 
-make.py exports each board a guide names as SVG, through kicad-cli, into Tools/work/build-notes/<repo>/svg/: <key>-F
+guides.py exports each board a guide names as SVG, through kicad-cli, into Tools/work/build-notes/<repo>/svg/: <key>-F
 and <key>-B (silkscreen, mask and outline, the back mirrored), and <key>-F-cu and <key>-B-cu (copper as well). It reads
 each board's parts and pads through pcb.py into BOARDS[key]. A figure is an SVG in the PCB file's own coordinates: the
 board's image is placed centred on the centre of its edges' box, so a part's position from the PCB lands on the part.
@@ -10,8 +10,8 @@ On the back, x is mirrored about that centre (mx).
   marked(key, items, side='F')        the generic figure: the board cropped round the items, each outlined and named
 """
 import os, re
-SVGDIR = ''          # make.py sets it
-BOARDS = {}          # make.py fills it: key -> {'cx', 'cy', 'parts': {ref: part}}
+SVGDIR = ''          # guides.py sets it
+BOARDS = {}          # guides.py fills it: key -> {'cx', 'cy', 'parts': {ref: part}}
 RED = '#c8102e'
 BLUE = '#1f5fbf'
 

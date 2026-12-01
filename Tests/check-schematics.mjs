@@ -33,7 +33,7 @@ const inSlot = (a, k) => a >= 0x8000 + k * 0x400 && a < 0x8400 + k * 0x400
 const hex = (k) => (0x8000 + k * 0x400).toString(16).toUpperCase()
 const regWrite = (a, r, p) => (a & 0x3FF) === 0x3FF && !r && p
 
-// Rev 1.1 has the ACE 1.1's circuit (KICAD.md K11): a latch for each window, U2 for window 0
+// Rev 1.1 has the ACE 1.1's circuit: a latch for each window, U2 for window 0
 // and U9 for window 1, each with its outputs on only while its own window is selected, and
 // loaded only by a write to $x3FF of that window with PHI2 high. It has no pull-ups on the
 // window selects, so a card runs with one shunt per window, never none: every one of those

@@ -2,12 +2,12 @@
  "_about": "What forge makes, as data: one entry a kind of target. each: the file a target exists for, its {placeholders} naming the target (none: one target a repository). when: a path the repository must have for the kind to apply. inputs: the data a target is made from; outputs: what it writes; code: the tooling that makes it. A path is this repository's; ALL:path is that path in every repository checked out beside it, REPO:path one repository's. The data files in Tools/data/ are merged across repositories but split back by key, each repository's file holding its own boards, so a kind that reads only its own repository's entries names only its own file. A path ending in / is everything under it; *, ? and [] match as in a shell, * across folders too; exists:path counts only a file added or deleted, for a kind that reads which files there are, not what's in them. A board another repository's part is made from (the KIM's four-board build, the shared Keyboard Jig) is named here until each CAD part names its own inputs. needs: kinds whose outputs this kind reads, which are made first and make it stale in turn. build: the command, run from the repository's root, {repo} and the placeholders filled in; or make: a Python function (Tools/path.py:name) forge runs itself, which returns the files and is given the target's data file (data, or the each file when it is JSON; data_kind, a kind its data file must name). derive: a function that proposes the data file anew, by the rules, for review. A part's data file may name more inputs in its own \"inputs\" list, and the files its shape was derived from in \"derived\": \"from\". Edit this file, not cli.py, to change what forge knows. check: how forge check proves a target, run when its inputs or code changed: a command (from the repository's root, or cwd; a path starting Tools/ or Tests/ is the repository's own) that exits 0 on a pass, or a function (Tools/path.py:name) that returns its faults. A kind with a check and no build or make is only checked; a make kind is checked by making it in memory and comparing (forge verify).",
  "kinds": {
   "production": {
-   "about": "One board revision's production files, schematic PDF, STEP model and board images (regen.py).",
+   "about": "A board revision's production files: for one drawn and not yet ordered, the zip and its CSVs from the Fabrication Toolkit run headlessly; for one made or ordered, only bom.csv (production/revision.py:production).",
    "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
    "inputs": [
-    "Hardware/{board}/Rev {rev}/",
-    "Libraries/",
-    "Models/",
+    "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
+    "Hardware/{board}/Rev {rev}/{board}.kicad_pro",
+    "Hardware/{board}/Rev {rev}/fabrication-toolkit-options.json",
     "Tools/data/orders.json",
     "Tools/production/options.json",
     "Tools/production/plugin.json",
@@ -15,26 +15,73 @@
     "Tools/bom/catalogue.json"
    ],
    "outputs": [
-    "Production/{board}/Rev {rev}/",
-    "Schematics/{board}/Rev {rev}/",
-    "CAD/Models/{board}/Rev {rev}/",
-    "CAD/Images/{board}/Rev {rev}/",
-    "Tools/data/rendered.json"
+    "Production/{board}/Rev {rev}/*"
    ],
    "code": [
-    "Tools/regen.py",
-    "Tools/production/*.py",
-    "Tools/board-images/",
+    "Tools/production/revision.py",
+    "Tools/production/toolkit.py",
     "Tools/bom/apply.py",
+    "Tools/bom/draft.py",
+    "Tools/forge/same.py",
     "Tools/common.py"
    ],
-   "build": [
-    "python3",
-    "Tools/regen.py",
-    "{repo}",
-    "{board}",
-    "{rev}"
-   ]
+   "make": "production/revision.py:production"
+  },
+  "schematic-pdf": {
+   "about": "A board revision's schematic, as a PDF (production/revision.py:schematic_pdf).",
+   "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
+   "inputs": [
+    "Hardware/{board}/Rev {rev}/*.kicad_sch",
+    "Hardware/{board}/Rev {rev}/{board}.kicad_pro"
+   ],
+   "outputs": [
+    "Schematics/{board}/Rev {rev}/{board}.pdf"
+   ],
+   "code": [
+    "Tools/production/revision.py",
+    "Tools/forge/same.py",
+    "Tools/common.py"
+   ],
+   "make": "production/revision.py:schematic_pdf"
+  },
+  "step": {
+   "about": "A board revision's 3D model, with every part's model in it (production/revision.py:step).",
+   "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
+   "inputs": [
+    "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
+    "Hardware/{board}/Rev {rev}/{board}.kicad_pro",
+    "Models/"
+   ],
+   "outputs": [
+    "CAD/Models/{board}/Rev {rev}/{board}.step"
+   ],
+   "code": [
+    "Tools/production/revision.py",
+    "Tools/forge/same.py",
+    "Tools/common.py"
+   ],
+   "make": "production/revision.py:step"
+  },
+  "board-images": {
+   "about": "A board revision's images, front and back, on white and transparent (production/revision.py:images, board-images/render.py).",
+   "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
+   "inputs": [
+    "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
+    "Hardware/{board}/Rev {rev}/{board}.kicad_pro",
+    "Models/"
+   ],
+   "outputs": [
+    "CAD/Images/{board}/Rev {rev}/Front.png",
+    "CAD/Images/{board}/Rev {rev}/Back.png",
+    "CAD/Images/{board}/Rev {rev}/Front Transparent.png",
+    "CAD/Images/{board}/Rev {rev}/Back Transparent.png"
+   ],
+   "code": [
+    "Tools/production/revision.py",
+    "Tools/board-images/render.py",
+    "Tools/common.py"
+   ],
+   "make": "production/revision.py:images"
   },
   "audit": {
    "about": "The revision audit every revision is held to; Tools/work/audit.json, which bom, register and readme-offboard read (untracked).",
@@ -58,7 +105,10 @@
     "Tools/common.py"
    ],
    "needs": [
-    "production"
+    "production",
+    "schematic-pdf",
+    "step",
+    "board-images"
    ],
    "build": [
     "python3",
@@ -67,32 +117,31 @@
    "check": "forge/checks.py:audit"
   },
   "bom": {
-   "about": "BOM.md and the Digi-Key and Mouser carts (bom/gen_bom.py).",
+   "about": "BOM.md and the Digi-Key and Mouser carts, from the PCBs, the catalogue and each revision's parts-list data (bom/gen_bom.py:bom).",
    "inputs": [
     "Hardware/*.kicad_pcb",
     "Tools/data/assignment.json",
     "Tools/data/orders.json",
     "Tools/data/jumpers.json",
     "Tools/bom/catalogue.json",
-    "BOM.md"
+    "Tools/data/bom.json"
    ],
    "outputs": [
     "BOM.md",
-    "BOM/"
+    "BOM/*"
    ],
    "code": [
     "Tools/bom/gen_bom.py",
     "Tools/bom/apply.py",
     "Tools/revision-audit/labels.py",
-    "Tools/common.py"
+    "Tools/common.py",
+    "Tools/bom/rules.json",
+    "Tools/bom/draft.py"
    ],
    "needs": [
     "audit"
    ],
-   "build": [
-    "python3",
-    "Tools/bom/gen_bom.py"
-   ]
+   "make": "bom/gen_bom.py:bom"
   },
   "plate": {
    "about": "The base plate: its cut file and STL, its mounting drawing and its dimensioned drawing (cad/parts.py:plate).",
@@ -272,37 +321,29 @@
    "make": "cad/parts.py:keycaps"
   },
   "guides": {
-   "about": "The printed build guides (build-notes/make.py).",
-   "when": "Tools/data/build-notes/",
+   "about": "A computer's printed build guide for one revision line, from its module in Tools/data/build-notes/ (build-notes/guides.py:guide).",
    "inputs": [
-    "Tools/data/build-notes/*.py",
+    "Tools/data/build-notes/",
     "Hardware/*.kicad_pcb",
     "CAD/Images/",
     "BOM.md",
     "Tools/data/jumpers.json"
    ],
    "outputs": [
-    "Docs/Build Guide/",
-    "Tools/data/build-notes/built.json"
+    "Docs/Build Guide/*/* Build Guide.pdf"
    ],
    "code": [
     "Tools/build-notes/",
-    "Tools/cache.py",
+    "Tools/forge/same.py",
+    "Tools/forge/kicad.py",
     "Tools/common.py"
    ],
    "needs": [
-    "production",
-    "bom"
+    "bom",
+    "board-images"
    ],
-   "build": [
-    "python3",
-    "Tools/build-notes/make.py"
-   ],
-   "check": [
-    "python3",
-    "Tools/build-notes/make.py",
-    "--check"
-   ]
+   "each": "Tools/data/build-notes/rev{line}.py",
+   "make": "build-notes/guides.py:guide"
   },
   "readme-jumpers": {
    "about": "The README's Jumpers section (jumpers/gen.py).",
@@ -317,15 +358,12 @@
     "Tools/jumpers/",
     "Tools/common.py"
    ],
-   "build": [
-    "python3",
-    "Tools/jumpers/gen.py"
-   ],
    "check": [
     "python3",
     "Tools/jumpers/gen.py",
     "--check"
-   ]
+   ],
+   "make": "jumpers/gen.py:readme"
   },
   "readme-offboard": {
    "about": "The README's Off-board headers section (offboard/gen.py).",
@@ -347,15 +385,12 @@
     "audit",
     "readme-jumpers"
    ],
-   "build": [
-    "python3",
-    "Tools/offboard/gen.py"
-   ],
    "check": [
     "python3",
     "Tools/offboard/gen.py",
     "--check"
-   ]
+   ],
+   "make": "offboard/gen.py:readme"
   },
   "readme-bios": {
    "about": "The README's Works with the stock BIOS section (bios/gen.py).",
@@ -370,15 +405,12 @@
     "Tools/bios/",
     "Tools/common.py"
    ],
-   "build": [
-    "python3",
-    "Tools/bios/gen.py"
-   ],
    "check": [
     "python3",
     "Tools/bios/gen.py",
     "--check"
-   ]
+   ],
+   "make": "bios/gen.py:readme"
   },
   "register": {
    "about": "REVISIONS.md and the README's Which revision to make section (revision-audit/register.py).",
@@ -387,8 +419,8 @@
     "Tools/data/tindie.json",
     "BOM.md",
     "REVISIONS.md",
-    "CAD/Tops/",
-    "CAD/Enclosures/"
+    "exists:CAD/Tops/",
+    "exists:CAD/Enclosures/"
    ],
    "outputs": [
     "REVISIONS.md",
@@ -405,16 +437,12 @@
     "top",
     "enclosure-top"
    ],
-   "build": [
-    "python3",
-    "Tools/revision-audit/register.py"
-   ],
    "check": [
     "python3",
     "Tools/revision-audit/register.py",
     "--check"
    ],
-   "cwd": "Tools/revision-audit"
+   "make": "revision-audit/register.py:register"
   },
   "logos": {
    "about": "The board logos in the 6502 Logos library and their pictures, drawn from the font (logos/generate.py --rewrite).",
@@ -454,14 +482,12 @@
     "Models/",
     "Libraries/",
     "Tools/data/orders.json",
-    "Tools/data/rendered.json",
     "Tools/bom/catalogue.json"
    ],
    "code": [
     "Tools/forge/checks.py",
     "Tools/bom/apply.py",
     "Tools/bom/draft.py",
-    "Tools/board-images/render.py",
     "Tools/forge/kicad.py",
     "Tools/common.py"
    ],
@@ -718,6 +744,154 @@
     "Tests/check-schematics.mjs"
    ],
    "when": "Tests/check-schematics.mjs"
+  },
+  "guide-lines": {
+   "about": "Every computer has a build guide for each revision line (forge/checks.py:guide_lines).",
+   "inputs": [
+    "exists:Tools/data/build-notes/*.py"
+   ],
+   "code": [
+    "Tools/forge/checks.py"
+   ],
+   "check": "forge/checks.py:guide_lines"
+  },
+  "plan-refs": {
+   "about": "No tracked text cites the owner's plans, which live outside the repositories (forge/checks.py:plan_refs).",
+   "inputs": [
+    "*"
+   ],
+   "code": [
+    "Tools/forge/checks.py"
+   ],
+   "check": "forge/checks.py:plan_refs",
+   "allow": {
+    "Firmware/SCP Controller/tests/bios/test_bios.c": "a test's comment cites a plan item; the built .uf2 carries the hash of every source beside it, tests included (firmware/twins.py), so changing it means building and releasing the firmware again: the owner's call",
+    "Firmware/ASDA Controller/tests/bios/test_bios.c": "the SCP Controller's twin, the same comment"
+   }
+  }
+ },
+ "apply": {
+  "_about": "The editors: tools that change the KiCad files or the data themselves, which forge runs by name and never by staleness (forge apply NAME ARGS…). run: the command, from the repository's root, the arguments after NAME added at its end. After one, forge build and forge check.",
+  "bom-fields": {
+   "about": "Write the parts catalogue into every schematic and PCB: supplier fields, BOM flags, DNP, and Value where the silk doesn't print it (--dry to report only, --all for five).",
+   "run": [
+    "python3",
+    "Tools/bom/apply.py"
+   ]
+  },
+  "production-settings": {
+   "about": "Write options.json as every revision's fabrication-toolkit-options.json, and the rotation field onto the parts rotations.json names (--all for five).",
+   "run": [
+    "python3",
+    "Tools/production/production.py",
+    "--sync"
+   ]
+  },
+  "production-pin": {
+   "about": "Record the installed Fabrication Toolkit's files in plugin.json, after reviewing an update: production-pin VERSION.",
+   "run": [
+    "python3",
+    "Tools/production/production.py",
+    "--pin"
+   ]
+  },
+  "logo-place": {
+   "about": "Move one revision's logo to its place: logo-place REPO \"Board\" REV (a revision not yet made).",
+   "run": [
+    "python3",
+    "Tools/logos/placement.py"
+   ]
+  },
+  "logo-embed": {
+   "about": "Put the library's logo into a revision not yet made: logo-embed REPO \"Board\" REV, or --apply [--all] for every one whose logo differs.",
+   "run": [
+    "python3",
+    "Tools/logos/embed.py"
+   ]
+  },
+  "logo-draw": {
+   "about": "Draw one logo footprint into this repository's 6502 Logos library: logo-draw \"Board\" H [--png].",
+   "run": [
+    "python3",
+    "Tools/logos/generate.py"
+   ]
+  },
+  "card-edge": {
+   "about": "Apply the card edge standard to one revision not yet made: card-edge REPO \"Board\" REV.",
+   "run": [
+    "python3",
+    "Tools/cardedge/cardedge.py"
+   ]
+  },
+  "new-revision": {
+   "about": "Start a silk and value revision: new-revision REPO \"Board\" OLD NEW 'REF=Value;…' ['REF=catalogue id;…'].",
+   "run": [
+    "python3",
+    "Tools/revision-audit/newrev.py"
+   ]
+  },
+  "jumper": {
+   "about": "Set a solder jumper's default on a revision not yet made: jumper REPO \"Board\" REV REF bridged|open, or jumper REPO \"Board\" REV remove REF….",
+   "run": [
+    "python3",
+    "Tools/revision-audit/jumper.py"
+   ]
+  },
+  "bus-connectors": {
+   "about": "Draw every 6502 bus, cart and card connector on a schematic the one standard way: bus-connectors SCHEMATIC [--dry].",
+   "run": [
+    "python3",
+    "Tools/schematic/busfix.py"
+   ]
+  },
+  "bus-connectors-proved": {
+   "about": "Run bus-connectors on schematics and prove nothing electrical changed: bus-connectors-proved SCHEMATIC… [--dry].",
+   "run": [
+    "python3",
+    "Tools/schematic/verify.py"
+   ]
+  },
+  "hrdb-notes": {
+   "about": "Put the note on what HRDB does by each bus connector whose pins 4 and 6 are EXP1/EXP0 or tied to ground.",
+   "run": [
+    "python3",
+    "Tools/schematic/notes.py"
+   ]
+  },
+  "label-shapes": {
+   "about": "Set each global label's shape from its signal's flow: label-shapes SCHEMATIC --apply.",
+   "run": [
+    "python3",
+    "Tools/schematic/flow.py"
+   ]
+  },
+  "pcb-nets": {
+   "about": "Rename nets in a PCB to follow its schematic, as text: pcb-nets PCB '{\"old\":\"new\",…}'.",
+   "run": [
+    "python3",
+    "Tools/schematic/pcbnets.py"
+   ]
+  },
+  "library-rename": {
+   "about": "Rename the custom library parts in the five repositories by mapping.json, in the libraries, models and every revision.",
+   "run": [
+    "python3",
+    "Tools/library/rename.py"
+   ]
+  },
+  "library-resave": {
+   "about": "Load every footprint in the library and save it again in KiCad's current format, under its new name.",
+   "run": [
+    "python3",
+    "Tools/library/resave.py"
+   ]
+  },
+  "library-symbols": {
+   "about": "Give every repository's 6502 Parts symbol library every symbol its schematics use, the same in each.",
+   "run": [
+    "python3",
+    "Tools/library/sync_symbols.py"
+   ]
   }
  }
 }

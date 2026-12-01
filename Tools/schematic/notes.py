@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""KICAD.md K22: a note by each bus connector whose pins 4 and 6 are EXP1/EXP0 or tied to GND, saying what HRDB
+"""A note by each bus connector whose pins 4 and 6 are EXP1/EXP0 or tied to GND, saying what HRDB
 does with them. Schematic text only. Run again and it changes nothing.
 
   notes.py SCHEMATIC..."""

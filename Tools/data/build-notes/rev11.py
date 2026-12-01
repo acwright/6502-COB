@@ -1,6 +1,6 @@
 """The COB Rev 1.1 build guide: every COB board with a Rev 1.1, by its part in the machine. Rev 1.1 makes on its PCBs
 every change the Rev 1.0 guide makes by hand, so the guide has no fixes: it gives the parts that matter, the RTC
-Adapter's build, the jumpers, the programmed parts and the first power-on. Tools/build-notes/make.py builds it into
+Adapter's build, the jumpers, the programmed parts and the first power-on. Tools/build-notes/guides.py builds it into
 Docs/Build Guide/Rev 1.1/COB Build Guide.pdf."""
 from guide import *  # noqa: F401,F403
 from figs import marked

@@ -15,8 +15,8 @@ between the pads, and Jumper:SolderJumper_2_Open, whose footprint doesn't. This 
 the schematic (the symbol, its Value, its Footprint and the symbol's definition in lib_symbols) and in the PCB (the
 footprint's name, its strip of copper and its net tie). The pads, their nets and every other item stay where they are,
 so the only copper that changes is the strip between the two pads. The symbol and footprint are taken from KiCad's own
-libraries. Then run DRC, regen.py and the rest of KICAD.md's "For agents" steps; Tools/data/jumpers.json says how
-each jumper ships."""
+libraries. Then run DRC, Tools/forge/forge build and forge check; Tools/data/jumpers.json says
+how each jumper ships."""
 import os, re, sys, uuid
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from common import repo_dir, load, KC, kicad, SHARED
@@ -24,6 +24,11 @@ from common import repo_dir, load, KC, kicad, SHARED
 KIC = SHARED
 SYM = {'bridged': 'SolderJumper_2_Bridged', 'open': 'SolderJumper_2_Open'}
 FP = {'bridged': 'SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm', 'open': 'SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm'}
+
+
+def _uuid(*what):
+    """The same item on the same revision gets the same UUID, so setting a jumper twice gives the same files."""
+    return uuid.uuid5(uuid.NAMESPACE_URL, 'ac6502-jumper/' + '/'.join(map(str, what)))
 
 
 def block_end(t, i):
@@ -100,7 +105,7 @@ def main():
     b = re.sub(r'\n\t\t\(net_tie_pad_groups "[^"]*"\)', '', b)
     if to == 'bridged':
         (fs, fe), = [x for x in blocks(lib, r'\n\t\(fp_poly\n') if '(layer "F.Cu")' in lib[x[0]:x[1]]]
-        poly = re.sub(r'\(uuid "[^"]*"\)', f'(uuid "{uuid.uuid4()}")', lib[fs:fe])
+        poly = re.sub(r'\(uuid "[^"]*"\)', f'(uuid "{_uuid(repo, board, rev, ref, "poly")}")', lib[fs:fe])
         m = re.search(r'\n\t\t\(attr [^\n]*\)', b)
         b = b[:m.end()] + '\n\t\t(net_tie_pad_groups "1, 2")' + b[m.end():]
         i = re.search(r'\n\t\t\(fp_(line|rect|arc|circle|poly|text)\b', b).start()
@@ -170,7 +175,7 @@ def remove(repo, board, rev, refs):
     for sym in sorted(jp.values(), key=lambda x: -x['a']): t = t[:sym['a']] + t[sym['e']:]
     tmpl = '\n\t(wire\n\t\t(pts\n\t\t\t(xy {:g} {:g}) (xy {:g} {:g})\n\t\t)\n\t\t(stroke\n\t\t\t(width 0)\n\t\t\t(type default)\n\t\t)\n\t\t(uuid "{}")\n\t)'
     i = t.index('\n\t(wire\n') if '\n\t(wire\n' in t else t.index('\n\t(sheet_instances')
-    t = t[:i] + ''.join(tmpl.format(*a, *b, uuid.uuid4()) for a, b in new_wires) + t[i:]
+    t = t[:i] + ''.join(tmpl.format(*a, *b, _uuid(repo, board, rev, 'wire', *a, *b)) for a, b in new_wires) + t[i:]
     gone = []
     while True:   # what served only the removed jumpers: dangling wires, then lone power flags, then spare junctions
         tmp = sp + '.tmp'; open(tmp, 'w', encoding='utf-8', newline='').write(t); S = Sch(tmp); os.remove(tmp)
@@ -228,7 +233,7 @@ def remove(repo, board, rev, refs):
     seg = '\n\t(segment\n\t\t(start {} {})\n\t\t(end {} {})\n\t\t(width 0.2)\n\t\t(layer "{}")\n\t\t(net "{}")\n\t\t(uuid "{}")\n\t)'
     for r in sorted(bridged):
         (x1, y1, lay), (x2, y2, _) = pads[r][:2]
-        i = t.index('\n\t(segment\n'); t = t[:i] + seg.format(x1, y1, x2, y2, lay, '@@' + r, uuid.uuid4()) + t[i:]
+        i = t.index('\n\t(segment\n'); t = t[:i] + seg.format(x1, y1, x2, y2, lay, '@@' + r, _uuid(repo, board, rev, r, 'segment')) + t[i:]
     open(pp, 'w', encoding='utf-8', newline='').write(t)
     # a bridged jumper's track takes the net of whatever track already ends at either pad
     for r in sorted(bridged):

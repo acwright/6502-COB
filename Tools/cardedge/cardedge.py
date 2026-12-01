@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One card edge for every card and cart (KICAD.md K28). The standard is standard.json, beside this file.
+"""One card edge for every card and cart. The standard is standard.json, beside this file.
 
   cardedge.py --check [--all]     check every newest revision that has the 6502 Card Edge footprint, and the library's
                                   footprint; exit 1 on any fault. forge check runs it.
@@ -16,8 +16,8 @@ What the standard sets, and so what is checked and applied:
 
 Applying edits the PCB as text, leaving what already matches the standard as it was; then KiCad refills the pours
 against the new outline and holes, and saves the board. Tracks, pads and vias don't move: gproof.py --no-fill shows the
-copper unchanged but for the pours. Then run DRC and the rest of KICAD.md's "For agents" steps (regen.py, the label
-and the History entry).
+copper unchanged but for the pours. Then run DRC, Tools/forge/forge build and forge check, and give the revision its label
+and History entry.
 
 A newest revision waiting for its fix (a made board needs a new revision) is listed in Tools/data/cardedge.json under
 "pending", with the item that fixes it. It is reported but doesn't fail the check, and an entry that is no longer
@@ -30,7 +30,7 @@ import kpcb
 
 S = json.load(open(H + '/standard.json', encoding='utf-8'))
 O, M, F = S['outline'], S['mask'], S['fingers']
-TOL = 0.0005        # mm: what counts as the same point. The flaws K28 fixes are 0.007 mm and more
+TOL = 0.0005        # mm: what counts as the same point. The flaws the standard fixes are 0.007 mm and more
 r2 = math.sqrt(0.5)
 
 
@@ -203,7 +203,8 @@ def dru_path(path):
 
 def has_rule(path):
     p = dru_path(path)
-    return os.path.exists(p) and M['drc_rule']['text'] in open(p, encoding='utf-8').read()
+    # the rule itself, without its comment line: a revision ordered with an older comment still has the rule
+    return os.path.exists(p) and M['drc_rule']['text'].split('\n', 1)[1] in open(p, encoding='utf-8').read()
 
 
 def pasted(bd):
@@ -277,15 +278,25 @@ def num(v):
     return '0' if s in ('-0', '') else s
 
 
+SEED = ''   # the board revision being edited (apply_to sets it): a new item's UUID is made from it and the item
+
+
+def _uuid(text):
+    """The same item on the same board gets the same UUID, so applying the standard twice gives the same file."""
+    return uuid.uuid5(uuid.NAMESPACE_URL, f'ac6502-cardedge/{SEED}/{text}')
+
+
 def node_text(item, line):
     pts = ''.join(f'\n\t\t({k} {num(p[0])} {num(p[1])})' for k, p in zip(('start', 'mid', 'end') if item[0] == 'arc' else ('start', 'end'), item[1:]))
-    return (f'\t(gr_{item[0]}{pts}\n\t\t(stroke\n\t\t\t(width {num(line)})\n\t\t\t(type solid)\n\t\t)\n'
-            f'\t\t(layer "Edge.Cuts")\n\t\t(uuid "{uuid.uuid4()}")\n\t)\n')
+    body = (f'\t(gr_{item[0]}{pts}\n\t\t(stroke\n\t\t\t(width {num(line)})\n\t\t\t(type solid)\n\t\t)\n'
+            f'\t\t(layer "Edge.Cuts")\n')
+    return body + f'\t\t(uuid "{_uuid(body)}")\n\t)\n'
 
 
 def rect_text(box, l):
-    return (f'\t(gr_rect\n\t\t(start {num(box[0])} {num(box[1])})\n\t\t(end {num(box[2])} {num(box[3])})\n'
-            f'\t\t(stroke\n\t\t\t(width 0)\n\t\t\t(type solid)\n\t\t)\n\t\t(fill yes)\n\t\t(layer "{l}")\n\t\t(uuid "{uuid.uuid4()}")\n\t)\n')
+    body = (f'\t(gr_rect\n\t\t(start {num(box[0])} {num(box[1])})\n\t\t(end {num(box[2])} {num(box[3])})\n'
+            f'\t\t(stroke\n\t\t\t(width 0)\n\t\t\t(type solid)\n\t\t)\n\t\t(fill yes)\n\t\t(layer "{l}")\n')
+    return body + f'\t\t(uuid "{_uuid(body)}")\n\t)\n'
 
 
 def whole(t, n):
@@ -303,6 +314,8 @@ def apply(repo, board, rev):
 
 
 def apply_to(path):
+    global SEED
+    SEED = os.path.relpath(path, os.path.dirname(os.path.dirname(os.path.dirname(H))))
     bd = Board(path); board = bd.board; t = bd.t; ox, oy = bd.origin(); ed = []; said = []
     # outline: keep what matches, remove the rest, add what's missing where the outline was
     have = bd.edges(); want = outline(bd, ox, oy); add = list(want); at = None
@@ -353,7 +366,7 @@ def apply_to(path):
     left = faults(Board(path))
     print(f'{bd.tag}: ' + ('; '.join(said) if said else 'already to the standard'))
     if left: raise SystemExit('still differs: ' + '; '.join(left))
-    if said: print('Next: kicad-cli pcb drc, then KICAD.md "For agents": regen.py, gproof.py --no-fill, the label and the History entry')
+    if said: print('Next: kicad-cli pcb drc, Tools/forge/forge build, gproof.py --no-fill, forge check, the label and the History entry')
 
 
 if __name__ == '__main__':

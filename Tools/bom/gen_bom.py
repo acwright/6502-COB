@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Generates BOM.md and the Digi-Key and Mouser cart files for one repo or all five, from the PCB files, assignment.json and catalogue.json.
-Usage: gen_bom.py [--readme]. --readme also swaps the README's old BOM tables for links."""
+"""BOM.md and the Digi-Key and Mouser cart files of a repository, from its PCB files, assignment.json, catalogue.json,
+rules.json and Tools/data/bom.json. forge builds them (bom(ctx)); gen_bom.py [--all] writes them directly."""
 import re,os,sys,glob,json,csv,io,math,collections,urllib.parse
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','revision-audit'));import labels
-from apply import footprints,props,fp_ref,silk_value,FIT,DNP_REF,H,K,C,O,status
+from apply import footprints,props,fp_ref,silk_value,FIT,DNP_REF,H,K,C,O,status,RULES,BOMDATA
 from common import load,SCOPE
 A=load('assignment.json');AUD={(r['repo'],r['board'],r['rev']):r for r in load('audit.json')}
 TEST=O.get('tested',{});REP=json.load(open(H+'/known-values.json')) if os.path.exists(H+'/known-values.json') else []
-JAM={'43318':'https://www.jameco.com/z/R6551AP-Rockwell-IC-6551-Asynchronous-Communication-Interface-Adapter-DIP-28-pin_43318.html','44564':'https://www.jameco.com/z/74C922-Major-Brands-IC-74C922-16-20-Key-Encoder-DIP-18-pin_44564.html','82472':'https://www.jameco.com/z/HM62256LP-70-HITACHI-IC-62256LP-70-Low-Power-CMOS-SRAM-256K-Bit-32Kx8-70ns_82472.html'}
+JAM=RULES['jameco_urls']
 def nat(s): return [int(x) if x.isdigit() else x for x in re.split(r'(\d+)',s)]
 def ranges(R):
     R=sorted(set(R),key=nat);out=[];i=0
@@ -26,7 +26,7 @@ def L_lc(p): return f"[{p}](https://www.lcsc.com/search?q={p})" if p else ''
 def L_ot(o):
     if not o: return ''
     if not o.startswith('http'): return o
-    h=urllib.parse.urlparse(o).netloc.replace('www.','');n={'amazon.com':'Amazon','tindie.com':'Tindie','sparkfun.com':'SparkFun','adafruit.com':'Adafruit','pjrc.com':'PJRC','retrocomp.cz':'Retrocomp'}.get(h,h)
+    h=urllib.parse.urlparse(o).netloc.replace('www.','');n=RULES['shops'].get(h,h)
     return f'[{n}]({o})'
 def other_cell(e):
     c=[]
@@ -36,28 +36,20 @@ def other_cell(e):
     return '; '.join(c)
 def part_name(e,fb=None):
     if e.get('mpn'):
-        m=e.get('mfr') or '';m={'Vishay General Semiconductor - Diodes Division':'Vishay','TE Connectivity AMP Connectors':'TE Connectivity','Panasonic Industry':'Panasonic','Sullins Connector Solutions':'Sullins','Amphenol ICC (FCI)':'Amphenol','Analog Devices Inc./Maxim Integrated':'Maxim','Alliance Memory, Inc.':'Alliance Memory','CTS-Frequency Controls':'CTS','Mill-Max Manufacturing Corp.':'Mill-Max'}.get(m,m)
+        m=e.get('mfr') or '';m=RULES['makers'].get(m,m)
         return (m+' '+e['mpn']).strip()
     return (e.get('desc') or e['id']).split('|')[0]
 STRIP=re.compile(r'pinheader-([12])x(\d+)-2\.54-vertical')
 # Machined round pins for a DIP plug, cut from one strip: a footprint's pins are counted from its name (DIP-28 ...)
 MACHINED=re.compile(r'pinstrip-machined-1x(\d+)-2\.54');MPINS={}
 SOCK=re.compile(r'^DIP-(\d+)_W([\d.]+)mm_Socket');ZIF=re.compile(r'^DIP_Socket-(\d+)_')
-EXTRA={('KIM','KIM Board','1.0'):[('Female header 1×20, 2.54 mm','S7018-ND','',2,'J6',''),('Female header 1×10, 2.54 mm','S7008-ND','',1,'J6',''),('Shunt, 2.54 mm','S9337-ND','',2,'J1, J3',''),('Female header 1×16, 2.54 mm','S7014-ND','',1,'U13',''),('BusBoard BB830 breadboard','4526-BB830-ND','854-BB830',2,'The breadboards',''),('Clear two-piece keycap for Cherry MX switches','','',24,'SW1–SW24','https://www.amazon.com/dp/B0G2WJBLBC'),('5 V DC power supply, centre positive','','',1,'J7',''),('Straight-through DB-9 serial cable','','',1,'J2','')]}
-SKIP={('ACE','ACE Board','1.0'):{'U12','U13'}}
-EXTRA[('ACE','ACE Board','1.0')]=[('Panasonic EEA-GA1C100, 10 µF, on the underside across J19','P14482-ND','667-EEA-GA1C100',1,'Added',''),('Vishay BAT85S-TR, for the video card /INT','BAT85SCT-ND','78-BAT85S',1,'Added','')]
-EXTRA_NOTE={('ACE','ACE Board','1.0'):'U12 and U13 are not listed: fit the ACE RAM Patch Rev 1.1 in their sockets. See the build notes.',('KIM','KIM Board','1.0'):'J6 is one footprint, built from three strips of header. U13 also takes a 1×16 pin header, cut from the strip above.'}
-EXTRA_STRIP={('KIM','KIM Board','1.0'):16,
-  # the Pico 2's two 1×20 pin headers: U2 is one footprint, so its pins are added to the strip here
-  ('COB','Storage Card Pro','1.1'):40,('ACE','ACE SD Adapter Bottom','1.1'):40}
-# A note on one part's row in one revision, where the catalogue's note (shared by every revision) can't say it
-REF_NOTE={('ACE','ACE Board','1.1','U18'):'Or a DS1501YN+, which runs on Y2. See the build notes.',('COB','RTC Card','1.1','U1'):'Or a DS1501YN+, which runs on Y1. See the build notes.',
-  ('ACE','ACE Board','1.1','Y2'):'Fit it with a DS1511Y too, which has no pins to meet it.',('COB','RTC Card','1.1','Y1'):'Fit it with a DS1511Y too, which has no pins to meet it.',
-  ('VCS','Flash Cart','1.0','U8'):'For assembly by JLCPCB, turn U8 to 90° in the placement review: this revision\'s positions.csv gives 0°, which is 90° short for a SOT-23-5.',
-  ('ACE','ACE Alliance RAM Patch','1.0','C1'):'Leave it off for the first test of the RAM on the patch, then fit it. See the build notes.',
-  **{('ACE','ACE RAM Patch',v,j):'Pins, not a chip: the value names the ACE Board socket whose holes they are soldered into. They plug into no socket, so ordinary square header strip does as well: the tested patch was built with it. Try the pins in the holes first, as the build notes say.' for v,j in (('1.0','J1'),('1.1','J1'),('1.1','J2'))}}
-# The KIM Board Rev 1.1 is built as Rev 1.0 is
-for _d in(EXTRA,EXTRA_NOTE,EXTRA_STRIP): _d[('KIM','KIM Board','1.1')]=_d[('KIM','KIM Board','1.0')]
+# each revision's rows, notes and strips the PCB can't hold, from Tools/data/bom.json
+def _per(field,f=lambda v:v):
+    return {tuple(k.split('|')):f(v[field]) for k,v in BOMDATA.items() if field in v}
+EXTRA=_per('extra',lambda rows:[(x['part'],x['digikey'],x['mouser'],x['qty'],x['refs'],x['other']) for x in rows])
+SKIP=_per('skip',set);EXTRA_NOTE=_per('note');EXTRA_STRIP=_per('strip')
+REF_NOTE={(*k,ref):t for k,v in _per('notes').items() for ref,t in v.items()}
+REF_ISSUE={(*k,ref):t for k,v in _per('issues').items() for ref,t in v.items()}
 # Shunts, from Tools/data/jumpers.json: one row per revision, for every header a builder fits a shunt on
 def _shunts():
     import json as _j
@@ -124,12 +116,12 @@ def cart_lines(repo,board,rev,R,socks,pins,sup,through):
     for part,dk,mo,q,ref,ot in EXTRA.get((repo,board,rev),[]):
         add(dk if key=='digikey' else mo,'',q,ref)
     return tot
-def write_cart(path,head,tot):
+def cart(head,tot):
     o=io.StringIO(newline='');w=csv.writer(o);w.writerow(head)
     for n,(mpn,q,refs) in tot.items():
         ref=', '.join(refs).replace('–','-');ref=ref if len(ref)<=40 else ref[:37]+'...'
         w.writerow([n,mpn,q,ref])
-    os.makedirs(os.path.dirname(path),exist_ok=True);open(path,'w',encoding='utf-8',newline='').write(o.getvalue())
+    return o.getvalue()
 BS='<!-- Build notes: hand-written. Tools/bom/gen_bom.py keeps everything between these two markers. -->'
 BS_OLD=BS.replace('Tools/','tools/')   # the marker before the tools moved into the repositories
 BE='<!-- End of build notes. -->'
@@ -140,7 +132,6 @@ def build_notes(repo):
     t=t.replace(BS_OLD,BS)
     if BS not in t: return ''
     return t[t.index(BS)+len(BS):t.index(BE)].strip('\n')
-ISS={'6551|DIP-28_W15.24mm':'The silk says 6551; fit an R6551AP.','65C51|DIP-28_W15.24mm':'The silk says 65C51; fit an R6551AP.','6581|DIP-28_W15.24mm':'The silk says 6581; fit an ARMSID.','6581|DIP_Socket-28_W11.9mm_W12.7mm_W15.24mm_W17.78mm_W18.5mm_3M_228-1277-00-0602J':'The silk says 6581; fit an ARMSID.'}
 def known(repo):
     Iss=[];S=collections.OrderedDict()
     for f in sorted(glob.glob(f'{K}6502-{repo}/Hardware/*/Rev */*.kicad_pcb')):
@@ -149,50 +140,33 @@ def known(repo):
             b=t[s:e];ref=fp_ref(b);i=A.get(f'{repo}|{board}|{rev}|{ref}')
             if not i: continue
             P={n:v for n,v,_,_ in props(b,'\t\t')};sv=re.search(r'\(property "Value"[^)]*\)\s*(?:\(unlocked yes\)\s*)?\(layer "[FB]\.SilkS"\)(?!\s*\(hide yes\))',b)
-            if i in ISS and status(repo,board,rev)!='drawn' and sv: bad[ISS[i]].append(ref)
-            if i in('CR2032|BAT_BAT-HLD-001-THM','BAT-HLD-001-THM|BAT_BAT-HLD-001-THM'): bad['`BAT-HLD-001-THM`, on the tested boards, is obsolete. `BAT-HLD-001-THM-TR` is its listed continuation, with no stock today and no board built with it yet.'].append(ref)
-            if i=='TMS9918A|DIP-40_W15.24mm': bad['The TMS9918A is out of production, and eBay is the likely source. The VGA Card is the recommended alternative to this board.'].append(ref)
-            if i=='MT8808|DIP-28_W15.24mm': bad['The MT8808 is out of production, and eBay is the likely source. The Keyboard Encoder Helper is the recommended way to handle a keyboard instead.'].append(ref)
-            if i=='32pF|disc-p2.5' : bad['Fit 32 or 33 pF. 33 pF is the standard value, and it is what the tested card has.'].append(ref)
+            made=status(repo,board,rev)!='drawn'
+            rule=next((x for x in RULES['issues'] if x['part']==i and (made or not x.get('made')) and (sv or not x.get('silk_shows_value'))),None)
+            if rule: bad[rule['text']].append(ref)
             k=f'{repo}|{board}|{rev}|{ref}'
-            if k in FIT: bad['Fit 10k, not 1k. If your board came with 1k soldered here, replace it. See the build notes.' if 'smd' in (re.search(r'\n\t\t\(attr ([^)]*)\)',b) or [0,''])[1] else 'Fit 10k, not the 1k in the original files. See the build notes.'].append(ref)
-            if (repo,board,rev,ref) in(('ACE','ACE Board','1.0','J5'),('COB','Sound Card','1.0','J2'),('VCS','Output Board','1.0','J1')): bad['`VDD` is the supply for a real SID at pin 28: 12 V for a 6581, 9 V for an 8580. The standard build does not provide it, and it has never been tested. Leave it unconnected with an ARMSID.'].append(ref)
-            if (repo,board,rev,ref)==('KIM','Keypad Card','1.0','U3'): bad['The silk says 65C21; fit the W65C21N listed here.'].append(ref)
+            if k in FIT: bad[M['fit-10k-smd'] if 'smd' in (re.search(r'\n\t\t\(attr ([^)]*)\)',b) or [0,''])[1] else M['fit-10k']].append(ref)
+            if (repo,board,rev,ref) in REF_ISSUE: bad[REF_ISSUE[(repo,board,rev,ref)]].append(ref)
             # The main 32 KB RAM is the Hitachi HM62256LP-70 (owner, 2026-11-28), on a 74HC00 gate with its /OE on RB, on
             # the ACE Board, KIM Board, VCS Main Board and COB Memory Card, every revision; the Video Card's video RAM keeps
             # its AS6C62256. The Alliance AS6C62256 the lists ordered before misread on the owner's ACE, KIM and COB, and the
             # Hitachi never did in the owner's testing. A design choice, not a finding about the fault, whose cause isn't
             # known, so the row names no cause. A made board whose silk prints the old value is told which chip to fit.
-            if i=='HM62256LP-70|DIP-28_W15.24mm' and status(repo,board,rev)!='drawn': bad[('The silk says AS6C62256; fit the Hitachi HM62256LP-70 listed here, from Jameco. ' if sv and P.get('Value')=='AS6C62256' else 'Fit the Hitachi HM62256LP-70 listed here, from Jameco. ')+'The Alliance AS6C62256 that this parts list ordered until 2026-11-28 has misread on the family\'s machines, now and then returning a byte with one bit wrong, so that programs crash or misbehave; the Hitachi hasn\'t, in testing on the ACE and the KIM.'].append(ref)
-            if (repo,board,rev,ref)==('VCS','Input Board','1.0','U2'): bad['The silk says ATmega1284-P; fit the ATmega1284 listed here.'].append(ref)
-            if k in DNP_REF: bad['Do not fit this. If your board came with it soldered, remove it. See the build notes.'].append(ref)
-            if (repo,board,rev,ref) in(('COB','Backplane Pro','1.0','J10'),('VCS','Main Board','1.0','J10'),('COB','Breadboard Helper','1.0','J1')): bad['Fit a box header for a ribbon cable. The silk shows a plain header, but the holes are the same. Pin 1 is the square pad, and the notch faces the even-numbered pins.'].append(ref)
+            if i=='HM62256LP-70|DIP-28_W15.24mm' and made: bad[(M['hitachi-silk'] if sv and P.get('Value')=='AS6C62256' else M['hitachi'])+M['hitachi-why']].append(ref)
+            if k in DNP_REF: bad[M['dnp']].append(ref)
         for msg,refs in bad.items(): Iss.append((board,rev,ranges(refs),msg))
-    if repo=='ACE': Iss.append(('ACE RAM Patch','1.0','','Boards were made, and testing showed the decode is wrong. Do not fit one: use Rev 1.1.'))
+    for k,v in BOMDATA.items():
+        if k.startswith(repo+'|') and v.get('board_issue'): Iss.append((*k.split('|')[1:],'',v['board_issue']))
     return Iss
-INTRO="""Every part for every board in this repository, by revision, with supplier numbers.
-
-## How to use this
-
-1. **Find your board and revision** in [Which revision do I have?](#which-revision-do-i-have)
-2. **Read the [known issues](#known-issues)** for that revision, because they change what you buy or fit.
-3. **Order from the table for your revision.** Each revision links to files you can upload to Digi-Key and Mouser. Those files are for one board, so multiply the quantities if you're building more. If a site asks which column is which, the first column is its part number and the third is the quantity. A cart only holds what that supplier sells, so check the table for anything else, such as chips from Jameco.
-4. **Set the jumpers** before the first power-up. The README's [Jumpers](README.md#jumpers) section says which ones each board needs, and the table for your revision lists the shunts.
-
-**Pre-soldered parts.** Some boards on Tindie come with their surface-mount parts already soldered. Parts marked **Yes** under Pre-soldered are the ones soldered on those boards. Check your listing, because others are sold as a bare PCB. Each revision that has such parts also has a `through-hole` cart that leaves them out. To solder a bare board yourself, use the full cart.
-
-**Suppliers.** Every part has one set of numbers, so the same resistor is the same order line on every board. The numbers were read from Digi-Key and Mouser on 2026-11-04, and stock changes. A blank supplier cell means that supplier doesn't sell the part, or only sells it in bulk.
-
-**The `bom.csv` files** under `Production/` are for JLCPCB assembly. They list the same parts. A blank LCSC cell there means JLCPCB doesn't place that part, and JLCPCB's "missing parts" warning about it is expected.
-"""
+INTRO=RULES['intro'];M=RULES['messages']
 def stat_text(repo,board,rev):
     k=f'{repo}|{board}|{rev}';st=status(repo,board,rev);t=TEST.get(k)
     if st=='made': return 'Made, tested' if t=='Yes' else ('Made, not tested yet' if t=='Not yet' else (f'Made. {t}' if t else 'Made'))
     if st=='ordered': return 'Ordered, built and tested' if t=='Yes' else 'Ordered, not tested yet'
     if k in O.get('never',{}): return 'Never made'
     return 'Drawn, not made yet'
-def gen(repo,readme=False):
-    d=f'{K}6502-{repo}';F=sorted(glob.glob(d+'/Hardware/*/Rev */*.kicad_pcb'));B=collections.OrderedDict()
+def gen(repo):
+    """{path in the repository: text}: BOM.md and every cart file."""
+    d=f'{K}6502-{repo}';F=sorted(glob.glob(d+'/Hardware/*/Rev */*.kicad_pcb'));B=collections.OrderedDict();files={}
     for f in F:
         p=f.split('/');B.setdefault(p[-3],[]).append((p[-2][4:],f))
     Notes=build_notes(repo);Iss=known(repo)
@@ -201,7 +175,7 @@ def gen(repo,readme=False):
     for b,rs in B.items():
         for rev,f in rs:
             a=AUD.get((repo,b,rev),{});sl=a.get('silk_label') or '';m=re.search(r'Rev\s*\S+',sl);say=m.group(0) if m else '—'
-            if b=='ROM Cart' and rev in ('1.0a','1.0b'): say=f"Rev 1.0. U1's label tells them apart: {'AT27C256 is Rev 1.0b' if rev=='1.0b' else 'AT28C256 is Rev 1.0a'}"
+            say=BOMDATA.get(f'{repo}|{b}|{rev}',{}).get('silk_says',say)
             o.append(f'| [{b}](#{re.sub(r"[^a-z0-9 -]","",b.lower()).replace(" ","-")}) | {rev} | {say} | {stat_text(repo,b,rev)} | {labels.cell(repo,b,rev)} |')
     o.append('\n## Known issues\n\nThese change what you buy or fit. The boards themselves stay as they were made.\n')
     if Iss:
@@ -217,13 +191,13 @@ def gen(repo,readme=False):
             R,socks,dnp,pins=rev_rows(repo,b,rev,f);cd=f'BOM/{b}/Rev {rev}';has=any(r['presold'] for r in R)
             o.append(f'### {b} Rev {rev}\n\n{stat_text(repo,b,rev)}. {labels.cell(repo,b,rev)}.\n')
             tD=cart_lines(repo,b,rev,R,socks,pins,'digikey',False);tM=cart_lines(repo,b,rev,R,socks,pins,'mouser',False)
-            write_cart(f'{d}/{cd}/digikey.csv',['Digi-Key Part Number','Manufacturer Part Number','Quantity','Customer Reference'],tD)
-            write_cart(f'{d}/{cd}/mouser.csv',['Mouser Part Number','Manufacturer Part Number','Quantity','Reference'],tM)
+            files[f'{cd}/digikey.csv']=cart(['Digi-Key Part Number','Manufacturer Part Number','Quantity','Customer Reference'],tD)
+            files[f'{cd}/mouser.csv']=cart(['Mouser Part Number','Manufacturer Part Number','Quantity','Reference'],tM)
             enc=lambda s:urllib.parse.quote(s)
             links=f'[digikey.csv]({enc(cd)}/digikey.csv), [mouser.csv]({enc(cd)}/mouser.csv)'
             if has:
-                write_cart(f'{d}/{cd}/digikey-through-hole.csv',['Digi-Key Part Number','Manufacturer Part Number','Quantity','Customer Reference'],cart_lines(repo,b,rev,R,socks,pins,'digikey',True))
-                write_cart(f'{d}/{cd}/mouser-through-hole.csv',['Mouser Part Number','Manufacturer Part Number','Quantity','Reference'],cart_lines(repo,b,rev,R,socks,pins,'mouser',True))
+                files[f'{cd}/digikey-through-hole.csv']=cart(['Digi-Key Part Number','Manufacturer Part Number','Quantity','Customer Reference'],cart_lines(repo,b,rev,R,socks,pins,'digikey',True))
+                files[f'{cd}/mouser-through-hole.csv']=cart(['Mouser Part Number','Manufacturer Part Number','Quantity','Reference'],cart_lines(repo,b,rev,R,socks,pins,'mouser',True))
                 links+=f', [digikey-through-hole.csv]({enc(cd)}/digikey-through-hole.csv), [mouser-through-hole.csv]({enc(cd)}/mouser-through-hole.csv)'
             o.append(f'Cart files: {links}\n')
             pre=' Pre-soldered |' if has else '';preb='---|' if has else ''
@@ -256,37 +230,19 @@ def gen(repo,readme=False):
                 if n.startswith('Do not fit'): continue
                 o.append(f'- **{ranges(refs)}:** {n}')
             if notes: o.append('')
-    open(d+'/BOM.md','w',encoding='utf-8').write('\n'.join(o).rstrip()+'\n')
-    if readme: swap_readme(repo,set(B))
-    return len(F)
-def swap_readme(repo,boards):
-    f=f'{K}6502-{repo}/README.md';L=open(f,encoding='utf-8').read().split('\n');o=[];i=0;inb=False;cur=None;n=0
-    while i<len(L):
-        l=L[i]
-        if l.startswith('## '):
-            inb=l.startswith('## Bill of Materials')
-            o.append(l)
-            if inb and not (i+2<len(L) and 'BOM.md' in L[i+2]): o+= ['','Every part for every board, by revision, is in **[BOM.md](BOM.md)**, with supplier numbers, known issues and files to upload to Digi-Key and Mouser.']
-            i+=1;continue
-        if inb and l.startswith('#'):
-            m=re.match(r'#{3,4} (.+)',l)
-            if l.startswith('### '): cur=re.sub(r' \(Rev.*\)','',m.group(1)).strip()
-        if inb and (re.match(r'\| *(Reference|Part) *\|',l)):
-            j=i
-            while j<len(L) and L[j].startswith('|'): j+=1
-            if cur in boards and not any(f'BOM.md#' in x for x in o[-12:]):
-                o.append(f"Parts list: [BOM.md](BOM.md#{re.sub(r'[^a-z0-9 -]','',cur.lower()).replace(' ','-')}).")
-            elif cur not in boards and cur: print('  no board for',cur)
-            n+=1;i=j
-            continue
-        if inb and re.match(r"(This table is Rev|Rev 1\.1's designators\.|R19 is not fitted|Also needed, and not on the schematic)",l):
-            i+=1;continue
-        o.append(l);i+=1
-    t=re.sub(r'\n{3,}','\n\n','\n'.join(o))
-    if 'Building one?' not in t:
-        m=re.search(r'\n## ',t);head=t[:m.start()].rstrip()
-        t=head+'\n\n**Building one? Every part you need, with supplier numbers and known issues, is in [BOM.md](BOM.md).**\n'+t[m.start():]
-    open(f,'w',encoding='utf-8').write(t);print(repo,'README tables replaced',n)
+    files['BOM.md']='\n'.join(o).rstrip()+'\n'
+    return files
+def bom(ctx):
+    """forge build: BOM.md and the carts. A cart for a revision that no longer has one goes."""
+    files=gen(ctx.repo)
+    for p in glob.glob(ctx.path('BOM/*/Rev */*.csv')):
+        rel=os.path.relpath(p,ctx.root)
+        if rel not in files: files[rel]=None
+    return files
 if __name__=='__main__':
     for r in SCOPE:
-        print(r,gen(r,'--readme' in sys.argv))
+        files=gen(r)
+        for rel,text in files.items():
+            f=f'{K}6502-{r}/{rel}';os.makedirs(os.path.dirname(f),exist_ok=True)
+            if not os.path.exists(f) or open(f,encoding='utf-8',newline='').read()!=text: open(f,'w',encoding='utf-8',newline='').write(text)
+        print(r,len(files),'files')

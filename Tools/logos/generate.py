@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Board logos, generated from the font (KICAD.md K32). The design is design.json, beside this file.
+"""Board logos, generated from the font. The design is design.json, beside this file.
 
   generate.py "Board" H [--png]     write the footprint "6502 <Board> Logo <H>mm" into this repository's
                                     Libraries/6502 Logos.pretty/, and with --png its picture into CAD/Logos/<Board>/

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws every 6502 bus, cart and card connector on a schematic the one standard way (KICAD.md K21).
+"""Draws every 6502 bus, cart and card connector on a schematic the one standard way .
 
   busfix.py SCHEMATIC [--dry]
 
@@ -10,7 +10,7 @@
   whose wire also reaches another part (a decoupling capacitor, a cart's GND tie) keeps its wiring; its local labels
   and power symbols become global labels in place.
 - Bus lines left without entries are deleted. Every remaining local label named for a bus signal becomes global.
-- Label shapes are left as they are (KICAD.md K25). A label this script adds is passive, a placeholder: run
+- Label shapes are left as they are. A label this script adds is passive, a placeholder: run
   flow.py SCHEMATIC --apply afterwards, or forge check's label shape check fails.
 Connectivity is never changed: check it with kicad-cli's netlist before and after (verify.py).
 """
@@ -45,7 +45,7 @@ def main(path,nets,dry=False,keep_nc_header=False):
     def label_item(name,Q,rot,key):
         g=tmpl['global_label'] or GL
         g=re.sub(r'\(global_label "[^"]*"',f'(global_label "{name}"',g,count=1)
-        g=re.sub(r'\(shape \w+\)','(shape passive)',g,count=1)   # a placeholder: flow.py --apply sets it (KICAD.md K25)
+        g=re.sub(r'\(shape \w+\)','(shape passive)',g,count=1)   # a placeholder: flow.py --apply sets it
         g=re.sub(r'\(at [-\d.]+ [-\d.]+ [-\d.]+\)',f'(at {fmt(Q[0])} {fmt(Q[1])} {int(rot)})',g)
         j='right' if rot in(180,270) else 'left'   # as KiCad writes them: the body away from the wire
         g=re.sub(r'\(justify (left|right)\)',f'(justify {j})',g,count=1)
@@ -273,8 +273,8 @@ def main(path,nets,dry=False,keep_nc_header=False):
         edits.append((l['a'],l['e'],b2))
     for a,e,b2 in sorted(edits,reverse=True): out=out[:a]+b2+out[e:]
     log['labels turned']+=len(edits)
-    # Label shapes are never rewritten here: a shape follows the signal's flow at its own pin (KICAD.md K25), which
-    # a signal's name can't tell. K21's one-shape-per-name pass turned every address label into an output.
+    # Label shapes are never rewritten here: a shape follows the signal's flow at its own pin, which
+    # a signal's name can't tell. The connector redraw's one-shape-per-name pass turned every address label into an output.
     out2=out
     if not dry: open(path,'w',encoding='utf-8',newline='').write(out2)
     return dict(log)

@@ -1,5 +1,5 @@
 """The parts every build guide shares: the page style, the building blocks a guide's pages are written with, and the
-tables read from a repository's records. A guide itself is a module in Tools/data/build-notes/ (see make.py).
+tables read from a repository's records. A guide itself is a module in Tools/data/build-notes/ (see guides.py).
 
   page blocks   h2(n, title), step(n, title, body), boxes(*items), fig(svg, caption), warn(text), info(text),
                 table(head, rows), md(text)
@@ -115,23 +115,11 @@ def table(head, rows, widths=None, style=''):
 
 
 def render(repo, board, rev, side='Front', width='100%', style=''):
-    """A board's render, from CAD/Images/, which Tools/board-images/render.py makes from the PCB."""
+    """A board's render, from CAD/Images/, which forge builds from the PCB (board-images/render.py)."""
     p = f'{K}6502-{repo}/CAD/Images/{board}/Rev {rev}/{side}.png'
     if not os.path.exists(p):
         raise SystemExit(f'build guide: no render at {p}')
-    INPUTS.append(p)
     return f'<img class="render" src="file://{p}" style="width:{width};{style}">'
-
-
-INPUTS = []   # files read while a guide is built, beyond its module and its PCBs: make.py adds them to its digest
-CALLS = []    # [{'fn', 'args', 'sha1'}]: the records a guide read, by the rows it used, not the whole file, so a
-              # change to another board's record leaves it current. make.py keeps them and --check calls them again
-
-
-def _called(fn, args, value):
-    import hashlib
-    CALLS.append({'fn': fn, 'args': args, 'sha1': hashlib.sha1(json.dumps(value, sort_keys=True).encode()).hexdigest()})
-    return value
 
 
 def _data(repo, name):
@@ -146,7 +134,7 @@ def jumpers(boards):
         for j in _data(repo, 'jumpers.json'):
             if j.get('repo', repo) == repo and j['board'] == board and rev in j['revs']:
                 out.append((board, rev, ', '.join(j['refs']), md(readme_refs(j['what'])), md(readme_refs(j['do'])), j.get('need', '')))
-    return _called('jumpers', [list(b) for b in boards], out)
+    return out
 
 
 def readme_refs(s):
@@ -172,7 +160,6 @@ def labels(boards):
         for m in re.finditer(r'^\| \[([^\]]+)\]\([^)]*\) \| ([\w.]+) \| [^|]*\| ([^|]*) \| \*\*([^*]+)\*\*', open(p).read(), re.M):
             if (repo, m.group(1), m.group(2)) in want:
                 out[(repo, m.group(1), m.group(2))] = (m.group(3).strip(), m.group(4).strip())
-    _called('labels', [list(b) for b in boards], sorted([list(k) + list(v) for k, v in out.items()]))
     return out
 
 
@@ -185,7 +172,7 @@ def html(G, pages):
             f'<style>{CSS}</style></head><body>{body}{FIT}</body></html>')
 
 
-# Marks each page whose content runs into its footer, for make.py to read back through Chrome's --dump-dom: a page
+# Marks each page whose content runs into its footer, for guides.py to read back through Chrome's --dump-dom: a page
 # can't scroll, so anything past the footer is lost from the printed guide.
 FIT = '''<script>window.addEventListener('load',()=>{document.querySelectorAll('.page').forEach((p,i)=>{
 const f=p.querySelector('.foot').getBoundingClientRect().top;let b=0;
@@ -239,7 +226,7 @@ def _lines(rows, cpl):
 
 def table_pages(head, rows, widths, cpl, first, per):
     """A table too long for one page, split between rows: [html for the rest of this page, html for each next page].
-    first and per are the lines a page holds (about 60 on a page of its own), estimated, so make.py's overflow check
+    first and per are the lines a page holds (about 60 on a page of its own), estimated, so guides.py's overflow check
     is what proves it fits."""
     out, cur, room = [], [], first
     for r, n in zip(rows, _lines(rows, cpl)):

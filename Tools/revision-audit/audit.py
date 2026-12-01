@@ -24,9 +24,9 @@ KNOWN_UNCONNECTED={}
 KNOWN_COPPER={('Keypad Helper','1.0'):{'gtl':62,'gbl':35},('Storage Card','1.0'):{'gtl':42}}
 KNOWN_NET={('DEV Output Board','1.0'):'Teensy back-side pads',('DEV Output Board','1.1'):'Teensy back-side pads',('Mega Helper','1.0'):'Arduino header pins',('Mega Helper','1.1'):'Arduino header pins',('Flash Helper','1.0'):'Arduino Mega pads with no symbol pin',('Flash Helper','1.1'):'Arduino Mega pads with no symbol pin',('Backplane Pro','1.0'):'J2 shield pin',('DEV Board','1.0'):'J6 shield pads',('DEV Board','1.1'):'J6 shield pads',('Main Board','1.0'):'J3 shield pads'}
 def run(*a): return subprocess.run(a,capture_output=True)
-MODULES={'LCD-16X2','Teensy4.1','Teensy4.0','Waveshare 2.4in LCD Header','Waveshare 2.4in LCD'}   # K36: their outline names them
+MODULES={'LCD-16X2','Teensy4.1','Teensy4.0','Waveshare 2.4in LCD Header','Waveshare 2.4in LCD'}   # their outline names them
 def ic_values(t):
-    """(reference, surface mount, value shown on silk) for every U footprint that isn't a module (KICAD.md K36)."""
+    """(reference, surface mount, value shown on silk) for every U footprint that isn't a module."""
     out=[]
     for fp in blocks(t,r'footprint "'):
         ref=re.search(r'\(property "Reference" "(U\d+)"',fp);val=blocks(fp,r'property "Value" "')
@@ -36,9 +36,9 @@ def ic_values(t):
         shown=bool(re.search(r'\(layer "?[FB]\.SilkS',val[0])) and not re.search(r'\(hide yes\)|\bhide\b(?! no)',val[0])
         out.append((ref.group(1),bool(re.search(r'\(attr smd',fp)),shown))
     return out
-REF_SIZE=(1.0,1.0,0.15)   # KICAD.md K37: every reference on the silk is 1.0 mm high and wide, 0.15 mm stroke
+REF_SIZE=(1.0,1.0,0.15)   # every reference on the silk is 1.0 mm high and wide, 0.15 mm stroke
 def ref_sizes(t):
-    """(reference, (height, width, stroke)) for every reference printed on the silk (KICAD.md K37)."""
+    """(reference, (height, width, stroke)) for every reference printed on the silk."""
     out=[]
     for fp in blocks(t,r'footprint "'):
         r=blocks(fp,r'property "Reference" "')
@@ -199,7 +199,7 @@ for repo in REPOS:
                 elif m.group(1)!=v: I.append(f'{lab} title says rev {m.group(1)}')
                 c=re.search(r'\(company "([^"]*)"',tx)
                 if not c or c.group(1)!=KNOWN_TITLE.get((board,v),'A.C. Wright Design'): I.append(f'{lab} company {c.group(1) if c else "missing"!r}')
-                ti=re.search(r'\(title_block\s*\(title "([^"]*)"',tx)   # KICAD.md K35: the family is AC6502
+                ti=re.search(r'\(title_block\s*\(title "([^"]*)"',tx)   # the family is AC6502
                 if not ti or ti.group(1)!=f'AC6502 {board}': I.append(f'{lab} title {ti.group(1) if ti else "missing"!r}, not {"AC6502 "+board!r}')
             pro=f[:-4]+'_pro'
             if os.path.exists(pro):
@@ -213,7 +213,7 @@ for repo in REPOS:
             if lab and 'A.C. Wright Design' not in lab[0]: I.append('silk copyright: '+lab[0][:40])
             # JLCPCB stopped printing order numbers in May 2026 and asks for no JLCJLCJLCJLC on the silk. Made boards keep theirs.
             if 'JLCJLCJLCJLC' in t and f'{repo[5:]}|{board}|{v}' not in ORD: I.append('JLCPCB order-number marker on the silk')
-            # KICAD.md K36 (owner, 2026-11-13): a through-hole IC shows its value on the silk; a surface-mount IC doesn't,
+            # (owner, 2026-11-13): a through-hole IC shows its value on the silk; a surface-mount IC doesn't,
             # because a small package leaves no room. Modules whose outline names them are the exception. Made boards stay.
             if f'{repo[5:]}|{board}|{v}' not in ORD:
                 for k,smd,shown in ic_values(t):

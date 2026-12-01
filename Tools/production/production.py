@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The production files' settings, and a check that they were made with them (KICAD.md K38).
+"""The production files' settings, and a check that they were made with them.
 
   production.py [--all] --sync    write options.json, byte for byte, as fabrication-toolkit-options.json in every
                                   revision's folder (the file the Fabrication Toolkit's window reads); and in every
@@ -224,7 +224,7 @@ def check():
             elif ref not in exp: bad.append(f'{repo} {board} {rev}: {ref} in positions.csv but not placed by the PCB')
             elif abs((got[ref][0] - exp[ref][0] + 180) % 360 - 180) > 0.01 or got[ref][1] != exp[ref][1]:
                 bad.append(f'{repo} {board} {rev}: {ref} at {got[ref][0]:g}° {got[ref][1]}, '
-                           f'the plugin gives {exp[ref][0]:g}° {exp[ref][1]} (regenerate with Tools/regen.py)')
+                           f'the plugin gives {exp[ref][0]:g}° {exp[ref][1]} (regenerate with Tools/forge/forge build)')
         n += 1
     for b in bad: print(b)
     print(f'production check: {n} placement files, {len(bad)} faults')

@@ -11,6 +11,10 @@
                                                                  files: writes nothing; exit 1 on a difference
   forge derive TARGET… [--json]                                  propose a part's data from its sources, by the rules
                                                                  (the tops' openings): review it, then build
+  forge check [TARGET…] [--all | --repo R] [--every] [--json]    check what changed since origin/main: 0 faults before
+                                                                 a push
+  forge apply [NAME ARGS…] [--repo R]                            run an editor by name (none: list them), from the
+                                                                 repository's root; then build and check
 
 A target is REPO:kind or REPO:kind/instance, such as COB:bom or ACE:top/ACE Board/1.1. A TARGET given on the command
 line may leave out this repository's REPO: and may use * and ?: top/ACE Board/*, *:plate. What each kind reads, writes
@@ -40,8 +44,8 @@ REPO_PREFIX = re.compile(r'^(ALL|' + '|'.join(ALL) + r'):(.*)$')
 VENV = os.path.join(TOOLS, 'work', 'venv', 'bin', 'python')
 
 
-def registry():
-    return json.load(open(os.path.join(HERE, 'registry.json')))['kinds']
+def registry(part='kinds'):
+    return json.load(open(os.path.join(HERE, 'registry.json')))[part]
 
 
 def root(repo):
@@ -307,6 +311,7 @@ class Ctx:
     """What a make or derive function is given: its target's repository, placeholders and data."""
     def __init__(self, t):
         self.repo, self.values, self.data, self.data_path, self.kind = t.repo, t.values, t.data, t.data_path, t.kind
+        self.spec = t.spec
         self.root = root(t.repo)
         self.target = t.id
 
@@ -331,7 +336,7 @@ def function(ref):
 
 
 def produce(t, which='make'):
-    """{relative path: bytes} the target's make (or derive) function returns."""
+    """{relative path: bytes} the target's make (or derive) function returns; None for a file it removes."""
     files = function(t.spec[which])(Ctx(t))
     return {p: (v.encode() if isinstance(v, str) else v) for p, v in files.items()}
 
@@ -341,7 +346,10 @@ def differs(t, files):
     out = []
     for p, b in files.items():
         f = t.path(p)
-        if not os.path.exists(f) or open(f, 'rb').read() != b:
+        if b is None:
+            if os.path.exists(f):
+                out.append(p)
+        elif not os.path.exists(f) or open(f, 'rb').read() != b:
             out.append(p)
     return out
 
@@ -351,7 +359,10 @@ def write(t, files):
     wrote = differs(t, files)
     for p, b in files.items():
         f = t.path(p)
-        if p in wrote:
+        if b is None:
+            if p in wrote:
+                os.remove(f)
+        elif p in wrote:
             os.makedirs(os.path.dirname(f), exist_ok=True)
             tmp = f'{f}.{os.getpid()}.tmp'
             open(tmp, 'wb').write(b)
@@ -605,8 +616,10 @@ def cmd_check(a):
             print(f'{t.id}:\n' + '\n'.join('    ' + l for f in faults for l in f.splitlines()), flush=True)
     first = [t for t in chosen if t.kind == 'audit']
     makes = [t for t in chosen if t.makes()]
-    funcs = [t for t in chosen if t not in first and not t.makes() and isinstance(t.spec['check'], str)]
-    cmds = [t for t in chosen if t not in first and not t.makes() and not isinstance(t.spec['check'], str)]
+    # a make kind is checked by making it in memory, and by its own check too where it names one (a README section's
+    # generator also checks every jumper is listed)
+    funcs = [t for t in chosen if t not in first and isinstance(t.spec.get('check'), str)]
+    cmds = [t for t in chosen if t not in first and isinstance(t.spec.get('check'), list)]
     for t in first:
         note(t, *run_check(t))
     # the commands are other processes: they run four at a time while this one checks the rest
@@ -652,6 +665,19 @@ def cmd_derive(a):
     return 0
 
 
+def cmd_apply(a):
+    ops = {k: v for k, v in registry('apply').items() if not k.startswith('_')}
+    if not a.name:
+        for k, v in ops.items():
+            print(f'{k:24}{v["about"]}')
+        return 0
+    if a.name not in ops:
+        raise SystemExit(f'forge apply: no editor {a.name} (forge apply lists them)')
+    repo = a.repo or THIS
+    cmd = [x if not x.startswith('Tools/') else os.path.join(root(repo), x) for x in ops[a.name]['run']] + a.args
+    return subprocess.run(cmd, cwd=root(repo)).returncode
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog='forge', description=__doc__.split('\n\n')[0])
     sub = p.add_subparsers(dest='cmd', required=True)
@@ -683,6 +709,11 @@ def main(argv=None):
     s = sub.add_parser('check', help='check what changed since origin/main (or --every target); write nothing')
     common_args(s)
     s.add_argument('--every', action='store_true', help='every target in scope, not only what changed')
+    s = sub.add_parser('apply', help='run an editor by name; none: list them')
+    s.add_argument('name', nargs='?')
+    s.add_argument('args', nargs=argparse.REMAINDER)
+    s.add_argument('--repo', choices=ALL, help='the repository to run it from')
+    s.add_argument('--fetch', action='store_true', help=argparse.SUPPRESS)
     s = sub.add_parser('derive', help="propose a part's data from its sources, for review")
     common_args(s)
     a = p.parse_args(argv)
@@ -690,7 +721,7 @@ def main(argv=None):
         for r in present():
             subprocess.run(['git', '-C', root(r), 'fetch', '-q'])
     return {'status': cmd_status, 'list': cmd_list, 'explain': cmd_explain, 'build': cmd_build,
-            'verify': cmd_verify, 'check': cmd_check, 'derive': cmd_derive}[a.cmd](a)
+            'verify': cmd_verify, 'check': cmd_check, 'apply': cmd_apply, 'derive': cmd_derive}[a.cmd](a)
 
 
 if __name__ == '__main__':

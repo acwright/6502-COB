@@ -6,7 +6,7 @@
   pcb_script(script, pcb)      what a script run with KiCad's Python (pcbnew) prints for a PCB, as text
   drc(pcb, args)               kicad-cli pcb drc's JSON report, as text (the PCB's schematic, project and rules count)
   gerbers(pcb, args)           a folder of kicad-cli pcb export gerbers (and drill, with drill=True)
-  render(pcb, args)            a kicad-cli pcb render, as a PNG path
+  render(pcb, args, like)      a kicad-cli pcb render, as a PNG path (like: a text keyed in the PCB's place)
   version()                    KiCad's version, from its Info.plist: no process started
   parallel(fn, items)          fn over items in parallel, to warm many exports at once
   kept(kind, files, extra, fn) any slow result (JSON), kept by what it's made from: the 3D bodies of a STEP model
@@ -122,11 +122,17 @@ def gerbers(pcb, args=(), drill=False, drill_args=()):
     return _store(key('gerbers', [pcb], *args, drill, *drill_args), make)
 
 
-def render(pcb, args):
+def render(pcb, args, like=None):
+    """like, when given, stands for the PCB in the key: the board images give what a render shows of it, so a PCB
+    changed only where no render looks (a part's supplier field, a UUID) reuses its render."""
     def make(t):
         _run([KC, 'pcb', 'render', *args, '-o', t + '.png', pcb])
         os.replace(t + '.png', t)
-    return _store(key('render', [pcb], *args), make)
+    if like is None:
+        return _store(key('render', [pcb], *args), make)
+    have = find(key('render', [pcb], *args))     # this very file rendered already
+    return _store(key('render-like', [], hashlib.sha1(like.encode()).hexdigest(), *args),
+                  (lambda t: shutil.copyfile(have, t)) if have else make)
 
 
 def kept(kind, files, extra, fn):

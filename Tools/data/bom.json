@@ -1,0 +1,40 @@
+{
+ "_about": "Each board revision's parts-list data the KiCad files can't hold (bom/apply.py, bom/gen_bom.py): fit, a reference's catalogue part where the build notes fit something else; dnp, a reference's Value when it's not fitted; extra, rows not on the board (shunts come from jumpers.json); skip, references left out; note, a line under its table; strip, header pins cut from a strip a footprint doesn't count; notes, a line on one reference's row; issues, a known issue on one reference; board_issue, one on the whole revision; silk_says, what the parts list says the silk prints, where the silk alone doesn't tell.",
+ "COB|Backplane Pro|1.0": {
+  "dnp": {
+   "R3": "DNP"
+  },
+  "issues": {
+   "J10": "Fit a box header for a ribbon cable. The silk shows a plain header, but the holes are the same. Pin 1 is the square pad, and the notch faces the even-numbered pins."
+  }
+ },
+ "COB|Breadboard Helper|1.0": {
+  "issues": {
+   "J1": "Fit a box header for a ribbon cable. The silk shows a plain header, but the holes are the same. Pin 1 is the square pad, and the notch faces the even-numbered pins."
+  }
+ },
+ "COB|CPU Card|1.0": {
+  "fit": {
+   "R1": "10k|R_0805_2012Metric",
+   "R2": "10k|R_0805_2012Metric",
+   "R3": "10k|R_0805_2012Metric",
+   "R4": "10k|R_0805_2012Metric",
+   "R5": "10k|R_0805_2012Metric",
+   "R6": "10k|R_0805_2012Metric"
+  }
+ },
+ "COB|RTC Card|1.1": {
+  "notes": {
+   "U1": "Or a DS1501YN+, which runs on Y1. See the build notes.",
+   "Y1": "Fit it with a DS1511Y too, which has no pins to meet it."
+  }
+ },
+ "COB|Sound Card|1.0": {
+  "issues": {
+   "J2": "`VDD` is the supply for a real SID at pin 28: 12 V for a 6581, 9 V for an 8580. The standard build does not provide it, and it has never been tested. Leave it unconnected with an ARMSID."
+  }
+ },
+ "COB|Storage Card Pro|1.1": {
+  "strip": 40
+ }
+}

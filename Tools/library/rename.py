@@ -25,7 +25,7 @@ def git(repo,*a): subprocess.run(['git','-C',K+'6502-'+repo,*a],check=True,captu
 def logomap(repo):
     m=dict(M.get('logos',{}));m.update(M.get('logos_by_repo',{}).get(repo,{}));return m
 if '--logos' in sys.argv:
-    # The board logos only (KICAD.md K32): rename the files in "6502 Logos" and every revision's PCB's reference to
+    # The board logos only: rename the files in "6502 Logos" and every revision's PCB's reference to
     # them. The footprints are drawn by Tools/logos/generate.py; this changes no shape, so no Gerber changes.
     for repo in REPOS:
         lib=f'Libraries/6502 Logos.pretty';lm=logomap(repo)

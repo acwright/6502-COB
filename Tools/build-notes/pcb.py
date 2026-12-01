@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes what a build guide's figures need from one PCB as JSON on stdout. Run with KiCad's bundled Python, which has
-pcbnew (make.py does, and caches the result by the PCB's bytes):
+pcbnew (guides.py does, through forge/kicad.py, once per PCB content):
 
   pcb.py BOARD.kicad_pcb
 

@@ -1,4 +1,4 @@
-"""The label each revision carries (KICAD.md K16): Tested, Proven design or Untested, with a one-line reason.
+"""The label each revision carries: Tested, Proven design or Untested, with a one-line reason.
 
 The data is `labels` in Tools/data/orders.json. A revision whose `tested` entry starts with "Yes" is Tested unless `labels` says
 otherwise; every other revision must be in `labels`. register.py (REVISIONS.md and the README's "Which revision to

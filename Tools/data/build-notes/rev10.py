@@ -1,4 +1,4 @@
-"""The COB Rev 1.0 build guide: every COB board with a Rev 1.0, by its part in the machine. Tools/build-notes/make.py
+"""The COB Rev 1.0 build guide: every COB board with a Rev 1.0, by its part in the machine. Tools/build-notes/guides.py
 builds it into Docs/Build Guide/Rev 1.0/COB Build Guide.pdf. The text follows BOM.md's build notes; the figures are
 drawn from the boards' PCB files."""
 from guide import *  # noqa: F401,F403

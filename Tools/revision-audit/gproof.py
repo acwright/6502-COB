@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gproof.py REPO "Board" OLD NEW [--no-fill]: export Gerbers and drill from both PCBs with today's kicad-cli; list layers that differ, headers stripped.
 A revision may be REV@COMMIT, read from git: "1.1@HEAD 1.1" proves a revision fixed in place against its last commit.
---no-fill leaves the pours' fills out of both, for a change that refills them (KICAD.md K28: the outline moved, so the
+--no-fill leaves the pours' fills out of both, for a change that refills them (a card edge: the outline moved, so the
 pours were refilled): the copper layers then show whether any track, pad or via moved."""
 import sys,os,re,subprocess,tempfile,hashlib,shutil,glob
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));from common import K,KC

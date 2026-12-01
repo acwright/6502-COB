@@ -588,7 +588,7 @@ The table lists every off-board header on each board's newest revision, read fro
 - **[COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf)**: every COB board at Rev 1.0, by its part in the machine, with the twelve changes the Rev 1.0 boards take beyond their parts lists: the Backplane Pro's `RESB` pull-up and box header, the Breadboard Helper's box header, the Clock Card's wire link, the CPU Card's pull-ups, the RAM Card's window jumpers, the Video Card's interrupt, the VGA Card's and VERA Helper's interrupt jumpers, and the optional ones. Then the jumpers, the programmed parts and the first power-on.
 - **[COB Rev 1.1 Build Guide](Docs/Build%20Guide/Rev%201.1/COB%20Build%20Guide.pdf)**: every COB board at Rev 1.1. Rev 1.1 needs no hand work, and the guide says so: it gives the parts that matter, the RTC Adapter's build, the jumpers, the programmed parts and the first power-on.
 
-`Tools/build-notes/make.py` builds both from the boards' PCB files and the guides' sources in `Tools/data/build-notes/`.
+`Tools/forge/forge build` builds both (with `Tools/build-notes/`) from the boards' PCB files and the guides' sources in `Tools/data/build-notes/`.
 
 ## Bench
 

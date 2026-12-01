@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Every board not yet made prints the library's logo, as generate.py draws it (KICAD.md K32b).
+"""Every board not yet made prints the library's logo, as generate.py draws it.
 
   embed.py --check [--all]          exit 1 if the logo embedded in any revision not yet made differs from its footprint
                                     in Libraries/6502 Logos.pretty/. forge check runs it.
@@ -15,7 +15,7 @@ Putting a logo in replaces the footprint's drawn shapes (its fp_poly items, as t
 everything else: its place, reference, uuid and properties. The library's origin is the centre of the print, where a
 traced logo's was the centre of its picture, so the footprint's (at …) then moves by the difference, keeping the
 print's centre where it was. Run placement.py --check after: a logo that changed size can need placement.py to put its
-ends back in place. Silk only: no copper moves, and a label stays as it is (K16)."""
+ends back in place. Silk only: no copper moves, and a label stays as it is."""
 import os, re, sys
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(H)); sys.path.insert(0, os.path.join(os.path.dirname(H), 'cardedge'))

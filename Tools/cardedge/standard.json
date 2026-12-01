@@ -1,5 +1,5 @@
 {
- "_about": "One card edge for every card and cart (KICAD.md K28, the owner's rules of 2026-11-07). Every length is in mm, in the board's own frame: x from its left edge, y down from its top edge. Tools/cardedge/cardedge.py applies it to a board and checks every newest revision against it. The outline is placed by the fingers, never the fingers by the outline.",
+ "_about": "One card edge for every card and cart (the owner's rules of 2026-11-07). Every length is in mm, in the board's own frame: x from its left edge, y down from its top edge. Tools/cardedge/cardedge.py applies it to a board and checks every newest revision against it. The outline is placed by the fingers, never the fingers by the outline.",
  "footprint": "6502 Card Edge",
  "fingers": {
   "_about": "40 pads, 20 a side, 2.54 mm apart. They span 49.53 mm across the tab and are 5.08 mm long, so they sit centred across the 51.8 mm tab and 1.27 mm from each end of the 7.62 mm tab.",
@@ -25,7 +25,7 @@
   "tab_left": 15.0
  },
  "cart": {
-  "_about": "The carts for the VCS's cartridge slot. The tab is 15 mm from each side, so centred. Four holes hold the cart in its shell: two M3 5 mm from the top edge and the sides, and two M2 13 mm from the sides, just above the tab; each pair is centred on the cart (owner, 2026-11-09). Until K28 the M3s were 4.849 and 4.95 mm from the sides and the M2s 12.849 and 12.95, a slip in Fusion 360. The shell's posts in today's Fusion export sit at those old holes; when the printed parts are generated (CAD.md), they come from these.",
+  "_about": "The carts for the VCS's cartridge slot. The tab is 15 mm from each side, so centred. Four holes hold the cart in its shell: two M3 5 mm from the top edge and the sides, and two M2 13 mm from the sides, just above the tab; each pair is centred on the cart (owner, 2026-11-09). Before this standard the M3s were 4.849 and 4.95 mm from the sides and the M2s 12.849 and 12.95, a slip in Fusion 360. The shell's posts in today's Fusion export sit at those old holes; when the printed parts are generated, they come from these.",
   "boards": ["Flash Cart", "ROM Cart"],
   "width": 81.8,
   "tab_left": 15.0,
@@ -42,7 +42,7 @@
   "overhang": 0.5,
   "drc_rule": {
    "_about": "One opening over 40 fingers bridges their nets, which KiCad's DRC reports as solder_mask_bridge. This rule in the board's .kicad_dru lets a drawing on a mask layer that belongs to no footprint bridge nets. cardedge.py --check makes sure the tab's two rectangles are the only such drawings, so the rule can't hide any other bridge.",
-   "text": "# Card edge (KICAD.md K28): one mask opening over the tab's 40 fingers bridges their nets on purpose.\n# Tools/cardedge/cardedge.py checks that it is the only drawing on a mask layer outside a footprint.\n(rule \"Card edge: the mask opening over the tab\"\n\t(constraint bridged_mask)\n\t(condition \"A.Type == 'Graphic' && (A.Layer == 'F.Mask' || A.Layer == 'B.Mask') && !A.memberOfFootprint('*')\")\n\t(severity ignore))\n"
+   "text": "# Card edge: one mask opening over the tab's 40 fingers bridges their nets on purpose.\n# Tools/cardedge/cardedge.py checks that it is the only drawing on a mask layer outside a footprint.\n(rule \"Card edge: the mask opening over the tab\"\n\t(constraint bridged_mask)\n\t(condition \"A.Type == 'Graphic' && (A.Layer == 'F.Mask' || A.Layer == 'B.Mask') && !A.memberOfFootprint('*')\")\n\t(severity ignore))\n"
   }
  },
  "exceptions": {

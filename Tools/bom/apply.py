@@ -6,16 +6,15 @@ import draft
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));import common;from common import K,SCOPE,files,load,save
 H=os.path.dirname(os.path.abspath(__file__))
 C=json.load(open(H+'/catalogue.json'));O=load('orders.json')
+# the parts lists' rules (rules.json) and each revision's data the KiCad files can't hold (Tools/data/bom.json)
+RULES=json.load(open(H+'/rules.json'));VALUE=RULES['values'];COSMETIC=set(RULES['cosmetic']);SET_DNP=set(RULES['set_dnp'])
+BOMDATA={k:v for k,v in load('bom.json').items() if not k.startswith('_')}
+# made or drawn boards whose build notes say to fit something else: the BOM has to order what is fitted
+FIT={f'{k}|{ref}':i for k,v in BOMDATA.items() for ref,i in v.get('fit',{}).items()}
+DNP_REF={f'{k}|{ref}':val for k,v in BOMDATA.items() for ref,val in v.get('dnp',{}).items()}
 FIELDS=['Digikey','Mouser','Jameco','LCSC','Other']
 # MPN goes too: the Fabrication Toolkit falls back to MPN when LCSC is blank, which would put it in bom.csv's LCSC column.
 JUNK={'Price','Availability','Check_prices','SnapEDA_Link','MP','MF','MANUFACTURER','MAXIMUM_PACKAGE_HEIGHT','Package','PARTREV','STANDARD','Description_1','Sparkfun','MPN'}
-VALUE={'32pF|disc-p2.5':'33pF','schottky|D_DO-35_SOD27_P7.62mm_Horizontal':'BAT85','74LS138|SOIC-16_3.9x9.9mm_P1.27mm':'74HC138','6551|DIP-28_W15.24mm':'R6551AP','65C51|DIP-28_W15.24mm':'R6551AP','65C21|DIP-40_W15.24mm':'W65C21N','OCXO-14|Oscillator_DIP-14':'1 MHz','R|axial':'DNP: parallel with VR1 to make ~10 k','Q_NPN_BEC|SOT-23':'SS8050','LM555xM|SOIC-8_3.9x4.9mm_P1.27mm':'NE555','MAX238xNG+|DIP-24_W7.62mm':'MAX238CNG+','ATmega1284-P|DIP-40_W15.24mm':'ATmega1284','ATmega328|DIP-28_W7.62mm':'ATmega328P','DS1511Y|DIP-28_W15.24mm':'DS1511Y+','BAT-HLD-001-THM|BAT_BAT-HLD-001-THM':'CR2032','1k|axial':'1k','1.8432 MHz|Crystal_HC49-U_Vertical':'1.8432 MHz','HM62256LP-70|DIP-28_W15.24mm':'HM62256LP-70'}
-COSMETIC={'1k|axial','1.8432 MHz|Crystal_HC49-U_Vertical','ATmega1284-P|DIP-40_W15.24mm','ATmega328|DIP-28_W7.62mm','DS1511Y|DIP-28_W15.24mm','MAX238xNG+|DIP-24_W7.62mm','65C21|DIP-40_W15.24mm'}   # never worth changing silk for
-SET_DNP={'R|axial'}
-# Made or drawn boards whose build notes say to fit something else: the BOM has to order what is fitted.
-def _r(repo,b,rev,refs,i): return {f'{repo}|{b}|{rev}|{x}':i for x in refs}
-FIT={**_r('ACE','ACE Board','1.0',['R1','R2','R3','R4','R5','R27'],'10k|axial'),**_r('COB','CPU Card','1.0',['R1','R2','R3','R4','R5','R6'],'10k|R_0805_2012Metric'),**_r('DEV','DEV Board','1.0',['R1','R2','R3','R4'],'10k|R_0805_2012Metric'),**_r('VCS','Main Board','1.0',['R4','R10','R11','R12','R13','R14'],'10k|R_0805_2012Metric')}
-DNP_REF={'COB|Backplane Pro|1.0|R3':'DNP'}   # the value: DNP (owner, 2026-11-16); why is in the build notes
 def block(t,i):
     d=0;j=i
     while True:

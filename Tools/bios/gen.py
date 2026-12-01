@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the README's "Works with the stock BIOS" section from Tools/data/bios.json (KICAD.md K34), and with
+"""Writes the README's "Works with the stock BIOS" section from Tools/data/bios.json, and with
 --all --out PATH the family's chart of every board in all five repositories.
 
   gen.py                       write the README
@@ -16,7 +16,8 @@ expects, as the README's Jumpers table says; a card set to another window is the
 import os,sys,re,collections,glob
 H=os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0,os.path.dirname(H));from common import K,SCOPE,ALL,PLAN_REF,load
-B=[e for e in load('bios.json') if e['repo'] in SCOPE]
+BALL=load('bios.json')   # every repository's, for any one's section (forge builds each from one process)
+B=[e for e in BALL if e['repo'] in SCOPE]
 BIOS={'ACE':'2.x'};BIOS.update({r:'1.x' for r in ALL if r!='ACE'})
 MACHINE={'ACE':'the ACE','COB':'the COB','DEV':'the DEV','KIM':'the KIM','VCS':'the VCS'}
 PRO='a PICO9918 PRO running 6502-PICOVDP, set up as the [ACE\'s video card](https://github.com/acwright/6502-ACE#video-card) is'
@@ -45,12 +46,15 @@ def intro(repo):
             "| Board | Rev | Stock BIOS | Why | Source |\n|---|---|---|---|---|\n")
 def rows(repo):
     out=[]
-    for e in sorted([e for e in B if e['repo']==repo],key=lambda e:(e['board'],nat(e['revs'][0]))):
+    for e in sorted([e for e in BALL if e['repo']==repo],key=lambda e:(e['board'],nat(e['revs'][0]))):
         out.append((e['board'],', '.join(e['revs']),CATS[e['category']],e['reason'],e['source']))
     return out
 def section(repo):
     return intro(repo)+''.join(f"| {b} | {r} | **{c}** | {w} | {s} |\n" for b,r,c,w,s in rows(repo))+'\n'
-def write(repo,check):
+def readme(ctx):
+    """forge build: the README with its Works with the stock BIOS section made again."""
+    return {'README.md':updated(ctx.repo)[1]}
+def updated(repo):
     p=f'{K}6502-{repo}/README.md';t0=open(p,encoding='utf8').read();body=BEGIN+'\n'+section(repo)+END+'\n'
     if BEGIN in t0:
         i=t0.index(BEGIN);j=t0.index(END,i)+len(END)+1;new=t0[:i]+body+t0[j:]
@@ -59,6 +63,9 @@ def write(repo,check):
         toc='- [Which revision to make](#which-revision-to-make)\n'
         if toc not in new: raise SystemExit(f'{repo}: no table-of-contents line {toc!r}')
         new=new.replace(toc,toc+'- [Works with the stock BIOS](#works-with-the-stock-bios)\n',1)
+    return t0,new
+def write(repo,check):
+    p=f'{K}6502-{repo}/README.md';t0,new=updated(repo)
     if check: return new==t0
     if new!=t0: open(p,'w',encoding='utf8').write(new)
     return True
