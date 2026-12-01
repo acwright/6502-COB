@@ -302,7 +302,7 @@ def need_venv(what):
     try:
         import build123d  # noqa: F401
     except ImportError:
-        raise SystemExit(f'{what} need build123d: run zsh Tools/cad/setup.sh once, then make.py again')
+        raise SystemExit(f'{what} need build123d: run zsh Tools/forge/setup.sh once, then make.py again')
 
 
 def shared(a):

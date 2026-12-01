@@ -1,0 +1,3 @@
+#!/bin/sh
+# forge: run as Tools/forge/forge COMMAND …, from anywhere. See cli.py, or forge --help.
+exec python3 "$(dirname "$0")/cli.py" "$@"

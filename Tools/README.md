@@ -20,6 +20,12 @@ Kicad/
   6502-ACE/  6502-COB/  6502-DEV/  6502-KIM/  6502-VCS/
 ```
 
+## forge
+
+[`forge/`](forge/README.md) is becoming the one command for everything derived from the repositories' data. It
+already says what's stale and why (`Tools/forge/forge status`), and makes it in order with the scripts below
+(`Tools/forge/forge build`), only where the data changed.
+
 ## After any schematic or PCB edit
 
 ```sh

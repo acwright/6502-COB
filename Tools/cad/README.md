@@ -25,14 +25,13 @@ until it is approved.
 | `tops.py` | A board's top, from its PCB, its STEP model and the assembly file: the openings below, merged and kept clear of the mounting holes. `--report` lists every opening and why it's there; `--compare OLD.svg` lists how a top differs from another, such as Fusion's. Needs build123d. |
 | `mockup.py` | A top's mock-up, `<board> Top Mockup.png` beside it (`Top Mockup.png` for an enclosure's): the board rendered top-down by KiCad, to scale and turned as it sits, with the top over it as frosted acrylic. A part the top covers but shouldn't is marked, red if it's taller than the standoffs and orange if a builder reaches it, and `make.py --check` fails on it. A part screwed to the top through its own pads (the DEV LCD Board's TFT) sits against it on purpose and isn't marked. At most 2000 px wide, in 256 colours (owner, 2026-11-29). KiCad's renders are kept in `Tools/work/renders`, by the PCB's bytes. Needs the venv. |
 | `solid.py` | A flat part's STL from its cut file: `Plate.stl` from `Plate.svg`, `<board> Top.stl` beside a board's top and `Top.stl` beside an enclosure's, each one 3 mm layer, for a builder who prints the part instead of cutting it (a slicer stretches it for a thicker part) and for the mock-ups; and `<Jig>.stl`, the jig itself, at the thickness its cut file names. Needs build123d. |
-| `setup.sh` | Makes `Tools/work/venv`, the Python with build123d that `solid.py` (and the tops, to come) needs. Run it once. |
 | `assembly.py` | Reads `CAD/Assembly.json`, places each board from its PCB, and checks it: every board hole on a plate hole or a listed position, every plate hole used, the margin and gaps kept, every listed top present. `-v` lists every plate hole and what uses it. |
 | `standards.json` | The family's standards, below, as numbers. An assembly file can override one for its own machine, and says why. |
 | `board_dump.py` | Writes one PCB's outline, mounting holes and parts as JSON. It runs with KiCad's Python, which has `pcbnew`; `assembly.py` calls it and caches the result in `Tools/work/cache.json`. |
 | `fusion.py` | Reads the plates and tops drawn in Fusion 360 and exported with the Shaper Origin add-in, in millimetres. |
 
 ```sh
-zsh Tools/cad/setup.sh                # once: the Python that reads the STEP models and writes the STL
+zsh Tools/forge/setup.sh              # once: the Python that reads the STEP models and writes the STL
 python3 Tools/cad/make.py             # write this repository's plate, drawing, STL, tops and mock-ups from CAD/Assembly.json
 python3 Tools/cad/make.py --check     # are they current? derived-check.py runs this
 python3 Tools/cad/assembly.py -v      # check the assembly file, and list every plate hole and what uses it
