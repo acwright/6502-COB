@@ -19,9 +19,9 @@ libraries. Then run DRC, regen.py and the rest of KICAD.md's "For agents" steps;
 each jumper ships."""
 import os, re, sys, uuid
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import repo_dir, load
+from common import repo_dir, load, KC, kicad, SHARED
 
-KIC = '/Applications/KiCad/KiCad.app/Contents/SharedSupport'
+KIC = SHARED
 SYM = {'bridged': 'SolderJumper_2_Bridged', 'open': 'SolderJumper_2_Open'}
 FP = {'bridged': 'SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm', 'open': 'SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm'}
 
@@ -112,13 +112,8 @@ def main():
 
 # ---- remove
 
-KC = '/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
-
-
 def netlist(sch):
-    import subprocess, tempfile
-    o = tempfile.mktemp(suffix='.net'); subprocess.run([KC, 'sch', 'export', 'netlist', '-o', o, sch], capture_output=True)
-    t = open(o).read(); os.remove(o); t = t[t.index('(nets'):]; nets = {}
+    t = open(kicad.netlist(sch)).read(); t = t[t.index('(nets'):]; nets = {}
     for part in re.split(r'\n\t\t\(net\n', t)[1:]:
         name = re.search(r'\(name "([^"]*)"', part).group(1)   # as the PCB names it: '/X' for a local label
         nets[name] = frozenset(re.findall(r'\(ref "([^"]*)"\)\s*\(pin "([^"]*)"\)', part))

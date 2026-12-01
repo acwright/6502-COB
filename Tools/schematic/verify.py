@@ -8,10 +8,9 @@ and the net renames the PCB needs, written to <schematic>.renames.json beside no
 import sys,os,re,json,subprocess,tempfile,collections,glob
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
 import busfix
-KC='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
+sys.path.insert(0,os.path.dirname(H));from common import KC,kicad
 def netlist(sch):
-    o=tempfile.mktemp(suffix='.net');subprocess.run([KC,'sch','export','netlist','-o',o,sch],capture_output=True)
-    t=open(o).read();os.remove(o);t=t[t.index('(nets'):];pm={}
+    t=open(kicad.netlist(sch)).read();t=t[t.index('(nets'):];pm={}
     for part in re.split(r'\n\t\t\(net\n',t)[1:]:
         name=re.search(r'\(name "([^"]*)"',part).group(1)
         for r,p in re.findall(r'\(ref "([^"]*)"\)\s*\(pin "([^"]*)"',part): pm[(r,p)]=name

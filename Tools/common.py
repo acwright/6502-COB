@@ -27,8 +27,8 @@ ALL=('ACE','COB','DEV','KIM','VCS')
 THIS=os.path.basename(ROOT).split('-')[-1]
 if THIS not in ALL: raise SystemExit(f'Tools/ must sit in one of 6502-{"/".join(ALL)}, not in {ROOT}')
 WORK=os.path.join(TOOLS,'work')
-KC='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
-KPY='/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3'
+# KiCad's paths, and its exports made once per file content (forge/kicad.py): the one place either is named
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'forge'));import kicad;from kicad import KC,KPY,SHARED,MODELS
 def present():
     """The five that are checked out beside this one, in the usual order."""
     return tuple(r for r in ALL if os.path.isdir(f'{K}6502-{r}/Hardware'))

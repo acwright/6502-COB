@@ -16,8 +16,7 @@ that differs between repos. Renames don't move a pad or a line, so the Gerbers d
 """
 import os,re,sys,json,glob,shutil,subprocess
 H=os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));import common;from common import K,SCOPE,files,load,save
-KPY='/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3'
+sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));import common;from common import K,SCOPE,files,load,save,KPY
 M=json.load(open(H+'/mapping.json'))
 REPOS=common.scope(['--all'])   # renames reach every repository at once
 def fpmap(repo):

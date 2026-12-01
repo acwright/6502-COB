@@ -29,8 +29,7 @@ pre-K21 shape, or the present one if the label is newer; the report lists these 
 import sys, os, re, glob, json, subprocess, tempfile, collections
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from labelpins import analyse
-KC = '/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
-sys.path.insert(0, os.path.dirname(H)); import common; from common import K, files, load
+sys.path.insert(0, os.path.dirname(H)); import common; from common import K, files, load, kicad
 K21 = {'ACE': '909629f', 'COB': 'f6838dff', 'DEV': '340cf97', 'KIM': '465d707', 'VCS': 'a12f5eb'}  # the connector redraw
 POWER = re.compile(r'(VCC|GND|5V|\+5V|3V3|\+3V3|VDD|VSS)(_SD|_TOP)?')   # _SD: a rail for one part; _TOP: a stacked board's own
 BRIDGED = {'Jumper:SolderJumper_2_Bridged': {'1': '2', '2': '1'}, 'Jumper:SolderJumper_3_Bridged12': {'1': '2', '2': '1'}}   # pins joined as the board ships
@@ -150,8 +149,7 @@ def board_cfg(key, parts):
     return dict(side=side, rules=[], auto=True)
 
 def netlist(sch):
-    o = tempfile.mktemp(suffix='.net'); subprocess.run([KC, 'sch', 'export', 'netlist', '-o', o, sch], capture_output=True)
-    t = open(o).read(); os.remove(o)
+    t = open(kicad.netlist(sch)).read()
     from sch import Sch
     parts = {sym['ref']: sym['lib'] for sym in Sch(sch).symbols}
     t = t[t.index('(nets'):]; nets = {}; pinnet = {}
@@ -345,7 +343,8 @@ def check():
     C = Cache('label-shapes', os.path.abspath(__file__))
     tools = [os.path.join(H, f) for f in ('flow.py', 'labelpins.py', 'sch.py')] + [f'{K}6502-{r}/Tools/data/jumpers.json' for r in common.present()]
     bad = 0
-    for sch in files('Hardware/*/Rev */*.kicad_sch'):
+    schs = files('Hardware/*/Rev */*.kicad_sch'); kicad.netlists(schs)   # every netlist at once, in parallel
+    for sch in schs:
         off = C.get('flow ' + digest(sch, *tools), lambda sch=sch: [f"{l['name']} {l['shape']} -> {w} at {','.join(q['ref'] for q in l['pins'])}"
                                                                for l, w, how in shapes(sch)[0] if l['shape'] != w])
         for o in off: print(sch.split('/Hardware/')[-1], '|', o); bad += 1

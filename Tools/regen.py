@@ -17,11 +17,8 @@ Then run Tools/bom/gen_bom.py, Tools/revision-audit/register.py and Tools/derive
 """
 import os,sys,glob,shutil,subprocess,tempfile
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H+'/bom');sys.path.insert(0,H)
-from common import repo_dir,THIS
+from common import repo_dir,THIS,KC,KPY,MODELS
 from apply import status
-KC='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
-KPY='/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3'
-MODELS='/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels'
 a=[x for x in sys.argv[1:] if not x.startswith('--')];repo,board,rev=a if len(a)==3 else [THIS,*a];R=repo_dir(repo)
 src=f'{R}/Hardware/{board}/Rev {rev}';pcb=f'{src}/{board}.kicad_pcb';sch=f'{src}/{board}.kicad_sch'
 env=dict(os.environ,KICAD10_3DMODEL_DIR=MODELS,KICAD9_3DMODEL_DIR=MODELS)

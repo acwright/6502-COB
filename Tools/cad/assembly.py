@@ -13,40 +13,32 @@ Placing a board. Each board's position is its top-left corner, as the computer i
 front edge at the bottom. "rot" turns the board from its PCB file: 0, 90 (clockwise, looking down), 180 or 270
 (anticlockwise). Positions are mm in the plate's frame, x to the right and y towards the front.
 
-The geometry of a placed board comes from its PCB through board_dump.py, run with KiCad's Python and cached in
-Tools/work/cache.json by the PCB's bytes.
+The geometry of a placed board comes from its PCB through board_dump.py, run with KiCad's Python once per PCB content
+by forge/kicad.py.
 """
 import json, math, os, subprocess, sys
 CAD = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(CAD)
 sys.path.insert(0, TOOLS)
 sys.path.insert(0, CAD)
-from common import K, SCOPE, KPY, repo_dir  # noqa: E402
+from common import K, SCOPE, repo_dir, kicad  # noqa: E402
 from cache import Cache, digest  # noqa: E402
 import fusion  # noqa: E402
 
 FILE = 'CAD/Assembly.json'
 TOL = 0.05          # mm: a board hole and a plate hole are the same hole within this
-_cache = None
+_boards = {}
 
 
 def board_data(pcb):
-    """board_dump.py's JSON for one PCB, cached by the PCB's bytes."""
-    global _cache
-    if _cache is None:
-        _cache = Cache('cad', os.path.join(CAD, 'board_dump.py'))
-
-    def run():
-        out = subprocess.run([KPY, os.path.join(CAD, 'board_dump.py'), pcb], capture_output=True, text=True)
-        if out.returncode:
-            raise SystemExit(f'board_dump.py failed on {pcb}:\n{out.stderr[-2000:]}')
-        return json.loads(out.stdout)
-    return _cache.get('board ' + digest(pcb), run)
+    """board_dump.py's JSON for one PCB: KiCad's Python run once per PCB content (forge/kicad.py)."""
+    if pcb not in _boards:
+        _boards[pcb] = json.loads(kicad.pcb_script(os.path.join(CAD, 'board_dump.py'), pcb))
+    return _boards[pcb]
 
 
 def save_cache():
-    if _cache:
-        _cache.save()
+    """Nothing to save: the board dumps are kept by forge/kicad.py as they're made."""
 
 
 def pcb_path(repo, b):

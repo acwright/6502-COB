@@ -27,7 +27,7 @@ until it is approved.
 | `solid.py` | A flat part's STL from its cut file: `Plate.stl` from `Plate.svg`, `<board> Top.stl` beside a board's top and `Top.stl` beside an enclosure's, each one 3 mm layer, for a builder who prints the part instead of cutting it (a slicer stretches it for a thicker part) and for the mock-ups; and `<Jig>.stl`, the jig itself, at the thickness its cut file names. Needs build123d. |
 | `assembly.py` | Reads `CAD/Assembly.json`, places each board from its PCB, and checks it: every board hole on a plate hole or a listed position, every plate hole used, the margin and gaps kept, every listed top present. `-v` lists every plate hole and what uses it. |
 | `standards.json` | The family's standards, below, as numbers. An assembly file can override one for its own machine, and says why. |
-| `board_dump.py` | Writes one PCB's outline, mounting holes and parts as JSON. It runs with KiCad's Python, which has `pcbnew`; `assembly.py` calls it and caches the result in `Tools/work/cache.json`. |
+| `board_dump.py` | Writes one PCB's outline, mounting holes and parts as JSON. It runs with KiCad's Python, which has `pcbnew`; `assembly.py` runs it through `Tools/forge/kicad.py`, once per PCB content. |
 | `fusion.py` | Reads the plates and tops drawn in Fusion 360 and exported with the Shaper Origin add-in, in millimetres. |
 
 ```sh

@@ -12,7 +12,7 @@ there is no mask, such as a card's tab. The real KiCad files aren't touched.
 """
 import argparse,glob,os,re,shutil,subprocess,sys,tempfile
 from PIL import Image
-KC='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
+sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));from common import kicad
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));import common;from common import K as BASE,load,save
 CANVAS=(2400,1600)     # every image is this size
 MARGIN=0.06            # empty space around the board, as a fraction of the canvas
@@ -67,9 +67,9 @@ def one(repo,board,rev,out=None):
         p=f'{h}/{board}.kicad_pcb';t=open(p,encoding='utf8',errors='surrogateescape',newline='').read();open(p,'w',encoding='utf8',errors='surrogateescape',newline='').write(with_stackup(t))
         dest=out or f'{root}/CAD/Images/{board}/Rev {rev}';os.makedirs(dest,exist_ok=True)
         for side,name in(('top','Front'),('bottom','Back')):
-            raw=f'{d}/{name}.png'
-            r=subprocess.run([KC,'pcb','render','--side',side,'--width',str(RENDER[0]),'--height',str(RENDER[1]),'--quality','basic','--background','transparent','--use-board-stackup-colors','--zoom','1.0','-o',raw,p],capture_output=True,text=True)
-            if not os.path.exists(raw): raise SystemExit(f'{board} {rev} {side}: {r.stdout[-200:]} {r.stderr[-200:]}')
+            # KiCad's render, made once per content of the PCB as staged here (forge/kicad.py)
+            try: raw=kicad.render(p,('--side',side,'--width',str(RENDER[0]),'--height',str(RENDER[1]),'--quality','basic','--background','transparent','--use-board-stackup-colors','--zoom','1.0'))
+            except RuntimeError as e: raise SystemExit(f'{board} {rev} {side}: {e}')
             im=fit(Image.open(raw).convert('RGBA'))
             im.save(f'{dest}/{name} Transparent.png',optimize=True)
             w=Image.new('RGBA',CANVAS,'white');w.alpha_composite(im);w.convert('RGB').save(f'{dest}/{name}.png',optimize=True)

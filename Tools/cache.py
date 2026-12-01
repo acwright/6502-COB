@@ -14,12 +14,11 @@ H=os.path.dirname(os.path.abspath(__file__));FILE=os.path.join(H,'work','cache.j
 _K=os.path.dirname(os.path.dirname(H))   # the folder that holds the five repositories
 SIBLINGS=[f'{_K}/6502-{r}/Tools/work/cache.json' for r in ('ACE','COB','DEV','KIM','VCS')
           if os.path.realpath(f'{_K}/6502-{r}/Tools/work/cache.json')!=os.path.realpath(FILE)]
-KC='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
-_kicad=None
+sys.path.insert(0,os.path.join(H,'forge'));import kicad;from kicad import KC
 def kicad_version():
-    global _kicad
-    if _kicad is None: _kicad=subprocess.run([KC,'version'],capture_output=True,text=True).stdout.strip()
-    return _kicad
+    """KiCad's version, read from its Info.plist (forge/kicad.py): the same string kicad-cli version prints, without
+    starting it."""
+    return kicad.version()
 def digest(*paths,extra=''):
     h=hashlib.sha1(extra.encode())
     for p in paths:

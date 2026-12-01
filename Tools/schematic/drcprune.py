@@ -2,7 +2,7 @@
 """Delete the tracks and vias KiCad's own DRC calls dangling, on the named nets only, until none are left.
   drcprune.py PCB NET [NET...]"""
 import sys,re,json,subprocess,tempfile
-KC='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
+import os;sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));from common import KC
 pcb,nets=sys.argv[1],set(sys.argv[2:])
 def blk(t,i):
     d=0;j=i

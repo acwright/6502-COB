@@ -4,9 +4,9 @@ A revision may be REV@COMMIT, read from git: "1.1@HEAD 1.1" proves a revision fi
 --no-fill leaves the pours' fills out of both, for a change that refills them (KICAD.md K28: the outline moved, so the
 pours were refilled): the copper layers then show whether any track, pad or via moved."""
 import sys,os,re,subprocess,tempfile,hashlib,shutil,glob
-sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));from common import K
+sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));from common import K,KC
 NOFILL='--no-fill' in sys.argv;sys.argv=[x for x in sys.argv if x!='--no-fill']
-repo,board,a,b=sys.argv[1:5];KC='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
+repo,board,a,b=sys.argv[1:5]
 def at_commit(f,ref):
     """The PCB and its project as they were at a git commit, in a scratch folder."""
     d=tempfile.mkdtemp();out=f'{d}/{board}.kicad_pcb';top=f'{K}6502-{repo}'

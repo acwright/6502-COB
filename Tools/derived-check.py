@@ -15,10 +15,10 @@ in parallel after the audit, and each one's time is printed."""
 import os,re,glob,json,subprocess,sys,tempfile,zipfile,shutil,collections,hashlib,time
 from concurrent.futures import ThreadPoolExecutor
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H+'/bom');sys.path.insert(0,H);os.chdir(H+'/bom')
-from common import K,SCOPE,ALLFLAG,files,load,present
+from common import K,SCOPE,ALLFLAG,files,load,present,KC,MODELS,kicad
 from apply import footprints,fp_ref,status,gen_bom
 sys.path.insert(0,H+'/board-images');from render import visible
-KC='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli';E=[];n=collections.Counter()
+E=[];n=collections.Counter()
 TIME=collections.Counter();_t0=time.time()
 from cache import Cache,digest
 # salted by cache.py and KiCad's version, not by this file: its own checks' keys carry V instead
@@ -98,7 +98,7 @@ def revision(f):
         if not z: out.append(f'{tag}: no production zip');return out
         def zipcmp(f=f,z=z,tag=tag):
             res=[]
-            tmp=tempfile.mkdtemp();subprocess.run([KC,'pcb','export','gerbers','-o',tmp+'/',f,'--subtract-soldermask','--no-x2'],capture_output=True);Z=zipfile.ZipFile(z[0])
+            tmp=kicad.gerbers(os.path.abspath(f),('--subtract-soldermask','--no-x2'));Z=zipfile.ZipFile(z[0])   # once per PCB content (forge/kicad.py)
             for name in Z.namelist():
                 m=re.search(r'-(F_Cu|B_Cu|F_Silkscreen|B_Silkscreen|F_Mask|B_Mask|Edge_Cuts|Top|Bottom)\.',name)
                 if not m or name.endswith('.drl'): continue
@@ -106,7 +106,6 @@ def revision(f):
                 if alt:
                     A=norm(Z.read(name));B=norm(open(f'{tmp}/{alt[0]}','rb').read())
                     if len(A^B)>0: res.append(f'{tag}: {name} in the zip differs from the PCB ({len(A^B)} lines)')
-            shutil.rmtree(tmp)
             return res
         out.extend(CACHE.get(f'zip {V} '+digest(f,z[0]),zipcmp))
     stf=f'{d}/CAD/Models/{b}/{rv}/{b}.step'
@@ -116,7 +115,7 @@ def revision(f):
         for s_,e_ in footprints(t):
             x=t[s_:e_];rf=fp_ref(x)
             for q in re.findall(r'\(model "([^"]+)"',x):
-                rs=q.replace('${KIPRJMOD}',os.path.dirname(f)).replace('${KICAD10_3DMODEL_DIR}','/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels')
+                rs=q.replace('${KIPRJMOD}',os.path.dirname(f)).replace('${KICAD10_3DMODEL_DIR}',MODELS)
                 if not os.path.exists(rs): out.append(f'{tag} {rf}: 3D model not found: {os.path.basename(q)}')
             if '(model "' in x and '**' not in rf and not re.search(r'\(model[^\n]*\n\s*\(hide yes\)',x) and rf not in T: miss.append(rf)
         if miss: out.append(f'{tag}: STEP lacks {sorted(miss)[:6]}')

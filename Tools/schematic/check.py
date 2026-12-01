@@ -16,8 +16,7 @@ H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H);sys.path.inser
 import busfix
 from sch import Sch
 from cache import Cache,digest
-from common import K,files
-KC='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
+from common import K,files,kicad
 CACHE=Cache('schematic-check',os.path.abspath(__file__))
 TOOLS=(os.path.join(H,'busfix.py'),os.path.join(H,'sch.py'))  # their bytes are part of every key
 # Wired to something other than a connector or jumper on purpose, with the reason
@@ -26,8 +25,7 @@ ACCEPT_EXP={(r,'Mega Helper',v):'Arduino D5 and D6, for an experimenter; its REA
 # 1.0 was made with them; Rev 1.1 drops them (K23).
 JUMPERS={('COB','Memory Card'),('VCS','Main Board','1.0')}
 def netlist(sch):
-    o=tempfile.mktemp(suffix='.net');subprocess.run([KC,'sch','export','netlist','-o',o,sch],capture_output=True)
-    t=open(o).read();os.remove(o);t=t[t.index('(nets'):];pm={}
+    t=open(kicad.netlist(sch)).read();t=t[t.index('(nets'):];pm={}
     for part in re.split(r'\n\t\t\(net\n',t)[1:]:
         name=re.search(r'\(name "([^"]*)"',part).group(1)
         for r,p in re.findall(r'\(ref "([^"]*)"\)\s*\(pin "([^"]*)"',part): pm[(r,p)]=name
