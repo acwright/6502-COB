@@ -2,7 +2,7 @@
 """One card edge for every card and cart (KICAD.md K28). The standard is standard.json, beside this file.
 
   cardedge.py --check [--all]     check every newest revision that has the 6502 Card Edge footprint, and the library's
-                                  footprint; exit 1 on any fault. derived-check.py runs it.
+                                  footprint; exit 1 on any fault. forge check runs it.
   cardedge.py [--all]             the same, and print every board, passing or not
   cardedge.py REPO "Board" REV    apply the standard to one revision not yet made, in place
 

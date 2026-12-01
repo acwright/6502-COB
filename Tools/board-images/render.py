@@ -78,7 +78,7 @@ def one(repo,board,rev,out=None):
 def visible(t):
     """What an image shows: the PCB without UUIDs, supplier fields, the placement's rotation offset (hidden, like them;
     Tools/production/rotations.json; taken out with its line, so a board's stamp is the same with it or without it), the
-    title block (drawing-sheet text, which no render shows) and the plot output folder. derived-check.py compares this
+    title block (drawing-sheet text, which no render shows) and the plot output folder. forge check compares this
     with Tools/data/rendered.json."""
     import hashlib
     return hashlib.sha1(re.sub(r'\(uuid "[^"]*"\)|\(outputdirectory "[^"]*"\)|\(property "(?:Digikey|Mouser|Jameco|LCSC|Other)"[\s\S]*?\n\t\t\)|\n\t\t\(property "FT Rotation Offset"[\s\S]*?\n\t\t\)|\n\t\(title_block\n[\s\S]*?\n\t\)','',t).encode()).hexdigest()

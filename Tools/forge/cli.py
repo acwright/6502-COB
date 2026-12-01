@@ -158,6 +158,13 @@ class Target:
     def makes(self):
         return 'make' in self.spec
 
+    def buildable(self):
+        """forge build makes it: a make kind, or a build command. A kind with only a check is only checked."""
+        return 'make' in self.spec or 'build' in self.spec
+
+    def checkable(self):
+        return 'check' in self.spec or self.makes()
+
     def stale(self):
         return bool(self.reasons)
 
@@ -385,7 +392,7 @@ def show(t):
 
 
 def cmd_status(a):
-    ts = select(assess(targets(scope(a))), a.targets)
+    ts = select([t for t in assess(targets(scope(a))) if t.buildable()], a.targets)
     stale = order([t for t in ts if t.stale()])
     if a.json:
         print(json.dumps([t.json() for t in stale], indent=1))
@@ -425,7 +432,8 @@ def cmd_explain(a):
             'derived_from': t.data.get('derived', {}).get('from', []),
             'code': [plain(p, v) for p in t.spec.get('code', [])],
             'outputs': t.outputs(), 'needs': t.spec.get('needs', []), 'made_after_it': after,
-            'build': t.spec.get('make') or t.command(), 'derive': t.spec.get('derive'),
+            'build': t.spec.get('make') or (t.command() if 'build' in t.spec else None), 'derive': t.spec.get('derive'),
+            'check': t.spec.get('check') or ('forge verify' if t.makes() else None),
             'notes': t.data.get('derived', {}).get('notes', []), 'stale': t.json()['reasons']}
     if a.json:
         print(json.dumps(info, indent=1))
@@ -440,8 +448,10 @@ def cmd_explain(a):
         print(f"  needs: {', '.join(info['needs'])}")
     if after:
         print(f"  made after it: {', '.join(after)}")
-    b = info['build']
-    print(f"  build: {b if isinstance(b, str) else ' '.join(repr(x) if ' ' in x else x for x in b)}  (from {root(t.repo)})")
+    for k in ('build', 'check'):
+        b = info[k]
+        if b:
+            print(f"  {k}: {b if isinstance(b, str) else ' '.join(repr(x) if ' ' in x else x for x in b)}  (from {root(t.repo)})")
     if info['derive']:
         print(f"  derive: {info['derive']}")
     print('  ' + ('stale:\n' + '\n'.join('  ' + l for l in show(t).splitlines()[1:]) if t.stale() else 'not stale'))
@@ -473,7 +483,7 @@ def reads(t, written):
 
 
 def cmd_build(a):
-    ts = assess(targets(present()))
+    ts = [t for t in assess(targets(present())) if t.buildable()]
     chosen = select([t for t in ts if t.repo in scope(a) or a.targets], a.targets)
     todo = order([t for t in chosen if a.force or any(w in ('data', 'code', 'after') for w, _ in t.reasons)])
     if a.dry_run or not todo:
@@ -549,6 +559,78 @@ def cmd_verify(a):
     return 0 if all(r['ok'] for r in out) else 1
 
 
+def due(t):
+    """A check is due when its inputs, code or outputs changed since origin/main (a generated file edited by hand is
+    checked too), or a kind it needs is due."""
+    return any(w in ('data', 'code', 'after') for w, _ in t.reasons) or \
+        bool(hits(t.inputs() + t.spec.get('code', []) + t.outputs(), t.repo, t.values))
+
+
+def run_check(t):
+    """(faults, seconds) of one target's check: its function's faults, or its command's output when it fails."""
+    t0 = time.time()
+    c = t.spec['check']
+    try:
+        if isinstance(c, str):
+            faults = list(function(c)(Ctx(t)))
+        else:
+            v = {**t.values, 'repo': t.repo}
+            cmd = [t.path(x) if x.startswith(('Tools/', 'Tests/')) else x for x in (plain(x, v) for x in c)]
+            r = subprocess.run(cmd, capture_output=True, text=True, cwd=t.path(t.spec.get('cwd', '.')))
+            faults = [] if r.returncode == 0 else [(r.stdout + r.stderr).strip()[-600:] or f'exit {r.returncode}']
+    except Exception as e:     # noqa: BLE001  a check that breaks is a fault, not a crash of the rest
+        faults = [f'{type(e).__name__}: {e}']
+    return faults, time.time() - t0
+
+
+def cmd_check(a):
+    """The checks of what changed since origin/main (or of every target, --every): a make kind made in memory and
+    compared with its files; every other kind's check run, the audit first, the commands four at a time."""
+    import concurrent.futures
+    ts = assess(targets(present()))
+    chosen = select([t for t in ts if (t.repo in scope(a) or a.targets) and t.checkable()], a.targets)
+    if not a.targets and not a.every:
+        chosen = [t for t in chosen if due(t)]
+    # a check that reads the audit's report has the audit run first
+    wants = {t.repo for t in chosen if 'audit' in t.spec.get('needs', [])}
+    chosen += [t for t in ts if t.kind == 'audit' and t.repo in wants and t not in chosen]
+    chosen = order(chosen)
+    if any(t.makes() for t in chosen):
+        in_venv()
+    results = []
+
+    def note(t, faults, dt):
+        results.append({'target': t.id, 'ok': not faults, 'faults': faults, 'seconds': round(dt, 1)})
+        if not a.json and faults:
+            print(f'{t.id}:\n' + '\n'.join('    ' + l for f in faults for l in f.splitlines()), flush=True)
+    first = [t for t in chosen if t.kind == 'audit']
+    makes = [t for t in chosen if t.makes()]
+    funcs = [t for t in chosen if t not in first and not t.makes() and isinstance(t.spec['check'], str)]
+    cmds = [t for t in chosen if t not in first and not t.makes() and not isinstance(t.spec['check'], str)]
+    for t in first + funcs:
+        note(t, *run_check(t))
+    for t in makes:
+        t0 = time.time()
+        try:
+            diff = differs(t, produce(t))
+            faults = [f'differs from its data: {", ".join(diff)} (forge build {t.id})'] if diff else []
+        except Exception as e:     # noqa: BLE001
+            faults = [f'{type(e).__name__}: {e}']
+        note(t, faults, time.time() - t0)
+    with concurrent.futures.ThreadPoolExecutor(4) as ex:
+        for t, (faults, dt) in zip(cmds, ex.map(run_check, cmds)):
+            note(t, faults, dt)
+    if a.json:
+        print(json.dumps(results, indent=1))
+    else:
+        bad = [r for r in results if not r['ok']]
+        slow = ', '.join('%s %.0f s' % (r['target'], r['seconds'])
+                         for r in sorted(results, key=lambda r: -r['seconds'])[:5] if r['seconds'] >= 1)
+        print(f"{len(results) - len(bad)} of {len(results)} checks pass" + (f'; slowest: {slow}' if slow else '')
+              + ('.' if results else ' (nothing changed since origin/main).'))
+    return 0 if all(r['ok'] for r in results) else 1
+
+
 def cmd_derive(a):
     ts = targets(present())
     chosen = [t for t in select(ts, a.targets) if t.spec.get('derive')]
@@ -594,6 +676,9 @@ def main(argv=None):
     s = sub.add_parser('verify', help='make in memory and compare with the files; write nothing')
     common_args(s)
     s.add_argument('--every', action='store_true', help='every target in scope, not only what changed')
+    s = sub.add_parser('check', help='check what changed since origin/main (or --every target); write nothing')
+    common_args(s)
+    s.add_argument('--every', action='store_true', help='every target in scope, not only what changed')
     s = sub.add_parser('derive', help="propose a part's data from its sources, for review")
     common_args(s)
     a = p.parse_args(argv)
@@ -601,7 +686,7 @@ def main(argv=None):
         for r in present():
             subprocess.run(['git', '-C', root(r), 'fetch', '-q'])
     return {'status': cmd_status, 'list': cmd_list, 'explain': cmd_explain, 'build': cmd_build,
-            'verify': cmd_verify, 'derive': cmd_derive}[a.cmd](a)
+            'verify': cmd_verify, 'check': cmd_check, 'derive': cmd_derive}[a.cmd](a)
 
 
 if __name__ == '__main__':

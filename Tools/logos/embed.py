@@ -2,7 +2,7 @@
 """Every board not yet made prints the library's logo, as generate.py draws it (KICAD.md K32b).
 
   embed.py --check [--all]          exit 1 if the logo embedded in any revision not yet made differs from its footprint
-                                    in Libraries/6502 Logos.pretty/. derived-check.py runs it.
+                                    in Libraries/6502 Logos.pretty/. forge check runs it.
   embed.py [--all]                  the same, printing every revision with a board logo, made ones included
   embed.py REPO "Board" REV         put the library's logo into one revision not yet made, in place
   embed.py --apply [--all]          the same for every revision not yet made whose logo differs

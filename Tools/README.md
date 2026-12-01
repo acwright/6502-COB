@@ -22,25 +22,17 @@ Kicad/
 
 ## forge
 
-[`forge/`](forge/README.md) is becoming the one command for everything derived from the repositories' data. It
-already says what's stale and why (`Tools/forge/forge status`), and makes it in order with the scripts below
-(`Tools/forge/forge build`), only where the data changed.
-
-## After any schematic or PCB edit
+[`forge/`](forge/README.md) is the one command for everything derived from the repositories' data, and for every
+check. After any edit, to a schematic, a PCB or a part's data:
 
 ```sh
-python3 Tools/regen.py "Board" REV        # production files, schematic PDF, STEP and images for one revision
-python3 Tools/bom/gen_bom.py              # BOM.md and the Digi-Key and Mouser carts
-python3 Tools/revision-audit/register.py  # REVISIONS.md and the README's "Which revision to make"
-python3 Tools/derived-check.py            # everything derived from the KiCad files is current: 0 faults
+Tools/forge/forge status   # what's stale, and why
+Tools/forge/forge build    # make it, in order, only where the data changed
+Tools/forge/forge check    # check everything the edit could affect: 0 faults before a push
 ```
 
-`derived-check.py` runs the revision audit and every other check, and lists anything out of date. Each check is
-cached in `Tools/work/cache.json` by its own inputs, the files it reads, by their content as git hashes them (with the
-shared `Tools/`, so editing a tool reruns them all), and the checks run in parallel after the audit, each one's time
-printed. A run with nothing changed takes about a second; an edit reruns only the checks that read the edited files.
-`--no-cache` recomputes everything. The checks `derived-check.py` makes itself carry a version, `V`: bump it when
-their logic changes.
+`forge check` runs only the checks whose inputs, tooling or outputs changed since `origin/main`; `--every` runs them
+all, and `--all` covers all five repositories.
 
 ## What's here
 
@@ -90,7 +82,7 @@ Everything else in `Tools/` is shared. Edit it in any repository, then copy it t
 
 ```sh
 python3 Tools/sync.py           # copy this repository's shared files to the four beside it
-python3 Tools/sync.py --check   # are all five the same? derived-check.py runs this
+python3 Tools/sync.py --check   # are all five the same? forge check runs this
 ```
 
 

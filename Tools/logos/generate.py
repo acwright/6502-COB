@@ -5,7 +5,7 @@
                                     Libraries/6502 Logos.pretty/, and with --png its picture into CAD/Logos/<Board>/
   generate.py --check [--all]       generate every logo in the 6502 Logos libraries and compare it with the
                                     library's footprint by geometry; exit 1 on a difference that isn't in
-                                    Tools/data/logos.json "differences". derived-check.py runs it.
+                                    Tools/data/logos.json "differences". forge check runs it.
   generate.py --report [--all]      the same, printing every logo's measures
   generate.py --rewrite [--all]     draw every logo in the 6502 Logos libraries afresh, in place, with its picture
                                     in CAD/Logos/<Board>/6502 <Board>.png (any other picture there is removed)

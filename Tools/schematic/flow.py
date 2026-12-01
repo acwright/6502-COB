@@ -3,7 +3,7 @@
 
   flow.py SCHEMATIC... [--apply]     list (or set) the labels whose shape is off the rule
   flow.py --all [--apply]            every schematic in the five repos
-  flow.py --check                    exit 1 if any label in the five repos is off the rule (run by derived-check.py)
+  flow.py --check                    exit 1 if any label in the five repos is off the rule (forge check runs it)
 
 A label's shape shows which way the signal flows at the pins on the label's own wire:
   a pin that drives the signal -> output;  one that only receives it -> input;  one that does both -> bidirectional;
@@ -337,7 +337,7 @@ def apply(sch, want):
     open(sch, 'w', encoding='utf-8', newline='').write(t); return len(edits)
 
 def check():
-    """derived-check.py's label shape check: every schematic on the rule. Cached by the bytes of each schematic and
+    """forge check's label shape check: every schematic on the rule. Cached by the bytes of each schematic and
     of these tools."""
     sys.path.insert(0, os.path.dirname(H)); from cache import Cache, digest
     C = Cache('label-shapes', os.path.abspath(__file__))

@@ -12,7 +12,7 @@ KiCad), with one set of settings. They're made in one of two ways, and both must
 revision's `fabrication-toolkit-options.json`, and `toolkit.py` reads it directly. `plugin.json` pins the plugin
 itself. `rotations.json` corrects the plugin's rotation for the package its table gets wrong, through a field that
 `production.py --sync` writes onto each part of that package (see *Rotations the plugin's table gets wrong*).
-`production.py --check`, run by `derived-check.py`, fails if any of them drift.
+`production.py --check`, run by `forge check`, fails if any of them drift.
 
 Why it matters: until 2026-11-13 the headless runner hard-coded **AUTO TRANSLATE** off while the
 window had it on. The placement files of 22 unmade revisions came out with their surface-mount chips rotated 90° to

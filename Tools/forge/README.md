@@ -1,13 +1,18 @@
 # forge
 
 One command for every file derived from this repository's data: the production files, board images, BOMs, build
-guides, generated README sections, `REVISIONS.md`, the board logos and every CAD part. It makes only what changed.
+guides, generated README sections, `REVISIONS.md`, the board logos and every CAD part. It makes only what changed,
+and checks only what changed.
 
 ```sh
 Tools/forge/forge status            # what's stale here, and why
 Tools/forge/forge status --all      # in all five repositories, cloned side by side
 Tools/forge/forge build             # make what's stale, in order; --dry-run says what it would make
-Tools/forge/forge explain TARGET    # what a target is made from, what it writes, what is made after it
+Tools/forge/forge check             # check what changed since origin/main: 0 faults before a push
+Tools/forge/forge check --every     # every check, whatever changed
+Tools/forge/forge verify            # make the CAD parts in memory and compare them with their files
+Tools/forge/forge derive TARGET     # propose a top's shape from its board, by the rules, for review
+Tools/forge/forge explain TARGET    # what a target is made from, what it writes, how it's checked
 Tools/forge/forge list              # every target
 ```
 
@@ -32,10 +37,21 @@ disk, deleted or new.
 
 Nothing is stamped into the files and nothing is cached to decide this.
 
+## Checks
+
+`forge check` checks every target whose inputs, tooling or outputs changed since `origin/main`, or that needs a kind
+that did: a CAD part is made in memory and compared with its files; each board revision's derived files are checked
+against its PCB; the README sections, `REVISIONS.md`, the build guides and the logos are checked by their own tools'
+`--check`; and the checks that make nothing (the BOM, the libraries, the schematics, the label shapes, the card edges,
+the logos' places, the production settings, the firmware twins, `Tools/` in sync, each machine's assembly file and
+its shared parts) run as they are. The machine's own test suite, `Tests/check-schematics.mjs` in the ACE, COB and KIM,
+runs when its schematics change. The revision audit runs first. A check never writes a file the repository tracks.
+
 ## The registry
 
 `registry.json`, beside this file, says for each kind of target what it reads (`inputs`), what it writes (`outputs`),
-which tooling makes it (`code`), which kinds it needs first (`needs`) and the command that makes it (`build`). It's
+which tooling makes it (`code`), which kinds it needs first (`needs`), the command that makes it (`build`) and how
+it's checked (`check`). It's
 data: edit it, not `cli.py`, to change what forge knows. A path is this repository's; `ALL:path` is that path in every
 repository, `REPO:path` one repository's; a path ending in `/` is everything under it, and `*` matches across folders.
 `exists:path` counts only a file added or deleted, for a kind that reads which files there are but not what's in them.

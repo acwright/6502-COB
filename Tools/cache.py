@@ -2,7 +2,7 @@
 
 A result is reused only while every input file, the checking script's own source and the KiCad version are
 byte-for-byte the same, so a cached answer is the answer a fresh run would give. Delete cache.json, or pass
---no-cache to derived-check.py or audit.py, to recompute everything.
+--no-cache to audit.py, to recompute everything.
 
 Each repository keeps its own Tools/work/cache.json, and a lookup reads all five: a key is the inputs' bytes and the
 script's (the same in every repository, sync.py sees to that), so a result one repository's run saved is good in any

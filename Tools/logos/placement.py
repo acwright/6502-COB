@@ -2,7 +2,7 @@
 """Where a board's logo goes (KICAD.md K40). The standard is standard.json, beside this file.
 
   placement.py --check [--all]     check the logo on every newest revision not yet made; exit 1 on any fault.
-                                   derived-check.py runs it.
+                                   forge check runs it.
   placement.py [--all]             the same, and print every newest revision with its measures, made ones included
   placement.py REPO "Board" REV    move the logo of one revision not yet made to its place, in place
 

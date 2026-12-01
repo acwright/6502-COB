@@ -13,7 +13,7 @@ Writes, in the repo:
   CAD/Models/<Board>/Rev X/<Board>.step
   CAD/Images/<Board>/Rev X/  through Tools/board-images/render.py
 
-Then run Tools/bom/gen_bom.py, Tools/revision-audit/register.py and Tools/derived-check.py.
+Then run Tools/forge/forge build and Tools/forge/forge check.
 """
 import os,sys,glob,shutil,subprocess,tempfile
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H+'/bom');sys.path.insert(0,H)

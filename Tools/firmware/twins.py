@@ -5,7 +5,7 @@
                       .uf2 wasn't built from the sources beside it
 
 A pair is checked when one of its copies is in this run's scope (this repository, or all five with --all) and every
-copy's repository is cloned beside this one; otherwise it's reported as skipped. derived-check.py runs it.
+copy's repository is cloned beside this one; otherwise it's reported as skipped. forge check runs it.
 
 The .uf2 check reads the source hash the build stamps in ("AC6502-SRC:" and 64 hex digits) and compares it with the
 hash of the files beside it, worked out as the firmware's cmake/source_hash.cmake does: product.h, CMakeLists.txt,

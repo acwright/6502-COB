@@ -11,7 +11,7 @@
   and power symbols become global labels in place.
 - Bus lines left without entries are deleted. Every remaining local label named for a bus signal becomes global.
 - Label shapes are left as they are (KICAD.md K25). A label this script adds is passive, a placeholder: run
-  flow.py SCHEMATIC --apply afterwards, or derived-check.py's label shape check fails.
+  flow.py SCHEMATIC --apply afterwards, or forge check's label shape check fails.
 Connectivity is never changed: check it with kicad-cli's netlist before and after (verify.py).
 """
 import sys,re,os,math,collections

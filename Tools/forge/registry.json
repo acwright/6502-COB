@@ -1,5 +1,5 @@
 {
- "_about": "What forge makes, as data: one entry a kind of target. each: the file a target exists for, its {placeholders} naming the target (none: one target a repository). when: a path the repository must have for the kind to apply. inputs: the data a target is made from; outputs: what it writes; code: the tooling that makes it. A path is this repository's; ALL:path is that path in every repository checked out beside it, REPO:path one repository's. The data files in Tools/data/ are merged across repositories but split back by key, each repository's file holding its own boards, so a kind that reads only its own repository's entries names only its own file. A path ending in / is everything under it; *, ? and [] match as in a shell, * across folders too; exists:path counts only a file added or deleted, for a kind that reads which files there are, not what's in them. A board another repository's part is made from (the KIM's four-board build, the shared Keyboard Jig) is named here until each CAD part names its own inputs. needs: kinds whose outputs this kind reads, which are made first and make it stale in turn. build: the command, run from the repository's root, {repo} and the placeholders filled in; or make: a Python function (Tools/path.py:name) forge runs itself, which returns the files and is given the target's data file (data, or the each file when it is JSON; data_kind, a kind its data file must name). derive: a function that proposes the data file anew, by the rules, for review. A part's data file may name more inputs in its own \"inputs\" list, and the files its shape was derived from in \"derived\": \"from\". Edit this file, not cli.py, to change what forge knows.",
+ "_about": "What forge makes, as data: one entry a kind of target. each: the file a target exists for, its {placeholders} naming the target (none: one target a repository). when: a path the repository must have for the kind to apply. inputs: the data a target is made from; outputs: what it writes; code: the tooling that makes it. A path is this repository's; ALL:path is that path in every repository checked out beside it, REPO:path one repository's. The data files in Tools/data/ are merged across repositories but split back by key, each repository's file holding its own boards, so a kind that reads only its own repository's entries names only its own file. A path ending in / is everything under it; *, ? and [] match as in a shell, * across folders too; exists:path counts only a file added or deleted, for a kind that reads which files there are, not what's in them. A board another repository's part is made from (the KIM's four-board build, the shared Keyboard Jig) is named here until each CAD part names its own inputs. needs: kinds whose outputs this kind reads, which are made first and make it stale in turn. build: the command, run from the repository's root, {repo} and the placeholders filled in; or make: a Python function (Tools/path.py:name) forge runs itself, which returns the files and is given the target's data file (data, or the each file when it is JSON; data_kind, a kind its data file must name). derive: a function that proposes the data file anew, by the rules, for review. A part's data file may name more inputs in its own \"inputs\" list, and the files its shape was derived from in \"derived\": \"from\". Edit this file, not cli.py, to change what forge knows. check: how forge check proves a target, run when its inputs or code changed: a command (from the repository's root, or cwd; a path starting Tools/ or Tests/ is the repository's own) that exits 0 on a pass, or a function (Tools/path.py:name) that returns its faults. A kind with a check and no build or make is only checked; a make kind is checked by making it in memory and comparing (forge verify).",
  "kinds": {
   "production": {
    "about": "One board revision's production files, schematic PDF, STEP model and board images (regen.py).",
@@ -63,7 +63,8 @@
    "build": [
     "python3",
     "Tools/revision-audit/audit.py"
-   ]
+   ],
+   "check": "forge/checks.py:audit"
   },
   "bom": {
    "about": "BOM.md and the Digi-Key and Mouser carts (bom/gen_bom.py).",
@@ -298,6 +299,11 @@
    "build": [
     "python3",
     "Tools/build-notes/make.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/build-notes/make.py",
+    "--check"
    ]
   },
   "readme-jumpers": {
@@ -316,6 +322,11 @@
    "build": [
     "python3",
     "Tools/jumpers/gen.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/jumpers/gen.py",
+    "--check"
    ]
   },
   "readme-offboard": {
@@ -341,6 +352,11 @@
    "build": [
     "python3",
     "Tools/offboard/gen.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/offboard/gen.py",
+    "--check"
    ]
   },
   "readme-bios": {
@@ -359,6 +375,11 @@
    "build": [
     "python3",
     "Tools/bios/gen.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/bios/gen.py",
+    "--check"
    ]
   },
   "register": {
@@ -389,7 +410,13 @@
    "build": [
     "python3",
     "Tools/revision-audit/register.py"
-   ]
+   ],
+   "check": [
+    "python3",
+    "Tools/revision-audit/register.py",
+    "--check"
+   ],
+   "cwd": "Tools/revision-audit"
   },
   "logos": {
    "about": "The board logos in the 6502 Logos library and their pictures, drawn from the font (logos/generate.py --rewrite).",
@@ -411,7 +438,288 @@
     "python3",
     "Tools/logos/generate.py",
     "--rewrite"
+   ],
+   "check": [
+    "python3",
+    "Tools/logos/generate.py",
+    "--check"
    ]
+  },
+  "revision-files": {
+   "about": "One board revision's derived files against its PCB: bom.csv, positions.csv, DIP sockets on a revision not yet made, the zip of one drawn, the STEP model, the schematic PDF and the images (forge/checks.py:revision).",
+   "inputs": [
+    "Hardware/{board}/Rev {rev}/",
+    "Production/{board}/Rev {rev}/",
+    "CAD/Models/{board}/Rev {rev}/",
+    "Schematics/{board}/Rev {rev}/",
+    "CAD/Images/{board}/Rev {rev}/",
+    "Models/",
+    "Libraries/",
+    "Tools/data/orders.json",
+    "Tools/data/rendered.json",
+    "Tools/bom/catalogue.json"
+   ],
+   "code": [
+    "Tools/forge/checks.py",
+    "Tools/bom/apply.py",
+    "Tools/bom/draft.py",
+    "Tools/board-images/render.py",
+    "Tools/forge/kicad.py",
+    "Tools/common.py"
+   ],
+   "check": "forge/checks.py:revision",
+   "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb"
+  },
+  "tools-sync": {
+   "about": "Tools/ the same in every repository but Tools/data/ (sync.py --check).",
+   "inputs": [
+    "ALL:Tools/"
+   ],
+   "code": [
+    "Tools/sync.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/sync.py",
+    "--check"
+   ],
+   "cwd": "Tools"
+  },
+  "bom-check": {
+   "about": "BOM.md, the carts and the boards' part fields against the catalogue (bom/check.py).",
+   "inputs": [
+    "Hardware/",
+    "BOM.md",
+    "BOM/",
+    "README.md",
+    "Tools/data/"
+   ],
+   "code": [
+    "Tools/bom/",
+    "Tools/common.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/bom/check.py"
+   ],
+   "cwd": "Tools/bom",
+   "needs": [
+    "audit"
+   ]
+  },
+  "cad-check": {
+   "about": "Each board's CAD files against its PCB (revision-audit/cadcheck.py).",
+   "inputs": [
+    "ALL:Hardware/",
+    "ALL:CAD/"
+   ],
+   "code": [
+    "Tools/revision-audit/cadcheck.py",
+    "Tools/common.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/revision-audit/cadcheck.py"
+   ],
+   "cwd": "Tools/revision-audit"
+  },
+  "library-check": {
+   "about": "Footprints, symbols and 3D models named by function and the same in every repository (library/check.py).",
+   "inputs": [
+    "ALL:Hardware/",
+    "ALL:Libraries/",
+    "ALL:Models/",
+    "Tools/library/mapping.json"
+   ],
+   "code": [
+    "Tools/library/",
+    "Tools/common.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/library/check.py"
+   ],
+   "cwd": "Tools/library"
+  },
+  "schematic-check": {
+   "about": "The bus connectors in every schematic (schematic/check.py).",
+   "inputs": [
+    "Hardware/*.kicad_sch",
+    "Hardware/*.kicad_pro"
+   ],
+   "code": [
+    "Tools/schematic/check.py",
+    "Tools/forge/kicad.py",
+    "Tools/common.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/schematic/check.py"
+   ],
+   "cwd": "Tools/schematic"
+  },
+  "label-shapes": {
+   "about": "Every label's shape follows its signal (schematic/flow.py --check).",
+   "inputs": [
+    "Hardware/*.kicad_sch",
+    "Hardware/*.kicad_pro"
+   ],
+   "code": [
+    "Tools/schematic/flow.py",
+    "Tools/forge/kicad.py",
+    "Tools/common.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/schematic/flow.py",
+    "--check"
+   ],
+   "cwd": "Tools/schematic"
+  },
+  "cad-assembly": {
+   "about": "CAD/Assembly.json against the boards and the plate (cad/assembly.py).",
+   "inputs": [
+    "CAD/Assembly.json",
+    "CAD/Parts/Plate/Plate.svg",
+    "ALL:Hardware/*.kicad_pcb",
+    "Tools/cad/standards.json"
+   ],
+   "code": [
+    "Tools/cad/assembly.py",
+    "Tools/cad/board_dump.py",
+    "Tools/cad/fusion.py",
+    "Tools/common.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/cad/assembly.py"
+   ],
+   "cwd": "Tools/cad",
+   "when": "CAD/Assembly.json"
+  },
+  "cad-shared": {
+   "about": "A part kept in several repositories has the same bytes in each (cad/shared.py).",
+   "inputs": [
+    "ALL:CAD/Parts/"
+   ],
+   "code": [
+    "Tools/cad/shared.py",
+    "Tools/common.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/cad/shared.py"
+   ],
+   "cwd": "Tools/cad"
+  },
+  "card-edges": {
+   "about": "Every card and cart's edge against the standard (cardedge/cardedge.py --check).",
+   "inputs": [
+    "Hardware/*.kicad_pcb",
+    "Libraries/",
+    "Tools/cardedge/standard.json",
+    "Tools/data/cardedge.json"
+   ],
+   "code": [
+    "Tools/cardedge/",
+    "Tools/common.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/cardedge/cardedge.py",
+    "--check"
+   ],
+   "cwd": "Tools/cardedge"
+  },
+  "logo-placement": {
+   "about": "Every board logo's place (logos/placement.py --check).",
+   "inputs": [
+    "Hardware/*.kicad_pcb",
+    "Libraries/6502 Logos.pretty/",
+    "Tools/logos/standard.json",
+    "Tools/data/logos.json"
+   ],
+   "code": [
+    "Tools/logos/placement.py",
+    "Tools/common.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/logos/placement.py",
+    "--check"
+   ],
+   "cwd": "Tools/logos"
+  },
+  "logo-footprints": {
+   "about": "Every board not yet made prints the library's logo (logos/embed.py --check).",
+   "inputs": [
+    "Hardware/*.kicad_pcb",
+    "Libraries/6502 Logos.pretty/",
+    "Tools/data/logos.json",
+    "Tools/data/orders.json"
+   ],
+   "code": [
+    "Tools/logos/embed.py",
+    "Tools/common.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/logos/embed.py",
+    "--check"
+   ],
+   "cwd": "Tools/logos"
+  },
+  "production-settings": {
+   "about": "The production files' settings and placement rotations (production/production.py --check).",
+   "inputs": [
+    "Hardware/*.kicad_pcb",
+    "Hardware/*.kicad_pro",
+    "Production/",
+    "Tools/production/options.json",
+    "Tools/production/plugin.json",
+    "Tools/production/rotations.json"
+   ],
+   "code": [
+    "Tools/production/",
+    "Tools/common.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/production/production.py",
+    "--check"
+   ],
+   "cwd": "Tools/production"
+  },
+  "firmware-twins": {
+   "about": "Firmware kept in two repositories is the same in both (firmware/twins.py).",
+   "inputs": [
+    "ALL:Firmware/"
+   ],
+   "code": [
+    "Tools/firmware/",
+    "Tools/common.py"
+   ],
+   "check": [
+    "python3",
+    "Tools/firmware/twins.py"
+   ],
+   "cwd": "Tools/firmware"
+  },
+  "schematic-tests": {
+   "about": "The machine's own test suite: its glue logic, built from the netlist, driven through every bus state against its memory map (Tests/check-schematics.mjs).",
+   "inputs": [
+    "Hardware/*.kicad_sch",
+    "Hardware/*.kicad_pro",
+    "Tests/check-schematics.mjs"
+   ],
+   "code": [
+    "Tools/forge/kicad.py"
+   ],
+   "check": [
+    "node",
+    "Tests/check-schematics.mjs"
+   ],
+   "when": "Tests/check-schematics.mjs"
   }
  }
 }
