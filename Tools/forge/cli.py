@@ -222,13 +222,15 @@ def mtime(repo, path):
 
 def built(t, changed_files):
     """True when forge has made this target since every one of its changed inputs changed: each output it names exists
-    and is newer than each of them (a deleted input counts as newest)."""
+    and is newer than each of them (a deleted input counts as newest). A wildcard output counts by its newest match:
+    forge writes or touches all of a target's files at once, and a pattern may also match a file the target doesn't
+    make (an enclosure's base from Fusion, kept for a revision until its drawing is approved)."""
     if not t.makes():
         return False
     outs = []
     for o in t.outputs():
         if any(c in o for c in '*?['):
-            outs += [mtime(t.repo, f) for f in repo_files(t.repo) if matches(o, f)]
+            outs.append(max((mtime(t.repo, f) or 0 for f in repo_files(t.repo) if matches(o, f)), default=None))
         else:
             outs.append(mtime(t.repo, o))
     if not outs or None in outs:
