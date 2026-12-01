@@ -406,21 +406,32 @@ class Top:
 
     def keep(self):
         """Acrylic the assembly file keeps, each a block from the board's back-left corner in its PCB file, is taken
-        back out of the keyboard's window (the ACE keyboard's tab, which fills the gap beside the keys), and the
-        window's corners against it are rounded as its own are. An opening merged with the keys keeps its own shape."""
+        back out of the keyboard's window (the ACE keyboard's strip and tab, which fill the gaps beside the keys).
+        Every corner is rounded as the window's own are, as on Fusion's tops (owner, 2026-12-01): each block's own
+        corners, and the window's corners where a block meets the acrylic round the window. Each block is rounded
+        into that acrylic on its own, so two blocks that nearly meet (the strip's foot and the tab's corner, 0.45 mm
+        apart) keep the window running between them. An opening merged with the keys keeps its own shape."""
         ks = self.spec.get('keep', [])
         if not ks:
             return
         e = self.q.data['edge_box']
-        blocks = unary_union([sbox(*self.tb([e[0] + k['at'][0], e[1] + k['at'][1], e[0] + k['at'][0] + k['size'][0],
-                                              e[1] + k['at'][1] + k['size'][1]])) for k in ks])
         r = self.std['openings']['keys']['radius']
+        blocks = [sbox(*self.tb([e[0] + k['at'][0], e[1] + k['at'][1], e[0] + k['at'][0] + k['size'][0],
+                                 e[1] + k['at'][1] + k['size'][1]])) for k in ks]
+        rounded = [b.buffer(-r, join_style='mitre').buffer(r, quad_segs=32) for b in blocks]
         for o in self.openings:
             s = self.shape(o)
             kinds = o.get('member_kinds') or [o['kind']]
-            if 'keys' not in kinds or not s.intersects(blocks):
+            if 'keys' not in kinds or not any(s.intersects(b) for b in blocks):
                 continue
-            s = s.difference(blocks).buffer(-r, quad_segs=32).buffer(r, quad_segs=32)
+            # the acrylic round the window, in a frame wide enough to hold every block
+            x0, y0, x1, y1 = unary_union([s] + blocks).bounds
+            frame = sbox(x0 - 4 * r, y0 - 4 * r, x1 + 4 * r, y1 + 4 * r).difference(s)
+            cut = unary_union(rounded)
+            for b in rounded:   # each block's joints with the frame, rounded: a closing of the frame and that block alone
+                joined = frame.union(b)
+                cut = unary_union([cut, joined.buffer(r, quad_segs=32).buffer(-r, quad_segs=32).difference(joined)])
+            s = s.difference(cut)
             others = [m for m, k in zip(o.get('members') or [], kinds) if k != 'keys']
             if others:
                 s = unary_union([s] + others)

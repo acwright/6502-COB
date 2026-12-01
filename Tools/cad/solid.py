@@ -11,8 +11,9 @@ less every round hole and every other opening, as fusion.read() finds them in th
 
 The model lies flat, as a slicer expects: z up, from 0 to its thickness; x to the right and y towards the back, so it reads as
 the SVG does seen from above; and the origin at the part's front-left corner (the SVG's bottom-left). The STL's
-header names the sha1 of the SVG and of this file, so make.py --check can tell a stale STL without build123d, and a
-change to how parts are made remakes every STL.
+header names the sha1 of the SVG's shape (its text less any digest it carries) and of this file, so make.py --check can
+tell a stale STL without build123d, a change to how parts are made remakes every STL, and a top remade with the same
+shape keeps its STL.
 """
 import hashlib, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -22,8 +23,12 @@ THICK = 3.0   # mm, one layer of acrylic, unless the SVG's data-thickness says o
 
 
 def inputs(src):
-    """The digest an STL made from src carries: the SVG's bytes and this file's."""
-    return hashlib.sha1(open(src, 'rb').read() + open(os.path.abspath(__file__), 'rb').read()).hexdigest()
+    """The digest an STL made from src carries: the SVG's shape and this file's bytes. The shape is the SVG's text
+    less any digest it carries (a generated top's names everything it was made from), so a top whose inputs changed
+    but whose shape didn't keeps its STL."""
+    import re
+    shape = re.sub(rb'sha1 [0-9a-f]{40}', b'', open(src, 'rb').read())
+    return hashlib.sha1(shape + open(os.path.abspath(__file__), 'rb').read()).hexdigest()
 
 
 def ring(points, H):

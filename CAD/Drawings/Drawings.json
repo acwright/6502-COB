@@ -105,7 +105,9 @@
   }
  },
  "bases": {
-  "Keyboard Helper/Rev 1.1": {},
+  "Keyboard Helper/Rev 1.1": {
+   "approved": "2026-12-01"
+  },
   "Keyboard Helper/Rev 1.0": {}
  }
 }
