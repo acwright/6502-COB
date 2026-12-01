@@ -14,10 +14,11 @@ until it is approved.
 
 | File | What it does |
 |---|---|
-| `make.py` | Writes `CAD/Parts/Plate/Plate.svg` and `Plate.stl`, and in `CAD/Drawings/` the mounting drawing (`Plate Mounting Drawing.svg` and `.png`) and the dimensioned drawings `Drawings.json` lists; every keyswitch jig's cut file, `CAD/Parts/<Jig>/<Jig>.svg` (`jigs.py`); and beside every plate, top and jig, its STL (`solid.py`). `--check` writes nothing and fails if any is out of date, or if a part kept in more than one repository (a file under `CAD/Parts/`, but the Plate and the Keycaps) differs from another repository's copy at the same path; `derived-check.py` runs it. `--compare` lists how the generated plate differs from the one in git. |
+| `make.py` | Writes `CAD/Parts/Plate/Plate.svg` and `Plate.stl`, and in `CAD/Drawings/` the mounting drawing (`Plate Mounting Drawing.svg` and `.png`) and the dimensioned drawings `Drawings.json` lists; every keyswitch jig's cut file, `CAD/Parts/<Jig>/<Jig>.svg` (`jigs.py`); beside every plate, top and jig, its STL (`solid.py`); and each enclosure base's STL, `CAD/Enclosures/<board>/Rev X/Base.stl`, once the owner has approved its drawing (`bases.py`). `--check` writes nothing and fails if any is out of date, or if a part kept in more than one repository (a file under `CAD/Parts/`, but the Plate and the Keycaps) differs from another repository's copy at the same path; `derived-check.py` runs it. `--compare` lists how the generated plate differs from the one in git. |
 | `dimensioned.py` | The dimensioned drawings of the parts (`CAD.md` C8), into `CAD/Drawings/`, each from the same data as its part: today the plate's, `Plate Drawing.svg` and `.png`, with its outline, its corner radius, every hole's position (ordinates from the back-left corner) and size, numbered as the mounting drawing numbers them, an edge view and a title block. `CAD/Drawings/Drawings.json` lists the drawings a repository has and the date the owner approved each; until then a drawing says it is a draft. It's kept apart from the assembly file so approving a drawing doesn't remake the tops. |
 | `keycaps.py` | The keycap legend sheets (`CAD.md` C12), `CAD/Parts/Keycaps/<Machine> Keycaps.svg` and `.pdf`, for each sheet `CAD/Parts/Keycaps/Keycaps.json` lists: one set laid out like the keyboard, every legend its key's true size (12.5 mm for 1u, `u × 19.05 − 6.55` wider), the keyboard's spacing closed up only as far as the page needs, every column kept in line. Each key's legend is its switch's value on the PCB, its width the footprint's; `keycaps.json` beside it holds the printed forms (BACKSPACE as ←) and sizes. A one-character legend is black on white with its shifted character above it, read from the keyboard firmware's shift table; any other is white on black (owner, 2026-11-29). The check fails when a listed revision's keys aren't the drawn one's (within 0.3 mm; an `unlabelled` revision by place only) or a value has no printed form. US Letter landscape, kept inside A4's page too, printed at 100%. |
 | `jigs.py` | The keyswitch jigs (`CAD.md` C18): a printed plate with a square hole for every key switch, that holds the switches square while they are soldered, from `CAD/Parts/<Jig>/<Jig>.json` and the PCBs of the boards it names. Each switch hole is on its switch's 4 mm centre hole; the outline is a box or a union of boxes, less any notch for a part the builder may fit first (cut from that part's courtyard); the jig has a hole wherever a listed board has one it names. The check fails when a listed revision's keys aren't the first board's (within 0.01 mm, or the tolerance its `near` gives), a named hole isn't there, or a hole or switch hole comes within the web of another or of the edge. Its dimensioned drawing, when `Drawings.json` lists it under `parts`, is `CAD/Drawings/<Jig> Drawing.svg` and `.png`. |
+| `bases.py` | The enclosure bases (`CAD.md` C19): the printed tray a helper board screws into, off the plate, under its enclosure top, from `CAD/Enclosures/<board>/Base.json` and the board's PCB. A floor, the board's outline grown by the wall; a rim round the board, which drops into it; and a boss under each mounting hole, sized by the hole's drill, for the board to rest on. A boss that touches a straight edge of the rim joins it by its own width (a D-shaped pad), one on a corner follows the corner's curve, and every boss's foot is rounded into the floor, as Fusion's bases have them. The revisions `Base.json` lists must share their outline and holes, so one base fits them all; each revision's folder gets its own `Base.stl`, made only once the owner approves the base's drawing (`Drawings.json`'s `bases`), as C8 makes a part from its drawing. The check fails when a revision's outline or holes differ, a part is on the board's underside, a hole's drill has no boss, a boss runs off the base or into the rim, or an approved base's STL is out of date. Its dimensioned drawing, `CAD/Drawings/<board>/Rev X/<board> Enclosure Base Drawing.svg` and `.png`: the plan, every hole numbered, and two sections at 4:1. Needs build123d for the STL, and a board that's a rounded rectangle. |
 | `plate.py` | The plate from the assembly file: its outline, its holes and what uses each one in each build, and `Plate.svg`. |
 | `drawing.py` | The mounting drawing: both builds, the numbered holes, the boards, the hardware each build needs, counted from each hole's kind, and how a hole goes together. |
 | `bodies.py` | Reads the parts' 3D bodies from a board's STEP model: each part's box, a profile of it in 1 mm bands above the standoffs, and any round feature at its top. Slow, so cached by the STEP's bytes. |
@@ -51,7 +52,8 @@ Each machine's `CAD/` holds, beside the assembly file:
   than one repository is the same file in each, and `make.py --check` fails if one copy differs.
 - **`Drawings/`**: the drawings people read: the plate's mounting drawing, and the dimensioned drawings
   `Drawings.json` lists (`CAD.md` C8). A board's drawings go in `Drawings/<Board>/Rev X/`, as in `Models/`.
-- **`Tops/`, `Enclosures/`**: a board's parts, in `<Board>/Rev X/`, each revision complete.
+- **`Tops/`, `Enclosures/`**: a board's parts, in `<Board>/Rev X/`, each revision complete. An enclosure's
+  `Base.json`, beside its revisions' folders, is the data its base is made from in each of them (`bases.py`).
 - **`Models/`, `Images/`, `Logos/`**: made from the boards' files.
 
 A Fusion 360 STEP export kept beside a part (an enclosure's, the Cart Shell's) is the reference its drawing is made
@@ -237,6 +239,15 @@ acrylic at the edge.
 
 The COB's helper enclosures: **the board's outline grown by 2 mm on every side, corner radius 7 mm** (5 + 2), with
 the same holes and openings as the board's own top.
+
+### Enclosure bases
+
+Measured from Fusion's bases on 2026-11-30, and kept in each base's `Base.json` (`CAD.md` C19): **a 2 mm floor,
+the board's outline grown by 2 mm, corner radius 7 mm**, as the enclosure top; **a 2 mm rim round the board, 5 mm
+tall in all**, its inside the board's outline; **a boss under each mounting hole, Ø10 for an M3 hole (Ø3.2) and Ø6
+for an M2 (Ø2.2), 1.5 mm high**, so the board rests 3.5 mm above the base's underside, with **a 1 mm round at each
+boss's foot**. A boss that touches the rim joins it by its own width; one on a corner follows the corner. Every
+mounting hole goes through, at the board's drill.
 
 ### The generated files
 

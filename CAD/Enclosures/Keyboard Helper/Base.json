@@ -1,0 +1,12 @@
+{
+ "_about": "The Keyboard Helper's enclosure base (CAD.md C19), which Tools/cad/make.py generates with bases.py: the printed tray the board screws into, off the plate, under its enclosure top. One base for both revisions, which share their outline and mounting holes; each revision's folder gets its own copy, Rev X/Base.stl, once the owner approves its drawing. The numbers are Fusion's bases' (2026-11-30): floor, wall and height in mm, a boss's diameter for each mounting hole's drill, its height above the floor, and the radius its foot is rounded with.",
+ "kind": "enclosure base",
+ "name": "Keyboard Helper Enclosure Base",
+ "revs": ["1.1", "1.0"],
+ "floor": 2,
+ "wall": 2,
+ "height": 5,
+ "boss_height": 1.5,
+ "foot": 1,
+ "bosses": {"3.2": 10, "2.2": 6}
+}

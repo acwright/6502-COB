@@ -20,6 +20,9 @@ and in CAD/Parts/Keycaps/, each keycap legend sheet Keycaps.json lists (keycaps.
 and in CAD/Parts/<Jig>/, each keyswitch jig whose <Jig>.json is there (jigs.py):
   <Jig>.svg                     its plan, and <Jig>.stl at its thickness (solid.py); and its dimensioned drawing,
                                 CAD/Drawings/<Jig> Drawing.svg and .png, once Drawings.json lists it under parts
+and in CAD/Enclosures/<board>/Rev X/, each enclosure base whose Base.json is there (bases.py): Base.stl, once its
+                                dimensioned drawing, CAD/Drawings/<board>/Rev X/<board> Enclosure Base Drawing.svg and
+                                .png (written once Drawings.json lists it under bases), is approved;
 and in CAD/Tops/<board>/Rev X/, the top of each of this repository's boards whose top the assembly file marks
 generated (tops.py, which needs the venv too), and in CAD/Enclosures/<board>/Rev X/Top.svg the top of each enclosure
 it marks. Beside each top, its mock-up (mockup.py): <board> Top Mockup.png, or Top Mockup.png, the board rendered by
@@ -29,7 +32,7 @@ instead of cutting or for a mock-up. A top marked draft is left alone until the 
 import hashlib, os, subprocess, sys, tempfile
 CAD = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, CAD)
-import assembly, plate, drawing, dimensioned, keycaps, solid, jigs  # noqa: E402
+import assembly, plate, drawing, dimensioned, keycaps, solid, jigs, bases  # noqa: E402
 from common import ALL, SCOPE, repo_dir  # noqa: E402
 
 VENV = os.path.join(os.path.dirname(CAD), 'work', 'venv', 'bin', 'python')
@@ -63,6 +66,20 @@ def files(a):
         out[f'{jigs.PARTS}/{name}/{name}.svg'] = jigs.svg(a['_repo'], name, spec)
         if name in drawn:
             out[f'{DRAWINGS}/{name} Drawing.svg'] = dimensioned.jig_svg(a, name, spec, jigs.geometry(a['_repo'], spec))
+    for board, rev, spec, g in base_drawings(a):
+        out[f'{DRAWINGS}/{board}/Rev {rev}/{board} Enclosure Base Drawing.svg'] = dimensioned.base_svg(a, board, rev, spec, g)
+    return out
+
+
+def base_drawings(a):
+    """[(board, rev, spec, geometry)] for each enclosure base's revision Drawings.json lists under bases."""
+    out = []
+    for board, spec in bases.bases(a['_repo']):
+        g = None
+        for rev in spec['revs']:
+            if bases.drawn(a['_repo'], board, rev):
+                g = g or bases.geometry(a['_repo'], board, spec)
+                out.append((board, rev, spec, g))
     return out
 
 
@@ -83,6 +100,7 @@ def pngs(a):
         out.append(f'{DRAWINGS}/Plate Drawing')
     drawn = dimensioned.listed(a).get('parts', {})
     out += [f'{DRAWINGS}/{name} Drawing' for name, _ in jigs.jigs(a['_repo']) if name in drawn]
+    out += [f'{DRAWINGS}/{board}/Rev {rev}/{board} Enclosure Base Drawing' for board, rev, _, _ in base_drawings(a)]
     return out
 
 
@@ -112,6 +130,21 @@ def make(a):
     make_stl(a, f'{root}/{PLATE}/Plate.svg')
     for name, _ in jigs.jigs(a['_repo']):
         make_stl(a, f'{root}/{jigs.PARTS}/{name}/{name}.svg')
+    make_bases(a)
+
+
+def make_bases(a):
+    """Each enclosure base's STL, Rev X/Base.stl, for each revision whose drawing the owner has approved (CAD.md
+    C19): the part is made from its drawing only once the drawing is right."""
+    for board, spec in bases.bases(a['_repo']):
+        want = bases.inputs(a['_repo'], board, spec)
+        for rev in spec['revs']:
+            out = bases.stl_path(a['_repo'], board, rev)
+            if bases.approved(a['_repo'], board, rev) and bases.stl_source(out) != want:
+                if not os.path.exists(VENV):
+                    raise SystemExit('the bases need build123d: run zsh Tools/cad/setup.sh once, then make.py again')
+                subprocess.run([VENV, os.path.join(CAD, 'bases.py'), a['_repo'], board, out], check=True)
+                print(a['_repo'], 'wrote', os.path.relpath(out, repo_dir(a['_repo'])))
 
 
 def stl_path(svg):
@@ -169,7 +202,7 @@ def top_drawing_inputs(a, q, path, enc):
     h = hashlib.sha1(assembly.top_inputs(a, q).encode())
     for p in (path, os.path.join(CAD, 'dimensioned.py')):
         h.update(open(p, 'rb').read())
-    h.update(dimensioned.top_status(a, q.name, q.rev).encode() + (b' enclosure' if enc else b''))
+    h.update(dimensioned.top_status(a, q.name, q.rev, enc).encode() + (b' enclosure' if enc else b''))
     return h.hexdigest()
 
 
@@ -266,6 +299,7 @@ def check(a):
                     bad.append(f"{a['_repo']}: {rel}.pdf is out of date: run Tools/cad/make.py")
     bad += keycaps.check(a['_repo'])
     bad += jigs.check(a['_repo'])
+    bad += bases.check(a['_repo'])
     for name, _ in jigs.jigs(a['_repo']):
         if stl_stale(f'{root}/{jigs.PARTS}/{name}/{name}.svg'):
             bad.append(f"{a['_repo']}: {jigs.PARTS}/{name}/{name}.stl is missing or wasn't made from today's {name}.svg and solid.py: run Tools/cad/make.py")

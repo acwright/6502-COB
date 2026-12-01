@@ -96,11 +96,16 @@
   },
   "PS2 Helper/Rev 1.0 enclosure": {
    "approved": "2026-11-29"
-  }
+  },
+  "Keyboard Helper/Rev 1.1 enclosure": {}
  },
  "parts": {
   "Keyboard Jig": {
    "approved": "2026-11-30"
   }
+ },
+ "bases": {
+  "Keyboard Helper/Rev 1.1": {},
+  "Keyboard Helper/Rev 1.0": {}
  }
 }

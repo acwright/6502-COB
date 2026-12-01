@@ -47,7 +47,7 @@
              {"ref": "SW8", "d": 11, "why": "a push switch, under a printed Button"}]}},
   {"board": "Joystick Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "enclosure": true, "also": ["1.0"]}},
   {"board": "PS2 Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "enclosure": true, "also": ["1.0"]}},
-  {"board": "Keyboard Helper", "rev": "1.0", "rot": 0, "top": {"generated": true, "enclosure": true, "board_top": false,
+  {"board": "Keyboard Helper", "rev": "1.1", "rot": 0, "top": {"generated": true, "also": ["1.0"], "enclosure": true, "board_top": false,
    "keep": [{"name": "the keyboard's strip", "at": [297.76, 15], "size": [7.8, 62.28], "why": "between the main keys and the right-hand column, as Fusion's top has it: it fills the gap between the keycaps (owner)"},
             {"name": "the keyboard's tab", "at": [306.01, 77.74], "size": [24, 18.6], "why": "under the right-hand column, where no key is, as Fusion's top has it: it fills the gap between the keycaps (owner)"}]}}
  ],
