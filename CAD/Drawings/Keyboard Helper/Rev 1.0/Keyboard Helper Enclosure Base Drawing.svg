@@ -242,7 +242,7 @@
 <text x="453" y="268.2" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">1:1, sections 4:1, printed at full size</text>
 <line x1="427" y1="270.6" x2="605" y2="270.6" stroke="#16202c" stroke-width="0.2"/>
 <text x="429.5" y="275.6" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Status</text>
-<text x="453" y="275.6" font-size="3.3" text-anchor="start" fill="#b4561e" font-weight="normal">Draft, for the owner’s approval</text>
+<text x="453" y="275.6" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">Approved by the owner, 2026-12-01</text>
 <line x1="450.5" y1="241" x2="450.5" y2="278" stroke="#16202c" stroke-width="0.2"/>
 <text x="12" y="17" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">Keyboard Helper Rev 1.0 enclosure base: dimensioned drawing</text>
 <text x="12" y="25" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">The base as it is printed, each hole numbered, and sections through its bosses.</text>

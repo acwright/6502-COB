@@ -104,7 +104,7 @@
 <text x="453" y="185.2" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">1:1 printed at full size</text>
 <line x1="427" y1="187.6" x2="605" y2="187.6" stroke="#16202c" stroke-width="0.2"/>
 <text x="429.5" y="192.6" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Status</text>
-<text x="453" y="192.6" font-size="3.3" text-anchor="start" fill="#b4561e" font-weight="normal">Draft, for the owner’s approval</text>
+<text x="453" y="192.6" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">Approved by the owner, 2026-12-01</text>
 <line x1="450.5" y1="158" x2="450.5" y2="195" stroke="#16202c" stroke-width="0.2"/>
 <text x="12" y="17" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">Keyboard Helper Rev 1.1 enclosure top: dimensioned drawing</text>
 <text x="12" y="25" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">The top as it is cut, each opening numbered with what it is for.</text>
