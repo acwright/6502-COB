@@ -1,84 +1,417 @@
 {
- "_about": "What forge makes, as data: one entry a kind of target. each: the file a target exists for, its {placeholders} naming the target (none: one target a repository). when: a path the repository must have for the kind to apply. inputs: the data a target is made from; outputs: what it writes; code: the tooling that makes it. A path is this repository's; ALL:path is that path in every repository checked out beside it, REPO:path one repository's. The data files in Tools/data/ are merged across repositories but split back by key, each repository's file holding its own boards, so a kind that reads only its own repository's entries names only its own file. A path ending in / is everything under it; *, ? and [] match as in a shell, * across folders too; exists:path counts only a file added or deleted, for a kind that reads which files there are, not what's in them. A board another repository's part is made from (the KIM's four-board build, the shared Keyboard Jig) is named here until each CAD part names its own inputs (TOOLING.md T3). needs: kinds whose outputs this kind reads, which are made first and make it stale in turn. build: the command, run from the repository's root, {repo} and the placeholders filled in. Edit this file, not cli.py, to change what forge knows.",
+ "_about": "What forge makes, as data: one entry a kind of target. each: the file a target exists for, its {placeholders} naming the target (none: one target a repository). when: a path the repository must have for the kind to apply. inputs: the data a target is made from; outputs: what it writes; code: the tooling that makes it. A path is this repository's; ALL:path is that path in every repository checked out beside it, REPO:path one repository's. The data files in Tools/data/ are merged across repositories but split back by key, each repository's file holding its own boards, so a kind that reads only its own repository's entries names only its own file. A path ending in / is everything under it; *, ? and [] match as in a shell, * across folders too; exists:path counts only a file added or deleted, for a kind that reads which files there are, not what's in them. A board another repository's part is made from (the KIM's four-board build, the shared Keyboard Jig) is named here until each CAD part names its own inputs. needs: kinds whose outputs this kind reads, which are made first and make it stale in turn. build: the command, run from the repository's root, {repo} and the placeholders filled in; or make: a Python function (Tools/path.py:name) forge runs itself, which returns the files and is given the target's data file (data, or the each file when it is JSON; data_kind, a kind its data file must name). derive: a function that proposes the data file anew, by the rules, for review. A part's data file may name more inputs in its own \"inputs\" list, and the files its shape was derived from in \"derived\": \"from\". Edit this file, not cli.py, to change what forge knows.",
  "kinds": {
   "production": {
    "about": "One board revision's production files, schematic PDF, STEP model and board images (regen.py).",
    "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
-   "inputs": ["Hardware/{board}/Rev {rev}/", "Libraries/", "Models/", "Tools/data/orders.json", "Tools/production/options.json", "Tools/production/plugin.json", "Tools/production/rotations.json", "Tools/bom/catalogue.json"],
-   "outputs": ["Production/{board}/Rev {rev}/", "Schematics/{board}/Rev {rev}/", "CAD/Models/{board}/Rev {rev}/", "CAD/Images/{board}/Rev {rev}/", "Tools/data/rendered.json"],
-   "code": ["Tools/regen.py", "Tools/production/*.py", "Tools/board-images/", "Tools/bom/apply.py", "Tools/common.py"],
-   "build": ["python3", "Tools/regen.py", "{repo}", "{board}", "{rev}"]
+   "inputs": [
+    "Hardware/{board}/Rev {rev}/",
+    "Libraries/",
+    "Models/",
+    "Tools/data/orders.json",
+    "Tools/production/options.json",
+    "Tools/production/plugin.json",
+    "Tools/production/rotations.json",
+    "Tools/bom/catalogue.json"
+   ],
+   "outputs": [
+    "Production/{board}/Rev {rev}/",
+    "Schematics/{board}/Rev {rev}/",
+    "CAD/Models/{board}/Rev {rev}/",
+    "CAD/Images/{board}/Rev {rev}/",
+    "Tools/data/rendered.json"
+   ],
+   "code": [
+    "Tools/regen.py",
+    "Tools/production/*.py",
+    "Tools/board-images/",
+    "Tools/bom/apply.py",
+    "Tools/common.py"
+   ],
+   "build": [
+    "python3",
+    "Tools/regen.py",
+    "{repo}",
+    "{board}",
+    "{rev}"
+   ]
   },
   "audit": {
    "about": "The revision audit every revision is held to; Tools/work/audit.json, which bom, register and readme-offboard read (untracked).",
-   "inputs": ["Hardware/*.kicad_pcb", "Hardware/*.kicad_sch", "Hardware/*.kicad_pro", "Hardware/*.kicad_dru", "Production/", "Schematics/", "CAD/Models/", "CAD/Images/", "Tools/data/orders.json"],
-   "outputs": ["Tools/work/audit.json"],
-   "code": ["Tools/revision-audit/audit.py", "Tools/cache.py", "Tools/common.py"],
-   "needs": ["production"],
-   "build": ["python3", "Tools/revision-audit/audit.py"]
+   "inputs": [
+    "Hardware/*.kicad_pcb",
+    "Hardware/*.kicad_sch",
+    "Hardware/*.kicad_pro",
+    "Hardware/*.kicad_dru",
+    "Production/",
+    "Schematics/",
+    "CAD/Models/",
+    "CAD/Images/",
+    "Tools/data/orders.json"
+   ],
+   "outputs": [
+    "Tools/work/audit.json"
+   ],
+   "code": [
+    "Tools/revision-audit/audit.py",
+    "Tools/cache.py",
+    "Tools/common.py"
+   ],
+   "needs": [
+    "production"
+   ],
+   "build": [
+    "python3",
+    "Tools/revision-audit/audit.py"
+   ]
   },
   "bom": {
    "about": "BOM.md and the Digi-Key and Mouser carts (bom/gen_bom.py).",
-   "inputs": ["Hardware/*.kicad_pcb", "Tools/data/assignment.json", "Tools/data/orders.json", "Tools/data/jumpers.json", "Tools/bom/catalogue.json", "BOM.md"],
-   "outputs": ["BOM.md", "BOM/"],
-   "code": ["Tools/bom/gen_bom.py", "Tools/bom/apply.py", "Tools/revision-audit/labels.py", "Tools/common.py"],
-   "needs": ["audit"],
-   "build": ["python3", "Tools/bom/gen_bom.py"]
+   "inputs": [
+    "Hardware/*.kicad_pcb",
+    "Tools/data/assignment.json",
+    "Tools/data/orders.json",
+    "Tools/data/jumpers.json",
+    "Tools/bom/catalogue.json",
+    "BOM.md"
+   ],
+   "outputs": [
+    "BOM.md",
+    "BOM/"
+   ],
+   "code": [
+    "Tools/bom/gen_bom.py",
+    "Tools/bom/apply.py",
+    "Tools/revision-audit/labels.py",
+    "Tools/common.py"
+   ],
+   "needs": [
+    "audit"
+   ],
+   "build": [
+    "python3",
+    "Tools/bom/gen_bom.py"
+   ]
   },
-  "cad": {
-   "about": "Every CAD part: the plate, tops, enclosure tops and bases, jigs, keycap sheets, their STLs, mock-ups and drawings (cad/make.py). One target a repository until T3 gives each part its own.",
+  "plate": {
+   "about": "The base plate: its cut file and STL, its mounting drawing and its dimensioned drawing (cad/parts.py:plate).",
    "when": "CAD/Assembly.json",
-   "inputs": ["CAD/Assembly.json", "CAD/Drawings/Drawings.json", "CAD/Parts/*.json", "CAD/Enclosures/*/Base.json", "Hardware/*.kicad_pcb", "CAD/Models/", "COB:Hardware/Backplane Helper/*.kicad_pcb", "VCS:Hardware/Main Board/*.kicad_pcb", "ACE:Hardware/ACE Board/*.kicad_pcb", "COB:Hardware/Keyboard Helper/*.kicad_pcb", "Firmware/", "Tools/cad/standards.json", "Tools/cad/keycaps.json", "Tools/logos/BebasNeue-Regular.woff2"],
-   "outputs": ["CAD/Parts/*.svg", "CAD/Parts/*.stl", "CAD/Parts/*.pdf", "CAD/Drawings/*.svg", "CAD/Drawings/*.png", "CAD/Tops/", "CAD/Enclosures/*/Top.svg", "CAD/Enclosures/*/Top.stl", "CAD/Enclosures/*/Top Mockup.png", "CAD/Enclosures/*/Base.stl"],
-   "code": ["Tools/cad/*.py", "Tools/cache.py", "Tools/common.py"],
-   "needs": ["production"],
-   "build": ["python3", "Tools/cad/make.py"]
+   "data": "CAD/Assembly.json",
+   "inputs": [
+    "Hardware/*.kicad_pcb",
+    "COB:Hardware/Backplane Helper/*.kicad_pcb",
+    "VCS:Hardware/Main Board/*.kicad_pcb",
+    "Tools/cad/standards.json"
+   ],
+   "outputs": [
+    "CAD/Parts/Plate/Plate.svg",
+    "CAD/Parts/Plate/Plate.stl",
+    "CAD/Drawings/Plate Mounting Drawing.svg",
+    "CAD/Drawings/Plate Mounting Drawing.png",
+    "CAD/Drawings/Plate Drawing.svg",
+    "CAD/Drawings/Plate Drawing.png"
+   ],
+   "code": [
+    "Tools/cad/parts.py",
+    "Tools/cad/plate.py",
+    "Tools/cad/drawing.py",
+    "Tools/cad/dimensioned.py",
+    "Tools/cad/solid.py",
+    "Tools/cad/assembly.py",
+    "Tools/cad/board_dump.py",
+    "Tools/cad/fusion.py"
+   ],
+   "make": "cad/parts.py:plate"
+  },
+  "top": {
+   "about": "A board's top: its cut file and STL, from its data file (cad/topdata.py). forge derive proposes its shape from the board by the rules (cad/tops.py).",
+   "each": "CAD/Tops/{board}/Rev {rev}/{board} Top.json",
+   "outputs": [
+    "CAD/Tops/{board}/Rev {rev}/{board} Top.svg",
+    "CAD/Tops/{board}/Rev {rev}/{board} Top.stl"
+   ],
+   "code": [
+    "Tools/cad/topdata.py",
+    "Tools/cad/solid.py",
+    "Tools/cad/fusion.py"
+   ],
+   "make": "cad/topdata.py:cut",
+   "derive": "cad/topdata.py:derive"
+  },
+  "enclosure-top": {
+   "about": "An enclosure's top: its cut file and STL, from its data file (cad/topdata.py). forge derive proposes its shape.",
+   "each": "CAD/Enclosures/{board}/Rev {rev}/Top.json",
+   "outputs": [
+    "CAD/Enclosures/{board}/Rev {rev}/Top.svg",
+    "CAD/Enclosures/{board}/Rev {rev}/Top.stl"
+   ],
+   "code": [
+    "Tools/cad/topdata.py",
+    "Tools/cad/solid.py",
+    "Tools/cad/fusion.py"
+   ],
+   "make": "cad/topdata.py:cut",
+   "derive": "cad/topdata.py:derive"
+  },
+  "top-mockup": {
+   "about": "A board's top over KiCad's render of the board, from its data file (cad/mockup.py).",
+   "each": "CAD/Tops/{board}/Rev {rev}/{board} Top.json",
+   "inputs": [
+    "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
+    "Models/"
+   ],
+   "outputs": [
+    "CAD/Tops/{board}/Rev {rev}/{board} Top Mockup.png"
+   ],
+   "code": [
+    "Tools/cad/mockup.py",
+    "Tools/cad/topdata.py",
+    "Tools/cad/fusion.py",
+    "Tools/cad/board_dump.py"
+   ],
+   "make": "cad/mockup.py:from_data"
+  },
+  "enclosure-mockup": {
+   "about": "An enclosure's top over KiCad's render of the board, from its data file (cad/mockup.py).",
+   "each": "CAD/Enclosures/{board}/Rev {rev}/Top.json",
+   "inputs": [
+    "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
+    "Models/"
+   ],
+   "outputs": [
+    "CAD/Enclosures/{board}/Rev {rev}/Top Mockup.png"
+   ],
+   "code": [
+    "Tools/cad/mockup.py",
+    "Tools/cad/topdata.py",
+    "Tools/cad/fusion.py",
+    "Tools/cad/board_dump.py"
+   ],
+   "make": "cad/mockup.py:from_data"
+  },
+  "top-drawing": {
+   "about": "A board's top's dimensioned drawing, SVG and PNG, from its data file (cad/dimensioned.py).",
+   "each": "CAD/Tops/{board}/Rev {rev}/{board} Top.json",
+   "outputs": [
+    "CAD/Drawings/{board}/Rev {rev}/{board} Top Drawing.svg",
+    "CAD/Drawings/{board}/Rev {rev}/{board} Top Drawing.png"
+   ],
+   "code": [
+    "Tools/cad/dimensioned.py",
+    "Tools/cad/topdata.py"
+   ],
+   "make": "cad/dimensioned.py:top_drawing"
+  },
+  "enclosure-drawing": {
+   "about": "An enclosure top's dimensioned drawing, SVG and PNG, from its data file (cad/dimensioned.py).",
+   "each": "CAD/Enclosures/{board}/Rev {rev}/Top.json",
+   "outputs": [
+    "CAD/Drawings/{board}/Rev {rev}/{board} Enclosure Top Drawing.svg",
+    "CAD/Drawings/{board}/Rev {rev}/{board} Enclosure Top Drawing.png"
+   ],
+   "code": [
+    "Tools/cad/dimensioned.py",
+    "Tools/cad/topdata.py"
+   ],
+   "make": "cad/dimensioned.py:top_drawing"
+  },
+  "jig": {
+   "about": "A keyswitch jig: its plan and STL, and its drawing, from its data file and the boards it names (cad/parts.py:jig).",
+   "each": "CAD/Parts/{jig}/{jig}.json",
+   "data_kind": "keyswitch jig",
+   "outputs": [
+    "CAD/Parts/{jig}/{jig}.svg",
+    "CAD/Parts/{jig}/{jig}.stl",
+    "CAD/Drawings/{jig} Drawing.svg",
+    "CAD/Drawings/{jig} Drawing.png"
+   ],
+   "code": [
+    "Tools/cad/parts.py",
+    "Tools/cad/jigs.py",
+    "Tools/cad/dimensioned.py",
+    "Tools/cad/solid.py",
+    "Tools/cad/fusion.py",
+    "Tools/cad/board_dump.py"
+   ],
+   "make": "cad/parts.py:jig"
+  },
+  "base": {
+   "about": "An enclosure's base: each revision's drawing, and its STL once the owner approves that drawing (cad/parts.py:base).",
+   "each": "CAD/Enclosures/{board}/Base.json",
+   "outputs": [
+    "CAD/Drawings/{board}/Rev */{board} Enclosure Base Drawing.svg",
+    "CAD/Drawings/{board}/Rev */{board} Enclosure Base Drawing.png",
+    "CAD/Enclosures/{board}/Rev */Base.stl"
+   ],
+   "code": [
+    "Tools/cad/parts.py",
+    "Tools/cad/bases.py",
+    "Tools/cad/dimensioned.py",
+    "Tools/cad/board_dump.py"
+   ],
+   "make": "cad/parts.py:base"
+  },
+  "keycaps": {
+   "about": "The keycap legend sheets, SVG and PDF, from Keycaps.json, the boards' keys and the keyboard firmware's shift table (cad/parts.py:keycaps).",
+   "when": "CAD/Parts/Keycaps/Keycaps.json",
+   "data": "CAD/Parts/Keycaps/Keycaps.json",
+   "inputs": [
+    "Hardware/*.kicad_pcb",
+    "Firmware/",
+    "Tools/cad/keycaps.json",
+    "Tools/logos/BebasNeue-Regular.woff2"
+   ],
+   "outputs": [
+    "CAD/Parts/Keycaps/* Keycaps.svg",
+    "CAD/Parts/Keycaps/* Keycaps.pdf"
+   ],
+   "code": [
+    "Tools/cad/parts.py",
+    "Tools/cad/keycaps.py",
+    "Tools/cad/board_dump.py"
+   ],
+   "make": "cad/parts.py:keycaps"
   },
   "guides": {
    "about": "The printed build guides (build-notes/make.py).",
    "when": "Tools/data/build-notes/",
-   "inputs": ["Tools/data/build-notes/*.py", "Hardware/*.kicad_pcb", "CAD/Images/", "BOM.md", "Tools/data/jumpers.json"],
-   "outputs": ["Docs/Build Guide/", "Tools/data/build-notes/built.json"],
-   "code": ["Tools/build-notes/", "Tools/cache.py", "Tools/common.py"],
-   "needs": ["production", "bom"],
-   "build": ["python3", "Tools/build-notes/make.py"]
+   "inputs": [
+    "Tools/data/build-notes/*.py",
+    "Hardware/*.kicad_pcb",
+    "CAD/Images/",
+    "BOM.md",
+    "Tools/data/jumpers.json"
+   ],
+   "outputs": [
+    "Docs/Build Guide/",
+    "Tools/data/build-notes/built.json"
+   ],
+   "code": [
+    "Tools/build-notes/",
+    "Tools/cache.py",
+    "Tools/common.py"
+   ],
+   "needs": [
+    "production",
+    "bom"
+   ],
+   "build": [
+    "python3",
+    "Tools/build-notes/make.py"
+   ]
   },
   "readme-jumpers": {
    "about": "The README's Jumpers section (jumpers/gen.py).",
-   "inputs": ["Tools/data/jumpers.json", "Hardware/*.kicad_sch"],
-   "outputs": ["README.md"],
-   "code": ["Tools/jumpers/", "Tools/common.py"],
-   "build": ["python3", "Tools/jumpers/gen.py"]
+   "inputs": [
+    "Tools/data/jumpers.json",
+    "Hardware/*.kicad_sch"
+   ],
+   "outputs": [
+    "README.md"
+   ],
+   "code": [
+    "Tools/jumpers/",
+    "Tools/common.py"
+   ],
+   "build": [
+    "python3",
+    "Tools/jumpers/gen.py"
+   ]
   },
   "readme-offboard": {
    "about": "The README's Off-board headers section (offboard/gen.py).",
-   "inputs": ["Tools/offboard/offboard.json", "Tools/data/offboard.json", "Tools/data/jumpers.json", "Hardware/*.kicad_pcb"],
-   "outputs": ["README.md"],
-   "code": ["Tools/offboard/*.py", "Tools/bom/apply.py", "Tools/common.py"],
-   "needs": ["audit", "readme-jumpers"],
-   "build": ["python3", "Tools/offboard/gen.py"]
+   "inputs": [
+    "Tools/offboard/offboard.json",
+    "Tools/data/offboard.json",
+    "Tools/data/jumpers.json",
+    "Hardware/*.kicad_pcb"
+   ],
+   "outputs": [
+    "README.md"
+   ],
+   "code": [
+    "Tools/offboard/*.py",
+    "Tools/bom/apply.py",
+    "Tools/common.py"
+   ],
+   "needs": [
+    "audit",
+    "readme-jumpers"
+   ],
+   "build": [
+    "python3",
+    "Tools/offboard/gen.py"
+   ]
   },
   "readme-bios": {
    "about": "The README's Works with the stock BIOS section (bios/gen.py).",
-   "inputs": ["Tools/data/bios.json", "exists:Hardware/*.kicad_pcb"],
-   "outputs": ["README.md"],
-   "code": ["Tools/bios/", "Tools/common.py"],
-   "build": ["python3", "Tools/bios/gen.py"]
+   "inputs": [
+    "Tools/data/bios.json",
+    "exists:Hardware/*.kicad_pcb"
+   ],
+   "outputs": [
+    "README.md"
+   ],
+   "code": [
+    "Tools/bios/",
+    "Tools/common.py"
+   ],
+   "build": [
+    "python3",
+    "Tools/bios/gen.py"
+   ]
   },
   "register": {
    "about": "REVISIONS.md and the README's Which revision to make section (revision-audit/register.py).",
-   "inputs": ["Tools/data/orders.json", "Tools/data/tindie.json", "BOM.md", "REVISIONS.md", "CAD/Tops/", "CAD/Enclosures/"],
-   "outputs": ["REVISIONS.md", "README.md"],
-   "code": ["Tools/revision-audit/register.py", "Tools/revision-audit/labels.py", "Tools/common.py"],
-   "needs": ["audit", "bom", "cad"],
-   "build": ["python3", "Tools/revision-audit/register.py"]
+   "inputs": [
+    "Tools/data/orders.json",
+    "Tools/data/tindie.json",
+    "BOM.md",
+    "REVISIONS.md",
+    "CAD/Tops/",
+    "CAD/Enclosures/"
+   ],
+   "outputs": [
+    "REVISIONS.md",
+    "README.md"
+   ],
+   "code": [
+    "Tools/revision-audit/register.py",
+    "Tools/revision-audit/labels.py",
+    "Tools/common.py"
+   ],
+   "needs": [
+    "audit",
+    "bom",
+    "top",
+    "enclosure-top"
+   ],
+   "build": [
+    "python3",
+    "Tools/revision-audit/register.py"
+   ]
   },
   "logos": {
    "about": "The board logos in the 6502 Logos library and their pictures, drawn from the font (logos/generate.py --rewrite).",
-   "inputs": ["Tools/logos/design.json", "Tools/logos/BebasNeue-Regular.woff2", "ALL:Tools/data/logos.json"],
-   "outputs": ["Libraries/6502 Logos.pretty/", "CAD/Logos/"],
-   "code": ["Tools/logos/generate.py", "Tools/logos/kicad_poly.py", "Tools/common.py"],
-   "build": ["python3", "Tools/logos/generate.py", "--rewrite"]
+   "inputs": [
+    "Tools/logos/design.json",
+    "Tools/logos/BebasNeue-Regular.woff2",
+    "ALL:Tools/data/logos.json"
+   ],
+   "outputs": [
+    "Libraries/6502 Logos.pretty/",
+    "CAD/Logos/"
+   ],
+   "code": [
+    "Tools/logos/generate.py",
+    "Tools/logos/kicad_poly.py",
+    "Tools/common.py"
+   ],
+   "build": [
+    "python3",
+    "Tools/logos/generate.py",
+    "--rewrite"
+   ]
   }
  }
 }

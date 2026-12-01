@@ -1,5 +1,5 @@
 {
- "_about": "How the COB is put together: which boards, at which revision, where each sits on the plate and which way round, which tops sit on them, and where the printed parts go. Tools/cad/ reads it, with the family's standards in Tools/cad/standards.json. Positions are mm, looking down on the plate as the computer is used: x to the right, y towards the front, from the plate's back-left corner. A board's position is its own back-left corner as it sits on the plate; rot turns it from its PCB file, clockwise looking down.",
+ "_about": "How the COB is put together: which boards, at which revision, where each sits on the plate and which way round, and where the printed parts go. Tools/cad/ reads it, and each top's data file beside the top (CAD/Tops/, CAD/Enclosures/) is the top itself; plate_drawing.approved is the date the owner approved the plate's dimensioned drawing; with the family's standards in Tools/cad/standards.json. Positions are mm, looking down on the plate as the computer is used: x to the right, y towards the front, from the plate's back-left corner. A board's position is its own back-left corner as it sits on the plate; rot turns it from its PCB file, clockwise looking down.",
  "machine": "COB",
  "drawing": {
   "title": "COB base plate: mounting drawing",
@@ -10,46 +10,30 @@
    "Keyboard Encoder Helper Rev 1.0, the board on sale, has 88 × 39 mm holes. To fit one, drill holes 9 and 21 out to 5 mm, and put their screws 1 mm to the left of center."
   ]
  },
+ "plate_drawing": {"approved": "2026-11-29"},
  "builds": [
   {
    "name": "COB",
    "phrase": "the COB",
    "short": "Used by",
    "boards": [
-    {"board": "Backplane", "rev": "1.1", "at": [10, 10], "rot": 180, "hide_refs": true, "title": "Backplane or Backplane Pro",
-     "top": {"generated": true, "also": ["1.0"]}},
-    {"board": "Backplane", "rev": "1.1", "at": [120, 10], "rot": 180, "hide_refs": true, "title": "Backplane or Backplane Pro", "label": [175, 32],
-     "top": {"generated": true, "also": ["1.0"]}},
-    {"board": "Backplane Helper", "rev": "1.1", "at": [230, 10], "rot": 180, "hide_refs": true,
-     "top": {"generated": true, "also": ["1.0"]}},
-    {"board": "Keyboard Encoder Helper", "rev": "1.1", "at": [290, 10], "rot": 270, "hide_refs": true,
-     "top": {"generated": true, "enclosure": true, "also": ["1.0"]}}
+    {"board": "Backplane", "rev": "1.1", "at": [10, 10], "rot": 180, "hide_refs": true, "title": "Backplane or Backplane Pro"},
+    {"board": "Backplane", "rev": "1.1", "at": [120, 10], "rot": 180, "hide_refs": true, "title": "Backplane or Backplane Pro", "label": [175, 32]},
+    {"board": "Backplane Helper", "rev": "1.1", "at": [230, 10], "rot": 180, "hide_refs": true},
+    {"board": "Keyboard Encoder Helper", "rev": "1.1", "at": [290, 10], "rot": 270, "hide_refs": true}
    ]
   }
  ],
  "alternatives": [
-  {"board": "Backplane Pro", "rev": "1.1", "in_place_of": "Backplane", "hide_refs": true,
-   "top": {"generated": true, "also": ["1.0"],
-    "openings": [{"refs": ["J10"], "revs": ["1.0"], "kind": "tall", "outline": [9.2, 58.4], "why": "the bus connector: Rev 1.0 has a 2×20 pin header's footprint where a box header for the ribbon cable goes, so its opening is the box header's, as Rev 1.1 has it (owner)"}]}}
+  {"board": "Backplane Pro", "rev": "1.1", "in_place_of": "Backplane", "hide_refs": true}
  ],
  "off_plate": [
-  {"board": "Clock Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "enclosure": true, "also": ["1.0"],
-   "holes": [{"ref": "SW1", "d": 8, "why": "the CYCLE/INSTR switch, which stands through the top"},
-             {"ref": "SW2", "d": 8, "why": "the RUN/STOP switch, which stands through the top"},
-             {"ref": "SW3", "d": 8, "why": "the STEP switch, which stands through the top"}]}},
-  {"board": "DB25 Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "enclosure": true, "also": ["1.0"]}},
-  {"board": "GPIO Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "enclosure": true, "also": ["1.0"],
-   "openings": [{"cross": {"name": "D-pad", "at": [19, 31.5], "span": 31, "arm": 11, "inner_radius": 0.5}, "kind": "window", "why": "the printed D-pad over SW1 to SW4, on its pivot in the board's centre hole, as Fusion's top has it (owner)"}],
-   "skip_holes": [{"at": [19, 31.5], "why": "the D-pad's pivot: the D-pad's opening goes round it (owner)"}],
-   "holes": [{"ref": "SW5", "d": 11, "why": "a push switch, under a printed Button"},
-             {"ref": "SW6", "d": 11, "why": "a push switch, under a printed Button"},
-             {"ref": "SW7", "d": 11, "why": "a push switch, under a printed Button"},
-             {"ref": "SW8", "d": 11, "why": "a push switch, under a printed Button"}]}},
-  {"board": "Joystick Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "enclosure": true, "also": ["1.0"]}},
-  {"board": "PS2 Helper", "rev": "1.1", "rot": 180, "top": {"generated": true, "enclosure": true, "also": ["1.0"]}},
-  {"board": "Keyboard Helper", "rev": "1.1", "rot": 0, "top": {"generated": true, "also": ["1.0"], "enclosure": true, "board_top": false,
-   "keep": [{"name": "the keyboard's strip", "at": [297.76, 15], "size": [7.8, 62.28], "why": "between the main keys and the right-hand column, as Fusion's top has it: it fills the gap between the keycaps (owner)"},
-            {"name": "the keyboard's tab", "at": [306.01, 77.74], "size": [24, 18.6], "why": "under the right-hand column, where no key is, as Fusion's top has it: it fills the gap between the keycaps (owner)"}]}}
+  {"board": "Clock Helper", "rev": "1.1", "rot": 180},
+  {"board": "DB25 Helper", "rev": "1.1", "rot": 180},
+  {"board": "GPIO Helper", "rev": "1.1", "rot": 180},
+  {"board": "Joystick Helper", "rev": "1.1", "rot": 180},
+  {"board": "PS2 Helper", "rev": "1.1", "rot": 180},
+  {"board": "Keyboard Helper", "rev": "1.1", "rot": 0}
  ],
  "printed_parts": [
   {"name": "Corner", "holes": "corners", "builds": ["COB"], "note": "Corners go on all four corners of the plate."},

@@ -1,6 +1,6 @@
 # The Python packages forge and the tools it runs need, pinned: Tools/forge/setup.sh builds Tools/work/venv from this
 # file, the same in every repository. Change a version here, run setup.sh in each repository, and check that forge
-# rebuilds every generated file unchanged (TOOLING.md).
+# rebuilds every generated file unchanged.
 anytree==2.13.0
 asttokens==3.0.2
 bd_materials==0.2.6

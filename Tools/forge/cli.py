@@ -7,20 +7,28 @@
                                                                  is made after it, and what has changed
   forge build [TARGET…] [--all | --repo R] [--dry-run] [--force] [--json]
                                                                  make what's stale (or the targets named), in order
+  forge verify [TARGET…] [--all | --repo R] [--every] [--json]   make what changed in memory and compare it with the
+                                                                 files: writes nothing; exit 1 on a difference
+  forge derive TARGET… [--json]                                  propose a part's data from its sources, by the rules
+                                                                 (the tops' openings): review it, then build
 
-A target is REPO:kind or REPO:kind/instance, such as COB:bom or ACE:production/ACE Board/1.1. A TARGET given on the
-command line may leave out this repository's REPO: and may use * and ?: production/ACE Board/*, *:cad. What each kind
-reads, writes and runs is data, in registry.json beside this file.
+A target is REPO:kind or REPO:kind/instance, such as COB:bom or ACE:top/ACE Board/1.1. A TARGET given on the command
+line may leave out this repository's REPO: and may use * and ?: top/ACE Board/*, *:plate. What each kind reads, writes
+and runs is data, in registry.json beside this file; a part's own data file may name more of its inputs.
 
 Staleness is a git diff. Every commit pushed to origin/main holds generated files that match its data, so what may be
 stale is what the files changed since origin/main (committed and not pushed, staged, changed or new) feed:
   data      one of the target's inputs changed: it must be made again (an input marked exists: counts only a file
             added or deleted)
   code      the tooling that makes it changed: it's made again, and only files that come out different are written
+  derive    a source the part's data was derived from changed (its PCB, its 3D model): forge derive proposes new data
+            for review; forge build doesn't change the part until that data changes
   after     a kind it needs is stale here: it's made after that one, and only if that one wrote a file it reads
---fetch runs git fetch first, so origin/main is the remote's. Nothing is cached or stamped: git is the record.
+A target forge makes itself (a "make" kind) and has already made since its inputs changed isn't stale: its outputs are
+newer than every changed input, as make tells. forge verify is the proof. --fetch runs git fetch first, so origin/main
+is the remote's. Nothing is cached or stamped: git is the record.
 """
-import argparse, fnmatch, hashlib, json, os, re, subprocess, sys
+import argparse, fnmatch, hashlib, importlib.util, json, os, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(HERE)
@@ -29,6 +37,7 @@ from common import ALL, K, THIS, present  # noqa: E402
 
 PLACEHOLDER = re.compile(r'\{(\w+)\}')
 REPO_PREFIX = re.compile(r'^(ALL|' + '|'.join(ALL) + r'):(.*)$')
+VENV = os.path.join(TOOLS, 'work', 'venv', 'bin', 'python')
 
 
 def registry():
@@ -43,12 +52,6 @@ def root(repo):
 # what changed: git, against origin/main
 
 _changed = {}
-
-
-def changed(repo):
-    """The repository's files that differ from origin/main: changed in commits not pushed, staged, changed on disk,
-    deleted or new (not ignored). origin/main as last fetched; HEAD where there's no origin/main."""
-    return set(changes(repo))
 
 
 def changes(repo):
@@ -77,6 +80,11 @@ def changes(repo):
 def fill(pat, values):
     """A pattern with its {placeholders} filled in, each value escaped so it matches only itself."""
     return PLACEHOLDER.sub(lambda m: re.sub(r'([*?\[])', r'[\1]', values[m.group(1)]), pat)
+
+
+def plain(pat, values):
+    """A pattern with its placeholders filled in as they are: a path, not a pattern."""
+    return PLACEHOLDER.sub(lambda m: values[m.group(1)], pat)
 
 
 def matches(pat, path):
@@ -112,16 +120,43 @@ def hits(pats, repo, values):
 # targets
 
 class Target:
-    def __init__(self, repo, kind, spec, values):
-        self.repo, self.kind, self.spec, self.values = repo, kind, spec, values
-        names = PLACEHOLDER.findall(spec.get('each', ''))
+    def __init__(self, repo, kind, spec, values, each):
+        self.repo, self.kind, self.spec, self.values, self.each = repo, kind, spec, values, each
+        names = PLACEHOLDER.findall(each or '')
         inst = '/'.join(values[n] for n in dict.fromkeys(names))
         self.id = f'{repo}:{kind}' + (f'/{inst}' if inst else '')
         self.reasons = []
+        self._data = None
+
+    def path(self, rel):
+        return os.path.join(root(self.repo), rel)
+
+    @property
+    def data_path(self):
+        p = self.spec.get('data') or (self.each if self.each and self.each.endswith('.json') else None)
+        return plain(p, self.values) if p else None
+
+    @property
+    def data(self):
+        """The target's own data file, parsed; {} for a kind that has none."""
+        if self._data is None:
+            p = self.data_path
+            self._data = json.load(open(self.path(p))) if p and os.path.exists(self.path(p)) else {}
+        return self._data
+
+    def inputs(self):
+        own = [self.data_path] if self.data_path else []
+        return own + self.spec.get('inputs', []) + self.data.get('inputs', [])
+
+    def outputs(self):
+        return [plain(p, self.values) for p in self.spec.get('outputs', [])]
 
     def command(self):
         v = {**self.values, 'repo': self.repo}
-        return [PLACEHOLDER.sub(lambda m: v[m.group(1)], a) for a in self.spec['build']]
+        return [plain(a, v) for a in self.spec['build']]
+
+    def makes(self):
+        return 'make' in self.spec
 
     def stale(self):
         return bool(self.reasons)
@@ -143,6 +178,17 @@ def each_regex(each):
     return re.compile(out + re.escape(each[pos:]) + '$')
 
 
+_files = {}
+
+
+def repo_files(repo):
+    if repo not in _files:
+        r = subprocess.run(['git', '-C', root(repo), 'ls-files', '-z', '--cached', '--others', '--exclude-standard'],
+                           capture_output=True).stdout.split(b'\0')
+        _files[repo] = sorted({p.decode() for p in r if p and os.path.exists(os.path.join(root(repo), p.decode()))})
+    return _files[repo]
+
+
 def targets(repos):
     kinds = registry()
     out = []
@@ -151,35 +197,67 @@ def targets(repos):
         for kind, spec in kinds.items():
             if spec.get('when') and not os.path.exists(os.path.join(d, spec['when'])):
                 continue
-            each = spec.get('each')
-            if not each:
-                out.append(Target(repo, kind, spec, {}))
+            eaches = spec.get('each')
+            if not eaches:
+                out.append(Target(repo, kind, spec, {}, None))
                 continue
-            rx = each_regex(each)
-            files = subprocess.run(['git', '-C', d, 'ls-files', '-z', '--cached', '--others', '--exclude-standard'],
-                                   capture_output=True).stdout.split(b'\0')
-            for f in sorted({p.decode() for p in files if p}):
-                m = rx.match(f)
-                if m:
-                    out.append(Target(repo, kind, spec, m.groupdict()))
+            for each in ([eaches] if isinstance(eaches, str) else eaches):
+                rx = each_regex(each)
+                for f in repo_files(repo):
+                    m = rx.match(f)
+                    if m:
+                        t = Target(repo, kind, spec, m.groupdict(), each)
+                        if spec.get('data_kind') and t.data.get('kind') != spec['data_kind']:
+                            continue
+                        out.append(t)
     return out
 
 
+def mtime(repo, path):
+    try:
+        return os.path.getmtime(os.path.join(root(repo), path))
+    except OSError:
+        return None
+
+
+def built(t, changed_files):
+    """True when forge has made this target since every one of its changed inputs changed: each output it names exists
+    and is newer than each of them (a deleted input counts as newest)."""
+    if not t.makes():
+        return False
+    outs = []
+    for o in t.outputs():
+        if any(c in o for c in '*?['):
+            outs += [mtime(t.repo, f) for f in repo_files(t.repo) if matches(o, f)]
+        else:
+            outs.append(mtime(t.repo, o))
+    if not outs or None in outs:
+        return False
+    newest = [mtime(r, f) for r, f in changed_files]
+    return None not in newest and min(outs) >= max(newest, default=0)
+
+
 def assess(ts):
-    """Each target's reasons: its own data and code, then after any stale kind it needs, until nothing more changes."""
+    """Each target's reasons: its own data and code, the sources its data was derived from, then after any stale kind
+    it needs, until nothing more changes."""
     for t in ts:
-        d = hits(t.spec.get('inputs', []), t.repo, t.values)
-        if d:
-            t.reasons.append(('data', d))
+        d = hits(t.inputs(), t.repo, t.values)
         c = hits(t.spec.get('code', []), t.repo, t.values)
-        if c:
-            t.reasons.append(('code', c))
+        if (d or c) and not built(t, d + c):
+            if d:
+                t.reasons.append(('data', d))
+            if c:
+                t.reasons.append(('code', c))
+        src = hits(t.data.get('derived', {}).get('from', []), t.repo, t.values)
+        if src:
+            t.reasons.append(('derive', src))
     while True:
         more = False
         for t in ts:
             if any(w == 'after' for w, _ in t.reasons):
                 continue
-            ups = [u.id for u in ts if u.repo == t.repo and u.kind in t.spec.get('needs', []) and u.stale()]
+            ups = [u.id for u in ts if u.repo == t.repo and u.kind in t.spec.get('needs', [])
+                   and any(w in ('data', 'code', 'after') for w, _ in u.reasons)]
             if ups:
                 t.reasons.append(('after', ups))
                 more = True
@@ -214,6 +292,76 @@ def select(ts, pats):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+# making: a "make" kind's function, in this process
+
+class Ctx:
+    """What a make or derive function is given: its target's repository, placeholders and data."""
+    def __init__(self, t):
+        self.repo, self.values, self.data, self.data_path, self.kind = t.repo, t.values, t.data, t.data_path, t.kind
+        self.root = root(t.repo)
+        self.target = t.id
+
+    def path(self, rel):
+        return os.path.join(self.root, rel)
+
+
+_modules = {}
+
+
+def function(ref):
+    """'cad/parts.py:top_cut' → the function, its module loaded once from Tools/."""
+    path, name = ref.split(':')
+    if path not in _modules:
+        f = os.path.join(TOOLS, path)
+        sys.path.insert(0, os.path.dirname(f))
+        spec = importlib.util.spec_from_file_location('forge_' + re.sub(r'\W', '_', path), f)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        _modules[path] = m
+    return getattr(_modules[path], name)
+
+
+def produce(t, which='make'):
+    """{relative path: bytes} the target's make (or derive) function returns."""
+    files = function(t.spec[which])(Ctx(t))
+    return {p: (v.encode() if isinstance(v, str) else v) for p, v in files.items()}
+
+
+def differs(t, files):
+    """The files that differ from what's on disk."""
+    out = []
+    for p, b in files.items():
+        f = t.path(p)
+        if not os.path.exists(f) or open(f, 'rb').read() != b:
+            out.append(p)
+    return out
+
+
+def write(t, files):
+    """Writes the files that differ; touches the rest, so the target counts as made. Returns what it wrote."""
+    wrote = differs(t, files)
+    for p, b in files.items():
+        f = t.path(p)
+        if p in wrote:
+            os.makedirs(os.path.dirname(f), exist_ok=True)
+            tmp = f'{f}.{os.getpid()}.tmp'
+            open(tmp, 'wb').write(b)
+            os.replace(tmp, f)
+        else:
+            os.utime(f)
+    return wrote
+
+
+def in_venv():
+    """The make and derive functions read and write 3D models and images: run them under Tools/work/venv's Python."""
+    if sys.prefix != sys.base_prefix:
+        return
+    if not os.path.exists(VENV):
+        raise SystemExit('forge: making these needs Tools/work/venv: run zsh Tools/forge/setup.sh once')
+    os.execv(VENV, [VENV, os.path.abspath(__file__)] + sys.argv[1:])
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 # commands
 
 def scope(a):
@@ -245,7 +393,10 @@ def cmd_status(a):
         return 0
     for t in stale:
         print(show(t))
-    print(f'{len(stale)} of {len(ts)} targets stale. forge build makes them.')
+    n = sum(1 for t in stale if any(w != 'derive' for w, _ in t.reasons))
+    m = sum(1 for t in stale if any(w == 'derive' for w, _ in t.reasons))
+    print(f'{len(stale)} of {len(ts)} targets stale' + (f': {n} for forge build' if n else '')
+          + (f'{", " if n else ": "}{m} to re-derive and review (forge derive)' if m else '') + '.')
     return 0
 
 
@@ -267,25 +418,30 @@ def cmd_explain(a):
     t = t[0]
     v = {**t.values, 'repo': t.repo}
     after = [u.id for u in ts if t.kind in u.spec.get('needs', []) and u.repo == t.repo]
-    info = {'target': t.id, 'about': t.spec.get('about', ''),
-            'inputs': [fill(p, v) for p in t.spec.get('inputs', [])],
-            'code': [fill(p, v) for p in t.spec.get('code', [])],
-            'outputs': [fill(p, v) for p in t.spec.get('outputs', [])],
-            'needs': t.spec.get('needs', []), 'made_after_it': after, 'build': t.command(),
-            'stale': t.json()['reasons']}
+    info = {'target': t.id, 'about': t.spec.get('about', ''), 'data': t.data_path,
+            'inputs': [plain(p, v) for p in t.inputs()],
+            'derived_from': t.data.get('derived', {}).get('from', []),
+            'code': [plain(p, v) for p in t.spec.get('code', [])],
+            'outputs': t.outputs(), 'needs': t.spec.get('needs', []), 'made_after_it': after,
+            'build': t.spec.get('make') or t.command(), 'derive': t.spec.get('derive'),
+            'notes': t.data.get('derived', {}).get('notes', []), 'stale': t.json()['reasons']}
     if a.json:
         print(json.dumps(info, indent=1))
         return 0
     print(f"{t.id}: {info['about']}")
-    for k in ('inputs', 'code', 'outputs'):
-        print(f'  {k}:')
-        for p in info[k]:
-            print(f'    {p}')
+    for k in ('inputs', 'derived_from', 'code', 'outputs', 'notes'):
+        if info[k]:
+            print(f'  {k.replace("_", " ")}:')
+            for p in info[k]:
+                print(f'    {p}')
     if info['needs']:
         print(f"  needs: {', '.join(info['needs'])}")
     if after:
         print(f"  made after it: {', '.join(after)}")
-    print(f"  build: {' '.join(repr(x) if ' ' in x else x for x in info['build'])}  (from {root(t.repo)})")
+    b = info['build']
+    print(f"  build: {b if isinstance(b, str) else ' '.join(repr(x) if ' ' in x else x for x in b)}  (from {root(t.repo)})")
+    if info['derive']:
+        print(f"  derive: {info['derive']}")
     print('  ' + ('stale:\n' + '\n'.join('  ' + l for l in show(t).splitlines()[1:]) if t.stale() else 'not stale'))
     return 0
 
@@ -303,44 +459,109 @@ def snapshot(repo):
     return out
 
 
+def reads(t, written):
+    """True when a file written this run is one the target reads."""
+    for r, f in written:
+        for pat in t.inputs():
+            p = pat[len('exists:'):] if pat.startswith('exists:') else pat
+            repos, q = where(fill(p, t.values), t.repo)
+            if r in repos and matches(q, f):
+                return True
+    return False
+
+
 def cmd_build(a):
     ts = assess(targets(present()))
     chosen = select([t for t in ts if t.repo in scope(a) or a.targets], a.targets)
-    todo = order([t for t in chosen if t.stale() or a.force])
+    todo = order([t for t in chosen if a.force or any(w in ('data', 'code', 'after') for w, _ in t.reasons)])
     if a.dry_run or not todo:
         if a.json:
-            print(json.dumps([dict(t.json(), build=t.command()) for t in todo], indent=1))
+            print(json.dumps([dict(t.json(), build=t.spec.get('make') or t.command()) for t in todo], indent=1))
         elif not todo:
             print('Nothing to make.')
         else:
             for t in todo:
                 print(show(t))
-                print(f"    would run: {' '.join(repr(x) if ' ' in x else x for x in t.command())}")
+                b = t.spec.get('make') or ' '.join(repr(x) if ' ' in x else x for x in t.command())
+                print(f'    would run: {b}')
         return 0
+    if any(t.makes() for t in todo):
+        in_venv()
     results, written = [], set()
     for t in todo:
-        if not a.force and all(w == 'after' for w, _ in t.reasons):
-            # stale only because a kind it needs was: made only if that wrote something it reads
-            read = [p for p in t.spec.get('inputs', [])]
-            if not any(any(matches(where(fill(pat[len('exists:'):] if pat.startswith('exists:') else pat, t.values), t.repo)[1], f)
-                           and r in where(fill(pat, t.values), t.repo)[0] for pat in read) for r, f in written):
+        if not a.force and all(w == 'after' for w, _ in t.reasons if w != 'derive') and not reads(t, written):
+            results.append({'target': t.id, 'ok': True, 'wrote': [], 'skipped': True})
+            if not a.json:
                 print(f'== {t.id}: skipped, nothing it reads was written', flush=True)
-                results.append({'target': t.id, 'ok': True, 'wrote': [], 'skipped': True})
-                continue
-        print(f'== {t.id}', flush=True)
-        before = snapshot(t.repo)
-        r = subprocess.run(t.command(), cwd=root(t.repo))
-        after = snapshot(t.repo)
-        wrote = sorted(p for p in after if after[p] != before.get(p))
+            continue
+        if not a.json:
+            print(f'== {t.id}', flush=True)
+        if t.makes():
+            try:
+                wrote, ok = write(t, produce(t)), True
+            except Exception as e:     # noqa: BLE001  a failed part stops the run, as a failed command does
+                wrote, ok = [], False
+                print(f'   {type(e).__name__}: {e}', flush=True)
+        else:
+            before = snapshot(t.repo)
+            ok = subprocess.run(t.command(), cwd=root(t.repo)).returncode == 0
+            after = snapshot(t.repo)
+            wrote = sorted(p for p in after if after[p] != before.get(p))
         written |= {(t.repo, p) for p in wrote}
-        results.append({'target': t.id, 'ok': r.returncode == 0, 'wrote': wrote})
-        print(f"   {'wrote ' + str(len(wrote)) + ' file' + ('s' if len(wrote) != 1 else '') if wrote else 'wrote nothing new'}"
-              + ('' if r.returncode == 0 else f'; FAILED (exit {r.returncode})'), flush=True)
-        if r.returncode:
+        results.append({'target': t.id, 'ok': ok, 'wrote': wrote})
+        if not a.json:
+            print(f"   {'wrote ' + ', '.join(wrote[:3]) + (f' and {len(wrote) - 3} more' if len(wrote) > 3 else '') if wrote else 'nothing new'}"
+                  + ('' if ok else '; FAILED'), flush=True)
+        if not ok:
             break
     if a.json:
         print(json.dumps(results, indent=1))
     return 0 if all(x['ok'] for x in results) else 1
+
+
+def cmd_verify(a):
+    ts = assess(targets(present()))
+    chosen = select([t for t in ts if t.repo in scope(a) or a.targets], a.targets)
+    if not a.targets and not a.every:
+        # what changed since origin/main, built or not: the check before a push
+        chosen = [t for t in chosen if hits(t.inputs(), t.repo, t.values) or hits(t.spec.get('code', []), t.repo, t.values)]
+    makes = [t for t in chosen if t.makes()]
+    if makes:
+        in_venv()
+    out = []
+    for t in order(makes):
+        try:
+            diff = differs(t, produce(t))
+            out.append({'target': t.id, 'ok': not diff, 'differ': diff})
+        except Exception as e:     # noqa: BLE001
+            out.append({'target': t.id, 'ok': False, 'error': f'{type(e).__name__}: {e}'})
+    skipped = [t.id for t in chosen if not t.makes()]
+    if a.json:
+        print(json.dumps({'verified': out, 'not_verifiable_yet': skipped}, indent=1))
+    else:
+        for r in out:
+            if not r['ok']:
+                print(f"{r['target']}: " + (r.get('error') or 'differs: ' + ', '.join(r['differ'])))
+        print(f"{sum(r['ok'] for r in out)} of {len(out)} targets match their files"
+              + (f'; {len(skipped)} made by scripts forge can\'t verify yet' if skipped else '') + '.')
+    return 0 if all(r['ok'] for r in out) else 1
+
+
+def cmd_derive(a):
+    ts = targets(present())
+    chosen = [t for t in select(ts, a.targets) if t.spec.get('derive')]
+    if not chosen:
+        raise SystemExit('forge derive: none of those targets is derived (forge explain says which are)')
+    in_venv()
+    out = []
+    for t in chosen:
+        wrote = write(t, produce(t, 'derive'))
+        out.append({'target': t.id, 'wrote': wrote})
+        if not a.json:
+            print(f"{t.id}: {'wrote ' + ', '.join(wrote) if wrote else 'its data is unchanged'}")
+    if a.json:
+        print(json.dumps(out, indent=1))
+    return 0
 
 
 def main(argv=None):
@@ -368,11 +589,17 @@ def main(argv=None):
     common_args(s)
     s.add_argument('--dry-run', action='store_true', help='say what would be made, and make nothing')
     s.add_argument('--force', action='store_true', help='make the targets named even if nothing changed')
+    s = sub.add_parser('verify', help='make in memory and compare with the files; write nothing')
+    common_args(s)
+    s.add_argument('--every', action='store_true', help='every target in scope, not only what changed')
+    s = sub.add_parser('derive', help="propose a part's data from its sources, for review")
+    common_args(s)
     a = p.parse_args(argv)
     if a.fetch:
         for r in present():
             subprocess.run(['git', '-C', root(r), 'fetch', '-q'])
-    return {'status': cmd_status, 'list': cmd_list, 'explain': cmd_explain, 'build': cmd_build}[a.cmd](a)
+    return {'status': cmd_status, 'list': cmd_list, 'explain': cmd_explain, 'build': cmd_build,
+            'verify': cmd_verify, 'derive': cmd_derive}[a.cmd](a)
 
 
 if __name__ == '__main__':

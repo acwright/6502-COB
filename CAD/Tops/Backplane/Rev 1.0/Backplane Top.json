@@ -1,0 +1,41 @@
+{
+ "_about": "A top, as it is cut. spec: what a person decides and no rule gives, as forge derive reads it. approved: the date the owner approved its drawing. The rest is the top itself, which forge derive proposes from the board's PCB and 3D model by the rules and forge build makes the cut file, STL, mock-up and drawing from: size and outline (a rounded rectangle, or its points); each opening, what it is for, its box and corner radius, and how it is cut (a rounded rectangle, the polygons it was cut as, or none when it is a notch in the outline); each hole; the parts the top covers that it shouldn't (covers, none on an approved top). derived: the files the shape came from and the rules' notes on it, for agents. Millimetres, from the top's back-left corner, seen from above.",
+ "board": "Backplane",
+ "rev": "1.0",
+ "part": "board top",
+ "spec": {},
+ "approved": "2026-11-29",
+ "sheet": 3,
+ "material": "clear acrylic",
+ "standoff": 10,
+ "rot": 180,
+ "size": [100.0, 100.0],
+ "outline": {"radius": 5.0},
+ "openings": [
+  {"for": "J1 6502 Card Connector", "box": [83.451, 29.254, 95.951, 89.754], "radius": 1.0, "edges": [], "cut": {"rect": [83.451, 29.254, 95.951, 89.754], "radius": 1.0}, "rule": "tall"},
+  {"for": "J7 6502 Bus", "box": [20.001, 10.816, 81.501, 23.316], "radius": 1.0, "edges": [], "cut": {"rect": [20.001, 10.816, 81.501, 23.316], "radius": 1.0}, "rule": "tall"},
+  {"for": "J2 6502 Card Connector", "box": [66.951, 29.254, 79.451, 89.754], "radius": 1.0, "edges": [], "cut": {"rect": [66.951, 29.254, 79.451, 89.754], "radius": 1.0}, "rule": "tall"},
+  {"for": "J3 6502 Card Connector", "box": [50.451, 29.254, 62.951, 89.754], "radius": 1.0, "edges": [], "cut": {"rect": [50.451, 29.254, 62.951, 89.754], "radius": 1.0}, "rule": "tall"},
+  {"for": "J4 6502 Card Connector", "box": [33.951, 29.254, 46.451, 89.754], "radius": 1.0, "edges": [], "cut": {"rect": [33.951, 29.254, 46.451, 89.754], "radius": 1.0}, "rule": "tall"},
+  {"for": "J5 6502 Card Connector, J6 6502 Bus", "box": [3.664, 29.254, 29.951, 90.504], "radius": 1.0, "edges": [], "cut": {"pieces": [[[[4.584, 29.257], [4.391, 29.292], [4.22, 29.358], [4.053, 29.462], [3.935, 29.569], [3.816, 29.724], [3.733, 29.888], [3.68, 30.077], [3.664, 30.244], [3.664, 89.494], [3.68, 89.681], [3.733, 89.869], [3.797, 90.002], [3.879, 90.124], [4.083, 90.317], [4.209, 90.394], [4.344, 90.451], [4.596, 90.501], [15.154, 90.504], [15.436, 90.465], [15.574, 90.415], [15.704, 90.345], [15.892, 90.188], [16.186, 89.839], [16.297, 89.743], [16.48, 89.621], [16.747, 89.502], [16.889, 89.463], [17.106, 89.43], [17.326, 89.43], [17.544, 89.463], [17.754, 89.527], [18.143, 89.705], [18.286, 89.74], [18.442, 89.753], [28.942, 89.754], [29.128, 89.738], [29.317, 89.684], [29.449, 89.62], [29.571, 89.538], [29.679, 89.438], [29.772, 89.324], [29.847, 89.198], [29.902, 89.061], [29.937, 88.918], [29.951, 88.744], [29.951, 30.263], [29.935, 30.077], [29.882, 29.888], [29.743, 29.643], [29.645, 29.534], [29.532, 29.44], [29.406, 29.363], [29.271, 29.306], [29.128, 29.27], [28.982, 29.254], [18.384, 29.256], [18.19, 29.288], [18.007, 29.358], [17.87, 29.44], [17.607, 29.64], [17.345, 29.772], [17.135, 29.836], [16.844, 29.871], [16.552, 29.85], [16.269, 29.772], [16.008, 29.64], [15.744, 29.44], [15.608, 29.358], [15.424, 29.288], [15.231, 29.256]]]]}, "rule": "tall"}
+ ],
+ "holes": [
+  {"at": [6.001, 94.004], "d": 3.2, "mount": true, "for": "the mounting holes, an M3 screw into each standoff"},
+  {"at": [94.001, 6.004], "d": 3.2, "mount": true, "for": "the mounting holes, an M3 screw into each standoff"},
+  {"at": [94.001, 94.004], "d": 3.2, "mount": true, "for": "the mounting holes, an M3 screw into each standoff"},
+  {"at": [6.001, 6.004], "d": 3.2, "mount": true, "for": "the mounting holes, an M3 screw into each standoff"}
+ ],
+ "covers": [],
+ "derived": {
+  "from": [
+   "Hardware/Backplane/Rev 1.0/Backplane.kicad_pcb",
+   "CAD/Models/Backplane/Rev 1.0/Backplane.step",
+   "Hardware/Backplane/Rev 1.1/Backplane.kicad_pcb",
+   "Tools/cad/standards.json"
+  ],
+  "placed_by": "CAD/Assembly.json",
+  "notes": [
+   "J6: one side pulled back 0.25 mm to keep 3.5 mm round a mounting hole"
+  ]
+ }
+}

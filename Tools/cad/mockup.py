@@ -1,26 +1,20 @@
 #!/usr/bin/env python3
 """A top's mock-up: the board rendered top-down by KiCad, square-on and to scale, turned as it sits, with the
-generated top drawn over it as frosted acrylic, so the owner and a builder can see how the top lies on the board.
-A part the top covers but shouldn't is marked: red for one taller than the standoffs, orange for one a builder
-reaches. make.py writes one beside every generated top; run it with Tools/work/venv (it needs shapely and the
-3D bodies tops.py reads).
+top drawn over it as frosted acrylic, so the owner and a builder can see how the top lies on the board. A part the
+top covers but shouldn't is marked: red for one taller than the standoffs, orange for one a builder reaches.
 
-  mockup.py REPO BOARD REV TOP.svg OUT.png [--enclosure]
-
-The PNG carries the sha1 of everything it was made from (mockup_inputs in assembly.py) and the number of parts it
-marks, so make.py --check needs neither KiCad's renderer nor the 3D tools to tell a stale or failing mock-up.
-KiCad's renders are slow, so they are kept in Tools/work/renders, keyed by the PCB's bytes and KiCad's version.
+  from_data(ctx)         forge build: the mock-up, from the top's data file (its "covers" are the parts marked) and
+                         the board's PCB, which KiCad renders (forge/kicad.py keeps each render, once per PCB content)
+  problems(t, acrylic)   the parts a top covers that it shouldn't, by the rules: forge derive writes them to "covers"
 """
-import hashlib, os, subprocess, sys, tempfile
+import os, sys, tempfile
 CAD = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, CAD)
-import assembly, tops, fusion  # noqa: E402
-from cache import kicad_version, KC  # noqa: E402
+import assembly, fusion  # noqa: E402
 from shapely.geometry import Polygon, Point, box as sbox  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
-from PIL import Image, ImageDraw, ImageFont, PngImagePlugin  # noqa: E402
+from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
-RENDERS = os.path.join(os.path.dirname(CAD), 'work', 'renders')
 MARGIN = 14           # mm of the render kept round the board, for parts that overhang its edge
 PX_PER_MM = 11        # the render's resolution, before the mock-up is scaled to WIDTH
 WIDTH = 2000          # px: the widest a mock-up is saved, in 256 colours, about 250 KB (owner, 2026-11-29)
@@ -55,43 +49,34 @@ def strip_models(src, dst):
         i = k + 1
     open(dst, 'w').write(''.join(out))
 
-
 def render(pcb, w_mm, h_mm):
     """(the render, k px/mm, (left, top) px of the board's back-left corner), the board as drawn in its PCB file.
     kicad-cli renders orthographic and frames the board's outline, so the bare board's box in the second render is
-    the board's box in the first."""
-    os.makedirs(RENDERS, exist_ok=True)
-    key = hashlib.sha1(open(pcb, 'rb').read() + kicad_version().encode()).hexdigest()[:16]
-    full, bare = f'{RENDERS}/{key}-full.png', f'{RENDERS}/{key}-bare.png'
+    the board's box in the first. KiCad's renders are kept by forge/kicad.py, once per PCB content."""
+    import kicad
     W, H = int(w_mm * PX_PER_MM) + 300, int(h_mm * PX_PER_MM) + 300
     s = min(1.0, 6000 / max(W, H))
     W, H = int(W * s), int(H * s)
-    args = ['pcb', 'render', '--side', 'top', '--width', str(W), '--height', str(H), '--quality', 'basic',
-            '--background', 'transparent', '--zoom', '1']
-    if not os.path.exists(full):
-        subprocess.run([KC, *args, '-o', full + '.tmp.png', pcb], capture_output=True, check=True)
-        os.replace(full + '.tmp.png', full)
-    if not os.path.exists(bare):
-        with tempfile.TemporaryDirectory() as t:
-            strip_models(pcb, t + '/bare.kicad_pcb')
-            subprocess.run([KC, *args, '-o', bare + '.tmp.png', t + '/bare.kicad_pcb'], capture_output=True, check=True)
-        os.replace(bare + '.tmp.png', bare)
+    args = ('--side', 'top', '--width', str(W), '--height', str(H), '--quality', 'basic', '--background', 'transparent',
+            '--zoom', '1')
+    full = kicad.render(pcb, args)
+    with tempfile.TemporaryDirectory() as t:
+        strip_models(pcb, t + '/bare.kicad_pcb')
+        bare = kicad.render(t + '/bare.kicad_pcb', args)
     im = Image.open(full).convert('RGBA')
     bb = Image.open(bare).getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox()
     k = ((bb[2] - bb[0]) / w_mm + (bb[3] - bb[1]) / h_mm) / 2
     return im, k, (bb[0], bb[1])
 
-
-def board_image(q, g):
+def board_image_at(pcb, e, rot, g):
     """The render cropped to the board and MARGIN (plus an enclosure's growth g) round it, turned as the board sits.
     Returns (image, k): the top's own (0, 0) is at (MARGIN*k, MARGIN*k)."""
-    e = q.data['edge_box']
     w, h = e[2] - e[0], e[3] - e[1]
-    im, k, (bx, by) = render(q.pcb, w, h)
+    im, k, (bx, by) = render(pcb, w, h)
     m = (MARGIN + g) * k
     crop = im.crop((int(round(bx - m)), int(round(by - m)), int(round(bx + w * k + m)), int(round(by + h * k + m))))
-    if q.rot:
-        crop = crop.rotate(-q.rot, expand=True)
+    if rot:
+        crop = crop.rotate(-rot, expand=True)
     bg = Image.new('RGBA', crop.size, (236, 239, 243, 255))
     bg.alpha_composite(crop)
     return bg, k
@@ -180,33 +165,37 @@ def wrap(text, font, width):
             cur = t
     return out + ([cur] if cur else [])
 
-
-def make(repo, board, rev, svg, out, enclosure):
-    """Writes the mock-up; returns the parts it marks."""
-    a = assembly.load(repo)
-    q = tops.find(a, board, rev)
-    t = tops.Top(a, q, enclosure=enclosure)
-    g = t.std['top']['enclosure_grow'] if enclosure else 0
-    base, k = board_image(q, g)
-    # drawn at the render's scale, then scaled to WIDTH: the text sizes follow k so they come out the same at any size
+def from_data(ctx):
+    """forge build: a top's mock-up, from its data file and the board's PCB: the board rendered by KiCad, turned as it
+    sits, with the top over it as frosted acrylic, and any part the data says it covers marked."""
+    import io, topdata
+    from shapely.affinity import translate
+    d = ctx.data
+    board, rev = d['board'], d['rev']
+    enclosure = d['part'] == 'enclosure top'
+    g = d.get('grow', 0)
+    pcb = ctx.path(f'Hardware/{board}/Rev {rev}/{board}.kicad_pcb')
+    e = assembly.board_data(pcb)['edge_box']
+    base, k = board_image_at(pcb, e, d['rot'], g)
     fsz = max(18, int(k * 4.2))
     font, small = ImageFont.truetype(FONT, fsz), ImageFont.truetype(FONT, max(12, int(k * 2.4)))
     big = ImageFont.truetype(FONT, int(fsz * 1.35))
-    # the board's frame as placed, so the acrylic's (0, 0) sits g further in for an enclosure's top
-    acrylic, _ = part_shape(svg, g)
-    probs = problems(t, acrylic)
-    panel = draw(base, k, acrylic.buffer(0), probs, small) if not g else None
-    if g:
-        from shapely.affinity import translate
-        panel = draw(base, k, translate(acrylic, g, g), [(kd, r, translate(s, g, g)) for kd, r, s in probs], small)
+    fname = os.path.basename(topdata.cut_path(ctx))
+    with tempfile.TemporaryDirectory() as t:
+        svg = os.path.join(t, fname)
+        open(svg, 'w').write(topdata.cut_svg(d, os.path.basename(ctx.data_path)))
+        acrylic, _ = part_shape(svg, g)
+    probs = [(c['kind'], c['ref'], unary_union([Polygon(r) for r in c['area']])) for c in d.get('covers', [])]
+    panel = draw(base, k, acrylic.buffer(0), probs, small) if not g else \
+        draw(base, k, translate(acrylic, g, g), [(kd, r, translate(s, g, g)) for kd, r, s in probs], small)
     gap = int(8 * k)
     name = f'{board} Rev {rev}' + (", its enclosure's top" if enclosure else ' top')
-    W0, H0 = t.W + 2 * g, t.H + 2 * g
-    fname = os.path.basename(svg)
-    lines = [f'Clear acrylic, {t.std["sheet"]:g} mm, {W0:.1f} × {H0:.1f} mm, cut from {fname}. Seen from above, as the '
+    W0, H0 = d['size']
+    nmount = sum(1 for h in d['holes'] if h.get('mount'))
+    lines = [f'Clear acrylic, {d["sheet"]:g} mm, {W0:.1f} × {H0:.1f} mm, cut from {fname}. Seen from above, as the '
              f'computer is used.',
-             f'It sits on {t.std["standoff"]:g} mm standoffs over the board, with an M3 × 6 pan head at each of its '
-             f'{len(t.mount)} mounting holes.']
+             f'It sits on {d["standoff"]:g} mm standoffs over the board, with an M3 × 6 pan head at each of its '
+             f'{nmount} mounting holes.']
     legend = [(SWATCH, 'the top, frosted here so it shows')]
     if any(p[0] == 'tall' for p in probs):
         legend.append((RED, 'a part taller than the standoffs, under acrylic'))
@@ -219,33 +208,20 @@ def make(repo, board, rev, svg, out, enclosure):
     line_h = int(fsz * 1.9)
     H = title_h + sub_h + panel.height + line_h * len(legend) + int(fsz * 0.6)
     im = Image.new('RGBA', (W, H), (255, 255, 255, 255))
-    d = ImageDraw.Draw(im)
-    d.text((gap, title_h // 2 + int(fsz * 0.3)), name, fill=INK, font=big, anchor='lm')
+    dr = ImageDraw.Draw(im)
+    dr.text((gap, title_h // 2 + int(fsz * 0.3)), name, fill=INK, font=big, anchor='lm')
     for i, tx in enumerate(lines):
-        d.text((gap, title_h + int(fsz * 1.5) * i + int(fsz * 0.6)), tx, fill=GREY, font=font, anchor='lm')
+        dr.text((gap, title_h + int(fsz * 1.5) * i + int(fsz * 0.6)), tx, fill=GREY, font=font, anchor='lm')
     im.paste(panel, (gap, title_h + sub_h))
     ly = title_h + sub_h + panel.height + line_h // 2
     for col, tx in legend:
-        d.rectangle((gap, ly - fsz // 2, gap + fsz * 2, ly + fsz // 2), fill=col[:3] + (255,), outline=(40, 40, 40, 255))
-        d.text((gap + fsz * 2 + 12, ly), tx, fill=INK, font=font, anchor='lm')
+        dr.rectangle((gap, ly - fsz // 2, gap + fsz * 2, ly + fsz // 2), fill=col[:3] + (255,), outline=(40, 40, 40, 255))
+        dr.text((gap + fsz * 2 + 12, ly), tx, fill=INK, font=font, anchor='lm')
         ly += line_h
     im = im.convert('RGB')
     if im.width > WIDTH:
         im = im.resize((WIDTH, round(im.height * WIDTH / im.width)), Image.LANCZOS)
-    # 256 colours: a quarter of the size, and no difference to see (owner, 2026-11-29: keep the mock-ups small)
     im = im.quantize(256, method=Image.Quantize.FASTOCTREE)
-    info = PngImagePlugin.PngInfo()
-    info.add_text('inputs sha1', assembly.mockup_inputs(a, q, svg))
-    info.add_text('covered', ', '.join(f'{r} ({kd})' for kd, r, _ in probs))
-    tmp = out + '.tmp.png'
-    im.save(tmp, optimize=True, pnginfo=info)
-    os.replace(tmp, out)
-    assembly.save_cache()
-    return probs
-
-
-if __name__ == '__main__':
-    args = [x for x in sys.argv[1:] if not x.startswith('--')]
-    probs = make(*args, '--enclosure' in sys.argv)
-    for kd, r, _ in probs:
-        print(f'  covers {r}: ' + ('taller than the standoffs' if kd == 'tall' else 'a part a builder reaches'))
+    buf = io.BytesIO()
+    im.save(buf, 'PNG', optimize=True)
+    return {topdata.cut_path(ctx)[:-len('.svg')] + ' Mockup.png': buf.getvalue()}

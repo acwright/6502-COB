@@ -1,0 +1,55 @@
+{
+ "_about": "A top, as it is cut. spec: what a person decides and no rule gives, as forge derive reads it. approved: the date the owner approved its drawing. The rest is the top itself, which forge derive proposes from the board's PCB and 3D model by the rules and forge build makes the cut file, STL, mock-up and drawing from: size and outline (a rounded rectangle, or its points); each opening, what it is for, its box and corner radius, and how it is cut (a rounded rectangle, the polygons it was cut as, or none when it is a notch in the outline); each hole; the parts the top covers that it shouldn't (covers, none on an approved top). derived: the files the shape came from and the rules' notes on it, for agents. Millimetres, from the top's back-left corner, seen from above.",
+ "board": "Clock Helper",
+ "rev": "1.1",
+ "part": "enclosure top",
+ "spec": {
+  "holes": [
+   {
+    "ref": "SW1",
+    "d": 8,
+    "why": "the CYCLE/INSTR switch, which stands through the top"
+   },
+   {
+    "ref": "SW2",
+    "d": 8,
+    "why": "the RUN/STOP switch, which stands through the top"
+   },
+   {
+    "ref": "SW3",
+    "d": 8,
+    "why": "the STEP switch, which stands through the top"
+   }
+  ]
+ },
+ "approved": "2026-11-29",
+ "sheet": 3,
+ "material": "clear acrylic",
+ "standoff": 10,
+ "grow": 2,
+ "rot": 180,
+ "size": [54.0, 54.0],
+ "outline": {"radius": 7.0},
+ "openings": [
+  {"for": "J1 IO", "box": [19.5, 43.75, 34.499, 48.75], "radius": 0.5, "edges": [], "cut": {"pieces": [[[[34.0, 43.75], [20.0, 43.75], [19.855, 43.772], [19.722, 43.834], [19.613, 43.933], [19.529, 44.082], [19.501, 44.225], [19.5, 48.25], [19.522, 48.395], [19.584, 48.528], [19.702, 48.652], [19.855, 48.728], [20.0, 48.75], [34.0, 48.75], [34.145, 48.728], [34.278, 48.666], [34.387, 48.567], [34.462, 48.441], [34.498, 48.299], [34.499, 44.225], [34.462, 44.059], [34.354, 43.896], [34.191, 43.788]]]]}, "rule": "access"}
+ ],
+ "holes": [
+  {"at": [8.0, 46.0], "d": 3.2, "mount": true, "for": "the mounting holes, an M3 screw into each standoff"},
+  {"at": [46.0, 46.0], "d": 3.2, "mount": true, "for": "the mounting holes, an M3 screw into each standoff"},
+  {"at": [8.0, 8.0], "d": 3.2, "mount": true, "for": "the mounting holes, an M3 screw into each standoff"},
+  {"at": [46.0, 8.0], "d": 3.2, "mount": true, "for": "the mounting holes, an M3 screw into each standoff"},
+  {"at": [27.03, 9.53], "d": 8.0, "mount": false, "for": "the CYCLE/INSTR switch, which stands through the top"},
+  {"at": [36.53, 9.53], "d": 8.0, "mount": false, "for": "the RUN/STOP switch, which stands through the top"},
+  {"at": [17.78, 9.53], "d": 8.0, "mount": false, "for": "the STEP switch, which stands through the top"}
+ ],
+ "covers": [],
+ "derived": {
+  "from": [
+   "Hardware/Clock Helper/Rev 1.1/Clock Helper.kicad_pcb",
+   "CAD/Models/Clock Helper/Rev 1.1/Clock Helper.step",
+   "Tools/cad/standards.json"
+  ],
+  "placed_by": "CAD/Assembly.json",
+  "notes": []
+ }
+}

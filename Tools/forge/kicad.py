@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""KiCad's exports, each made once per file content and shared by every tool (TOOLING.md T2).
+"""KiCad's exports, each made once per file content and shared by every tool.
 
   netlist(sch)                 the schematic's netlist, as a file path
   netlists(schs)               many at once, in parallel; {sch: path}
@@ -9,6 +9,7 @@
   render(pcb, args)            a kicad-cli pcb render, as a PNG path
   version()                    KiCad's version, from its Info.plist: no process started
   parallel(fn, items)          fn over items in parallel, to warm many exports at once
+  kept(kind, files, extra, fn) any slow result (JSON), kept by what it's made from: the 3D bodies of a STEP model
 
   kicad.py netlist FILE        prints the path of FILE's netlist, for the Node test suites
   kicad.py prefetch-netlists [--all]   makes every schematic's netlist, in parallel
@@ -126,6 +127,14 @@ def render(pcb, args):
         _run([KC, 'pcb', 'render', *args, '-o', t + '.png', pcb])
         os.replace(t + '.png', t)
     return _store(key('render', [pcb], *args), make)
+
+
+def kept(kind, files, extra, fn):
+    """Any slow result as JSON, kept the same way as KiCad's exports, by the content of what it's made from (give the
+    script that makes it among files): the parts' bodies read from a STEP model, which take minutes on a large board."""
+    def make(t):
+        open(t, 'w').write(json.dumps(fn()))
+    return json.loads(open(_store(key(kind, files, *extra), make)).read())
 
 
 def parallel(fn, items):

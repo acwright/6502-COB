@@ -1,5 +1,5 @@
 """The parts' 3D bodies, read from a board's STEP model with build123d: kept apart from tops.py so that the slow read
-is cached by the STEP's bytes and this file's, and survives changes to the rules in tops.py."""
+is kept by the STEP's content and this file's (forge/kicad.py), and survives changes to the rules in tops.py."""
 import math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import assembly  # noqa: E402
@@ -12,9 +12,8 @@ def norm(s):
 def bodies(step, sheet_z0, sheet_z1):
     """Each STEP child: its label, its box in the PCB's frame (y down) with its height above the board's top, the box
     of a round feature at its top (or None), and, for a part taller than sheet_z0, its profile from sheet_z0 up: the
-    box of each 1 mm band of it, [[z, box], ...]. Cached by the STEP's bytes."""
-    cache = assembly.Cache('cad-step', os.path.abspath(__file__))
-    key = f'bodies {assembly.digest(step)} {sheet_z0} {sheet_z1}'
+    box of each 1 mm band of it, [[z, box], ...]. Kept by the STEP's content (forge/kicad.py): minutes on a large board."""
+    from common import kicad
 
     def run():
         from build123d import import_step, Box, GeomType, Pos
@@ -53,6 +52,4 @@ def bodies(step, sheet_z0, sheet_z1):
                 z += 1
             out.append([c.label, [bb.min.X, -bb.max.Y, bb.max.X, -bb.min.Y, bb.max.Z - ztop], prof, tb])
         return out
-    v = cache.get(key, run)
-    cache.save()
-    return v
+    return kicad.kept('bodies', [step, os.path.abspath(__file__)], (sheet_z0, sheet_z1), run)

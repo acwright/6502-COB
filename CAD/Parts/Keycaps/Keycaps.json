@@ -1,5 +1,5 @@
 {
- "_about": "The keycap legend sheets Tools/cad/make.py generates here (CAD.md C12), each from its board's PCB: boards lists the boards and revisions it fits, the first drawn, the rest checked to have the same keys (an unlabelled revision only their places); shift is the keyboard firmware whose shift table gives the shifted legends.",
+ "_about": "The keycap legend sheets forge makes here (cad/keycaps.py), each from its board's PCB: boards lists the boards and revisions it fits, the first drawn, the rest checked to have the same keys (an unlabelled revision only their places); shift is the keyboard firmware whose shift table gives the shifted legends.",
  "sheets": [
   {
    "name": "COB",

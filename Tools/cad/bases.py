@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
-"""Enclosure bases (CAD.md C19): the printed tray a helper board screws into, off the plate, under its enclosure top.
+"""Enclosure bases: the printed tray a helper board screws into, off the plate, under its enclosure top.
 Generated from a data file and the board's PCB, so a base never disagrees with the board it holds.
 
-  bases(repo)                 [(board, spec)] for every CAD/Enclosures/<board>/Base.json in the repository
   geometry(repo, board, spec) the base as drawn: its outline, the board's outline inside its rim, and a boss under
-                              every mounting hole, in the base's own frame
-  inputs(repo, board, spec)   the sha1 of everything the base is made from, which its STL's header carries
-  check(repo)                 [fault]: a listed revision whose outline or holes aren't the first's, a part on the
-                              board's underside, or an STL out of date with its data
-  bases.py REPO BOARD OUT.stl writes the STL, with build123d: run it with the venv that setup.sh makes (make.py does)
+                              every mounting hole, in the base's own frame; and its faults: a listed revision whose
+                              outline or holes aren't the first's, or a part on the board's underside
+  stl_bytes(repo, board, spec) the STL, with build123d (Tools/work/venv); forge build (parts.py:base) writes it
 
 The base, from the bottom up: a floor, the board's outline grown by the wall on every side, its corners rounded by
 the board's own radius plus the wall; a rim round the board's outline, as thick as the wall, up to the base's height;
@@ -21,43 +18,20 @@ floor, a 2 mm wall, 5 mm in all, Ø10 bosses under M3 holes and Ø6 under M2, 1.
 foot. The board must be a rounded rectangle, as every helper is: the base is modelled from true arcs, which OCCT can
 round a boss's foot against where the boss meets the rim (a polygon's facets split that edge into pieces it can't).
 
-Nothing may hang below the board but its parts' leads: a part on the underside fails the check, as the base has no
+Nothing may hang below the board but its parts' leads: a part on the underside is a fault, as the base has no
 room for one. The board's revisions the data file lists must share the first's outline and holes, so one base fits
 them all; each revision's folder gets its own copy, Rev X/Base.stl, once the owner has approved the base's drawing
-(CAD/Drawings/Drawings.json, "bases"): changes are made and approved on the drawing before the part is made from it
-(CAD.md C8).
+(the data file's "approved"): changes are made and approved on the drawing before the part is made from it.
 
 The model lies flat, as a slicer expects and as solid.py's do: z up from the base's underside, x to the right and y
 towards the back, seen from above as the board is drawn, the origin at the base's front-left corner.
 """
-import hashlib, json, os, struct, sys
+import os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from assembly import board_data, pcb_path  # noqa: E402
-from common import repo_dir  # noqa: E402
 
 ENCLOSURES = 'CAD/Enclosures'
 TOL = 0.01
-
-
-def bases(repo):
-    out = []
-    root = f'{repo_dir(repo)}/{ENCLOSURES}'
-    for board in sorted(os.listdir(root)) if os.path.isdir(root) else []:
-        p = f'{root}/{board}/Base.json'
-        if os.path.exists(p):
-            spec = json.load(open(p))
-            if spec.get('kind') == 'enclosure base':
-                out.append((board, spec))
-    return out
-
-
-def data_path(repo, board):
-    return f'{repo_dir(repo)}/{ENCLOSURES}/{board}/Base.json'
-
-
-def stl_path(repo, board, rev):
-    return f'{repo_dir(repo)}/{ENCLOSURES}/{board}/Rev {rev}/Base.stl'
-
 
 def _board(repo, board, rev):
     """(outline, holes, underside, box) of one revision, in its own frame (x right, y towards the front, from the
@@ -123,52 +97,6 @@ def geometry(repo, board, spec):
             'floor': spec['floor'], 'height': spec['height'], 'boss_height': spec['boss_height'], 'foot': spec['foot'],
             'corner': round(R + w, 4), 'bosses': bosses, 'fits': fits, 'faults': faults}
 
-
-def inputs(repo, board, spec):
-    """The sha1 of everything the base is made from: its data file, this file, and every listed revision's PCB."""
-    h = hashlib.sha1(open(data_path(repo, board), 'rb').read())
-    h.update(open(os.path.abspath(__file__), 'rb').read())
-    for rev in spec['revs']:
-        h.update(open(pcb_path(repo, {'board': board, 'rev': rev}), 'rb').read())
-    return h.hexdigest()
-
-
-def stl_source(path):
-    """The inputs sha1 a base's STL carries in its header; None for one missing or not made here (Fusion's)."""
-    try:
-        head = open(path, 'rb').read(80).decode('ascii', 'replace')
-    except OSError:
-        return None
-    return head.split('sha1 ')[1].split()[0] if 'Tools/cad/bases.py' in head and 'sha1 ' in head else None
-
-
-def approved(repo, board, rev):
-    """The date the owner approved this revision's base drawing, from Drawings.json; None while it's a draft."""
-    p = f'{repo_dir(repo)}/CAD/Drawings/Drawings.json'
-    if not os.path.exists(p):
-        return None
-    return json.load(open(p)).get('bases', {}).get(f'{board}/Rev {rev}', {}).get('approved')
-
-
-def drawn(repo, board, rev):
-    """True when Drawings.json lists this revision's base drawing, approved or not."""
-    p = f'{repo_dir(repo)}/CAD/Drawings/Drawings.json'
-    return os.path.exists(p) and f'{board}/Rev {rev}' in json.load(open(p)).get('bases', {})
-
-
-def check(repo):
-    bad = []
-    for board, spec in bases(repo):
-        g = geometry(repo, board, spec)
-        bad += [f'{repo}: {x}' for x in g['faults']]
-        want = inputs(repo, board, spec)
-        for rev in spec['revs']:
-            if approved(repo, board, rev) and stl_source(stl_path(repo, board, rev)) != want:
-                bad.append(f"{repo}: {os.path.relpath(stl_path(repo, board, rev), repo_dir(repo))} is missing or out of date "
-                           f"with its data: run Tools/cad/make.py")
-    return bad
-
-
 def solid(g):
     """The base as a build123d part, in the STL's frame (y towards the back, origin at the front-left corner)."""
     from build123d import Circle, GeomType, Pos, Rectangle, RectangleRounded, Sketch, extrude
@@ -196,8 +124,8 @@ def solid(g):
     return part.clean()
 
 
-def main(repo, board, out):
-    spec = dict(bases(repo))[board]
+def stl_bytes(repo, board, spec):
+    """The base's STL as bytes, for forge, which writes it only where it differs. Its header names nothing else."""
     g = geometry(repo, board, spec)
     if g['faults']:
         raise SystemExit('\n'.join(g['faults']))
@@ -205,17 +133,11 @@ def main(repo, board, out):
     if not p.is_valid:
         raise SystemExit(f'{board} base: the solid build123d made is not valid')
     verts, tris = p.tessellate(0.02, 0.2)
-    head = f'Tools/cad/bases.py, inputs sha1 {inputs(repo, board, spec)}'.encode().ljust(80, b' ')
+    head = b'Base.stl: made by Tools/forge'.ljust(80, b' ')
     body = bytearray()
     for a, b, c in tris:
         A, B, C = verts[a], verts[b], verts[c]
         n = (B - A).cross(C - A)
         n = n.normalized() if n.length > 0 else n
         body += struct.pack('<12fH', n.X, n.Y, n.Z, A.X, A.Y, A.Z, B.X, B.Y, B.Z, C.X, C.Y, C.Z, 0)
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, 'wb').write(head + struct.pack('<I', len(tris)) + bytes(body))
-    print(f'{board} base: volume {p.volume:.1f} mm³, {len(tris)} triangles')
-
-
-if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2], sys.argv[3])
+    return head + struct.pack('<I', len(tris)) + bytes(body)

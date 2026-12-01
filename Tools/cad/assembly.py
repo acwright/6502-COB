@@ -22,7 +22,6 @@ TOOLS = os.path.dirname(CAD)
 sys.path.insert(0, TOOLS)
 sys.path.insert(0, CAD)
 from common import K, SCOPE, repo_dir, kicad  # noqa: E402
-from cache import Cache, digest  # noqa: E402
 import fusion  # noqa: E402
 
 FILE = 'CAD/Assembly.json'
@@ -35,11 +34,6 @@ def board_data(pcb):
     if pcb not in _boards:
         _boards[pcb] = json.loads(kicad.pcb_script(os.path.join(CAD, 'board_dump.py'), pcb))
     return _boards[pcb]
-
-
-def save_cache():
-    """Nothing to save: the board dumps are kept by forge/kicad.py as they're made."""
-
 
 def pcb_path(repo, b):
     r = b.get('repo', repo)
@@ -108,21 +102,17 @@ def load(repo):
     a['_path'] = path
     for build in a['builds']:
         build['_placed'] = [Placed(repo, b) for b in build['boards']]
-    # a top drawn for one revision serves the others "also" names, which have the same outline and parts: each
-    # revision's folder gets its own copy, generated from that revision's PCB
     # an alternative fits in a placed board's place, on the same holes (the ACE CF Adapter for the ACE SD Adapter):
-    # it isn't drawn on the plate, but its top is generated
+    # it isn't drawn on the plate, but it has a top
     a['_alternatives'] = []
     for alt in a.get('alternatives', []):
         q = next(q for b in a['builds'] for q in b['_placed'] if q.name == alt['in_place_of'])
         # at its own back-left corner where it gives one: a revision whose outline sits a little off its holes
         # (the Keypad LCD Helper 1.0's) has its corner elsewhere, its holes in the same place
         a['_alternatives'].append(Placed(repo, {**alt, 'at': alt.get('at', q.spec['at']), 'rot': q.spec.get('rot', 0)}))
-    # a board with a top that isn't on the plate (the DEV LCD Board, on a bus cable): placed as drawn, for its top
+    # a board that isn't on the plate (the DEV LCD Board, on a bus cable; an enclosure's board): placed as drawn, for its top
     a['_off_plate'] = [Placed(repo, {**b, 'at': [0, 0], 'rot': b.get('rot', 0)}) for b in a.get('off_plate', [])]
     a['_alternatives'] += a['_off_plate']
-    a['_also'] = [Placed(repo, {**q.spec, 'rev': r}) for q in [q for b in a['builds'] for q in b['_placed']] + a['_alternatives']
-                  for r in (q.spec.get('top') or {}).get('also', [])]
     return a
 
 
@@ -133,8 +123,8 @@ def position_at(a, x, y):
 
 def top_mount(a, q):
     """A board's mounting holes that its top has a hole for, in the PCB's frame: all but those at a position that
-    holds a part to the board (the ACE's VGA Adapter), where nothing comes up to the top. A revision that only gets
-    the placed revision's top (also) takes the placed revision's hole within 1 mm of each of its own, so a hole moved
+    holds a part to the board (the ACE's VGA Adapter), where nothing comes up to the top. A revision not placed here (a
+    Rev 1.0 beside a placed 1.1, whose top is derived as the placed one is) takes the placed revision's hole within 1 mm of each of its own, so a hole moved
     a fraction of a millimetre between revisions is still known."""
     placed = next((r for b in a['builds'] for r in b['_placed'] if r.name == q.name), None)
     out = []
@@ -226,28 +216,14 @@ def check(a):
                     faults.append(f"{repo} {build['name']}: {q.name} and {r.name} overlap")
                 elif abs(g - want) > TOL and g < want + 20:
                     faults.append(f"{repo} {build['name']}: {g:.3f} mm between {q.name} and {r.name}, not {want}")
-    for build in a['builds']:
-        for q in build['_placed']:
-            t = q.spec.get('top')
-            if t is None or t.get('generated'):
-                continue
-            f = top_path(repo, q.spec)
-            if not os.path.exists(f):
-                faults.append(f"{repo} {build['name']}: {q.name}'s top {os.path.relpath(f, K)} doesn't exist")
     for alt in a['_alternatives']:
         if alt in a['_off_plate']:
-            t = alt.spec.get('top')
-            if t is not None and not t.get('generated') and not os.path.exists(top_path(repo, alt.spec)):
-                faults.append(f"{repo}: {alt.name}'s top {os.path.relpath(top_path(repo, alt.spec), K)} doesn't exist")
             continue
         q = next(q for b in a['builds'] for q in b['_placed'] if q.name == alt.spec['in_place_of'])
         mine = sorted((round(x, 2), round(y, 2)) for _, x, y, _ in alt.holes())
         theirs = sorted((round(x, 2), round(y, 2)) for _, x, y, _ in q.holes())
         if len(mine) != len(theirs) or any(math.hypot(m[0] - t[0], m[1] - t[1]) > TOL for m, t in zip(mine, theirs)):
             faults.append(f"{repo}: {alt.name} Rev {alt.rev} doesn't have {q.name}'s holes, so it can't take its place")
-        t = alt.spec.get('top')
-        if t is not None and not t.get('generated') and not os.path.exists(top_path(repo, alt.spec)):
-            faults.append(f"{repo}: {alt.name}'s top {os.path.relpath(top_path(repo, alt.spec), K)} doesn't exist")
     for part in a.get('printed_parts', []):
         holes = part['holes'] if part['holes'] != 'corners' else corner_holes(a, W, H)
         for x, y in holes:
@@ -271,82 +247,17 @@ def check(a):
             notes.append(f"{repo}: today's plate hole at ({x:g}, {y:g}) is Ø{d:g}, not Ø{want:g}: {', '.join(used[i])}")
     return faults, notes, plate, used
 
-
-def top_path(repo, b):
-    """A board's top: CAD/Tops/<board>/Rev <rev>/<board> Top.svg in the board's own repository, at the board's
-    revision unless "top" names another."""
-    t = b.get('top') or {}
-    r = t.get('repo', b.get('repo', repo))
-    rev = t.get('rev', b['rev'])
-    return f"{repo_dir(r)}/CAD/Tops/{b['board']}/Rev {rev}/{b['board']} Top.svg"
-
-
 def step_path(repo, b):
     r = b.get('repo', repo)
     return f"{repo_dir(r)}/CAD/Models/{b['board']}/Rev {b['rev']}/{b['board']}.step"
 
 
 def placed_rev(a, q):
-    """For a revision that only gets the placed revision's top (also), the placed revision, placed in a build or as an
+    """For a revision not placed here (a Rev 1.0 beside a placed 1.1), the placed revision, placed in a build or as an
     alternative; None for the placed revision itself."""
     placed = next((r for b in a['builds'] for r in b['_placed'] if r.name == q.name), None) or \
         next((r for r in a['_alternatives'] if r.name == q.name), None)
     return None if placed is None or placed is q or placed.rev == q.rev else placed
-
-
-def top_inputs(a, q):
-    """The sha1 of everything a generated top depends on: its PCB, its STEP model, the assembly file, the standards and
-    tops.py and bodies.py, and for a revision that also gets the placed revision's top, that revision's PCB, whose
-    parts its holes follow. A generated top carries it, so a stale top can be told without reading 3D models."""
-    import hashlib
-    h = hashlib.sha1()
-    placed = placed_rev(a, q)
-    for p in (q.pcb, step_path(a['_repo'], q.spec), a['_path'], os.path.join(CAD, 'standards.json'), os.path.join(CAD, 'tops.py'),
-              os.path.join(CAD, 'bodies.py')) + ((placed.pcb,) if placed else ()):
-        h.update(open(p, 'rb').read())
-    return h.hexdigest()
-
-
-def mockup_path(top):
-    """A top's mock-up, beside it: <board> Top Mockup.png, or Top Mockup.png for an enclosure's top."""
-    return top[:-len('.svg')] + ' Mockup.png'
-
-
-def mockup_inputs(a, q, svg):
-    """The sha1 of everything a top's mock-up depends on: the top itself, the board's PCB (KiCad renders it) and STEP
-    model (the parts it marks), mockup.py, tops.py and bodies.py, and KiCad's version. The mock-up's PNG carries it."""
-    import hashlib
-    from cache import kicad_version
-    h = hashlib.sha1(kicad_version().encode())
-    for p in (svg, q.pcb, step_path(a['_repo'], q.spec), os.path.join(CAD, 'mockup.py'), os.path.join(CAD, 'tops.py'),
-              os.path.join(CAD, 'bodies.py')):
-        h.update(open(p, 'rb').read())
-    return h.hexdigest()
-
-
-def enclosure_path(repo, b):
-    """A board's enclosure top: CAD/Enclosures/<board>/Rev <rev>/Top.svg in the board's own repository."""
-    return f"{repo_dir(b.get('repo', repo))}/CAD/Enclosures/{b['board']}/Rev {b['rev']}/Top.svg"
-
-
-def generated_tops(a, enclosures=False):
-    """[(placed board, path)] for every top this repository generates: its own boards whose top says generated,
-    once each. A top marked draft is left out until the owner approves it. With enclosures, [(placed board, path,
-    enclosure)], with the enclosure tops too: a top that says enclosure also has one, and board_top false has only
-    that."""
-    out, seen = [], set()
-    for b in a['builds'] + [{'_placed': a.get('_alternatives', []) + a.get('_also', [])}]:
-        for q in b['_placed']:
-            t = q.spec.get('top') or {}
-            if not t.get('generated') or (t.get('draft') and not t.get('enclosure')) or q.repo != a['_repo'] or (q.name, q.rev) in seen:
-                continue
-            seen.add((q.name, q.rev))
-            if t.get('board_top', True) and not t.get('draft'):
-                out.append((q, top_path(a['_repo'], q.spec), False))
-            if enclosures and t.get('enclosure') and not t.get('enclosure_draft'):
-                out.append((q, enclosure_path(a['_repo'], q.spec), True))
-    return out if enclosures else [(q, p) for q, p, _ in out]
-
 
 def corner_holes(a, W, H):
     c = a['plate']['corner_hole']
@@ -370,6 +281,5 @@ if __name__ == '__main__':
         for x in faults:
             print('FAULT', x)
         bad += len(faults)
-    save_cache()
     print(f'{n} assembly files checked, {bad} faults')
     sys.exit(1 if bad else 0)

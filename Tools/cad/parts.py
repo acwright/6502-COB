@@ -1,0 +1,76 @@
+"""forge's make functions for the plate, the keyswitch jigs, the enclosure bases and the keycap sheets.
+Each returns {path in the repository: content} for its target, from its own data file and the boards' PCBs; forge
+writes only what differs. A drawing's status is the "approved" date in the part's own data file.
+
+  plate(ctx)     CAD/Assembly.json: Plate.svg and Plate.stl, the mounting drawing and the plate's drawing
+  jig(ctx)       CAD/Parts/<Jig>/<Jig>.json: the jig's plan and STL, and its drawing
+  base(ctx)      CAD/Enclosures/<board>/Base.json: each revision's drawing, and its Base.stl once that's approved
+  keycaps(ctx)   CAD/Parts/Keycaps/Keycaps.json: each sheet, SVG and PDF
+"""
+import os, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))
+
+
+def png(svg):
+    from dimensioned import png_bytes
+    return png_bytes(svg)
+
+
+def pdf(svg):
+    """A sheet's PDF, the same bytes each time: cairo dates it from SOURCE_DATE_EPOCH."""
+    return subprocess.run(['rsvg-convert', '-f', 'pdf'], input=svg.encode(), capture_output=True, check=True,
+                          env={**os.environ, 'SOURCE_DATE_EPOCH': '0'}).stdout
+
+
+def plate(ctx):
+    import assembly, plate as P, drawing, dimensioned, solid
+    a = assembly.load(ctx.repo)
+    cut = P.svg(a)
+    mount = drawing.svg(a)
+    dim = dimensioned.plate_svg(a)
+    return {'CAD/Parts/Plate/Plate.svg': cut, 'CAD/Parts/Plate/Plate.stl': solid.stl(cut, 'Plate.svg'),
+            'CAD/Drawings/Plate Mounting Drawing.svg': mount, 'CAD/Drawings/Plate Mounting Drawing.png': png(mount),
+            'CAD/Drawings/Plate Drawing.svg': dim, 'CAD/Drawings/Plate Drawing.png': png(dim)}
+
+
+def jig(ctx):
+    import assembly, jigs, dimensioned, solid
+    name, spec = ctx.values['jig'], ctx.data
+    g = jigs.geometry(ctx.repo, spec)
+    if g['faults']:
+        raise SystemExit('\n'.join(g['faults']))
+    cut = jigs.svg(ctx.repo, name, spec)
+    dr = dimensioned.jig_svg(assembly.load(ctx.repo), name, spec, g)
+    return {f'CAD/Parts/{name}/{name}.svg': cut, f'CAD/Parts/{name}/{name}.stl': solid.stl(cut, f'{name}.svg'),
+            f'CAD/Drawings/{name} Drawing.svg': dr, f'CAD/Drawings/{name} Drawing.png': png(dr)}
+
+
+def base(ctx):
+    import assembly, bases, dimensioned
+    board, spec = ctx.values['board'], ctx.data
+    g = bases.geometry(ctx.repo, board, spec)
+    if g['faults']:
+        raise SystemExit('\n'.join(g['faults']))
+    a = assembly.load(ctx.repo)
+    out = {}
+    approved = spec.get('approved', {})
+    stl = bases.stl_bytes(ctx.repo, board, spec) if approved else None
+    for rev in spec['revs']:
+        dr = dimensioned.base_svg(a, board, rev, spec, g)
+        rel = f'CAD/Drawings/{board}/Rev {rev}/{board} Enclosure Base Drawing'
+        out[rel + '.svg'], out[rel + '.png'] = dr, png(dr)
+        if approved.get(rev):    # the part is made from its drawing only once the drawing is approved
+            out[f'CAD/Enclosures/{board}/Rev {rev}/Base.stl'] = stl
+    return out
+
+
+def keycaps(ctx):
+    import keycaps as KC
+    out = {}
+    for sh in KC.sheets(ctx.repo):
+        s = KC.svg(ctx.repo, sh)
+        rel = f"CAD/Parts/Keycaps/{sh['name']} Keycaps"
+        out[rel + '.svg'], out[rel + '.pdf'] = s, pdf(s)
+    return out

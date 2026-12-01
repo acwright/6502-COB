@@ -1,35 +1,23 @@
 #!/usr/bin/env python3
 """Writes a flat part's STL from its cut file: the plate's Plate.svg, a board's or an enclosure's Top.svg, each one
 3 mm layer of acrylic; or a printed part drawn as a plan, a keyswitch jig's <Jig>.svg, at the thickness its <svg>
-names in data-thickness. Needs build123d: run it with the venv that setup.sh makes (make.py does).
+names in data-thickness. Needs build123d: run it with Tools/work/venv; forge build does.
 
   solid.py PART.svg OUT.stl
 
 A plate's or a top's is for a builder who prints the part instead of laser-cutting it (a slicer stretches it for a
-thicker part), and for the mock-ups (CAD.md C17); a jig's is the part (C18). The part is extruded from its outline,
+thicker part); a jig's is the part. The part is extruded from its outline,
 less every round hole and every other opening, as fusion.read() finds them in the SVG.
 
 The model lies flat, as a slicer expects: z up, from 0 to its thickness; x to the right and y towards the back, so it reads as
 the SVG does seen from above; and the origin at the part's front-left corner (the SVG's bottom-left). The STL's
-header names the sha1 of the SVG's shape (its text less any digest it carries) and of this file, so make.py --check can
-tell a stale STL without build123d, a change to how parts are made remakes every STL, and a top remade with the same
-shape keeps its STL.
+header names the cut file it was made from, and nothing else, so an STL changes only when its part does.
 """
-import hashlib, os, struct, sys
+import os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fusion  # noqa: E402
 
 THICK = 3.0   # mm, one layer of acrylic, unless the SVG's data-thickness says otherwise
-
-
-def inputs(src):
-    """The digest an STL made from src carries: the SVG's shape and this file's bytes. The shape is the SVG's text
-    less any digest it carries (a generated top's names everything it was made from), so a top whose inputs changed
-    but whose shape didn't keeps its STL."""
-    import re
-    shape = re.sub(rb'sha1 [0-9a-f]{40}', b'', open(src, 'rb').read())
-    return hashlib.sha1(shape + open(os.path.abspath(__file__), 'rb').read()).hexdigest()
-
 
 def ring(points, H):
     """A closed polygon from fusion, in this model's frame (y flipped), without repeated points."""
@@ -54,7 +42,16 @@ def area(points, H):
     return [(list(p.exterior.coords)[:-1], [list(i.coords)[:-1] for i in p.interiors]) for p in parts if p.area > 0.01]
 
 
-def main(src, out):
+def stl(svg_text, name):
+    """A cut file's STL, as bytes, from its text: for forge, which writes it only if it differs. Its header names the
+    cut file it came from, and nothing else."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as t:
+        src = os.path.join(t, name)
+        open(src, 'w').write(svg_text)
+        return _stl(src, f'{name}: made by Tools/forge')
+
+def _stl(src, header):
     from build123d import BuildPart, BuildSketch, Circle, Locations, Mode, Polygon, extrude
     import re
     p = fusion.read(src)
@@ -75,15 +72,15 @@ def main(src, out):
                     Polygon(*outer, align=None, mode=Mode.SUBTRACT)
         extrude(amount=thick)
     verts, tris = part.part.tessellate(0.05, 0.2)
-    head = f'Tools/cad/solid.py, inputs sha1 {inputs(src)}'.encode().ljust(80, b' ')
+    head = header.encode()[:80].ljust(80, b' ')
     body = bytearray()
     for a, b, c in tris:
         A, B, C = verts[a], verts[b], verts[c]
         n = (B - A).cross(C - A)
         n = n.normalized() if n.length > 0 else n
         body += struct.pack('<12fH', n.X, n.Y, n.Z, A.X, A.Y, A.Z, B.X, B.Y, B.Z, C.X, C.Y, C.Z, 0)
-    open(out, 'wb').write(head + struct.pack('<I', len(tris)) + bytes(body))
+    return head + struct.pack('<I', len(tris)) + bytes(body)
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    open(sys.argv[2], 'wb').write(stl(open(sys.argv[1]).read(), os.path.basename(sys.argv[1])))
