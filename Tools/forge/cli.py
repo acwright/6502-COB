@@ -607,19 +607,23 @@ def cmd_check(a):
     makes = [t for t in chosen if t.makes()]
     funcs = [t for t in chosen if t not in first and not t.makes() and isinstance(t.spec['check'], str)]
     cmds = [t for t in chosen if t not in first and not t.makes() and not isinstance(t.spec['check'], str)]
-    for t in first + funcs:
+    for t in first:
         note(t, *run_check(t))
-    for t in makes:
-        t0 = time.time()
-        try:
-            diff = differs(t, produce(t))
-            faults = [f'differs from its data: {", ".join(diff)} (forge build {t.id})'] if diff else []
-        except Exception as e:     # noqa: BLE001
-            faults = [f'{type(e).__name__}: {e}']
-        note(t, faults, time.time() - t0)
+    # the commands are other processes: they run four at a time while this one checks the rest
     with concurrent.futures.ThreadPoolExecutor(4) as ex:
-        for t, (faults, dt) in zip(cmds, ex.map(run_check, cmds)):
-            note(t, faults, dt)
+        running = [(t, ex.submit(run_check, t)) for t in cmds]
+        for t in funcs:
+            note(t, *run_check(t))
+        for t in makes:
+            t0 = time.time()
+            try:
+                diff = differs(t, produce(t))
+                faults = [f'differs from its data: {", ".join(diff)} (forge build {t.id})'] if diff else []
+            except Exception as e:     # noqa: BLE001
+                faults = [f'{type(e).__name__}: {e}']
+            note(t, faults, time.time() - t0)
+        for t, f in running:
+            note(t, *f.result())
     if a.json:
         print(json.dumps(results, indent=1))
     else:

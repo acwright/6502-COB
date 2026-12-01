@@ -100,8 +100,6 @@
    "data": "CAD/Assembly.json",
    "inputs": [
     "Hardware/*.kicad_pcb",
-    "COB:Hardware/Backplane Helper/*.kicad_pcb",
-    "VCS:Hardware/Main Board/*.kicad_pcb",
     "Tools/cad/standards.json"
    ],
    "outputs": [
