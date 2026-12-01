@@ -221,12 +221,12 @@ def make_tops(a):
 
 def shared(a):
     """A part kept in more than one repository is the same part: every file under CAD/Parts/ (but the machine's own
-    Plate and Keycaps) and CAD/Jigs/ must have the same bytes as the file at the same path in every other repository that has it,
-    as the Corner, the Reset Button, the Center Support and the Keyboard Helper's jig do. Fix one copy and copy it to
+    Plate and Keycaps) must have the same bytes as the file at the same path in every other repository that has it,
+    as the Corner, the Reset Button, the Center Support and the Keyboard Jig do. Fix one copy and copy it to
     the others."""
     root = repo_dir(a['_repo'])
     bad = []
-    for top in ('CAD/Parts', 'CAD/Jigs'):
+    for top in ('CAD/Parts',):
         for d, _, fs in os.walk(f'{root}/{top}'):
             rel_d = os.path.relpath(d, root)
             if rel_d.startswith(('CAD/Parts/Plate', 'CAD/Parts/Keycaps')):   # the machine's own

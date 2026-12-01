@@ -12,7 +12,10 @@ so a jig never disagrees with the keyboard it is for.
 The data file names the boards the jig fits. The first is the frame: the jig's outline is a box, or the union of
 boxes, in that board's frame (x right, y towards the front, from the board's back-left corner), with its outside
 corners rounded to the given radius and its inside corners sharp; the jig's own frame starts at the outline's
-back-left corner. A union of boxes keeps the jig off a board's taller parts (the Keypad Jig's). Every other board, and every other revision, is laid on the frame board by its keys: its keys must
+back-left corner. A union of boxes keeps a jig off a board's taller parts. A notch clears one part the builder may
+have fitted before the switches (the Keypad Jig's, the Keypad Helper's J1, its GPIO connector: owner, 2026-11-30): it
+is the frame board's courtyard of that part, grown by the clearance given and rounded out to 0.5 mm, cut in from the
+nearest edge. Every other board, and every other revision, is laid on the frame board by its keys: its keys must
 fall on the frame board's within 0.01 mm, or within the tolerance its "near" gives a revision (the Keypad Helper
 1.0's are up to 0.19 mm off; owner, 2026-11-30: drawn for the aligned keys, it should still fit). Each board names the
 holes the jig screws to it by, and the jig has a hole wherever any board has one. Every key's switch hole is a square
@@ -21,7 +24,7 @@ of the given size on the switch's centre: its 4 mm locating hole on the PCB.
 The jig is the same part in every repository that keeps it (the ACE's and the COB's Keyboard Jig): it reads every
 board's PCB from its own repository, so all five repositories must be checked out beside each other.
 """
-import hashlib, json, os, re
+import hashlib, json, math, os, re
 from assembly import board_data, pcb_path
 from common import repo_dir
 
@@ -85,6 +88,25 @@ def geometry(repo, spec):
     from shapely.geometry import box as sbox, Point
     from shapely.ops import unary_union
     shape = unary_union([sbox(b[0] - bx0, b[1] - by0, b[2] - bx0, b[3] - by0) for b in boxes])
+    notches = []
+    if spec.get('notches'):
+        fd = board_data(pcb_path(first['repo'], {'repo': first['repo'], 'board': first['board'], 'rev': first['revs'][0]}))
+        ex0, ey0 = fd['edge_box'][0], fd['edge_box'][1]
+        for n in spec['notches']:
+            p = next((p for p in fd['parts'] if p['ref'] == n['part']), None)
+            if not p:
+                faults.append(f"{first['board']} Rev {first['revs'][0]} has no {n['part']} for the {spec['name']}'s notch")
+                continue
+            c, cl = p['courtyard'], n.get('clear', 0)
+            nx0, ny0 = math.floor((c[0] - ex0 - cl - bx0) * 2) / 2, math.floor((c[1] - ey0 - cl - by0) * 2) / 2
+            nx1, ny1 = math.ceil((c[2] - ex0 + cl - bx0) * 2) / 2, math.ceil((c[3] - ey0 + cl - by0) * 2) / 2
+            # cut in from the nearest edge of the jig
+            side = min((ny0, 'back'), (H - ny1, 'front'), (nx0, 'left'), (W - nx1, 'right'))[1]
+            nx0, ny0, nx1, ny1 = (0 if side == 'left' else nx0, 0 if side == 'back' else ny0,
+                                  W if side == 'right' else nx1, H if side == 'front' else ny1)
+            notches.append({'box': [nx0, ny0, nx1, ny1], 'part': n['part'], 'value': p['value'], 'board': first['board'], 'clear': cl})
+            shape = shape.difference(sbox(nx0 - (1 if side == 'left' else 0), ny0 - (1 if side == 'back' else 0),
+                                          nx1 + (1 if side == 'right' else 0), ny1 + (1 if side == 'front' else 0)))
     inner = shape.buffer(-spec['web'], join_style=2)
     keys = [(round(x - bx0, 4), round(y - by0, 4), u, v) for x, y, u, v, _ in fkeys]
     mounts, fits = [], []
@@ -125,11 +147,13 @@ def geometry(repo, spec):
     mounts.sort(key=lambda m: (m[1], m[0]))
     return {'W': W, 'H': H, 'outline': outline_path(shape, spec['corner']), 'corner': spec['corner'],
             'thickness': spec['thickness'], 'hole': spec['switch_hole'], 'keys': keys, 'mounts': mounts, 'fits': fits,
-            'faults': faults, 'boxes': [[round(v - (bx0 if i % 2 == 0 else by0), 4) for i, v in enumerate(b)] for b in boxes]}
+            'faults': faults, 'boxes': [[round(v - (bx0 if i % 2 == 0 else by0), 4) for i, v in enumerate(b)] for b in boxes],
+            'notches': notches}
 
 
 def outline_path(shape, r):
-    """The SVG path of an outline made of boxes: its outside corners rounded to r, its inside corners sharp."""
+    """The SVG path of an outline made of boxes, less its notches: its outside corners rounded to r, its inside
+    corners sharp."""
     pts = list(shape.exterior.coords)[:-1]
     # drop points on a straight run, then go clockwise as the SVG sees it (y down): the shoelace sum is positive
     pts = [p for i, p in enumerate(pts)

@@ -99,6 +99,8 @@
   }
  },
  "parts": {
-  "Keyboard Jig": {}
+  "Keyboard Jig": {
+   "approved": "2026-11-30"
+  }
  }
 }

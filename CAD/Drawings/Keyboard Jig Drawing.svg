@@ -562,7 +562,7 @@
 <text x="449" y="314.45" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">1:1 printed at full size</text>
 <line x1="423" y1="316.85" x2="625" y2="316.85" stroke="#16202c" stroke-width="0.2"/>
 <text x="425.5" y="321.85" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Status</text>
-<text x="449" y="321.85" font-size="3.3" text-anchor="start" fill="#b4561e" font-weight="normal">Draft, for the owner’s approval</text>
+<text x="449" y="321.85" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">Approved by the owner, 2026-11-30</text>
 <line x1="446.5" y1="279.85" x2="446.5" y2="324.25" stroke="#16202c" stroke-width="0.2"/>
 <text x="12" y="17" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">Keyboard Jig: dimensioned drawing</text>
 <text x="12" y="25" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">The jig as it is printed, each switch hole numbered, and the boards it fits.</text>

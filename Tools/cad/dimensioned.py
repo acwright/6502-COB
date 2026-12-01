@@ -529,8 +529,9 @@ def jig_svg(a, name, spec, g):
         line(cx, cy - d / 2 * k - 1, cx, cy + d / 2 * k + 1, GREY, 0.12)
         line(cx, cy, cx, T, FAINT, 0.12, ' stroke-dasharray="1 0.8"')
         line(cx, cy, L, cy, FAINT, 0.12, ' stroke-dasharray="1 0.8"')
-    edges_x = {round(v, 2) for b in g['boxes'] for v in (b[0], b[2])} - {0, round(W, 2)}
-    edges_y = {round(v, 2) for b in g['boxes'] for v in (b[1], b[3])} - {0, round(H, 2)}
+    cuts = g['boxes'] + [n['box'] for n in g['notches']]
+    edges_x = {round(v, 2) for b in cuts for v in (b[0], b[2])} - {0, round(W, 2)}
+    edges_y = {round(v, 2) for b in cuts for v in (b[1], b[3])} - {0, round(H, 2)}
     xs = sorted({round(m[0], 2) for m in g['mounts']} | edges_x)
     ys = sorted({round(m[1], 2) for m in g['mounts']} | edges_y)
     t(L, T - 14.5, '0', 3.2, 'middle', DIM, rot=-90)
@@ -603,6 +604,10 @@ def jig_svg(a, name, spec, g):
     if len(g['boxes']) > 1:
         notes.append("Its shape keeps it off the boards' taller parts: it sits on the switches about 5 mm above the board, "
                      "and only the parts lying flat pass under it.")
+    for n in g['notches']:
+        notes.append(f"Notched for the {n['board']}'s {n['part']} ({n['value']}): its courtyard and at least {n['clear']:g} mm more. "
+                     "Fit the key switches before the boards' other tall parts: the jig sits on the switches about 5 mm "
+                     "above the board, over everything else in its outline.")
     notes.append('All dimensions in mm.')
     for s_ in notes:
         for i_, ln in enumerate(_wrap(s_, 96)):
