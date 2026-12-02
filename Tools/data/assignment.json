@@ -212,7 +212,7 @@
  "COB|Breadboard Helper|1.0|J1": "pinheader-2x20-2.54-vertical",
  "COB|Breadboard Helper|1.0|J3": "pinheader-1x20-2.54-vertical",
  "COB|Breadboard Helper|1.0|J2": "pinheader-1x20-2.54-vertical",
- "COB|CPU Card Pro|1.1|U1": "65C816|DIP-40_W15.24mm",
+ "COB|CPU Card Pro|1.1|U1": "W65C816S|DIP-40_W15.24mm",
  "COB|CPU Card Pro|1.1|R1": "10k|R_0805_2012Metric",
  "COB|CPU Card Pro|1.1|R2": "10k|R_0805_2012Metric",
  "COB|CPU Card Pro|1.1|R3": "10k|R_0805_2012Metric",

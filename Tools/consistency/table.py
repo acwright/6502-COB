@@ -17,7 +17,7 @@ RESET_PIN={'DIP-28':'1','DIP-40':'9'}  # ATmega328 and ATmega1284 reset pins
 ACCEPT={('ACE','ACE RAM Patch','Footprints'):('DIP without a socket ×4','no IC sockets, on purpose (owner, 2026-11-06)'),
         ('DEV','DEV Board','Pull-ups'):('RESB no pull-up','the DEV owns reset as the Main Board does: its Teensy drives RESB out through a level shifter, and a DEV goes only on a passive backplane (owner, 2026-11-13)')}
 JLC='JLCJLCJLCJLC'  # JLCPCB's order-number marker: not printed since May 2026, and JLCPCB asks for it not to be there 
-BADV=re.compile(r'^(D_Schottky|OCXO-14|65C21|65C02|65C22|LM555xM|R|74LS\d+|6551|65C51|Q_NPN_BEC|ATmega1284-P|MAX238xNG\+)$|DB9 (MALE|Male|FEMALE|Female)')
+BADV=re.compile(r'^(D_Schottky|OCXO-14|65C21|65C02|65C22|65C816|LM555xM|R|74LS\d+|6551|65C51|Q_NPN_BEC|ATmega1284-P|MAX238xNG\+)$|DB9 (MALE|Male|FEMALE|Female)')
 rows=[];diffs=[];revs=collections.defaultdict(list)
 for f in files('Hardware/*/Rev */*.kicad_pcb'):
     p=f.split('/');revs[(p[-5].split('-')[-1],p[-3])].append((p[-2][4:],f))

@@ -235,6 +235,7 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 - Drawn, and never ordered. It was drawn as Rev 1.0, and renumbered 1.1 on 2026-11-14, so the family's boards end as one set of Rev 1.1s (owner, 2026-11-13). Nothing but the number changed: its files moved from `Rev 1.0` to `Rev 1.1`, and its title blocks and silkscreen say Rev 1.1.
 - The card edge is bare: no solder mask on the tab, front or back, from where its fillets end, so the fingers seat better in the slot and make better contact. The fingers carry no solder paste, so no stencil prints paste onto them. The outline is redrawn to the one card shape every card shares, placed by the fingers: it moved up to 0.1 mm from its outline as first drawn, and no track, pad or hole moved. The ground pours are refilled to suit.
+- The silkscreen and the schematic name U1 `W65C816S`, the WDC part the parts list orders; they said `65C816` until 2026-12-02.
 
 ### DB25 Helper
 

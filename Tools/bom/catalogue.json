@@ -3714,5 +3714,21 @@
   "note": null,
   "review": null,
   "jameco": null
+ },
+ "W65C816S|DIP-40_W15.24mm": {
+  "id": "W65C816S|DIP-40_W15.24mm",
+  "desc": "W65C816S, DIP-40_W15.24mm",
+  "uses": 1,
+  "mpn": "W65C816S6PG-14",
+  "mfr": "Western Design Center (WDC)",
+  "digikey": null,
+  "digikey_stock": null,
+  "mouser": "955-W65C816S6PG-14",
+  "mouser_stock": 162,
+  "lcsc": null,
+  "other": null,
+  "note": null,
+  "review": null,
+  "jameco": null
  }
 }
