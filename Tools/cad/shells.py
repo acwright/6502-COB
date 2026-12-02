@@ -50,6 +50,11 @@ def geometry(repo, spec):
     if iw + 2 * s['wall'] >= so[0] or ih + 2 * s['wall'] >= so[1]:
         faults.append(f"the sleeve's outside doesn't go through a top's slot opening, {so[0]:g} × {so[1]:g}")
     sc, pn = spec['screw'], spec['pin']
+    bite = sc['length'] - sc['grip']
+    if not 2 * sc['thread'] <= bite <= sc['pilot_depth'] - 0.5:
+        faults.append(f"the screw goes {bite:g} into the front half's post: at least twice its thread's {sc['thread']:g}, and 0.5 short of the pilot's {sc['pilot_depth']:g}")
+    if not 0.8 * sc['thread'] <= sc['pilot'] < 0.92 * sc['thread'] or sc['hole'] < sc['thread'] + 0.3:
+        faults.append(f"the pilot, Ø{sc['pilot']:g}, or the hole, Ø{sc['hole']:g}, doesn't suit a {sc['size']} screw")
     # the carts
     play = {**{h: (3.2 - sc['hole']) / 2 for h in sc['holes']}, **{h: (2.2 - pn['pin']) / 2 for h in pn['holes']}}
     for board, revs in spec['boards'].items():
@@ -181,7 +186,7 @@ def solids(g):
         back = _foot(back + _cyl(x, y, bp, -zf - 0.1, -b2), x, y, bp / 2, -zf, foot)
         front = _foot(front + _cyl(x, y, fp, b2, zf + 0.1), x, y, fp / 2, zf, foot)
         if screw:
-            zs = b2 - sc['grip']         # where the head's cone begins: as far from the front post as in the KEY2USB case
+            zs = b2 - sc['grip']         # where the head's cone begins
             back -= _cyl(x, y, sc['head'], -T - 1, zs) + _cyl(x, y, sc['head'], zs, zs + sc['cone'], sc['hole']) + _cyl(x, y, sc['hole'], zs, T)
             front -= _cyl(x, y, sc['pilot'], b2 - 1, b2 + sc['pilot_depth'])
         else:
@@ -416,7 +421,7 @@ def drawing(repo, g, parts):
         f"Two halves, 3D-printed, each with its outside face down on the bed. Only the sleeve needs support under it. "
         f"Closed, {g['W']:g} × {g['H']:g} × {2 * T:g}, the same either side of the card.",
         f"Two screws go in from the back, through the card's M3 holes, and cut their own thread in the front half: no nuts. "
-        f"Countersunk self-tapping screws for a Ø{sc['pilot']:g} hole, heads up to Ø{sc['head']:g}, at most {sc['grip'] + sc['pilot_depth']:g} long.",
+        f"{sc['size']} × {sc['length']:g} countersunk self-tapping screws, heads up to Ø{sc['head']:g}.",
         "Two printed pins go through the card's M2 holes.",
         "A snap tab on each side holds the connector's end shut, and the lip round the edge lines them up.",
         f"The sleeve goes over the card connector, {sp['connector'][0]:g} × {sp['connector'][1]:g}: {s['inside'][0]:g} × {s['inside'][1]:g} inside. "
