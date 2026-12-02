@@ -7,7 +7,7 @@ CAD/Parts/<Shell>/<Shell>.json, the card edge standard (Tools/cardedge/standard.
   solids(g)                 {'Back': part, 'Front': part}, with build123d, in that frame
   print_stl(part, half)     a half's STL as bytes, its outside face down on the bed
   drawing(repo, g, parts)   the dimensioned drawing, its views and sections cut from the solids themselves
-  label_svg(g)              the label's template, at full size, with its bleed and its safe area
+  label_svg(g, repo)        the label's template, at full size, with its bleed, its safe area and the symbols' strip
 
 The frame: x to the right and y down from the card's top-left corner, seen from its component side, and z towards the
 viewer, 0 in the middle of the card. The solids have y turned (build123d's is up), so y there is minus the card's y.
@@ -23,6 +23,7 @@ The label's place is a shallow groove round it in the front face.
 import json, math, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from assembly import board_data, pcb_path  # noqa: E402
+from common import repo_dir  # noqa: E402
 
 CARDEDGE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'cardedge', 'standard.json')
 
@@ -552,22 +553,32 @@ def _label_head(w, h, name):
             f'<rect width="{w:g}" height="{h:g}" fill="#fff"/>')
 
 
-def label_svg(g):
-    """One label at full size: draw on it, out to the bleed, and keep the words inside the safe area."""
+def label_svg(g, repo):
+    """One label at full size: draw on it, out to the bleed, and keep the words inside the safe area.
+    The symbols (symbols.py) go in the white strip along the bottom, centred."""
     lb = g['spec']['label']
+    sy = json.load(open(os.path.join(repo_dir(repo), 'CAD', 'Parts', g['spec']['name'], 'Symbols', 'Symbols.json')))
     (w, h), b, sf, r = lb['size'], lb['bleed'], lb['safe'], lb['radius']
     m = 12
-    W, H = w + 2 * m, h + 2 * m + 8
+    W, H = w + 2 * m, h + 2 * m + 11.8
+    st, tl = sy['strip'], sy['tile']
+    ty = m + h - (st + tl) / 2      # the tiles' top: centred in the strip
+    if ty + tl > m + h - sf + 1e-6:
+        raise SystemExit(f"the label's symbols run {ty + tl - m - h + sf:.2f} past its safe area")
     o = [_label_head(W, H, g['spec']['name'])]
     o.append(f'<g id="artwork"><rect x="{m - b:g}" y="{m - b:g}" width="{w + 2 * b:g}" height="{h + 2 * b:g}" fill="#eef1f5"/></g>')
+    o.append(f'<g id="strip"><rect x="{m - b:g}" y="{m + h - st:g}" width="{w + 2 * b:g}" height="{st + b:g}" fill="#fff"/></g>')
     o.append('<g id="guides" fill="none" stroke-width="0.15">'
              f'<rect id="bleed" x="{m - b:g}" y="{m - b:g}" width="{w + 2 * b:g}" height="{h + 2 * b:g}" stroke="#c0392b" stroke-dasharray="1.5 1"/>'
              f'<rect id="trim" x="{m:g}" y="{m:g}" width="{w:g}" height="{h:g}" rx="{r:g}" stroke="#16202c"/>'
-             f'<rect id="safe" x="{m + sf:g}" y="{m + sf:g}" width="{w - 2 * sf:g}" height="{h - 2 * sf:g}" rx="{max(r - sf, 0):g}" stroke="#1f5fbf" stroke-dasharray="1.5 1"/></g>')
+             f'<rect id="safe" x="{m + sf:g}" y="{m + sf:g}" width="{w - 2 * sf:g}" height="{h - 2 * sf:g}" rx="{max(r - sf, 0):g}" stroke="#1f5fbf" stroke-dasharray="1.5 1"/>'
+             f'<rect id="symbols" x="{m + sf:g}" y="{ty:g}" width="{w - 2 * sf:g}" height="{tl:g}" stroke="#2e7d4f" stroke-dasharray="0.6 0.6"/>'
+             f'<path id="centre" d="M{m + w / 2:g} {m + h - st:g}V{m + h:g}" stroke="#2e7d4f" stroke-dasharray="0.6 0.6"/></g>')
     px = lambda v: round(v / 25.4 * 300)
     o.append('<g id="notes" font-size="2.4" fill="#7b8794">'
              f'<text x="{W / 2:g}" y="6.5" text-anchor="middle">AC6502 cartridge label: {w:g} × {h:g} mm (3 × 1½ in), corners R{r:g}</text>'
              f'<text x="{W / 2:g}" y="{m + h + 6:g}" text-anchor="middle" fill="#16202c">Black: cut here, {px(w)} × {px(h)} pixels at 300 dpi</text>'
              f'<text x="{W / 2:g}" y="{m + h + 9.8:g}" text-anchor="middle" fill="#c0392b">Red: run the background out to here, {b:g} mm past the cut</text>'
-             f'<text x="{W / 2:g}" y="{m + h + 13.6:g}" text-anchor="middle" fill="#1f5fbf">Blue: keep words and logos inside, {sf:g} mm from the cut</text></g>')
+             f'<text x="{W / 2:g}" y="{m + h + 13.6:g}" text-anchor="middle" fill="#1f5fbf">Blue: keep words and logos inside, {sf:g} mm from the cut</text>'
+             f'<text x="{W / 2:g}" y="{m + h + 17.4:g}" text-anchor="middle" fill="#2e7d4f">Green: the symbols, centred, {sy["gap"]:g} mm apart; keep the strip white</text></g>')
     return '\n'.join(o) + '</svg>\n'

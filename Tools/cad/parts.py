@@ -1,4 +1,5 @@
-"""forge's make functions for the plate, the keyswitch jigs, the enclosure bases, the cart shell and the keycap sheets.
+"""forge's make functions for the plate, the keyswitch jigs, the enclosure bases, the cart shell, its
+label's symbols and the keycap sheets.
 Each returns {path in the repository: content} for its target, from its own data file and the boards' PCBs; forge
 writes only what differs. A drawing's status is the "approved" date in the part's own data file.
 
@@ -9,6 +10,7 @@ writes only what differs. A drawing's status is the "approved" date in the part'
                  its Base.stl once that's approved
   shell(ctx)     CAD/Parts/<Shell>/<Shell>.json: the cart shell's drawing, its label's template, and its two
                  halves' STLs once the drawing is approved
+  symbols(ctx)   CAD/Parts/<Shell>/Symbols/Symbols.json: the cartridge label's symbols, an SVG each
   keycaps(ctx)   CAD/Parts/Keycaps/Keycaps.json: each sheet, SVG and PDF
 """
 import os, subprocess, sys
@@ -94,13 +96,21 @@ def shell(ctx):
     solids = shells.solids(g)
     dr = shells.drawing(ctx.repo, g, solids)
     out = {f'CAD/Drawings/{name} Drawing.svg': dr, f'CAD/Drawings/{name} Drawing.png': png(dr)}
-    label = shells.label_svg(g)
+    label = shells.label_svg(g, ctx.repo)
     rel = f'CAD/Parts/{name}/Cart Label Template'
     out[rel + '.svg'], out[rel + '.pdf'] = label, pdf(label)
     if spec.get('approved'):    # the halves are made from their drawing only once the drawing is approved
         for half, part in solids.items():
             out[f'CAD/Parts/{name}/{name} {half}.stl'] = shells.print_stl(part, half, name)
     return out
+
+
+def symbols(ctx):
+    import symbols as SY
+    bad = SY.check(ctx.data)
+    if bad:
+        raise SystemExit('\n'.join(bad))
+    return {f"CAD/Parts/{ctx.values['part']}/Symbols/{n}": s for n, s in SY.files(ctx.data).items()}
 
 
 def keycaps(ctx):

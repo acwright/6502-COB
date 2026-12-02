@@ -376,7 +376,8 @@
    "data_kind": "cart shell",
    "inputs": [
     "Hardware/*.kicad_pcb",
-    "Tools/cardedge/standard.json"
+    "Tools/cardedge/standard.json",
+    "CAD/Parts/{part}/Symbols/Symbols.json"
    ],
    "outputs": [
     "CAD/Drawings/{part} Drawing.svg",
@@ -391,6 +392,22 @@
     "Tools/cad/board_dump.py"
    ],
    "make": "cad/parts.py:shell"
+  },
+  "cart-symbols": {
+   "about": "The cartridge label's symbols, an SVG each, from Symbols.json: what hardware a program on a cartridge expects (cad/parts.py:symbols).",
+   "each": "CAD/Parts/{part}/Symbols/Symbols.json",
+   "inputs": [
+    "Tools/logos/BebasNeue-Regular.woff2"
+   ],
+   "outputs": [
+    "CAD/Parts/{part}/Symbols/*.svg"
+   ],
+   "code": [
+    "Tools/cad/parts.py",
+    "Tools/cad/symbols.py",
+    "Tools/cad/keycaps.py"
+   ],
+   "make": "cad/parts.py:symbols"
   },
   "keycaps": {
    "about": "The keycap legend sheets, SVG and PDF, from Keycaps.json, the boards' keys and the keyboard firmware's shift table (cad/parts.py:keycaps).",
