@@ -140,7 +140,7 @@ def problems(t, acrylic):
                 out.append(('tall', p['ref'], c))
                 continue
         kind = t.kind_of(p)
-        reach = kind in ('access', 'tall', 'keys') or p['ref'] in named or ('SW_PUSH' in p['fpid'] and 'RESET' in p['value'].upper())
+        reach = kind in ('access', 'tall', 'slot', 'keys') or p['ref'] in named or ('SW_PUSH' in p['fpid'] and 'RESET' in p['value'].upper())
         if reach and p['ref'] in holed:
             continue
         if reach and (p['body'] or p['pads']):

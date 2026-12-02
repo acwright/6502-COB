@@ -29,6 +29,14 @@ is what a person decides and no rule gives, as the rules read it (below); `deriv
 shape came from, so `forge status` says when one changes and the top should be re-derived, and holds the rules' notes
 for agents (`forge explain` shows them).
 
+**To change an opening, edit the data file** (owner, 2026-12-02). When the board hasn't changed and you know what the
+opening should be, as when a margin here changes, change that opening's `box` and `cut` (and the outline's points,
+where it's a notch) in each top it's in, take out `approved`, change the rule in `standards.json` so the next derive
+agrees, and run `forge build`. It takes seconds. `forge derive` starts again from the board's 3D model, which takes
+minutes on a large board, and writes every opening afresh, the ones nothing changed included: it's for a board that
+changed, or a new one. `forge status` says `derive` for every top when `standards.json` changes; only the tops the
+change reaches need anything.
+
 ## What's here
 
 | File | What it does |
@@ -214,7 +222,8 @@ every opening has round-number sizes.
 | Kind of opening | Margin round the 3D body | Corner radius | Measured |
 |---|---|---|---|
 | Pin headers, JST XH headers, LCD headers | 1.0 mm | 0.5 mm | 46 openings, each 1.00 on all four sides |
-| Card slots, DIP switches, ZIF and swapped-chip sockets, box headers for ribbon cables | 1.5 mm | 1.0 mm | 29 openings, each 1.50 on all four sides |
+| A card slot | 2.0 mm | 1.0 mm | owner, 2026-12-02: 1.5 mm was a tight fit for the cart shell's sleeve, which goes down through the top round the connector |
+| DIP switches, ZIF and swapped-chip sockets, box headers for ribbon cables | 1.5 mm | 1.0 mm | 29 openings with the card slots, each 1.50 on all four sides |
 | A socket that carries a module | 2.0 mm | 1.0 mm | owner, 2026-11-29: breathing room |
 | An HC-49 crystal | 0.5 mm, as a slot with round ends | half the slot's width | 0.35–0.48 on 8 tops; 0.5 was meant (owner) |
 | An LCD window | 1.0 mm | 1.0 mm | KIM Keypad LCD Helper |

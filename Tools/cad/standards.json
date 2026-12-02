@@ -26,6 +26,10 @@
    "margin": 1.5,
    "radius": 1.0
   },
+  "slot": {
+   "margin": 2.0,
+   "radius": 1.0
+  },
   "module": {
    "margin": 2.0,
    "radius": 1.0

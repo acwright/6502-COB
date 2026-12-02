@@ -17,6 +17,9 @@ Tools/forge/forge list              # every target
 Tools/forge/forge apply             # the editors, by name; forge apply NAME ARGS… runs one
 ```
 
+`forge derive` is for a board that changed, or a new one. To change one opening in a top, edit the top's data file and
+run `forge build` (`cad/README.md`).
+
 Every command takes `--json`. `--fetch` runs `git fetch` first.
 
 ## Targets

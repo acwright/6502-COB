@@ -47,8 +47,7 @@ RULES = [  # (text in the footprint's name, kind): the first that matches
     ('SW_Cherry_MX', 'keys'),
     ('PinHeader', 'access'),
     ('JST_XH', 'access'),
-    ('Card Slot', 'tall'),
-    ('Card Connector', 'tall'),
+    ('Card Slot', 'slot'),        # a cartridge's shell goes down through the top, round the connector (owner, 2026-12-02)
     ('Bus Connector', 'tall'),
     ('GPIO Connector', 'tall'),   # box headers for ribbon cables: the cable's plug comes up through the top (owner)
     ('SW_DIP', 'tall'),
