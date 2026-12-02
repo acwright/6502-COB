@@ -11,8 +11,7 @@
     "Tools/data/orders.json",
     "Tools/production/options.json",
     "Tools/production/plugin.json",
-    "Tools/production/rotations.json",
-    "Tools/bom/catalogue.json"
+    "Tools/production/rotations.json"
    ],
    "outputs": [
     "Production/{board}/Rev {rev}/*"

@@ -8,7 +8,8 @@ in KiCad's window (with its own time in it) stays as good as one made here.
 
   keep(ctx, rel, new, same)   the bytes to write for rel: what's there when same(there, new), else new
   zip_same(a, b)              two production zips with the same files, each the same but for its time
-  pdf_same(a, b)              two PDFs the same but for their creation and modification dates
+  pdf_same(a, b)              two PDFs the same but for their creation and modification dates, and the number Chrome
+                              starts its table headers' IDs from
   step_same(a, b)             two STEP models with the same entities, whatever their order, numbering and file name
   png_same(a, b)              two PNGs with the same picture, however compressed: no pixel more than 32 levels apart
                               (an image saved by an older Pillow, or rendered by an older KiCad)
@@ -47,8 +48,15 @@ def zip_same(a, b):
     return all(undated(A.read(n)) == undated(B.read(n)) for n in A.namelist())
 
 
+def _nodes(b):
+    """Chrome's IDs for a guide's table headers, (node00000018), numbered afresh in the order they appear: it starts
+    them from a different number each run. A cell that points at another header still differs."""
+    ids = {}
+    return re.sub(rb'\(node\d{8}\)', lambda m: b'(node%08d)' % ids.setdefault(m.group(0), len(ids)), b)
+
+
 def pdf_same(a, b):
-    return len(a) == len(b) and undated(a) == undated(b)
+    return len(a) == len(b) and _nodes(undated(a)) == _nodes(undated(b))
 
 
 def _entities(b):
