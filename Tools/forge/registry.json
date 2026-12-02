@@ -370,6 +370,28 @@
    ],
    "make": "cad/parts.py:group_base"
   },
+  "cart-shell": {
+   "about": "The cart shell: its drawing, the cartridge label's template, and its two halves' STLs once the owner approves that drawing (cad/parts.py:shell). The STLs aren't listed as outputs, as they don't exist until then.",
+   "each": "CAD/Parts/{part}/{part}.json",
+   "data_kind": "cart shell",
+   "inputs": [
+    "Hardware/*.kicad_pcb",
+    "Tools/cardedge/standard.json"
+   ],
+   "outputs": [
+    "CAD/Drawings/{part} Drawing.svg",
+    "CAD/Drawings/{part} Drawing.png",
+    "CAD/Parts/{part}/Cart Label Template.svg",
+    "CAD/Parts/{part}/Cart Label Template.pdf"
+   ],
+   "code": [
+    "Tools/cad/parts.py",
+    "Tools/cad/shells.py",
+    "Tools/cad/dimensioned.py",
+    "Tools/cad/board_dump.py"
+   ],
+   "make": "cad/parts.py:shell"
+  },
   "keycaps": {
    "about": "The keycap legend sheets, SVG and PDF, from Keycaps.json, the boards' keys and the keyboard firmware's shift table (cad/parts.py:keycaps).",
    "when": "CAD/Parts/Keycaps/Keycaps.json",

@@ -1,4 +1,4 @@
-"""forge's make functions for the plate, the keyswitch jigs, the enclosure bases and the keycap sheets.
+"""forge's make functions for the plate, the keyswitch jigs, the enclosure bases, the cart shell and the keycap sheets.
 Each returns {path in the repository: content} for its target, from its own data file and the boards' PCBs; forge
 writes only what differs. A drawing's status is the "approved" date in the part's own data file.
 
@@ -7,6 +7,8 @@ writes only what differs. A drawing's status is the "approved" date in the part'
   base(ctx)      CAD/Enclosures/<board>/Base.json: each revision's drawing, and its Base.stl once that's approved
   group_base(ctx)  CAD/Enclosures/<name>/Base.json for an enclosure of several boards (groups.py): its drawing, and
                  its Base.stl once that's approved
+  shell(ctx)     CAD/Parts/<Shell>/<Shell>.json: the cart shell's drawing, its label's template, and its two
+                 halves' STLs once the drawing is approved
   keycaps(ctx)   CAD/Parts/Keycaps/Keycaps.json: each sheet, SVG and PDF
 """
 import os, subprocess, sys
@@ -80,6 +82,24 @@ def group_base(ctx):
     out = {rel + '.svg': dr, rel + '.png': png(dr)}
     if spec.get('approved'):    # the part is made from its drawing only once the drawing is approved
         out[f'CAD/Enclosures/{name}/Base.stl'] = groups.stl_bytes(a, spec)
+    return out
+
+
+def shell(ctx):
+    import shells
+    name, spec = ctx.values['part'], ctx.data
+    g = shells.geometry(ctx.repo, spec)
+    if g['faults']:
+        raise SystemExit('\n'.join(g['faults']))
+    solids = shells.solids(g)
+    dr = shells.drawing(ctx.repo, g, solids)
+    out = {f'CAD/Drawings/{name} Drawing.svg': dr, f'CAD/Drawings/{name} Drawing.png': png(dr)}
+    label = shells.label_svg(g)
+    rel = f'CAD/Parts/{name}/Cart Label Template'
+    out[rel + '.svg'], out[rel + '.pdf'] = label, pdf(label)
+    if spec.get('approved'):    # the halves are made from their drawing only once the drawing is approved
+        for half, part in solids.items():
+            out[f'CAD/Parts/{name}/{name} {half}.stl'] = shells.print_stl(part, half, name)
     return out
 
 
