@@ -66,10 +66,10 @@
  "stacks": {
   "_about": "How each kind of hole goes together, and the hardware it takes, for the mounting drawing. 'below' is under the board, 'above' over it (the same for every board hole), 'part' each hole of a printed part.",
   "screwed": {
-   "text": "A normal hole, from the bottom up: an M3 × 12 pan head through the back of the plate, a female-male standoff, the board, a female-female standoff, the top, and an M3 × 6 pan head.",
+   "text": "A normal hole, from the bottom up: an M3 × 12 pan head through the back of the plate, a female-male nylon standoff, the board, a female-female nylon standoff, the top, and an M3 × 6 pan head.",
    "below": [
     [
-     "M3 × 10 standoff, female-male",
+     "M3 × 10 nylon standoff, female-male",
      1
     ],
     [
@@ -79,16 +79,16 @@
    ]
   },
   "resting": {
-   "text": "{name} on {build}: a female-male standoff stands on the plate with no screw below it.",
+   "text": "{name} on {build}: a female-male nylon standoff stands on the plate with no screw below it.",
    "below": [
     [
-     "M3 × 10 standoff, female-male",
+     "M3 × 10 nylon standoff, female-male",
      1
     ]
    ]
   },
   "on_part": {
-   "text": "{name} on {build}: an M3 × 8 countersunk screw comes up through the {part} and the board into a female-female standoff, then the top.",
+   "text": "{name} on {build}: an M3 × 8 countersunk screw comes up through the {part} and the board into a female-female nylon standoff, then the top.",
    "below": [
     [
      "M3 × 8 countersunk",
@@ -111,9 +111,23 @@
     ]
    ]
   },
+  "support": {
+   "text": "Hole {name} is a support: an M3 × 12 pan head through the back of the plate into a female-female nylon standoff, and the {board} rests on it. The board and the top have no hole there. Never a metal standoff: tracks and vias run under its face.",
+   "below": [
+    [
+     "M3 × 10 nylon standoff, female-female",
+     1
+    ],
+    [
+     "M3 × 12 pan head",
+     1
+    ]
+   ],
+   "above": []
+  },
   "above": [
    [
-    "M3 × 10 standoff, female-female",
+    "M3 × 10 nylon standoff, female-female",
     1
    ],
    [
@@ -144,9 +158,9 @@
   }
  },
  "hardware_order": [
-  "M3 × 10 standoff, female-male",
-  "M3 × 10 standoff, female-female",
-  "M3 × 11 standoff, female-female",
+  "M3 × 10 nylon standoff, female-male",
+  "M3 × 10 nylon standoff, female-female",
+  "M3 × 11 nylon standoff, female-female",
   "M3 × 12 pan head",
   "M3 × 6 pan head",
   "M3 × 16 countersunk",

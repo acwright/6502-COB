@@ -11,6 +11,7 @@ kept beside the part, so it can be changed and checked without drawing it by han
 | a board's top | `CAD/Tops/<board>/Rev X/<board> Top.json` | `<board> Top.svg` and `.stl`, `<board> Top Mockup.png`, and `CAD/Drawings/<board>/Rev X/<board> Top Drawing.svg` and `.png` |
 | an enclosure's top | `CAD/Enclosures/<board>/Rev X/Top.json` | `Top.svg` and `.stl`, `Top Mockup.png`, and `CAD/Drawings/<board>/Rev X/<board> Enclosure Top Drawing.svg` and `.png` |
 | the plate | `CAD/Assembly.json` | `CAD/Parts/Plate/Plate.svg` and `.stl`, `CAD/Drawings/Plate Mounting Drawing` and `Plate Drawing`, each SVG and PNG |
+| a plate of its own, for a build that isn't on the machine's plate (the VCS Board) | `CAD/Parts/<Plate>/<Plate>.json` (kind `plate`) | `<Plate>.svg` and `.stl` beside it, `CAD/Drawings/<Plate> Mounting Drawing` and `<Plate> Drawing`, each SVG and PNG |
 | a keyswitch jig | `CAD/Parts/<Jig>/<Jig>.json` | `<Jig>.svg` and `.stl`, and `CAD/Drawings/<Jig> Drawing.svg` and `.png` |
 | an enclosure's base | `CAD/Enclosures/<board>/Base.json` | each revision's `CAD/Drawings/<board>/Rev X/<board> Enclosure Base Drawing.svg` and `.png`, and its `Base.stl` once that drawing is approved |
 | an enclosure for several boards: its base | `CAD/Enclosures/<name>/Base.json` (kind `group enclosure base`) | `CAD/Drawings/<name>/<name> Enclosure Base Drawing.svg` and `.png`, and `CAD/Enclosures/<name>/Base.stl` once that drawing is approved |
@@ -94,7 +95,8 @@ from, until the part is generated here.
 ## The assembly file
 
 `CAD/Assembly.json` in each machine's repository. Positions are millimetres, looking down on the plate as the
-computer is used: x to the right and y towards the front, from the plate's back-left corner.
+computer is used: x to the right and y towards the front, from the plate's back-left corner. A build that goes on a
+plate of its own has a file in the same form beside that plate, `CAD/Parts/<Plate>/<Plate>.json`, of kind `plate`.
 
 - **`builds`**: each way the machine can be built on the one plate (the KIM has two). A build lists its boards.
 - **A board**: `board`, `rev`, and `repo` when it comes from another repository (the KIM's four-board build uses the
@@ -137,6 +139,8 @@ computer is used: x to the right and y towards the front, from the plate's back-
   the builds they're in, and a note for the drawing. A part with no holes (the ACE's VGA Adapter) is only outlined.
   `spare` marks holes nothing goes in, such as the ACE's two M2 holes under the keyboard, and `hole` gives a
   diameter other than the plate's Ø3.2.
+- **`supports`**: a standoff under the middle of a board that has no hole there: where it is (`at`), the board that rests
+  on it (`what`), and the builds it's in. The plate gets a hole, and the board and the top don't (the VCS Board).
 - **`plate.added`**: a hole added to the plate after plates were made, with the note the drawing shows for it.
 - **`hardware`**, **`notes`**: what the drawing's hardware table and notes need beyond the stacks, which are in
   `standards.json`.
@@ -160,8 +164,9 @@ model, and confirmed by the owner the same day. The owner's rulings on the diffe
 - **Clear acrylic, 3 mm**, for every plate and every top.
 - **A plate is three layers**, each cut from the same `Plate.svg`.
 - **Tops sit on 10 mm standoffs** above the board. M3 throughout, M2.5 for an LCD.
+- **Every standoff is nylon** (owner, 2026-12-02), and the drawings' hardware lists say so.
 - **A normal mounting hole**, from the bottom up: an M3 × 12 pan head through the back of the plate, a female-male
-  standoff, the board, a female-female standoff, the top, and an M3 × 6 pan head.
+  nylon standoff, the board, a female-female nylon standoff, the top, and an M3 × 6 pan head.
 
 ### Plates
 

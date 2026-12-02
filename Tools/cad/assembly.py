@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Reads a machine's assembly file, CAD/Assembly.json, and places its boards on the plate.
+"""Reads a machine's assembly file, CAD/Assembly.json, and places its boards on the plate. A build on a plate of its own
+(the VCS Board's) has an assembly file beside that plate, CAD/Parts/<Plate>/<Plate>.json, of kind "plate", in the same form.
 
-  assembly.py           check this repository's assembly file against its boards and today's CAD/Parts/Plate/Plate.svg
+  assembly.py           check this repository's assembly files against their boards and today's plates
   assembly.py --all     the same for every repository that has one
 
 The check: every mounting hole of every board, placed as the assembly file says, lands on a hole of today's plate or
@@ -16,7 +17,7 @@ front edge at the bottom. "rot" turns the board from its PCB file: 0, 90 (clockw
 The geometry of a placed board comes from its PCB through board_dump.py, run with KiCad's Python once per PCB content
 by forge/kicad.py.
 """
-import json, math, os, subprocess, sys
+import glob, json, math, os, subprocess, sys
 CAD = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(CAD)
 sys.path.insert(0, TOOLS)
@@ -90,11 +91,29 @@ def standards():
     return json.load(open(os.path.join(CAD, 'standards.json')))
 
 
-def load(repo):
-    path = f'{repo_dir(repo)}/{FILE}'
+def own_plates(repo):
+    """The assembly files of the plates beside the machine's own: CAD/Parts/<Plate>/<Plate>.json, of kind "plate"."""
+    root = repo_dir(repo)
+    return [os.path.relpath(p, root) for p in sorted(glob.glob(f'{root}/CAD/Parts/*/*.json'))
+            if os.path.basename(p)[:-5] == os.path.basename(os.path.dirname(p)) and json.load(open(p)).get('kind') == 'plate']
+
+
+def for_board(repo, board):
+    """The assembly that places a board: the machine's own, or that of the plate it has to itself."""
+    for rel in (FILE, *own_plates(repo)):
+        a = load(repo, rel)
+        if a and any(q.name == board for q in [q for b in a['builds'] for q in b['_placed']] + a['_alternatives']):
+            return a
+    raise SystemExit(f'{board}: on no plate in CAD/Assembly.json or CAD/Parts/, which place every board a top is made for')
+
+
+def load(repo, rel=FILE):
+    path = f'{repo_dir(repo)}/{rel}'
     if not os.path.exists(path):
         return None
     a = json.load(open(path))
+    a['_data'] = rel
+    a['_plate'] = 'Plate' if rel == FILE else os.path.basename(rel)[:-5]
     std = standards()
     a['plate'] = {**std['plate'], **a.get('plate', {})}
     a['_std'] = std
@@ -152,9 +171,9 @@ def plate_size(a):
 
 
 def today_plate(a):
-    """Today's CAD/Parts/Plate/Plate.svg: its holes turned into the plate's frame as used. Fusion's exports are sometimes
+    """Today's cut file (CAD/Parts/Plate/Plate.svg): its holes turned into the plate's frame as used. Fusion's exports are sometimes
     turned 180° and sometimes not, so the way round that puts the most board holes on plate holes is taken."""
-    p = fusion.read(f"{repo_dir(a['_repo'])}/CAD/Parts/Plate/Plate.svg")
+    p = fusion.read(f"{repo_dir(a['_repo'])}/CAD/Parts/{a['_plate']}/{a['_plate']}.svg")
     board = [(x, y) for b in a['builds'] for q in b['_placed'] for _, x, y, _ in q.holes()]
     best = None
     for turned in (0, 180):
@@ -170,7 +189,7 @@ def check(a):
     repo = a['_repo']
     W, H = plate_size(a)
     p, turned, plate = today_plate(a)
-    notes.append(f'{repo}: plate {W:g} × {H:g} from the boards and the {a["plate"]["margin"]} mm margin; today\'s Plate.svg is '
+    notes.append(f'{repo}: plate {W:g} × {H:g} from the boards and the {a["plate"]["margin"]} mm margin; today\'s {a["_plate"]}.svg is '
                  f'{p.w:g} × {p.h:g}, drawn turned {turned}° from the view as used')
     if abs(W - p.w) > TOL or abs(H - p.h) > TOL:
         faults.append(f"{repo}: the boards and margin make a {W:g} × {H:g} plate; today's is {p.w:g} × {p.h:g}")
@@ -232,6 +251,15 @@ def check(a):
                 faults.append(f"{repo}: {part['name']} hole ({x}, {y}) is on no plate hole")
             else:
                 used[i].append(part['name'])
+    for s in a.get('supports', []):
+        i = on_plate(*s['at'])
+        if i is None:
+            faults.append(f"{repo}: the support at {tuple(s['at'])} is on no plate hole")
+        else:
+            used[i].append('support')
+        for b in a['builds']:
+            if b['name'] in s['builds'] and not any(q.box[0] < s['at'][0] < q.box[2] and q.box[1] < s['at'][1] < q.box[3] for q in b['_placed']):
+                faults.append(f"{repo}: no board of {b['name']} rests on the support at {tuple(s['at'])}")
     for i, u in used.items():
         if not u:
             x, y, d = plate[i]
@@ -267,8 +295,7 @@ def corner_holes(a, W, H):
 if __name__ == '__main__':
     bad = 0
     n = 0
-    for r in SCOPE:
-        a = load(r)
+    for a in [x for r in SCOPE for x in [load(r), *(load(r, p) for p in own_plates(r))]]:
         if a is None:
             continue
         n += 1

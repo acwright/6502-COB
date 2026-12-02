@@ -104,7 +104,7 @@ def derive(ctx):
     enclosure = ctx.kind == 'enclosure-top'
     board, rev = ctx.values['board'], ctx.values['rev']
     data = ctx.data
-    a = assembly.load(ctx.repo)
+    a = assembly.for_board(ctx.repo, board)
     q = placed(a, board, rev, data.get('spec', {}))
     rep = tops.Top(a, q, enclosure=enclosure).report()
     t = tops.Top(a, q, enclosure=enclosure)     # afresh: report() leaves each opening's polygon cut once already
@@ -150,7 +150,7 @@ def derive(ctx):
            **({'grow': t.std['top']['enclosure_grow']} if enclosure else {}),
            'rot': q.rot, 'size': [r3(W), r3(H)], 'outline': sh['outline'], 'openings': openings, 'holes': holes,
            'covers': covers,
-           'derived': {'from': sources + ['Tools/cad/standards.json'], 'placed_by': 'CAD/Assembly.json',
+           'derived': {'from': sources + ['Tools/cad/standards.json'], 'placed_by': a['_data'],
                        'notes': list(dict.fromkeys(rep['notes']))}}
     return {ctx.data_path: dump(out)}
 

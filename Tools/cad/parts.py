@@ -3,7 +3,8 @@ label's symbols and the keycap sheets.
 Each returns {path in the repository: content} for its target, from its own data file and the boards' PCBs; forge
 writes only what differs. A drawing's status is the "approved" date in the part's own data file.
 
-  plate(ctx)     CAD/Assembly.json: Plate.svg and Plate.stl, the mounting drawing and the plate's drawing
+  plate(ctx)     CAD/Assembly.json, or a plate's own CAD/Parts/<Plate>/<Plate>.json: its cut file and STL, the mounting
+                 drawing and the plate's drawing
   jig(ctx)       CAD/Parts/<Jig>/<Jig>.json: the jig's plan and STL, and its drawing
   base(ctx)      CAD/Enclosures/<board>/Base.json: each revision's drawing, and its Base.stl once that's approved
   group_base(ctx)  CAD/Enclosures/<name>/Base.json for an enclosure of several boards (groups.py): its drawing, and
@@ -32,13 +33,14 @@ def pdf(svg):
 
 def plate(ctx):
     import assembly, plate as P, drawing, dimensioned, solid
-    a = assembly.load(ctx.repo)
+    a = assembly.load(ctx.repo, ctx.data_path)
+    n = a['_plate']
     cut = P.svg(a)
     mount = drawing.svg(a)
     dim = dimensioned.plate_svg(a)
-    return {'CAD/Parts/Plate/Plate.svg': cut, 'CAD/Parts/Plate/Plate.stl': solid.stl(cut, 'Plate.svg'),
-            'CAD/Drawings/Plate Mounting Drawing.svg': mount, 'CAD/Drawings/Plate Mounting Drawing.png': png(mount),
-            'CAD/Drawings/Plate Drawing.svg': dim, 'CAD/Drawings/Plate Drawing.png': png(dim)}
+    return {f'CAD/Parts/{n}/{n}.svg': cut, f'CAD/Parts/{n}/{n}.stl': solid.stl(cut, f'{n}.svg'),
+            f'CAD/Drawings/{n} Mounting Drawing.svg': mount, f'CAD/Drawings/{n} Mounting Drawing.png': png(mount),
+            f'CAD/Drawings/{n} Drawing.svg': dim, f'CAD/Drawings/{n} Drawing.png': png(dim)}
 
 
 def jig(ctx):

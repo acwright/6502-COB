@@ -170,6 +170,34 @@
    ],
    "make": "cad/parts.py:plate"
   },
+  "own-plate": {
+   "about": "A plate of its own for a build that doesn't go on the machine's plate: the same files, from its own data file (cad/parts.py:plate).",
+   "each": "CAD/Parts/{plate}/{plate}.json",
+   "data_kind": "plate",
+   "inputs": [
+    "Hardware/*.kicad_pcb",
+    "Tools/cad/standards.json"
+   ],
+   "outputs": [
+    "CAD/Parts/{plate}/{plate}.svg",
+    "CAD/Parts/{plate}/{plate}.stl",
+    "CAD/Drawings/{plate} Mounting Drawing.svg",
+    "CAD/Drawings/{plate} Mounting Drawing.png",
+    "CAD/Drawings/{plate} Drawing.svg",
+    "CAD/Drawings/{plate} Drawing.png"
+   ],
+   "code": [
+    "Tools/cad/parts.py",
+    "Tools/cad/plate.py",
+    "Tools/cad/drawing.py",
+    "Tools/cad/dimensioned.py",
+    "Tools/cad/solid.py",
+    "Tools/cad/assembly.py",
+    "Tools/cad/board_dump.py",
+    "Tools/cad/fusion.py"
+   ],
+   "make": "cad/parts.py:plate"
+  },
   "top": {
    "about": "A board's top: its cut file and STL, from its data file (cad/topdata.py). forge derive proposes its shape from the board by the rules (cad/tops.py).",
    "each": "CAD/Tops/{board}/Rev {rev}/{board} Top.json",
@@ -711,10 +739,11 @@
    "cwd": "Tools/schematic"
   },
   "cad-assembly": {
-   "about": "CAD/Assembly.json against the boards and the plate (cad/assembly.py).",
+   "about": "CAD/Assembly.json, and any plate's own data file, against the boards and the plates (cad/assembly.py).",
    "inputs": [
     "CAD/Assembly.json",
-    "CAD/Parts/Plate/Plate.svg",
+    "CAD/Parts/*Plate.json",
+    "CAD/Parts/*Plate.svg",
     "ALL:Hardware/*.kicad_pcb",
     "Tools/cad/standards.json"
    ],

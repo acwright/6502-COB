@@ -8,7 +8,8 @@
 A Hole has x, y, d (None for a listed position), its number or name, and uses: {build name: [(what, kind)]}, where
 kind is 'screwed' (a board screws to the plate here), 'resting' (a standoff stands on the plate, no plate hole),
 'on_part' (the board screws to a printed part), 'holds_part' (a printed part bolts to the board, with nothing to the
-plate or the top), 'part' (a printed part screws to the plate) or 'spare' (a hole nothing goes in). A board that
+plate or the top), 'part' (a printed part screws to the plate), 'support' (a standoff on the plate that a board rests
+on, with no hole in the board) or 'spare' (a hole nothing goes in). A board that
 goes together its own way (the ACE SD Adapter, two boards stacked) has its stack in Hole.stacks, by the same what.
 """
 import math
@@ -87,6 +88,13 @@ def _layout(a):
                 out.append(h)
             for b in part['builds']:
                 h.use(b, part['name'] + (' (optional)' if part.get('optional') else ''), 'spare' if part.get('spare') else 'part')
+    for s in a.get('supports', []):
+        h = _find(out, *s['at'])
+        if h is None:
+            h = Hole(*s['at'], d)
+            out.append(h)
+        for b in s['builds']:
+            h.use(b, s['what'], 'support')
     for add in a['plate'].get('added', []):
         h = _find(out, *add['at'])
         if h:
@@ -107,7 +115,7 @@ def svg(a):
     W, H = plate_size(a)
     r = a['plate']['radius']
     out = [f'<?xml version="1.0" encoding="utf-8"?>',
-           f'<!-- Made by Tools/forge from CAD/Assembly.json and the boards\' PCBs. Edit those, not this file. -->',
+           f'<!-- Made by Tools/forge from {a["_data"]} and the boards\' PCBs. Edit those, not this file. -->',
            f'<!-- The plate as the computer is used, seen from above: front edge at the bottom. One 3 mm layer; cut {a["plate"]["layers"]}. -->',
            f'<svg xmlns="http://www.w3.org/2000/svg" width="{_f(W)}mm" height="{_f(H)}mm" viewBox="0 0 {_f(W)} {_f(H)}" version="1.1" style="background-color:rgb(255,255,255)">',
            f'<path d="M{_f(r)},0 L{_f(W - r)},0 A{_f(r)},{_f(r)} 0 0,1 {_f(W)},{_f(r)} L{_f(W)},{_f(H - r)} '

@@ -171,7 +171,7 @@ def plate_svg(a):
     A(f'<rect x="0" y="{ey:g}" width="{W:g}" height="{sheet:g}" fill="#eef1f4" stroke="{INK}" stroke-width="0.35"/>')
     vdim(ey, ey + sheet, W + 8, W + 1, '', side=1)
     t(W + 11, ey + sheet / 2 + 1.1, f'{sheet:g}', 3.4, 'start', DIM)
-    t(W / 2, ey + sheet + 7, f'Edge, from the front: one layer. A plate is {WORDS[layers]} layers, each cut from Plate.svg, '
+    t(W / 2, ey + sheet + 7, f'Edge, from the front: one layer. A plate is {WORDS[layers]} layers, each cut from {a["_plate"]}.svg, '
       f'{sheet * layers:g} mm in all.', 3.2, 'middle', GREY)
     A('</g>')
     plan_bottom = T + ey + sheet + 7
@@ -197,7 +197,7 @@ def plate_svg(a):
     ry += 6.5
     notes = [f'Outline {W:g} × {H:g}, corners R{R:g}. Every hole goes through.',
              f'Hole numbers are the mounting drawing’s, which says what each hole is for.',
-             f'Material: {sheet:g} mm {mat}. Cut {WORDS[layers]} layers from Plate.svg, the cut file generated with '
+             f'Material: {sheet:g} mm {mat}. Cut {WORDS[layers]} layers from {a["_plate"]}.svg, the cut file generated with '
              f'this drawing, and stack them.',
              'All dimensions in mm.']
     for s in notes:
@@ -211,7 +211,7 @@ def plate_svg(a):
     by = max(ry + 10, plan_bottom - 52)
     rows = [('Part', f"{a['machine']} base plate"),
             ('Material', f'{sheet:g} mm {mat}, {WORDS[layers]} layers'),
-            ('Cut file', 'CAD/Parts/Plate/Plate.svg'),
+            ('Cut file', f"CAD/Parts/{a['_plate']}/{a['_plate']}.svg"),
             ('Scale', '1:1 printed at full size'),
             ('Status', status_of(a.get('plate_drawing', {}).get('approved')))]
     rh = 7.4
@@ -228,11 +228,11 @@ def plate_svg(a):
     t(L - 46, 17, f"{a['machine']} base plate: dimensioned drawing", 7.2, weight='bold')
     t(L - 46, 25, 'The plate as it is cut. Where its holes are for, and how it goes together, is the mounting drawing.', 3.6, fill=GREY)
     line(12, SH - 11, SW - 12, SH - 11)
-    t(12, SH - 6, f"6502-{a['_repo']} · CAD/Drawings/Plate Drawing.svg · {WORDS[layers]} layers of {sheet:g} mm {mat}", 3, fill=GREY)
+    t(12, SH - 6, f"6502-{a['_repo']} · CAD/Drawings/{a['_plate']} Drawing.svg · {WORDS[layers]} layers of {sheet:g} mm {mat}", 3, fill=GREY)
     t(SW - 12, SH - 6, '© ' + a.get('drawing', {}).get('year', '2026') + ' A.C. Wright Design', 3, 'end', GREY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
             f'font-family="Helvetica, Arial, sans-serif">'
-            '<!-- Made by Tools/forge from CAD/Assembly.json. Edit that, not this file. -->'
+            f'<!-- Made by Tools/forge from {a["_data"]}. Edit that, not this file. -->'
             '<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
             f'<path d="M0,1 L9,5 L0,9z" fill="{DIM}"/></marker>'
             '<marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'

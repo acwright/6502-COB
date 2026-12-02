@@ -89,6 +89,10 @@ def hardware(a):
         for st_ in h.stacks.values():
             if st_['text'] not in stack:
                 stack.append(st_['text'])
+    for h in holes(a):
+        for what, kind in [u for us in h.uses.values() for u in us]:
+            if kind == 'support':
+                stack.append(st[kind]['text'].format(name=h.name, board=what))
     groups = {}
     for p in positions(a):
         if p.spec.get('count') is False:
@@ -219,7 +223,11 @@ def svg(a):
         for h in hs:
             uses = h.uses.get(name, [])
             kinds = {k for _, k in uses}
-            if 'screwed' in kinds:
+            if 'support' in kinds:
+                circ(h.x, h.y, h.d / 2 + 0.25, '#fff', GRN, 0.55)
+                circ(h.x, h.y, 0.45, GRN, GRN, 0)
+                col = GRN
+            elif 'screwed' in kinds:
                 circ(h.x, h.y, h.d / 2 + 0.25, '#fff', BLUE, 0.55)
                 circ(h.x, h.y, 0.45, BLUE, BLUE, 0)
                 col = BLUE
@@ -279,6 +287,8 @@ def svg(a):
                 out.append(f"{what}, to the {h.spec.get('part', 'printed part')}")
             elif kind == 'holds_part':
                 out.append(f"{what}, holds the {h.spec.get('part', 'printed part')}")
+            elif kind == 'support':
+                out.append(f'Support, under the {what}')
             elif kind == 'spare':
                 out.append(f'{what}, not used')
             else:
@@ -325,6 +335,8 @@ def svg(a):
             key.append(('onpart', f"On the {p.spec['part']}: the board has a hole here and the plate doesn't. The board screws to the {p.spec['part']}, not the plate."))
         if 'holds_part' in p.spec['builds'].values() and not any(s_ == p.spec['part'] for k, s_ in key if k == 'holds'):
             key.append(('holds', p.spec['part']))
+    if 'support' in kinds:
+        key.append(('rest', 'Support: the plate has a hole here and the board has none. The board rests on a nylon standoff.'))
     if 'resting' in kinds:
         key.append(('rest', "Resting: the board has a hole here and the plate doesn't. The standoff stands on the plate."))
     for h in hs:
@@ -358,7 +370,7 @@ def svg(a):
     notes = [p['note'] for p in a.get('printed_parts', []) if p.get('note')]
     notes += [alt['note'] for alt in a.get('alternatives', []) if alt.get('note')]
     notes += dr.get('notes', [])
-    notes += [f"The plate is a stack of {WORDS[a['plate']['layers']]} {a['_std']['sheet']:g} mm {a['_std']['material']} layers, each cut from Plate.svg.",
+    notes += [f"The plate is a stack of {WORDS[a['plate']['layers']]} {a['_std']['sheet']:g} mm {a['_std']['material']} layers, each cut from {a['_plate']}.svg.",
               'The SVG is drawn 1:1, so it can be printed at full size to check a plate.']
     t(rx, ry, 'Notes', 4.2, weight='bold')
     ry += 6.5
@@ -397,7 +409,7 @@ def svg(a):
     t(MARGIN + 8, 15, dr.get('title', f"{a['machine']} base plate: mounting drawing"), 7.2, weight='bold')
     t(MARGIN + 8, 23, dr.get('subtitle', 'Looking down on the plate, as the computer is used. All dimensions in mm.'), 3.6, fill=GREY)
     line(MARGIN, SH - 11, SW - MARGIN, SH - 11)
-    t(MARGIN, SH - 6, f"6502-{a['_repo']} · CAD/Drawings/Plate Mounting Drawing.svg · {WORDS[a['plate']['layers']]} layers of {a['_std']['sheet']:g} mm {a['_std']['material']}", 3, fill=GREY)
+    t(MARGIN, SH - 6, f"6502-{a['_repo']} · CAD/Drawings/{a['_plate']} Mounting Drawing.svg · {WORDS[a['plate']['layers']]} layers of {a['_std']['sheet']:g} mm {a['_std']['material']}", 3, fill=GREY)
     t(SW - MARGIN, SH - 6, '© ' + dr.get('year', '2026') + ' A.C. Wright Design', 3, 'end', GREY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
             f'font-family="Helvetica, Arial, sans-serif">'

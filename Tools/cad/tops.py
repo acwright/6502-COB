@@ -695,7 +695,7 @@ if __name__ == '__main__':
         sys.exit(__doc__)
     repo, board, rev = args[:3]
     enc = '--enclosure' in sys.argv
-    a = assembly.load(repo)
+    a = assembly.for_board(repo, board)
     data = (f"{repo_dir(repo)}/CAD/Enclosures/{board}/Rev {rev}/Top.json" if enc else
             f"{repo_dir(repo)}/CAD/Tops/{board}/Rev {rev}/{board} Top.json")
     spec = json.load(open(data)).get('spec', {}) if os.path.exists(data) else {}
