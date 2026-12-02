@@ -3,8 +3,9 @@ off the plate. The KIM's Keypad LCD Helper and Keypad Helper share one, so the k
 plate (with the COB and the Keypad Card, for example).
 
 Its data is CAD/Enclosures/<name>/Base.json, of kind "group enclosure base": the build in CAD/Assembly.json whose
-layout it keeps, and each board with the revisions it holds. The boards sit as that build places them, so the gaps
-between them are the plate's. CAD/Enclosures/<name>/Top.json beside it is the top's data, as every top's is.
+layout it keeps, and each board with the revisions it holds. The boards sit as that build places them; "gap", if
+given, closes them up front to back to that many mm between one board's outline and the next's, in the build's order
+(the keypad's: 2 mm, as the old Fusion enclosure had them, where the plate has 5). CAD/Enclosures/<name>/Top.json beside it is the top's data, as every top's is.
 
   frame(a, spec)            each board revision placed in the enclosure's frame, the pocket each board drops into,
                             and the faults: a board not in the build, revisions whose holes differ, a part on a
@@ -66,6 +67,19 @@ def frame(a, spec):
                 next((q for q in a['_alternatives'] if q.name == board and q.rev == rev), placed[board])
             s = {k: v for k, v in src.spec.items() if k not in ('top', 'in_place_of')}
             qs.append(assembly.Placed(a['_repo'], {**s, 'rev': rev, 'top': top_spec(a['_repo'], board, rev)}))
+    if 'gap' in spec:
+        # the boards closed up (or opened out) front to back, in the build's order, to this gap between one board's
+        # outline and the next's (every revision's): the build gives the order and the left-right places
+        end = None
+        for board in sorted(spec['boards'], key=lambda b: min(q.outline().bounds[1] for q in qs if q.name == b)):
+            mine = [q for q in qs if q.name == board]
+            top = min(q.outline().bounds[1] for q in mine)
+            shift = 0 if end is None else end + spec['gap'] - top
+            if shift:
+                for i, q in enumerate(qs):
+                    if q.name == board:
+                        qs[i] = assembly.Placed(a['_repo'], {**q.spec, 'at': [q.at[0], round(q.at[1] + shift, 4)]})
+            end = max(q.outline().bounds[3] for q in qs if q.name == board)
     x0 = min(q.outline().bounds[0] for q in qs)
     y0 = min(q.outline().bounds[1] for q in qs)
     x1 = max(q.outline().bounds[2] for q in qs)
