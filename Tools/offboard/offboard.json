@@ -2,7 +2,8 @@
  "_about": "Tools/offboard/gen.py writes each README's 'Off-board headers' section from this file, Tools/data/offboard.json and the newest revision's PCB. Every pin header, pin socket and JST XH header on a newest revision must be an off-board header (a kind below), a jumper in Tools/data/jumpers.json, or listed under not_offboard here or not_offboard_refs in Tools/data/offboard.json, or the check fails. In the texts, {NAME} is filled from the PCB by the finder of that name: 'net' looks at the parts sharing a net with the header (GND and VCC aside), 'board' at every part on the board.",
  "single_board": [
   "ACE|ACE Board",
-  "KIM|KIM Board"
+  "KIM|KIM Board",
+  "VCS|VCS Board"
  ],
  "connector": {
   "single": "PinHeader",

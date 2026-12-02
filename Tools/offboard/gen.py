@@ -29,7 +29,7 @@ To build a board for a case:
 2. Leave off the parts on the board that the table names. A button on the case can work beside the board's own button, but some parts, such as an LED that shares the board's resistor, can't share.
 3. Set any jumper the table mentions. The [Jumpers](#jumpers) section has the rest.
 
-The connector follows the kind of build. A single-board machine, the ACE Board or the KIM Board, uses plain 2.54 mm pin headers, which are simpler and cheaper. A board in a multi-board machine, every COB board and the separate boards of the VCS, the DEV and the KIM, uses JST XH, the family's standard for these headers.
+The connector follows the kind of build. A single-board machine, the ACE Board, the KIM Board or the VCS Board, uses plain 2.54 mm pin headers, which are simpler and cheaper. A board in a multi-board machine, every COB board and the separate boards of the VCS, the DEV and the KIM, uses JST XH, the family's standard for these headers.
 
 """
 TABLE="The table lists every off-board header on each board's newest revision, read from the board's PCB file.\n\n| Board | Rev | Header | Label | Connector | What it's for | Leave off |\n|---|---|---|---|---|---|---|\n"

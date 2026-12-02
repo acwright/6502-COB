@@ -231,12 +231,20 @@ def mtime(repo, path):
         return None
 
 
+def shared_outputs():
+    """The outputs that more than one kind writes."""
+    outs = [o for k in registry().values() for o in set(k.get('outputs', []))]
+    return {o for o in outs if outs.count(o) > 1}
+
+
 def built(t, changed_files):
     """True when forge has made this target since every one of its changed inputs changed: each output it names exists
     and is newer than each of them (a deleted input counts as newest). A wildcard output counts by its newest match:
     forge writes or touches all of a target's files at once, and a pattern may also match a file the target doesn't
-    make (an enclosure's base from Fusion, kept for a revision until its drawing is approved)."""
-    if not t.makes():
+    make (an enclosure's base from Fusion, kept for a revision until its drawing is approved). An output that more than
+    one kind writes, the README, shows nothing by its time, so such a target is never taken as built: an edit by hand,
+    or another section made, would hide it."""
+    if not t.makes() or any(o in shared_outputs() for o in t.spec.get('outputs', [])):
         return False
     outs = []
     for o in t.outputs():
