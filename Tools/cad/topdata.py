@@ -30,6 +30,9 @@ ABOUT = ("A top, as it is cut. spec: what a person decides and no rule gives, as
          "top). derived: the files the shape came from and the rules' notes on it, for agents. Millimetres, from the "
          "top's back-left corner, seen from above.")
 
+ABOUT_GROUP = ("The top of an enclosure that holds several boards (its Base.json, beside it, lists them), as it is cut. "
+               "Each opening's refs are board|reference. The rest is as every top's data file: " + ABOUT)
+
 
 def f(v):
     return f'{round(v, 3):g}'
@@ -152,6 +155,73 @@ def derive(ctx):
     return {ctx.data_path: dump(out)}
 
 
+def derive_group(ctx):
+    """forge derive: an enclosure top over several boards (groups.py), its shape proposed afresh by the rules from
+    every revision of every board the enclosure's Base.json lists, each with its own top's spec."""
+    import assembly, groups, mockup
+    from dimensioned import _parts_text
+    name = ctx.values['enclosure']
+    data = ctx.data
+    a = assembly.load(ctx.repo)
+    spec = groups.load_spec(ctx.repo, name)
+    rep = groups.GroupTop(a, spec).report()
+    t = groups.GroupTop(a, spec)     # afresh: report() leaves each opening's polygon cut once already
+    sh = shape(t, True)
+    values = {}
+    for q, _, _ in t.frame['members']:
+        for p in q.data['parts']:
+            values.setdefault(q.name, {}).setdefault(p['ref'], p['value'])
+    std = t.std['openings']
+    W, H = sh['W'], sh['H']
+    openings = []
+    for op, cut in zip(rep['openings'], sh['cuts']):
+        b = op['box']
+        kinds = list(dict.fromkeys(op.get('member_kinds') or [op['kind']]))
+        radius = op['radius'] if op.get('radius') is not None else \
+            '/'.join(dict.fromkeys(f"{std[k]['radius']:g}" for k in kinds if 'radius' in std.get(k, {}))) or None
+        e = [n for n, out in (('back', b[1] < 0), ('front', b[3] > H), ('left', b[0] < 0), ('right', b[2] > W)) if out]
+        by = {}
+        for r in op['refs']:
+            board, ref = r.split('|', 1)
+            by.setdefault(board, []).append(ref)
+        what = '; '.join(f'{board}: {_parts_text(refs, values[board])}' for board, refs in by.items())
+        if len(what) > 46:      # as _parts_text keeps one board's: the drawing's column holds 46 characters
+            what = what[:44].rsplit(',', 1)[0].rstrip(' …') + ' …'
+        openings.append({'for': what, 'refs': op['refs'], 'box': [r3(v) for v in b], 'radius': radius, 'edges': e,
+                         'cut': cut, 'rule': ' + '.join(kinds), 'why': op.get('why', '')})
+    whys = {(r3(h['at'][0]), r3(h['at'][1])): h.get('why', '') for h in rep['holes']}
+    holes = []
+    for i, (x, y, d) in enumerate(sh['holes']):
+        m = i < sh['nmount']
+        holes.append({'at': [x, y], 'd': d, 'mount': m,
+                      'for': 'the mounting holes, an M3 screw into each standoff' if m else whys.get((x, y), '')})
+    with tempfile.TemporaryDirectory() as tmp:
+        svg = os.path.join(tmp, 'top.svg')
+        cut_data = {'name': name, 'boards': list(spec['boards']), 'part': 'enclosure top',
+                    'sheet': t.std['sheet'], 'material': t.std['material'], 'size': [r3(W), r3(H)],
+                    'outline': sh['outline'], 'openings': openings, 'holes': holes}
+        open(svg, 'w').write(cut_svg(cut_data, os.path.basename(ctx.data_path)))
+        acrylic, _ = mockup.part_shape(svg, sh['g'])
+        covers = [{'ref': r, 'kind': kd, 'area': [pts(list(p.exterior.coords)) for p in (list(s_.geoms) if hasattr(s_, 'geoms') else [s_])
+                                                  if p.geom_type == 'Polygon' and not p.is_empty]}
+                  for kd, r, s_ in t.covers(acrylic)]
+    rel = lambda p: os.path.relpath(p, ctx.root)
+    sources = [f'CAD/Enclosures/{name}/Base.json']
+    for q, _, _ in t.frame['members']:
+        sources += [rel(q.pcb), rel(assembly.step_path(ctx.repo, q.spec))]
+        top = f'CAD/Tops/{q.name}/Rev {q.rev}/{q.name} Top.json'
+        if os.path.exists(ctx.path(top)):
+            sources.append(top)
+    out = {'_about': ABOUT_GROUP, 'name': name, 'boards': list(spec['boards']), 'part': 'enclosure top',
+           'spec': data.get('spec', {}), **({'approved': data['approved']} if data.get('approved') else {}),
+           'sheet': t.std['sheet'], 'material': t.std['material'], 'standoff': t.std['standoff'],
+           'grow': t.std['top']['enclosure_grow'], 'rot': 0, 'size': [r3(W), r3(H)], 'outline': sh['outline'],
+           'openings': openings, 'holes': holes, 'covers': covers,
+           'derived': {'from': sources + ['Tools/cad/standards.json'], 'placed_by': 'CAD/Assembly.json',
+                       'notes': list(dict.fromkeys(rep['notes']))}}
+    return {ctx.data_path: dump(out)}
+
+
 def dump(d):
     """The data file's text: one key a line at the top, the long lists packed, so a change shows as a small diff."""
     lines = ['{']
@@ -178,7 +248,9 @@ def cut_svg(d, data_name):
     o = d['outline']
     out = ['<?xml version="1.0" encoding="utf-8"?>',
            f'<!-- Made by Tools/forge from {data_name}, beside it. Edit that, not this file. -->',
-           (f'<!-- {d["board"]} Rev {d["rev"]}: its enclosure\'s top, seen from above, as the board sits in it. {d["sheet"]:g} mm {d["material"]}. -->'
+           (f'<!-- The {d["name"]} enclosure\'s top, over {", ".join(d["boards"])}, seen from above, as the boards sit in it. {d["sheet"]:g} mm {d["material"]}. -->'
+            if 'boards' in d else
+            f'<!-- {d["board"]} Rev {d["rev"]}: its enclosure\'s top, seen from above, as the board sits in it. {d["sheet"]:g} mm {d["material"]}. -->'
             if d['part'] == 'enclosure top' else
             f'<!-- {d["board"]} Rev {d["rev"]}: its top, as the board sits on the plate, seen from above. {d["sheet"]:g} mm {d["material"]}. -->'),
            f'<svg xmlns="http://www.w3.org/2000/svg" width="{f(W)}mm" height="{f(H)}mm" viewBox="0 0 {f(W)} {f(H)}" version="1.1" style="{BACKGROUND}">']

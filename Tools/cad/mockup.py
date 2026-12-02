@@ -82,6 +82,36 @@ def board_image_at(pcb, e, rot, g):
     return bg, k
 
 
+def group_image(repo, name, g):
+    """The boards of an enclosure for several boards (groups.py), each at its placed revision, rendered by KiCad and
+    laid out as they sit in it, MARGIN (plus the enclosure's growth g) round them. Returns (image, k) as
+    board_image_at does: the top's own (0, 0), less g, is at (MARGIN*k, MARGIN*k)."""
+    import groups
+    a = assembly.load(repo)
+    f = groups.frame(a, groups.load_spec(repo, name))
+    first = {}
+    for q, dx, dy in f['members']:
+        first.setdefault(q.name, (q, dx, dy))
+    renders = []
+    for q, dx, dy in first.values():
+        if q.rot:
+            raise SystemExit(f'{name}: the {q.name} is turned, which group_image does not draw yet')
+        e = q.data['edge_box']
+        w, h = e[2] - e[0], e[3] - e[1]
+        im, k, (bx, by) = render(q.pcb, w, h)
+        renders.append((im, k, bx, by, w, h, dx, dy))
+    k = min(r[1] for r in renders)
+    m = MARGIN + g
+    canvas = Image.new('RGBA', (int(round((f['W'] + 2 * m) * k)), int(round((f['H'] + 2 * m) * k))), (236, 239, 243, 255))
+    for im, ki, bx, by, w, h, dx, dy in renders:
+        crop = im.crop((int(round(bx - MARGIN * ki)), int(round(by - MARGIN * ki)),
+                        int(round(bx + (w + MARGIN) * ki)), int(round(by + (h + MARGIN) * ki))))
+        if ki != k:
+            crop = crop.resize((int(round(crop.width * k / ki)), int(round(crop.height * k / ki))), Image.LANCZOS)
+        canvas.alpha_composite(crop, (int(round((g + dx) * k)), int(round((g + dy) * k))))
+    return canvas, k
+
+
 def part_shape(path, g):
     """A top's SVG as shapely, in the board's frame as placed (back-left at 0, 0): (acrylic, outline)."""
     p = fusion.read(path)
@@ -171,12 +201,15 @@ def from_data(ctx):
     import io, topdata
     from shapely.affinity import translate
     d = ctx.data
-    board, rev = d['board'], d['rev']
     enclosure = d['part'] == 'enclosure top'
     g = d.get('grow', 0)
-    pcb = ctx.path(f'Hardware/{board}/Rev {rev}/{board}.kicad_pcb')
-    e = assembly.board_data(pcb)['edge_box']
-    base, k = board_image_at(pcb, e, d['rot'], g)
+    if 'boards' in d:     # an enclosure for several boards
+        base, k = group_image(ctx.repo, d['name'], g)
+    else:
+        board, rev = d['board'], d['rev']
+        pcb = ctx.path(f'Hardware/{board}/Rev {rev}/{board}.kicad_pcb')
+        e = assembly.board_data(pcb)['edge_box']
+        base, k = board_image_at(pcb, e, d['rot'], g)
     fsz = max(18, int(k * 4.2))
     font, small = ImageFont.truetype(FONT, fsz), ImageFont.truetype(FONT, max(12, int(k * 2.4)))
     big = ImageFont.truetype(FONT, int(fsz * 1.35))
@@ -185,16 +218,17 @@ def from_data(ctx):
         svg = os.path.join(t, fname)
         open(svg, 'w').write(topdata.cut_svg(d, os.path.basename(ctx.data_path)))
         acrylic, _ = part_shape(svg, g)
-    probs = [(c['kind'], c['ref'], unary_union([Polygon(r) for r in c['area']])) for c in d.get('covers', [])]
+    probs = [(c['kind'], c['ref'].split('|')[-1], unary_union([Polygon(r) for r in c['area']])) for c in d.get('covers', [])]
     panel = draw(base, k, acrylic.buffer(0), probs, small) if not g else \
         draw(base, k, translate(acrylic, g, g), [(kd, r, translate(s, g, g)) for kd, r, s in probs], small)
     gap = int(8 * k)
-    name = f'{board} Rev {rev}' + (", its enclosure's top" if enclosure else ' top')
+    name = f"The {d['name']} enclosure's top" if 'boards' in d else \
+        f'{board} Rev {rev}' + (", its enclosure's top" if enclosure else ' top')
     W0, H0 = d['size']
     nmount = sum(1 for h in d['holes'] if h.get('mount'))
     lines = [f'Clear acrylic, {d["sheet"]:g} mm, {W0:.1f} × {H0:.1f} mm, cut from {fname}. Seen from above, as the '
              f'computer is used.',
-             f'It sits on {d["standoff"]:g} mm standoffs over the board, with an M3 × 6 pan head at each of its '
+             f'It sits on {d["standoff"]:g} mm standoffs over the {"boards" if "boards" in d else "board"}, with an M3 × 6 pan head at each of its '
              f'{nmount} mounting holes.']
     legend = [(SWATCH, 'the top, frosted here so it shows')]
     if any(p[0] == 'tall' for p in probs):

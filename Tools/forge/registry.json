@@ -201,6 +201,21 @@
    "make": "cad/topdata.py:cut",
    "derive": "cad/topdata.py:derive"
   },
+  "group-top": {
+   "about": "The top of an enclosure for several boards (cad/groups.py): its cut file and STL, from its data file (cad/topdata.py). forge derive proposes its shape from every revision of every board its Base.json lists.",
+   "each": "CAD/Enclosures/{enclosure}/Top.json",
+   "outputs": [
+    "CAD/Enclosures/{enclosure}/Top.svg",
+    "CAD/Enclosures/{enclosure}/Top.stl"
+   ],
+   "code": [
+    "Tools/cad/topdata.py",
+    "Tools/cad/solid.py",
+    "Tools/cad/fusion.py"
+   ],
+   "make": "cad/topdata.py:cut",
+   "derive": "cad/topdata.py:derive_group"
+  },
   "top-mockup": {
    "about": "A board's top over KiCad's render of the board, from its data file (cad/mockup.py).",
    "each": "CAD/Tops/{board}/Rev {rev}/{board} Top.json",
@@ -237,6 +252,27 @@
    ],
    "make": "cad/mockup.py:from_data"
   },
+  "group-mockup": {
+   "about": "The top of an enclosure for several boards over KiCad's renders of its boards, laid out as they sit in it, from its data file (cad/mockup.py).",
+   "each": "CAD/Enclosures/{enclosure}/Top.json",
+   "inputs": [
+    "CAD/Enclosures/{enclosure}/Base.json",
+    "CAD/Assembly.json",
+    "Hardware/*.kicad_pcb",
+    "Models/"
+   ],
+   "outputs": [
+    "CAD/Enclosures/{enclosure}/Top Mockup.png"
+   ],
+   "code": [
+    "Tools/cad/mockup.py",
+    "Tools/cad/topdata.py",
+    "Tools/cad/groups.py",
+    "Tools/cad/fusion.py",
+    "Tools/cad/board_dump.py"
+   ],
+   "make": "cad/mockup.py:from_data"
+  },
   "top-drawing": {
    "about": "A board's top's dimensioned drawing, SVG and PNG, from its data file (cad/dimensioned.py).",
    "each": "CAD/Tops/{board}/Rev {rev}/{board} Top.json",
@@ -256,6 +292,19 @@
    "outputs": [
     "CAD/Drawings/{board}/Rev {rev}/{board} Enclosure Top Drawing.svg",
     "CAD/Drawings/{board}/Rev {rev}/{board} Enclosure Top Drawing.png"
+   ],
+   "code": [
+    "Tools/cad/dimensioned.py",
+    "Tools/cad/topdata.py"
+   ],
+   "make": "cad/dimensioned.py:top_drawing"
+  },
+  "group-drawing": {
+   "about": "The top of an enclosure for several boards: its dimensioned drawing, SVG and PNG, from its data file (cad/dimensioned.py).",
+   "each": "CAD/Enclosures/{enclosure}/Top.json",
+   "outputs": [
+    "CAD/Drawings/{enclosure}/{enclosure} Enclosure Top Drawing.svg",
+    "CAD/Drawings/{enclosure}/{enclosure} Enclosure Top Drawing.png"
    ],
    "code": [
     "Tools/cad/dimensioned.py",
@@ -297,7 +346,30 @@
     "Tools/cad/dimensioned.py",
     "Tools/cad/board_dump.py"
    ],
-   "make": "cad/parts.py:base"
+   "make": "cad/parts.py:base",
+   "data_kind": "enclosure base"
+  },
+  "group-base": {
+   "about": "The base of an enclosure for several boards: its drawing, and its Base.stl once the owner approves that drawing (cad/parts.py:group_base). The STL isn't listed as an output, as it doesn't exist until then.",
+   "each": "CAD/Enclosures/{enclosure}/Base.json",
+   "data_kind": "group enclosure base",
+   "inputs": [
+    "CAD/Assembly.json",
+    "Hardware/*.kicad_pcb"
+   ],
+   "outputs": [
+    "CAD/Drawings/{enclosure}/{enclosure} Enclosure Base Drawing.svg",
+    "CAD/Drawings/{enclosure}/{enclosure} Enclosure Base Drawing.png"
+   ],
+   "code": [
+    "Tools/cad/parts.py",
+    "Tools/cad/groups.py",
+    "Tools/cad/bases.py",
+    "Tools/cad/tops.py",
+    "Tools/cad/dimensioned.py",
+    "Tools/cad/board_dump.py"
+   ],
+   "make": "cad/parts.py:group_base"
   },
   "keycaps": {
    "about": "The keycap legend sheets, SVG and PDF, from Keycaps.json, the boards' keys and the keyboard firmware's shift table (cad/parts.py:keycaps).",

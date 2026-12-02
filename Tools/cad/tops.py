@@ -110,9 +110,11 @@ def round_out(b, step):
 
 
 class Top:
-    def __init__(self, a, q, enclosure=False):
+    def __init__(self, a, q, enclosure=False, raw=False):
+        # raw: only the board's own openings and holes, before the rules that join them and run them out through the
+        # edge, for an enclosure that holds several boards (groups.py), which applies those to them all at once
         self.a, self.q = a, q
-        self.enclosure = enclosure
+        self.enclosure, self.raw = enclosure, raw
         std = a['_std']
         self.std = std
         spec = q.spec.get('top') or {}
@@ -286,6 +288,10 @@ class Top:
             c = self.tb(p['top'] or p['body'] or p['pads'])
             self.holes.append({'refs': [h['ref']], 'x': (c[0] + c[2]) / 2, 'y': (c[1] + c[3]) / 2, 'd': h['d'], 'why': h.get('why', '')})
         self.follow_placed()
+        if self.raw:
+            if spec.get('keep'):
+                raise SystemExit(f'{q.name} Rev {q.rev}: a top that keeps acrylic in its keyboard window has no enclosure for several boards yet')
+            return
         self.clear_holes()
         self.merge()
         self.keep()

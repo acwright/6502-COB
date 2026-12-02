@@ -11,6 +11,8 @@ for repo in REPOS:
             if not os.path.exists(pcb): print('NO PCB',repo,f);bad+=1;continue
             c=pcb_holes(pcb);h=svg_holes(open(f,errors='replace').read());ok=fits(h,c)
             if ok is False: print('DOES NOT FIT',repo,f);bad+=1
-    for f in glob.glob('CAD/Tops/*.svg')+glob.glob('CAD/Tops/*.lbrn2')+glob.glob('CAD/Enclosures/*/*.svg'):
+    # an enclosure for several boards (Tools/cad/groups.py) has one top for all its boards' revisions, beside its Base.json
+    group=lambda f:os.path.exists(os.path.dirname(f)+'/Base.json') and '"group enclosure base"' in open(os.path.dirname(f)+'/Base.json').read()
+    for f in glob.glob('CAD/Tops/*.svg')+glob.glob('CAD/Tops/*.lbrn2')+[f for f in glob.glob('CAD/Enclosures/*/*.svg') if not group(f)]:
         print('UNVERSIONED',repo,f);bad+=1
 print(f'{n} checked, {bad} problems')

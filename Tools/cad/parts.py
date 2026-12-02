@@ -5,6 +5,8 @@ writes only what differs. A drawing's status is the "approved" date in the part'
   plate(ctx)     CAD/Assembly.json: Plate.svg and Plate.stl, the mounting drawing and the plate's drawing
   jig(ctx)       CAD/Parts/<Jig>/<Jig>.json: the jig's plan and STL, and its drawing
   base(ctx)      CAD/Enclosures/<board>/Base.json: each revision's drawing, and its Base.stl once that's approved
+  group_base(ctx)  CAD/Enclosures/<name>/Base.json for an enclosure of several boards (groups.py): its drawing, and
+                 its Base.stl once that's approved
   keycaps(ctx)   CAD/Parts/Keycaps/Keycaps.json: each sheet, SVG and PDF
 """
 import os, subprocess, sys
@@ -63,6 +65,21 @@ def base(ctx):
         out[rel + '.svg'], out[rel + '.png'] = dr, png(dr)
         if approved.get(rev):    # the part is made from its drawing only once the drawing is approved
             out[f'CAD/Enclosures/{board}/Rev {rev}/Base.stl'] = stl
+    return out
+
+
+def group_base(ctx):
+    import assembly, groups, dimensioned
+    name, spec = ctx.values['enclosure'], ctx.data
+    a = assembly.load(ctx.repo)
+    g = groups.base_geometry(a, spec)
+    if g['faults']:
+        raise SystemExit('\n'.join(g['faults']))
+    dr = dimensioned.base_svg(a, name, None, spec, g)
+    rel = f'CAD/Drawings/{name}/{name} Enclosure Base Drawing'
+    out = {rel + '.svg': dr, rel + '.png': png(dr)}
+    if spec.get('approved'):    # the part is made from its drawing only once the drawing is approved
+        out[f'CAD/Enclosures/{name}/Base.stl'] = groups.stl_bytes(a, spec)
     return out
 
 

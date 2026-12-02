@@ -433,6 +433,9 @@ def jig_svg(a, name, spec, g):
 # An enclosure base: drawn from bases.py's geometry, the data its STL is made from.
 
 def base_svg(a, board, rev, spec, g):
+    """A base's drawing: one board's (rev, the revision whose drawing it is), or an enclosure's for several boards
+    (rev None, board the enclosure's name)."""
+    group = rev is None
     W, H, w, R = g['W'], g['H'], g['wall'], g['corner']
     fl, top, bh, f = g['floor'], g['height'], g['boss_height'], g['foot']
     k = 1.0 if W >= 180 else (1.5 if W >= 110 else 2.0)
@@ -462,7 +465,8 @@ def base_svg(a, board, rev, spec, g):
     # the plan, seen from above: the floor, the rim darker, the bosses and their pads, every hole white
     A(f'<g transform="translate({L} {T}) scale({k:g})">')
     A(f'<path d="{rrect(0, 0, W, H, R)}" fill="#c9d3de" stroke="{INK}" stroke-width="{0.45 / k:g}"/>')
-    A(f'<path d="{rrect(w, w, g["board_W"], g["board_H"], g["board_R"])}" fill="#eef2f6" stroke="{INK}" stroke-width="{0.3 / k:g}"/>')
+    for px, py, pw, ph, pr in g['pockets']:
+        A(f'<path d="{rrect(px, py, pw, ph, pr)}" fill="#eef2f6" stroke="{INK}" stroke-width="{0.3 / k:g}"/>')
     for _, x, y, _, bd, join in bosses:
         r = bd / 2
         if join:
@@ -516,15 +520,27 @@ def base_svg(a, board, rev, spec, g):
     line(L - 40, T, L - 40, T + PH, DIM, 0.22, ARW)
     t(L - 41.3, T + PH / 2, f'{H:g}', 3.4, 'middle', DIM, rot=-90)
     # callouts under the plan: the rim's inside, the corners
-    t(L + PW, T + PH + 6, f"R{R:g}, 4 corners. Rim {w:g} thick; inside it, the board's outline: "
-      f"{g['board_W']:g} × {g['board_H']:g}, R{g['board_R']:g}", 3, 'end', DIM)
-    t(L, T + PH + 6, f'Seen from above, as the board sits in it. Scale {k:g}:1.', 3.2, 'start', GREY)
+    if group:
+        t(L + PW, T + PH + 6, f"R{R:g}, 4 corners. Rim {w:g} thick; inside it, a pocket for each board:", 3, 'end', DIM)
+        for i, (px, py, pw, ph, pr) in enumerate(g['pockets']):
+            t(L + PW, T + PH + 10 + 4 * i, f"{g['fits'][i].split(' Rev ')[0]}, {round(pw, 2):g} × {round(ph, 2):g}, R{pr:g}, at ({round(px, 2):g}, {round(py, 2):g})", 3, 'end', DIM)
+        t(L, T + PH + 6, f'Seen from above, as the boards sit in it. Scale {k:g}:1.', 3.2, 'start', GREY)
+    else:
+        t(L + PW, T + PH + 6, f"R{R:g}, 4 corners. Rim {w:g} thick; inside it, the board's outline: "
+          f"{g['board_W']:g} × {g['board_H']:g}, R{g['board_R']:g}", 3, 'end', DIM)
+        t(L, T + PH + 6, f'Seen from above, as the board sits in it. Scale {k:g}:1.', 3.2, 'start', GREY)
 
     # two sections, 4:1: through a pad that joins the rim (or a corner boss), and through a boss that stands free
     S = 4
-    SY = T + PH + 30
+    SY = T + PH + 30 + (4 * len(g['pockets']) if group else 0)
     joined = next((b for b in bosses if b[5]), None) or bosses[0]
     free = next((b for b in bosses if not b[5] and min(b[1], b[2], W - b[1], H - b[2]) > b[4] / 2 + w + f), None)
+    if group:   # free of every pocket's rim, as far as its section reaches either side (several pockets: a rib between)
+        from shapely.geometry import Point, box as sbox
+        from shapely.ops import unary_union
+        rims = unary_union([sbox(px, py, px + pw, py + ph).buffer(-pr, join_style='mitre').buffer(pr, quad_segs=64).exterior
+                            for px, py, pw, ph, pr in g['pockets']])
+        free = next((b for b in bosses if not b[5] and rims.distance(Point(b[1], b[2])) > b[4] / 2 + f + 4), None)
     sx = L
 
     def section(b, label, from_edge):
@@ -543,7 +559,15 @@ def base_svg(a, board, rev, spec, g):
         A(f'<g>')
         # the profile, filled: floor, rim (from the edge), the boss with its foot rounds, less the hole
         pts = []
-        if from_edge:
+        if from_edge and not join and c - r > w + 0.01:
+            # a boss that stands clear of the rim, its foot rounded on both sides, the rim beyond it
+            m = math
+            pts = [(0, 0), (u1, 0), (u1, fl), (c + r + f, fl)]
+            pts += [(c + r + f - f * m.sin(th / 12 * m.pi / 2), fl + f - f * m.cos(th / 12 * m.pi / 2)) for th in range(1, 13)]
+            pts += [(c + r, fl + bh), (c + d / 2, fl + bh), (c + d / 2, 0), (c - d / 2, 0), (c - d / 2, fl + bh), (c - r, fl + bh)]
+            pts += [(c - r - f + f * m.sin(th / 12 * m.pi / 2), fl + f - f * m.cos(th / 12 * m.pi / 2)) for th in range(12, 0, -1)]
+            pts += [(max(c - r - f, w), fl), (w, fl), (w, top), (0, top)]
+        elif from_edge:
             pts = [(0, 0), (u1, 0), (u1, fl), (c + r + f, fl)]
             pts += [(c + r + f - f * math.sin(th / 12 * math.pi / 2), fl + f - f * math.cos(th / 12 * math.pi / 2)) for th in range(1, 13)]
             pts += [(c + r, fl + bh), (c + d / 2, fl + bh), (c + d / 2, 0), (c - d / 2, 0), (c - d / 2, fl + bh),
@@ -584,7 +608,7 @@ def base_svg(a, board, rev, spec, g):
             line(U(0), yc, U(c), yc, DIM, 0.2, ARW)
             t(U(c / 2), yc + 4.4, f'{c:g}', 3, 'middle', DIM)
         yt = Z(top + 2.6) - 3
-        lo = c - r if not (from_edge and join) else w
+        lo = c - r if not (from_edge and (join or c - r <= w + 0.01)) else w
         line(U(c + r), Z(fl + bh) - 1, U(c + r), yt - 1, DIM, 0.12)
         line(U(lo), Z(fl + bh) - 1, U(lo), yt - 1, DIM, 0.12)
         line(U(lo), yt, U(c + r), yt, DIM, 0.2, ARW)
@@ -602,7 +626,8 @@ def base_svg(a, board, rev, spec, g):
         return U(u1)
 
     n_joined = bosses.index(joined) + 1
-    kind = 'a pad that joins the rim' if joined[5] else 'a corner boss'
+    near = not joined[5] and min(joined[1], joined[2], W - joined[1], H - joined[2]) - joined[4] / 2 > w + 0.01
+    kind = 'a pad that joins the rim' if joined[5] else ('a boss beside the rim' if near else 'a corner boss')
     section(joined, f'Section through hole {n_joined}, {kind}, 4:1', True)
     if free:
         section(free, f'Section through hole {bosses.index(free) + 1}, a boss that stands free, 4:1', False)
@@ -624,17 +649,28 @@ def base_svg(a, board, rev, spec, g):
     ry += 6 + len(bosses) * 5.05 + 7
     t(RX, ry, 'Fits', 4.4, weight='bold')
     ry += 6.5
-    t(RX, ry, f"{board} Rev " + ' and '.join(sorted(g['fits'], reverse=True))
-      , 3)
-    ry += 5.05 + 7
+    if group:
+        for line_ in g['fits']:
+            t(RX, ry, line_, 3)
+            ry += 5.05
+        ry += 7
+    else:
+        t(RX, ry, f"{board} Rev " + ' and '.join(sorted(g['fits'], reverse=True))
+          , 3)
+        ry += 5.05 + 7
     t(RX, ry, 'Notes', 4.4, weight='bold')
     ry += 6.5
     nM = collections.Counter(b[3] for b in bosses)
-    notes = [f"3D-printed, flat, floor down: {W:g} × {H:g} × {top:g}. A floor {fl:g} thick, the board's outline grown "
-             f"by {w:g} on every side, and a rim {w:g} thick round the board, {top - fl:g} above the floor.",
-             f"The board drops into the rim and rests on the bosses, {bh:g} above the floor: trim its leads to clear "
-             f"the floor.",
-             '; '.join(f"{n} × Ø{d:g} through, each on a Ø{spec['bosses'][f'{d:g}']:g} boss" for d, n in sorted(nM.items(), reverse=True)) + '.',
+    notes = ([f"3D-printed, flat, floor down: {W:g} × {H:g} × {top:g}. A floor {fl:g} thick, the boards' area grown "
+              f"by {w:g} on every side, and a rim at least {w:g} thick round each board, {top - fl:g} above the floor.",
+              f"Each board drops into its own pocket and rests on the bosses, {bh:g} above the floor: trim the leads "
+              f"to clear the floor. A pocket is the box round every revision of its board, so each one fits."]
+             if group else
+             [f"3D-printed, flat, floor down: {W:g} × {H:g} × {top:g}. A floor {fl:g} thick, the board's outline grown "
+              f"by {w:g} on every side, and a rim {w:g} thick round the board, {top - fl:g} above the floor.",
+              f"The board drops into the rim and rests on the bosses, {bh:g} above the floor: trim its leads to clear "
+              f"the floor."]) + [
+              '; '.join(f"{n} × Ø{d:g} through, each on a Ø{spec['bosses'][f'{d:g}']:g} boss" for d, n in sorted(nM.items(), reverse=True)) + '.',
              "Printed whole, as drawn, even where it is bigger than a printer's bed: a builder with a smaller bed "
              'splits it.',
              'All dimensions in mm.']
@@ -645,11 +681,12 @@ def base_svg(a, board, rev, spec, g):
     SW = RX + 190
     bx, bw = RX, SW - 12 - RX
     by = max(ry + 8, sections_bottom - 44)
-    rows = [('Part', f'{board} Rev {rev} enclosure base'), ('Material', f'3D-printed, {top:g} mm tall'),
-            ('Print file', f'CAD/Enclosures/{board}/Rev {rev}/Base.stl'),
+    part = f'{board} enclosure base' if group else f'{board} Rev {rev} enclosure base'
+    rows = [('Part', part), ('Material', f'3D-printed, {top:g} mm tall'),
+            ('Print file', f'CAD/Enclosures/{board}/Base.stl' if group else f'CAD/Enclosures/{board}/Rev {rev}/Base.stl'),
 
             ('Scale', f'{k:g}:1, sections 4:1, printed at full size'),
-            ('Status', status_of(spec.get('approved', {}).get(rev)))]
+            ('Status', status_of(spec.get('approved') if group else spec.get('approved', {}).get(rev)))]
     rh = 7.4
     A(f'<rect x="{bx:g}" y="{by:g}" width="{bw:g}" height="{rh * len(rows):g}" fill="none" stroke="{INK}" stroke-width="0.4"/>')
     for i, (kk, v) in enumerate(rows):
@@ -660,10 +697,11 @@ def base_svg(a, board, rev, spec, g):
         t(bx + 26, yy + 5, v, 3.3, weight='bold' if i == 0 else 'normal', fill='#b4561e' if kk == 'Status' and 'Draft' in v else INK)
     line(bx + 23.5, by, bx + 23.5, by + rh * len(rows), INK, 0.2)
     SH = max(by + rh * len(rows), sections_bottom) + 20
-    t(L - 46, 17, f'{board} Rev {rev} enclosure base: dimensioned drawing', 7.2, weight='bold')
+    t(L - 46, 17, f'{part}: dimensioned drawing', 7.2, weight='bold')
     t(L - 46, 25, 'The base as it is printed, each hole numbered, and sections through its bosses.', 3.6, fill=GREY)
     line(12, SH - 11, SW - 12, SH - 11)
-    rel = f'CAD/Drawings/{board}/Rev {rev}/{board} Enclosure Base Drawing.svg'
+    rel = f'CAD/Drawings/{board}/{board} Enclosure Base Drawing.svg' if group else \
+        f'CAD/Drawings/{board}/Rev {rev}/{board} Enclosure Base Drawing.svg'
     t(12, SH - 6, f"6502-{a['_repo']} · {rel}", 3, fill=GREY)
     t(SW - 12, SH - 6, '© 2026 A.C. Wright Design', 3, 'end', GREY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
@@ -695,7 +733,8 @@ def top_drawing(ctx):
     """forge build: a top's dimensioned drawing, SVG and PNG, from its data file."""
     import topdata
     d = ctx.data
-    board, rev = d['board'], d['rev']
+    group = 'boards' in d      # an enclosure for several boards (groups.py)
+    board, rev = (d['name'], None) if group else (d['board'], d['rev'])
     enclosure = d['part'] == 'enclosure top'
     W, H = round(d['size'][0], 2), round(d['size'][1], 2)
     k = 1.0 if W >= 180 else (1.5 if W >= 110 else 2.0)   # the drawing's scale, so a small top reads
@@ -763,7 +802,7 @@ def top_drawing(ctx):
         h = max((h for h in others if h['d'] == d_), key=lambda h: (h['at'][0], -h['at'][1]))
         cx, cy = P(*h['at'])
         t(cx + h['d'] / 2 * k + 1.4, cy - 1.4, f"Ø{h['d']:g}", 2.8, fill=DIM, weight='bold')
-    t(L + PW / 2, T + PH + 10, f"Seen from above, as the board sits in the computer. Scale {k:g}:1.", 3.2, 'middle', GREY)
+    t(L + PW / 2, T + PH + 10, f"Seen from above, as the {'boards sit in the enclosure' if group else 'board sits in the computer'}. Scale {k:g}:1.", 3.2, 'middle', GREY)
 
     RX = L + PW + 30
     ry = T - 20
@@ -798,10 +837,10 @@ def top_drawing(ctx):
     SW = RX + 190
     bx, bw = RX, SW - 12 - RX
     by = max(ry + 12, T + PH - 37)
-    part = f'{board} Rev {rev} ' + ('enclosure top' if enclosure else 'top')
-    rows = [('Part', part),
-            ('Material', f"{d['sheet']:g} mm {d['material']}, " + (f"the board's outline grown by {d['grow']:g} mm"
-                          if enclosure else f"on {d['standoff']:g} mm standoffs")),
+    part = f'{board} enclosure top' if group else f'{board} Rev {rev} ' + ('enclosure top' if enclosure else 'top')
+    rows = [('Part', part)] + ([('Boards', ' and '.join(d['boards']))] if group else []) + [
+            ('Material', f"{d['sheet']:g} mm {d['material']}, " + (f"the boards' area grown by {d['grow']:g} mm" if group else
+                          f"the board's outline grown by {d['grow']:g} mm" if enclosure else f"on {d['standoff']:g} mm standoffs")),
             ('Cut file', os.path.relpath(ctx.path(topdata.cut_path(ctx)), ctx.root)),
             ('Scale', f'{k:g}:1 printed at full size' if k != 1 else '1:1 printed at full size'),
             ('Status', status_of(d.get('approved')))]
@@ -818,7 +857,8 @@ def top_drawing(ctx):
     t(L - 46, 17, f'{part}: dimensioned drawing', 7.2, weight='bold')
     t(L - 46, 25, 'The top as it is cut, each opening numbered with what it is for.', 3.6, fill=GREY)
     line(12, SH - 11, SW - 12, SH - 11)
-    rel = f"CAD/Drawings/{board}/Rev {rev}/{board} {'Enclosure ' if enclosure else ''}Top Drawing.svg"
+    rel = f"CAD/Drawings/{board}/{board} Enclosure Top Drawing.svg" if group else \
+        f"CAD/Drawings/{board}/Rev {rev}/{board} {'Enclosure ' if enclosure else ''}Top Drawing.svg"
     t(12, SH - 6, f"6502-{ctx.repo} · {rel}", 3, fill=GREY)
     t(SW - 12, SH - 6, f"© {d.get('year', 2026)} A.C. Wright Design", 3, 'end', GREY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '

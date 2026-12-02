@@ -72,11 +72,24 @@ def geometry(repo, board, spec):
     rrect = sbox(0, 0, bw, bh).buffer(-R, join_style='mitre').buffer(R, quad_segs=64)
     if Polygon(outline).symmetric_difference(rrect).area > 0.05 * (bw + bh):
         faults.append(f"{board}'s outline isn't a rounded rectangle, which is all bases.py draws")
-    bosses = []
+    bosses = place_bosses(board, holes, bw, bh, R, w, spec, faults, (w, w))
+    return {'W': round(bw + 2 * w, 4), 'H': round(bh + 2 * w, 4), 'board_W': bw, 'board_H': bh, 'board_R': R, 'wall': w,
+            'floor': spec['floor'], 'height': spec['height'], 'boss_height': spec['boss_height'], 'foot': spec['foot'],
+            'corner': round(R + w, 4), 'bosses': bosses, 'pockets': [(w, w, bw, bh, R)], 'fits': fits, 'faults': faults}
+
+
+def place_bosses(board, holes, bw, bh, R, w, spec, faults, at):
+    """[(ref, x, y, drill, boss, join)] for one board's holes, (x, y) in the board's own frame from its back-left
+    corner, its outline bw × bh with corners R: each in the base's frame, the board's corner at `at`. join is (dx, dy)
+    towards the straight edge of the rim a D-shaped pad joins, or None. A boss that runs off the base, into the rim,
+    or so close that its foot's round runs into the rim is a fault."""
+    from shapely.geometry import Point, box as sbox
+    rrect = sbox(0, 0, bw, bh).buffer(-R, join_style='mitre').buffer(R, quad_segs=64)
+    out = []
     for ref, x, y, d in holes:
         key = f'{d:g}'
         if key not in spec['bosses']:
-            faults.append(f"{board}'s {ref} is Ø{d:g}, which {ENCLOSURES}/{board}/Base.json gives no boss for")
+            faults.append(f"{board}'s {ref} is Ø{d:g}, which the enclosure's Base.json gives no boss for")
             continue
         bd = spec['bosses'][key]
         r = bd / 2
@@ -92,10 +105,8 @@ def geometry(repo, board, spec):
         corner = abs(r - R) < TOL and any(abs(x - cx) < TOL and abs(y - cy) < TOL for cx in (R, bw - R) for cy in (R, bh - R))
         if join is None and not corner and rrect.exterior.distance(Point(x, y)) < r + spec['foot'] - TOL:
             faults.append(f"{board}'s {ref}: its Ø{bd:g} boss comes so close to the rim that its foot's round runs into it")
-        bosses.append((ref, round(x + w, 4), round(y + w, 4), d, bd, join))
-    return {'W': round(bw + 2 * w, 4), 'H': round(bh + 2 * w, 4), 'board_W': bw, 'board_H': bh, 'board_R': R, 'wall': w,
-            'floor': spec['floor'], 'height': spec['height'], 'boss_height': spec['boss_height'], 'foot': spec['foot'],
-            'corner': round(R + w, 4), 'bosses': bosses, 'fits': fits, 'faults': faults}
+        out.append((ref, round(x + at[0], 4), round(y + at[1], 4), d, bd, join))
+    return out
 
 def solid(g):
     """The base as a build123d part, in the STL's frame (y towards the back, origin at the front-left corner)."""
@@ -103,7 +114,7 @@ def solid(g):
     W, H, w, f = g['W'], g['H'], g['wall'], g['foot']
     floor, top, bh = g['floor'], g['height'], g['boss_height']
     outer = Pos(W / 2, H / 2) * RectangleRounded(W, H, g['corner'])
-    inner = Pos(W / 2, H / 2) * RectangleRounded(g['board_W'], g['board_H'], g['board_R'])
+    inner = Sketch() + [Pos(px + pw / 2, H - py - ph / 2) * RectangleRounded(pw, ph, pr) for px, py, pw, ph, pr in g['pockets']]
     part = extrude(outer, amount=floor) + Pos(0, 0, floor) * extrude(outer - inner, amount=top - floor)
     pads = Sketch()
     for _, x, y, _, bd, join in g['bosses']:
@@ -115,11 +126,25 @@ def solid(g):
     part = (part + Pos(0, 0, floor) * extrude(pads, amount=bh)).clean()
     # each boss's foot: the edges on the floor's top that aren't the rim's
     from shapely.geometry import Point, box as sbox
-    R = g['board_R']
-    rim = sbox(w, w, W - w, H - w).buffer(-R, join_style='mitre').buffer(R, quad_segs=64).exterior
+    from shapely.ops import unary_union
+    rim = unary_union([sbox(px, H - py - ph, px + pw, H - py).buffer(-pr, join_style='mitre').buffer(pr, quad_segs=64).exterior
+                       for px, py, pw, ph, pr in g['pockets']])
     feet = [e for e in part.edges() if abs(e.bounding_box().min.Z - floor) < 1e-6 and abs(e.bounding_box().max.Z - floor) < 1e-6
             and rim.distance(Point(e.center().X, e.center().Y)) > 0.05]
+    # a free boss whose foot's round would just reach the rim (the Keypad Helper's, 1 mm from it: a tangent OCCT
+    # can't fillet) is rounded 0.01 mm less, as Fusion's bases have it to the eye
+    tight = []
+    for _, x, y, _, bd, join in g['bosses']:
+        gap = rim.distance(Point(x, H - y)) - bd / 2
+        if not join and 0.05 < gap < f + 0.005:
+            near = [e for e in feet if Point(e.center().X, e.center().Y).distance(Point(x, H - y)) < bd / 2 + 0.05]
+            tight.append((gap - 0.01, near))
+    for _, near in tight:
+        feet = [e for e in feet if e not in near]
     part = part.fillet(f, feet)
+    for r_, near in tight:
+        part = part.fillet(r_, [e for e in part.edges() if abs(e.bounding_box().min.Z - floor) < 1e-6
+                                and abs(e.bounding_box().max.Z - floor) < 1e-6 and any((e.center() - n.center()).length < 1e-3 for n in near)])
     part -= extrude(Sketch() + [Pos(x, H - y) * Circle(d / 2) for _, x, y, d, _, _ in g['bosses']], amount=top)
     return part.clean()
 
