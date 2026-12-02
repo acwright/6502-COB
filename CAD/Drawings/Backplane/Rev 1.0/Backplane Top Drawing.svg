@@ -121,7 +121,7 @@
 <text x="314" y="256.2" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">2:1 printed at full size</text>
 <line x1="288" y1="258.6" x2="466" y2="258.6" stroke="#16202c" stroke-width="0.2"/>
 <text x="290.5" y="263.6" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Status</text>
-<text x="314" y="263.6" font-size="3.3" text-anchor="start" fill="#b4561e" font-weight="normal">Draft, for the owner’s approval</text>
+<text x="314" y="263.6" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">Approved by the owner, 2026-12-02</text>
 <line x1="311.5" y1="229" x2="311.5" y2="266" stroke="#16202c" stroke-width="0.2"/>
 <text x="12" y="17" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">Backplane Rev 1.0 top: dimensioned drawing</text>
 <text x="12" y="25" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">The top as it is cut, each opening numbered with what it is for.</text>
