@@ -224,12 +224,12 @@ Each revision carries one of three labels:
 | Clock Helper | 1.1 | **Proven design** | Mounting holes moved to the standard, silkscreen. |
 | DB25 Helper | 1.1 | **Proven design** | Mounting holes moved to the standard, silkscreen. |
 | GPIO Breadboard Helper | 1.1 | **Proven design** | Outline clean-up. |
-| GPIO Card | 1.1 | **Proven design** | The bare card edge only. |
+| GPIO Card | 1.1 | **Proven design** | The bare card edge, and the silkscreen. |
 | GPIO Helper | 1.1 | **Proven design** | Mounting holes moved to the standard, silkscreen. |
 | Joystick Helper | 1.1 | **Proven design** | Mounting holes moved to the standard, silkscreen. |
 | Keyboard Encoder Helper | 1.1 | **Proven design** | Mounting holes, silkscreen, and 10k pull-ups on the PS/2 lines, a textbook circuit not yet tried on these lines. |
 | Keyboard Helper | 1.1 | **Proven design** | JLCPCB's marker removed and the logo moved; silkscreen only. |
-| LCD Card | 1.1 | **Proven design** | The bare card edge only. |
+| LCD Card | 1.1 | **Proven design** | The bare card edge, and the silkscreen. |
 | Mega Helper | 1.1 | **Proven design** | JLCPCB's marker removed, J1's reference resized and the logo moved; silkscreen only. |
 | Memory Card | 1.1 | **Proven design** | The bare card edge only. |
 | PS2 Helper | 1.1 | **Proven design** | Resistors moved and tracks rerouted, mounting holes, silkscreen, and 10k pull-ups on the PS/2 lines, a textbook circuit not yet tried on these lines. |
@@ -381,7 +381,7 @@ Five lines of the 6502 bus are shared by every board on it: `RESB`, `IRQB`, `NMI
 
 **Interrupt outputs.** Whatever drives `IRQB` or `NMIB` may only pull it low. Every board is drawn for the parts in its BOM and works as shipped, with no jumper to cut or bridge:
 
-- **A part whose interrupt output is open-drain** (the W65C22N, W65C21N, R6551AP, DS1511Y, DS1501 and TMS9918A) drives the line directly, or through a diode with a solder jumper across it that ships bridged. The diode is fitted either way. To use a part that drives its interrupt high as well as low instead, such as a W65C22S or a replacement of your own, cut the jumper: the diode then lets the part only pull the line low. A board with no diode in the line can't take such a part.
+- **A part whose interrupt output is open-drain** (the W65C22N, W65C21N, W65C21S, R6551AP, DS1511Y, DS1501 and TMS9918A) drives the line directly, or through a diode with a solder jumper across it that ships bridged. The diode is fitted either way. To use a part that drives its interrupt high as well as low instead, such as a W65C22S or a replacement of your own, cut the jumper: the diode then lets the part only pull the line low. A board with no diode in the line can't take such a part. Of the two WDC port chips, only the VIA changes with its suffix: the W65C22S drives its interrupt both ways, but the W65C21S's two interrupt outputs are open-drain, as the W65C21N's are, so a PIA needs no diode.
 - **A part that drives its interrupt high as well as low** (the pico9918, the VERA module, and a microcontroller such as the ATmega1284 or a Raspberry Pi Pico) reaches the line through a diode, a BAT85 or a 1N914, with its cathode toward the part. Where a solder jumper sits across that diode, it ships open. The diode is then the only path to the line, so fit it, and never bridge the jumper, because the part would then hold the line high against every other interrupt source.
 - **A microcontroller wired to the line directly,** as on the ACE Board, the Mega Helper and the Flash Helper, drives it open-drain in its firmware: it sets the pin low or leaves it as an input, and never drives it high.
 

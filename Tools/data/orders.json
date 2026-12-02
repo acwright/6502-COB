@@ -270,7 +270,7 @@
   ],
   "COB|GPIO Card|1.1": [
    "Proven design",
-   "The bare card edge only"
+   "The bare card edge, and the silkscreen"
   ],
   "COB|GPIO Helper|1.1": [
    "Proven design",
@@ -290,7 +290,7 @@
   ],
   "COB|LCD Card|1.1": [
    "Proven design",
-   "The bare card edge only"
+   "The bare card edge, and the silkscreen"
   ],
   "COB|Mega Helper|1.1": [
    "Proven design",

@@ -3682,5 +3682,37 @@
   "note": "On Mouser: Samtec SSW-106-01-T-S, the same socket.",
   "review": null,
   "jameco": null
+ },
+ "W65C02S|DIP-40_W15.24mm": {
+  "id": "W65C02S|DIP-40_W15.24mm",
+  "desc": "W65C02S, DIP-40_W15.24mm",
+  "uses": 7,
+  "mpn": "W65C02S6TPG-14",
+  "mfr": "Western Design Center (WDC)",
+  "digikey": null,
+  "digikey_stock": null,
+  "mouser": "955-W65C02S6TPG-14",
+  "mouser_stock": 786,
+  "lcsc": null,
+  "other": null,
+  "note": null,
+  "review": null,
+  "jameco": null
+ },
+ "W65C22N|DIP-40_W15.24mm": {
+  "id": "W65C22N|DIP-40_W15.24mm",
+  "desc": "W65C22N, DIP-40_W15.24mm",
+  "uses": 7,
+  "mpn": "W65C22N6TPG-14",
+  "mfr": "Western Design Center (WDC)",
+  "digikey": null,
+  "digikey_stock": null,
+  "mouser": "955-W65C22N6TPG-14",
+  "mouser_stock": 547,
+  "lcsc": null,
+  "other": null,
+  "note": null,
+  "review": null,
+  "jameco": null
  }
 }

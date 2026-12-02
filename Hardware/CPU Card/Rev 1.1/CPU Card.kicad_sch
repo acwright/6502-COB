@@ -829,7 +829,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "65C02"
+			(property "Value" "W65C02S"
 				(at 5.08 5.842 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6433,7 +6433,7 @@
 				)
 			)
 		)
-		(property "Value" "65C02"
+		(property "Value" "W65C02S"
 			(at 124.206 46.482 0)
 			(show_name no)
 			(do_not_autoplace no)

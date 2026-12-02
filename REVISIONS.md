@@ -42,7 +42,7 @@ Every revision of every board in this repository, and what is known about each. 
 | GPIO Breadboard Helper | 1.0 | Made, matches order | **Tested** | Y57 | 2025-10-06 | `0dd90c8` | 4 | 58.83×55 | — | — | — |  |
 | GPIO Breadboard Helper | 1.1 | Drawn | **Proven design**: outline clean-up |  |  |  | — | 59×55 | — | — | — |  |
 | GPIO Card | 1.0 | Made, matches order | **Tested** | Y45 | 2024-06-19 | `390cb17` | 3 | 100×57.62 | — | — | — |  |
-| GPIO Card | 1.1 | Drawn | **Proven design**: the bare card edge only |  |  |  | — | 100×57.62 | — | — | — |  |
+| GPIO Card | 1.1 | Drawn | **Proven design**: the bare card edge, and the silkscreen |  |  |  | — | 100×57.62 | — | — | — |  |
 | GPIO Helper | 1.0 | Made, matches order | **Tested** | Y66 | 2025-10-06 | `013b131` | 4 | 100×50 | 5.32–6.25 mm | yes | yes |  |
 | GPIO Helper | 1.1 | Drawn | **Proven design**: mounting holes moved to the standard, silkscreen |  |  |  | — | 100×50 | 6 mm | yes | yes |  |
 | Joystick Helper | 1.0 | Made, matches order | **Tested** | Y73 | 2025-11-16 | `4f73288` | 4 | 50×50 | 5.32–5.68 mm | yes | yes |  |
@@ -52,7 +52,7 @@ Every revision of every board in this repository, and what is known about each. 
 | Keyboard Helper | 1.0 | Made, matches order | **Tested** | Y70 | 2025-10-27 | `3b654ed` | 4 | 335×125 | 5 mm | — | yes |  |
 | Keyboard Helper | 1.1 | Drawn | **Proven design**: JLCPCB's marker removed and the logo moved; silkscreen only |  |  |  | — | 335×125 | 5 mm | — | yes |  |
 | LCD Card | 1.0 | Made, matches order | **Tested** | Y27 | 2024-04-22 | `f77fc20` | 4 | 100×57.62 | — | — | — |  |
-| LCD Card | 1.1 | Drawn | **Proven design**: the bare card edge only |  |  |  | — | 100×57.62 | — | — | — |  |
+| LCD Card | 1.1 | Drawn | **Proven design**: the bare card edge, and the silkscreen |  |  |  | — | 100×57.62 | — | — | — |  |
 | Mega Helper | 1.0 | Made, matches order | **Tested** | Y81 | 2026-01-10 | `affcc47` | 3 | in footprint | — | — | — | symbol has pins the footprint lacks: Arduino header pins |
 | Mega Helper | 1.1 | Drawn | **Proven design**: JLCPCB's marker removed, J1's reference resized and the logo moved; silkscreen only |  |  |  | — | in footprint | — | — | — | symbol has pins the footprint lacks: Arduino header pins |
 | Memory Card | 1.0 | Made, matches order | **Tested** | Y20 | 2024-04-03 | `da975a6` | 4 | 100×57.62 | — | — | — |  |
@@ -222,7 +222,7 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 - Pull-up resistors R1–R6 changed from 1kΩ to 10kΩ. With a 1kΩ pull-up, a device that pulls `IRQB` low sinks 5 mA, more than the 3.2 mA that the W65C22's and W65C21's IRQ outputs are rated for; every CPU board in the family uses 10kΩ.
 - Some tracks are rerouted, as a tidy-up: no part moved, and the circuit is Rev 1.0's.
-- The silkscreen labels U1 `65C02`, the part fitted, and J3 `EXP`, the bus pins it joins, and adds a `6502` label. It drops Rev 1.0's "Jumper J2 for original 6502" note: J2 stays, and the README's *Jumpers* table says what it is for.
+- The silkscreen labels U1 `W65C02S`, the WDC part the parts list orders (`65C02` until 2026-12-02), and J3 `EXP`, the bus pins it joins, and adds a `6502` label. It drops Rev 1.0's "Jumper J2 for original 6502" note: J2 stays, and the README's *Jumpers* table says what it is for.
 - The card edge is bare: no solder mask on the tab, front or back, from where its fillets end, so the fingers seat better in the slot and make better contact. Rev 1.0 has mask between the fingers. The fingers carry no solder paste, so no stencil prints paste onto them. The outline is redrawn to the one card shape every card shares, placed by the fingers: it moved up to 0.1 mm from Rev 1.0's, and no track, pad or hole moved. The ground pours are refilled to suit.
 
 **Rev 1.0**
@@ -265,7 +265,8 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 **Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
 
 - The card edge is bare: no solder mask on the tab, front or back, from where its fillets end, so the fingers seat better in the slot and make better contact. Rev 1.0 has mask between the fingers. The fingers carry no solder paste, so no stencil prints paste onto them. The outline is redrawn to the one card shape every card shares, placed by the fingers: it moved 0.05 mm from Rev 1.0's, and no track, pad or hole moved. The ground pours are refilled to suit.
-- The silkscreen's revision reads Rev 1.1. Nothing else changed: the circuit, parts, tracks and pads are Rev 1.0's.
+- The silkscreen's revision reads Rev 1.1. The circuit, parts, tracks and pads are Rev 1.0's.
+- The silkscreen and the schematic name U2 `W65C22N`, the WDC part the parts list orders, where Rev 1.0's say `65C22` (2026-12-02). A W65C22S fits too: cut `JP1`, so its interrupt goes through the diode.
 
 **Rev 1.0**
 
@@ -328,6 +329,7 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 - The silkscreen's revision reads Rev 1.1. The circuit is Rev 1.0's, with `JP1` bridged as made: the W65C22N's interrupt output is open-drain, so the card works as shipped.
 - The card edge is bare: no solder mask on the tab, front or back, from where its fillets end, so the fingers seat better in the slot and make better contact. Rev 1.0 has mask between the fingers. The fingers carry no solder paste, so no stencil prints paste onto them. The outline is redrawn to the one card shape every card shares, placed by the fingers: it moved up to 0.05 mm from Rev 1.0's, and no track, pad or hole moved. The ground pours are refilled to suit.
+- The silkscreen and the schematic name U1 `W65C22N`, the WDC part the parts list orders, where Rev 1.0's say `65C22` (2026-12-02). A W65C22S fits too: cut `JP1`, so its interrupt goes through the diode.
 
 **Rev 1.0**
 
