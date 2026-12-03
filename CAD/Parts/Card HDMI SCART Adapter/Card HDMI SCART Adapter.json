@@ -1,0 +1,22 @@
+{
+ "_about": "A printed part, which forge makes from this file (Tools/printed/printed.py explains the steps). approved is the date the owner approved its drawing; the STL is made from then on. It goes on top of the board, on the two M3 holes by its notch (25 apart, 12 in from the edge). The adapter boards' sizes are from the pico9918 project's Gerbers (HDMI: Digital A/V v1.1, 22.74 x 31.37; SCART v1.3, 18.67 x 31.37): their screw holes match, 24.71 apart and 3.3 from the socket's edge.",
+ "kind": "printed part",
+ "name": "Card HDMI SCART Adapter",
+ "what": "Holds the pico9918's HDMI or SCART adapter on top of the COB's VGA Card or the VCS's Output Board, over the notch in its edge.",
+ "approved": "2026-12-03",
+ "frame": "from the middle of the notch, at the board's edge (the notch is y −9.5 to 0); z 0 is the board's top face",
+ "notes": ["Fits the VGA Card 1.1 and the Output Board 1.0 and 1.1. The adapter's socket edge is at y 4.5, past the board's edge, so the SCART socket is clear of the Output Board's top.", "Two M3 × 8 nylon countersunk screws to the board, as the adapter sits over them, with nylon nuts under it; two M3 × 6 nylon pan heads and two nylon nuts hold the adapter."],
+ "sections": {"y": 1.17, "x": -12.5},
+ "steps": [
+  {"do": "add", "what": "the plate the adapter rests on", "z": [0, 3], "plan": {"rect": [-16, -16, 16, 5.4], "r": [3, 3, 3, 3]}},
+  {"do": "add", "what": "the frame that drops into the notch and stiffens it", "z": [-1.6, 0], "plan": {"rect": [-15.9, -9.2, 15.9, 5.4], "r": [1, 1, 3, 3], "less": [{"rect": [-8.6, -6, 8.6, 5.4]}]}},
+  {"do": "cut", "what": "the way through for the sockets' pins", "z": [-1.6, 3], "plan": {"rect": [-8.6, -6, 8.6, 6]}},
+  {"do": "cut", "what": "the SCART socket's legs", "z": [1, 3], "plan": {"circle": [0, 0], "d": 4.2}, "at": [[-7.98, -1], [7.98, -1]]},
+  {"do": "cut", "what": "the SCART socket's second row of pins", "z": [0.8, 3], "plan": {"rect": [-5.8, -8.6, 5.8, -5.9]}},
+  {"do": "cut", "what": "the pins of the adapter's audio header", "z": [0.8, 3], "plan": {"rect": [-15.2, -6.5, -9.6, -3.9]}},
+  {"do": "cut", "what": "each M3 nut's place, for the adapter", "z": [-1.6, 0.8], "plan": {"hex": [0, 0], "flats": 5.5, "point": 90}, "at": [[-12.355, 1.17], [12.355, 1.17]]},
+  {"do": "cut", "what": "each M3 screw's hole, for the adapter", "z": [0.8, 3], "plan": {"circle": [0, 0], "d": 3.2}, "at": [[-12.355, 1.17], [12.355, 1.17]]},
+  {"do": "cut", "what": "each M3 screw's hole, to the board", "z": [0, 3], "plan": {"circle": [0, 0], "d": 3.2}, "at": [[-12.5, -12], [12.5, -12]]},
+  {"do": "cut", "what": "each of its countersinks", "z": [1.45, 3], "plan": {"circle": [0, 0], "d": 3.2, "d_top": 6.3}, "at": [[-12.5, -12], [12.5, -12]]}
+ ]
+}

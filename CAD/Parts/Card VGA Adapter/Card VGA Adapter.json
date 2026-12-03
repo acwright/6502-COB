@@ -1,0 +1,18 @@
+{
+ "_about": "A printed part, which forge makes from this file (Tools/printed/printed.py explains the steps). approved is the date the owner approved its drawing; the STL is made from then on. It goes under the board, on the two M3 holes by its notch (25 apart, 12 in from the edge), and the VGA adapter v1.3 sits on the board's top face, its own holes (25 apart, 12.5 from the socket's edge) over the board's.",
+ "kind": "printed part",
+ "name": "Card VGA Adapter",
+ "what": "Holds the pico9918's VGA adapter on the COB's VGA Card or the VCS's Output Board: it goes under the board, takes the nuts, and supports the socket's end over the notch.",
+ "approved": "2026-12-03",
+ "frame": "from the middle of the notch, at the board's edge (the notch is y −9.5 to 0); z 0 is the board's top face, which the adapter sits on, and the board's underside is at z −1.6",
+ "notes": ["Fits the VGA Card 1.1 and the Output Board 1.0 and 1.1, with the VGA adapter v1.3. The adapter's socket edge is at y 0.5, just past the board's edge.", "One M3 × 6 nylon pan head each side goes down through the adapter and the board into a nylon nut in this part. The adapter also fits without it, with a nut under the board."],
+ "sections": {"y": -4.45, "x": -12.5},
+ "steps": [
+  {"do": "add", "what": "the plate, under the board", "z": [-4.6, -1.6], "plan": {"rect": [-16, -16.5, 16, 0.4], "r": [3, 3, 1, 1]}},
+  {"do": "add", "what": "the frame that fills the notch, up to the adapter", "z": [-1.6, 0], "plan": {"rect": [-15.9, -9.2, 15.9, 0.4], "r": 1}},
+  {"do": "cut", "what": "the way through for the VGA socket's pins", "z": [-4.6, 0], "plan": {"rect": [-7.3, -7.9, 7.3, -1.2], "r": 1}},
+  {"do": "cut", "what": "the VGA socket's two board locks", "z": [-4.6, 0], "plan": {"circle": [0, 0], "d": 5}, "at": [[-12.5, -4.45], [12.5, -4.45]]},
+  {"do": "cut", "what": "each M3 nut's place", "z": [-4.6, -2.35], "plan": {"hex": [0, 0], "flats": 5.5, "point": 90}, "at": [[-12.5, -12], [12.5, -12]]},
+  {"do": "cut", "what": "each M3 screw's hole, through the adapter and the board", "z": [-2.35, -1.6], "plan": {"circle": [0, 0], "d": 3.2}, "at": [[-12.5, -12], [12.5, -12]]}
+ ]
+}
