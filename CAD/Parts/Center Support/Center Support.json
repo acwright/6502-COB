@@ -3,7 +3,7 @@
  "kind": "printed part",
  "name": "Center Support",
  "what": "Goes under the middle of the plate, with the Center Support Retainer on top. A rubber foot goes in the ring underneath.",
- "approved": "",
+ "approved": "2026-12-02",
  "frame": "centred on the plate's four holes; z 0 is the plate's underside",
  "sections": {"y": 7.5, "x": 0},
  "steps": [

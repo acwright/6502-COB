@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.00 322.15" width="500.00mm" height="322.15mm" font-family="Helvetica, Arial, sans-serif"><!-- Made by Tools/forge from the part's data file. Edit that, not this file. --><rect width="500.00" height="322.15" fill="#fff"/><text x="34.00" y="34.00" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">From above</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.00 322.00" width="500.00mm" height="322.00mm" font-family="Helvetica, Arial, sans-serif"><!-- Made by Tools/forge from the part's data file. Edit that, not this file. --><rect width="500.00" height="322.00" fill="#fff"/><text x="34.00" y="34.00" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">From above</text>
 <g stroke="#16202c" stroke-width="0.28" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <polyline points="80.50,84.00 80.38,82.01 80.02,80.05 79.43,78.15 78.61,76.33 77.58,74.63 76.35,73.06 74.94,71.65 73.37,70.42 71.67,69.39 69.85,68.57 67.95,67.98 65.99,67.62 64.00,67.50 62.01,67.62 60.05,67.98 58.15,68.57 56.33,69.39 54.63,70.42 53.06,71.65 51.65,73.06 50.42,74.63 49.39,76.33 48.57,78.15 47.98,80.05 47.62,82.01 47.50,84.00 47.62,85.99 47.98,87.95 48.57,89.85 49.39,91.67 50.42,93.37 51.65,94.94 53.06,96.35 54.63,97.58 56.33,98.61 58.15,99.43 60.05,100.02 62.01,100.38 64.00,100.50 65.99,100.38 67.95,100.02 69.85,99.43 71.67,98.61 73.37,97.58 74.94,96.35 76.35,94.94 77.58,93.37 78.61,91.67 79.43,89.85 80.02,87.95 80.38,85.99 80.50,84.00"/>
 <polyline points="94.00,84.00 93.86,81.06 93.42,78.15 92.71,75.29 91.72,72.52 90.46,69.86 88.94,67.33 87.19,64.97 85.21,62.79 83.03,60.81 80.67,59.06 78.14,57.54 75.48,56.28 72.71,55.29 69.85,54.58 66.94,54.14 64.00,54.00 61.06,54.14 58.15,54.58 55.29,55.29 52.52,56.28 49.86,57.54 47.33,59.06 44.97,60.81 42.79,62.79 40.81,64.97 39.06,67.33 37.54,69.86 36.28,72.52 35.29,75.29 34.58,78.15 34.14,81.06 34.00,84.00 34.14,86.94 34.58,89.85 35.29,92.71 36.28,95.48 37.54,98.14 39.06,100.67 40.81,103.03 42.79,105.21 44.97,107.19 47.33,108.94 49.86,110.46 52.52,111.72 55.29,112.71 58.15,113.42 61.06,113.86 64.00,114.00 66.94,113.86 69.85,113.42 72.71,112.71 75.48,111.72 78.14,110.46 80.67,108.94 83.03,107.19 85.21,105.21 87.19,103.03 88.94,100.67 90.46,98.14 91.72,95.48 92.71,92.71 93.42,89.85 93.86,86.94 94.00,84.00"/>
@@ -40,25 +40,25 @@
 <line x1="64.00" y1="50.00" x2="64.00" y2="118.00" stroke="#c0392b" stroke-width="0.2" stroke-dasharray="4 1.2 0.8 1.2"/>
 <text x="65.00" y="49.00" font-size="3.4" text-anchor="start" fill="#c0392b" font-weight="bold">B</text>
 <text x="34.00" y="158.00" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">Section A: cut at y = 0, seen from the front</text>
-<path d="M94.00,236.00 L94.00,286.15 L94.00,286.15 L80.50,286.15 L80.50,286.15 L80.50,282.15 L80.50,282.15 L47.50,282.15 L47.50,282.15 L47.50,286.15 L47.50,286.15 L34.00,286.15 L34.00,286.15 L34.00,236.00 L34.00,236.00 L47.50,236.00 L47.50,236.00 L47.50,166.00 L47.50,166.00 L80.50,166.00 L80.50,166.00 L80.50,236.00 L80.50,236.00 L94.00,236.00z" fill="#dfe5ec" fill-rule="evenodd" stroke="#16202c" stroke-width="0.28" stroke-linejoin="round"/>
+<path d="M94.00,236.00 L94.00,286.00 L94.00,286.00 L80.50,286.00 L80.50,286.00 L80.50,282.00 L80.50,282.00 L47.50,282.00 L47.50,282.00 L47.50,286.00 L47.50,286.00 L34.00,286.00 L34.00,286.00 L34.00,236.00 L34.00,236.00 L47.50,236.00 L47.50,236.00 L47.50,166.00 L47.50,166.00 L80.50,166.00 L80.50,166.00 L80.50,236.00 L80.50,236.00 L94.00,236.00z" fill="#dfe5ec" fill-rule="evenodd" stroke="#16202c" stroke-width="0.28" stroke-linejoin="round"/>
 <polyline points="33.00,166.00 29.00,166.00 26.00,166.00 24.00,166.00" fill="none" stroke="#1f5fbf" stroke-width="0.12"/>
-<text x="23.20" y="166.90" font-size="2.7" text-anchor="end" fill="#1f5fbf" font-weight="normal">12.015</text>
+<text x="23.20" y="166.90" font-size="2.7" text-anchor="end" fill="#1f5fbf" font-weight="normal">12</text>
 <polyline points="33.00,236.00 29.00,236.00 26.00,236.00 24.00,236.00" fill="none" stroke="#1f5fbf" stroke-width="0.12"/>
-<text x="23.20" y="236.90" font-size="2.7" text-anchor="end" fill="#1f5fbf" font-weight="normal">5.015</text>
-<polyline points="33.00,282.15 29.00,282.15 26.00,282.15 24.00,282.15" fill="none" stroke="#1f5fbf" stroke-width="0.12"/>
-<text x="23.20" y="283.05" font-size="2.7" text-anchor="end" fill="#1f5fbf" font-weight="normal">0.4</text>
-<polyline points="33.00,286.15 29.00,286.15 26.00,286.15 24.00,286.15" fill="none" stroke="#1f5fbf" stroke-width="0.12"/>
-<text x="23.20" y="287.05" font-size="2.7" text-anchor="end" fill="#1f5fbf" font-weight="normal">0</text>
+<text x="23.20" y="236.90" font-size="2.7" text-anchor="end" fill="#1f5fbf" font-weight="normal">5</text>
+<polyline points="33.00,282.00 29.00,282.00 26.00,282.00 24.00,282.00" fill="none" stroke="#1f5fbf" stroke-width="0.12"/>
+<text x="23.20" y="282.90" font-size="2.7" text-anchor="end" fill="#1f5fbf" font-weight="normal">0.4</text>
+<polyline points="33.00,286.00 29.00,286.00 26.00,286.00 24.00,286.00" fill="none" stroke="#1f5fbf" stroke-width="0.12"/>
+<text x="23.20" y="286.90" font-size="2.7" text-anchor="end" fill="#1f5fbf" font-weight="normal">0</text>
 <text x="162.00" y="158.00" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">Section B: cut at x = 0, seen from the right</text>
-<path d="M222.00,286.15 L222.00,236.00 L222.00,236.00 L208.50,236.00 L208.50,236.00 L208.50,166.00 L208.50,166.00 L175.50,166.00 L175.50,166.00 L175.50,236.00 L175.50,236.00 L162.00,236.00 L162.00,236.00 L162.00,286.15 L162.00,286.15 L175.50,286.15 L175.50,286.15 L175.50,282.15 L175.50,282.15 L208.50,282.15 L208.50,282.15 L208.50,286.15 L208.50,286.15 L222.00,286.15z" fill="#dfe5ec" fill-rule="evenodd" stroke="#16202c" stroke-width="0.28" stroke-linejoin="round"/>
+<path d="M222.00,286.00 L222.00,236.00 L222.00,236.00 L208.50,236.00 L208.50,236.00 L208.50,166.00 L208.50,166.00 L175.50,166.00 L175.50,166.00 L175.50,236.00 L175.50,236.00 L162.00,236.00 L162.00,236.00 L162.00,286.00 L162.00,286.00 L175.50,286.00 L175.50,286.00 L175.50,282.00 L175.50,282.00 L208.50,282.00 L208.50,282.00 L208.50,286.00 L208.50,286.00 L222.00,286.00z" fill="#dfe5ec" fill-rule="evenodd" stroke="#16202c" stroke-width="0.28" stroke-linejoin="round"/>
 <polyline points="161.00,166.00 157.00,166.00 154.00,166.00 152.00,166.00" fill="none" stroke="#1f5fbf" stroke-width="0.12"/>
-<text x="151.20" y="166.90" font-size="2.7" text-anchor="end" fill="#1f5fbf" font-weight="normal">12.015</text>
+<text x="151.20" y="166.90" font-size="2.7" text-anchor="end" fill="#1f5fbf" font-weight="normal">12</text>
 <polyline points="161.00,236.00 157.00,236.00 154.00,236.00 152.00,236.00" fill="none" stroke="#1f5fbf" stroke-width="0.12"/>
-<text x="151.20" y="236.90" font-size="2.7" text-anchor="end" fill="#1f5fbf" font-weight="normal">5.015</text>
-<polyline points="161.00,282.15 157.00,282.15 154.00,282.15 152.00,282.15" fill="none" stroke="#1f5fbf" stroke-width="0.12"/>
-<text x="151.20" y="283.05" font-size="2.7" text-anchor="end" fill="#1f5fbf" font-weight="normal">0.4</text>
-<polyline points="161.00,286.15 157.00,286.15 154.00,286.15 152.00,286.15" fill="none" stroke="#1f5fbf" stroke-width="0.12"/>
-<text x="151.20" y="287.05" font-size="2.7" text-anchor="end" fill="#1f5fbf" font-weight="normal">0</text>
+<text x="151.20" y="236.90" font-size="2.7" text-anchor="end" fill="#1f5fbf" font-weight="normal">5</text>
+<polyline points="161.00,282.00 157.00,282.00 154.00,282.00 152.00,282.00" fill="none" stroke="#1f5fbf" stroke-width="0.12"/>
+<text x="151.20" y="282.90" font-size="2.7" text-anchor="end" fill="#1f5fbf" font-weight="normal">0.4</text>
+<polyline points="161.00,286.00 157.00,286.00 154.00,286.00 152.00,286.00" fill="none" stroke="#1f5fbf" stroke-width="0.12"/>
+<text x="151.20" y="286.90" font-size="2.7" text-anchor="end" fill="#1f5fbf" font-weight="normal">0</text>
 <text x="256.00" y="34.00" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">How it is made up, in order</text>
 <text x="256.00" y="41.00" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">No.</text>
 <text x="265.00" y="41.00" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold"></text>
@@ -70,19 +70,19 @@
 <text x="265.00" y="47.00" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">add</text>
 <text x="280.00" y="47.00" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The body, under the top</text>
 <text x="368.00" y="47.00" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Ø6, at (0, 0)</text>
-<text x="464.00" y="47.00" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">0 to 5.015</text>
+<text x="464.00" y="47.00" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">0 to 5</text>
 <text x="256.00" y="53.20" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">2</text>
 <text x="265.00" y="53.20" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">add</text>
 <text x="280.00" y="53.20" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The stem, up through the top</text>
 <text x="368.00" y="53.20" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Ø3.3, at (0, 0)</text>
-<text x="464.00" y="53.20" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">5.015 to 12.015</text>
+<text x="464.00" y="53.20" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">5 to 12</text>
 <text x="256.00" y="59.40" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">3</text>
 <text x="265.00" y="59.40" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">cut out</text>
 <text x="280.00" y="59.40" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The recess over the switch's button</text>
 <text x="368.00" y="59.40" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Ø3.3, at (0, 0)</text>
 <text x="464.00" y="59.40" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">0 to 0.4</text>
 <text x="256.00" y="71.60" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">Notes</text>
-<text x="256.00" y="77.60" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">3D-printed, one piece, 6 × 6 × 12.015 overall.</text>
+<text x="256.00" y="77.60" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">3D-printed, one piece, 6 × 6 × 12 overall.</text>
 <text x="256.00" y="82.00" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Measured centred on the switch; z 0 rests on the switch. x to the right, y towards the back, z up.</text>
 <text x="256.00" y="86.40" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The section lines A and B are red; the numbers on the views are the rows above.</text>
 <text x="256.00" y="96.80" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Part</text>
@@ -92,9 +92,9 @@
 <text x="256.00" y="106.80" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Scale</text>
 <text x="274.00" y="106.80" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">views 10:1, sections 10:1</text>
 <text x="256.00" y="111.80" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Status</text>
-<text x="274.00" y="111.80" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">Draft, for the owner’s approval</text>
+<text x="274.00" y="111.80" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">Approved by the owner, 2026-12-02</text>
 <text x="12.00" y="15.00" font-size="7" text-anchor="start" fill="#16202c" font-weight="bold">Reset Button: dimensioned drawing</text>
 <text x="12.00" y="22.50" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">Sits in its hole in the top, over the reset switch, and presses it. All dimensions in mm.</text>
-<line x1="12.00" y1="311.15" x2="488.00" y2="311.15" stroke="#16202c" stroke-width="0.2"/>
-<text x="12.00" y="316.15" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">AC6502 · Reset Button Drawing.svg</text>
-<text x="488.00" y="316.15" font-size="3" text-anchor="end" fill="#7b8794" font-weight="normal">© 2026 A.C. Wright Design</text></svg>
+<line x1="12.00" y1="311.00" x2="488.00" y2="311.00" stroke="#16202c" stroke-width="0.2"/>
+<text x="12.00" y="316.00" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">AC6502 · Reset Button Drawing.svg</text>
+<text x="488.00" y="316.00" font-size="3" text-anchor="end" fill="#7b8794" font-weight="normal">© 2026 A.C. Wright Design</text></svg>

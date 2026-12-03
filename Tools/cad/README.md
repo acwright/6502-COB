@@ -98,8 +98,6 @@ Each machine's `CAD/` holds:
   revision of its boards, and its drawings are in `Drawings/<name>/`.
 - **`Models/`, `Images/`, `Logos/`**: made from the boards' files.
 
-A Fusion 360 STEP export kept beside an enclosure is from before its base was generated, and goes when the base's drawing is approved.
-
 ## A plate's data
 
 `CAD/Parts/<Plate>/<Plate>.json`, of kind `plate`, beside the plate it makes. Positions are millimetres, looking down on

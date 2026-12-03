@@ -4,7 +4,7 @@
  "name": "Keyboard Encoder Helper Enclosure Base",
  "revs": ["1.1", "1.0"],
  "a_base_each": true,
- "approved": {},
+ "approved": {"1.1": "2026-12-02", "1.0": "2026-12-02"},
  "floor": 2,
  "wall": 2,
  "height": 5,

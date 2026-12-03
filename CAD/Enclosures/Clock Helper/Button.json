@@ -4,7 +4,7 @@
  "revs": ["1.1", "1.0"],
  "name": "Clock Helper Button",
  "what": "Sits in its hole in the enclosure's top, over a switch, and presses it.",
- "approved": "",
+ "approved": "2026-12-02",
  "frame": "centred on the switch; z 0 is its underside",
  "sections": {"y": 0, "x": 0},
  "steps": [

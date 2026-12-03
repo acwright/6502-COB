@@ -3,7 +3,7 @@
  "kind": "printed part",
  "name": "Center Support Retainer",
  "what": "Goes on top of the plate, over the Center Support.",
- "approved": "",
+ "approved": "2026-12-02",
  "frame": "centred on the plate's four holes; z 0 is the top of the plate",
  "steps": [
   {"do": "add", "what": "the block", "z": [0, 3], "plan": {"rect": [-12.5, -12.5, 12.5, 12.5], "r": 1}},

@@ -3,12 +3,12 @@
  "kind": "printed part",
  "name": "Reset Button",
  "what": "Sits in its hole in the top, over the reset switch, and presses it.",
- "approved": "",
+ "approved": "2026-12-02",
  "frame": "centred on the switch; z 0 rests on the switch",
  "sections": {"y": 0, "x": 0},
  "steps": [
-  {"do": "add", "what": "the body, under the top", "z": [0, 5.015], "plan": {"circle": [0, 0], "d": 6}},
-  {"do": "add", "what": "the stem, up through the top", "z": [5.015, 12.015], "plan": {"circle": [0, 0], "d": 3.3}},
+  {"do": "add", "what": "the body, under the top", "z": [0, 5], "plan": {"circle": [0, 0], "d": 6}},
+  {"do": "add", "what": "the stem, up through the top", "z": [5, 12], "plan": {"circle": [0, 0], "d": 3.3}},
   {"do": "cut", "what": "the recess over the switch's button", "z": [0, 0.4], "plan": {"circle": [0, 0], "d": 3.3}}
  ]
 }

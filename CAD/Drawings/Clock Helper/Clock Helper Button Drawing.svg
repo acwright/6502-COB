@@ -107,7 +107,7 @@
 <text x="300.00" y="106.80" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Scale</text>
 <text x="318.00" y="106.80" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">views 10:1, sections 10:1</text>
 <text x="300.00" y="111.80" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Status</text>
-<text x="318.00" y="111.80" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">Draft, for the owner’s approval</text>
+<text x="318.00" y="111.80" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">Approved by the owner, 2026-12-02</text>
 <text x="12.00" y="15.00" font-size="7" text-anchor="start" fill="#16202c" font-weight="bold">Clock Helper Button: dimensioned drawing</text>
 <text x="12.00" y="22.50" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">Sits in its hole in the enclosure's top, over a switch, and presses it. All dimensions in mm.</text>
 <line x1="12.00" y1="293.00" x2="532.00" y2="293.00" stroke="#16202c" stroke-width="0.2"/>
