@@ -80,9 +80,10 @@ those lines:
   (`R1`–`R16`) fitted. Its `J3`/`J4` 2×6 headers are the same two sticks again.
 - **Joystick Helper** — converts a single port header to a DB-9 with the 1kΩ
   pull-ups fitted, which is where Atari 2600 compatibility comes from.
-- **GPIO Helper** — not a stick, but its `J1` PORT A side is eight push buttons
-  to ground behind 1kΩ pull-ups, so it stands in for one electrically while
-  testing.
+- **GPIO Helper** — its `J1` PORT A side is eight push buttons to ground behind
+  1kΩ pull-ups, on the bits below, so with its printed D-pad and buttons it is a
+  joystick, and the VCS's default one. Its `J2` side and its LEDs are for
+  experimenting with the 65C22; the BIOS doesn't use them.
 
 The BIOS reads the two sticks through those same ports:
 

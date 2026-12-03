@@ -160,7 +160,7 @@ that reason.
 
 **`Hardware/Keyboard Helper/`** — 64-key matrix keyboard with Atari 2600-compatible joystick support.
 
-**`Hardware/GPIO Helper/`** — 8 buttons and 8 LEDs for testing and debugging GPIO Card connections.
+**`Hardware/GPIO Helper/`** — A dual-purpose board. Mainly it's a joystick, on one port: with its printed D-pad and buttons, in its enclosure, the eight buttons on J1 are wired to the bits `JOY()` reads (right, left, down, up, `Y`, `X`, `B`, `A`). It's the VCS's default joystick. Its second port, J2, and its eight LEDs are for experimenting with the 65C22; the BIOS doesn't use them.
 
 **`Hardware/GPIO Breadboard Helper/`** — Breadboard interface adapter for the GPIO Card.
 

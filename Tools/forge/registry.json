@@ -723,7 +723,7 @@
    "when": "CAD/Parts/Keycaps/Keycaps.json",
    "data": "CAD/Parts/Keycaps/Keycaps.json",
    "inputs": [
-    "Firmware/",
+    "Firmware/*/main.cpp",
     "Tools/cad/keycaps.json",
     "Tools/logos/BebasNeue-Regular.woff2"
    ],
