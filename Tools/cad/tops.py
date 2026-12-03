@@ -16,7 +16,8 @@ The top is drawn as the board sits on the plate, seen from above, with its back-
     side) and JST XH headers, card slots, box headers
     for ribbon cables (bus and GPIO) and DIP switches, by footprint; a Ø3.3 hole over a reset button; and whatever the top's spec names;
   - a crystal gets a slot with round ends, and keys a window round them;
-  - a ZIF socket gets a window along its lever's swing, from the centre of its knob on past the socket's end;
+  - a ZIF socket gets a window along its lever's swing, from the centre of its knob on past the socket's end (its
+    knob is what stands above the lever's height, and above any module in the ZIF);
   - a round hole the spec names is centred on the round feature at the top of the part's 3D model (a
     trimmer's rotor), or on its body if it has none;
   - each opening is the part's 3D body grown by its kind's margin, then grown again to whole 0.5 mm, centred; an
@@ -70,15 +71,41 @@ def band(p, z0, z1=1e9):
 CHIPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chips.json')))
 
 
-def socket(p):
-    """The socket under a module (cad/chips.py seats the module's model on it), as a box: what of the part lies below
-    the module's seat, so a module's window goes round its socket, as ruled, and not round the module's own board,
-    which may run past the socket under the acrylic (the pico9918's does, 4.4 mm past pin 1). None for any other part."""
-    names = {CHIPS['modules']['path'].replace('{model}', m) for m in CHIPS['modules']['words'].values()}
-    if not names & set(p.get('models') or []):
+def module(p):
+    """(the module's name, its seat) for a part cad/chips.py seated a module in; None for any other part."""
+    for m in p.get('models') or []:
+        for name in CHIPS['modules']['words'].values():
+            if m == CHIPS['modules']['path'].replace('{model}', name):
+                seat = next((z['seat'] for m2 in p['models'] for k, z in CHIPS['zif'].items() if m2.endswith('/' + k)),
+                            CHIPS['dip']['seat'])
+                return name, seat
+    return None
+
+
+def socket(p, root):
+    """The socket under a module, as a box: what of the part lies below the module's seat, or above its top (a ZIF's
+    lever), so a module's window goes round its socket, as ruled, and not round the module's own board, which may run
+    past the socket under the acrylic (the pico9918's does, 4.4 mm past pin 1). None for any other part."""
+    m = module(p)
+    if not m:
         return None
-    seat = next((z['seat'] for m in p['models'] for k, z in CHIPS['zif'].items() if m.endswith('/' + k)), CHIPS['dip']['seat'])
-    return band(p, 0, seat - 0.5)
+    below, above = band(p, 0, m[1] - 0.5), band(p, module_top(p, root) + 1)   # bands are 1 mm
+    return grow(below, above) if above else below
+
+
+def module_top(p, root):
+    """How high above the board the module in a part stands, from its seat and its own data in Models/; 0 for a part
+    with none."""
+    m = module(p)
+    if not m:
+        return 0
+    d = json.load(open(f'{root}/Models/{m[0]}.json'))
+    if 'body' in d:
+        h = d['body']['z'][1]
+    else:
+        top = d['board']['z'] + d['board']['thickness']
+        h = max([top + 0.03] + [top + q['z'][1] for q in d.get('parts', [])])
+    return m[1] + max(h, d['pins']['above'])
 
 
 def round_out(b, step):
@@ -151,11 +178,11 @@ class Top:
         """A window for a ZIF socket's lever, whose knob swings out past the socket's end: from the centre of what of
         the part stands above lv['above'] mm (its knob), lv['length'] mm along the socket's long side, away from the
         socket (or towards lv['towards']: back, front, left or right, as the board sits on the plate)."""
-        k = self.tb(band(p, lv['above']))
+        k = self.tb(band(p, max(lv['above'], module_top(p, repo_dir(self.q.repo)) + 1)))   # bands are 1 mm: past the module's
         cx, cy = (k[0] + k[2]) / 2, (k[1] + k[3]) / 2
         towards = lv.get('towards')
         if towards is None:
-            b = self.tb(p['body'])
+            b = self.tb(socket(p, repo_dir(self.q.repo)) or p['body'])     # the socket's middle, not a module's, which may run past one end
             bx, by = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
             if b[2] - b[0] > b[3] - b[1]:
                 towards = 'right' if bx < cx else 'left'
@@ -252,7 +279,7 @@ class Top:
             if 'outline' in o:
                 bs = [self.outline_box(parts[r], o['outline']) for r in o['refs']]
             else:
-                bs = [self.tb(socket(parts[r]) or parts[r]['body'] or parts[r]['courtyard']) for r in o['refs']]
+                bs = [self.tb(socket(parts[r], repo_dir(q.repo)) or parts[r]['body'] or parts[r]['courtyard']) for r in o['refs']]
             self.add(o['refs'], o['kind'], [min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)], o.get('why', o['kind']),
                      margin=o.get('margin', self.std['openings'][o['kind']].get('margin', 0)))
         for h in spec.get('holes', []):
