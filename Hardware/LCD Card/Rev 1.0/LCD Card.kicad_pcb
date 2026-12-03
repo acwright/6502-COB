@@ -649,6 +649,28 @@
 			(solder_mask_margin 0.102)
 			(uuid "a5b7113a-a9d2-4ef6-a791-f7d1b45b18c6")
 		)
+		(model "${KIPRJMOD}/../../../Models/LCD 16x2 HD44780 assembly.stp"
+			(offset
+				(xyz -40 18 12.2)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -0)
+			)
+		)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x16_P2.54mm_Vertical.step"
+			(offset
+				(xyz -32 15.5 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -90)
+			)
+		)
 	)
 	(footprint "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
 		(layer "F.Cu")
