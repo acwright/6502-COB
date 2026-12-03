@@ -141,7 +141,7 @@ def known(repo):
             if not i: continue
             P={n:v for n,v,_,_ in props(b,'\t\t')};sv=re.search(r'\(property "Value"[^)]*\)\s*(?:\(unlocked yes\)\s*)?\(layer "[FB]\.SilkS"\)(?!\s*\(hide yes\))',b)
             made=status(repo,board,rev)!='drawn'
-            rule=next((x for x in RULES['issues'] if x['part']==i and (made or not x.get('made')) and (sv or not x.get('silk_shows_value'))),None)
+            rule=next((x for x in RULES['issues'] if x['part']==i and (made or not x.get('made')) and ((sv and P.get('Value')==i.split('|')[0]) or not x.get('silk_shows_value'))),None)
             if rule: bad[rule['text']].append(ref)
             k=f'{repo}|{board}|{rev}|{ref}'
             if k in FIT: bad[M['fit-10k-smd'] if 'smd' in (re.search(r'\n\t\t\(attr ([^)]*)\)',b) or [0,''])[1] else M['fit-10k']].append(ref)
@@ -150,8 +150,9 @@ def known(repo):
             # the ACE Board, KIM Board, VCS Main Board and COB Memory Card, every revision; the Video Card's video RAM keeps
             # its AS6C62256. The Alliance AS6C62256 the lists ordered before misread on the owner's ACE, KIM and COB, and the
             # Hitachi never did in the owner's testing. A design choice, not a finding about the fault, whose cause isn't
-            # known, so the row names no cause. A made board whose silk prints the old value is told which chip to fit.
-            if i=='HM62256LP-70|DIP-28_W15.24mm' and made: bad[(M['hitachi-silk'] if sv and P.get('Value')=='AS6C62256' else M['hitachi'])+M['hitachi-why']].append(ref)
+            # known, so the row names no cause. A made board whose silk prints the old value is told which chip to fit; one
+            # whose silk prints the Hitachi was drawn after the change, so it gets no row.
+            if i=='HM62256LP-70|DIP-28_W15.24mm' and made and not (sv and P.get('Value')=='HM62256LP-70'): bad[(M['hitachi-silk'] if sv and P.get('Value')=='AS6C62256' else M['hitachi'])+M['hitachi-why']].append(ref)
             if k in DNP_REF: bad[M['dnp']].append(ref)
         for msg,refs in bad.items(): Iss.append((board,rev,ranges(refs),msg))
     for k,v in BOMDATA.items():

@@ -1,5 +1,5 @@
 {
- "_about": "The parts lists' rules, shared by every repository (bom/apply.py, bom/gen_bom.py): values: a catalogue part's Value where the silk doesn't print it; cosmetic: parts whose silk is never worth changing; set_dnp: parts never fitted; issues: a known issue every revision with that part gets (made: only a revision made or ordered; silk_shows_value: only where the silk prints the part's Value), in this order, a part's first matching only; messages: the issue texts the generator picks by case; jameco_urls, makers, shops: how a part's links and maker read; intro: BOM.md's opening.",
+ "_about": "The parts lists' rules, shared by every repository (bom/apply.py, bom/gen_bom.py): values: a catalogue part's Value where the silk doesn't print it; cosmetic: parts whose silk is never worth changing; set_dnp: parts never fitted; issues: a known issue every revision with that part gets (made: only a revision made or ordered; silk_shows_value: only where the silk prints the Value the part is named by, so a board that prints ARMSID gets no 6581 row), in this order, a part's first matching only; messages: the issue texts the generator picks by case; jameco_urls, makers, shops: how a part's links and maker read; intro: BOM.md's opening.",
  "values": {
   "32pF|disc-p2.5": "33pF",
   "schottky|D_DO-35_SOD27_P7.62mm_Horizontal": "BAT85",
