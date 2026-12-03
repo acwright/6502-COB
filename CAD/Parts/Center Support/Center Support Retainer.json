@@ -1,0 +1,13 @@
+{
+ "_about": "A printed part, which forge makes from this file (Tools/printed/printed.py explains the steps). Measured once from Fusion's model, 2026-12-02. approved is the date the owner approved its drawing; the STL is made from then on.",
+ "kind": "printed part",
+ "name": "Center Support Retainer",
+ "what": "Goes on top of the plate, over the Center Support.",
+ "approved": "",
+ "frame": "centred on the plate's four holes; z 0 is the top of the plate",
+ "steps": [
+  {"do": "add", "what": "the block", "z": [0, 3], "plan": {"rect": [-12.5, -12.5, 12.5, 12.5], "r": 1}},
+  {"do": "cut", "what": "each M3 screw's hole", "z": [0, 3], "plan": {"circle": [0, 0], "d": 3.2}, "at": [[-7.5, -7.5], [7.5, -7.5], [7.5, 7.5], [-7.5, 7.5]]},
+  {"do": "cut", "what": "each screw's countersink", "z": [1.45, 3], "plan": {"circle": [0, 0], "d": 3.2, "d_top": 6.3}, "at": [[-7.5, -7.5], [7.5, -7.5], [7.5, 7.5], [-7.5, 7.5]]}
+ ]
+}

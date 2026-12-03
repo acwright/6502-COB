@@ -1,0 +1,14 @@
+{
+ "_about": "A printed part, which forge makes from this file (Tools/printed/printed.py explains the steps). Measured once from Fusion's model, 2026-12-02. approved is the date the owner approved its drawing; the STL is made from then on.",
+ "kind": "printed part",
+ "revs": ["1.1", "1.0"],
+ "name": "GPIO Helper D-Pad",
+ "what": "Sits in its opening in the enclosure's top, over the four direction switches, and presses them.",
+ "approved": "",
+ "frame": "centred on the D-pad; z 0 is its underside",
+ "sections": {"y": 0, "x": 0},
+ "steps": [
+  {"do": "add", "what": "the flange, under the top", "z": [0, 4.2], "plan": {"union": [{"rect": [-10, -6.9, 10, 6.9]}, {"rect": [-6.9, -10, 6.9, 10]}, {"circle": [-10, 0], "d": 13.8}, {"circle": [10, 0], "d": 13.8}, {"circle": [0, -10], "d": 13.8}, {"circle": [0, 10], "d": 13.8}]}},
+  {"do": "add", "what": "the cross, up through the top", "z": [4.2, 9.2], "plan": {"union": [{"rect": [-10, -5.25, 10, 5.25]}, {"rect": [-5.25, -10, 5.25, 10]}, {"circle": [-10, 0], "d": 10.5}, {"circle": [10, 0], "d": 10.5}, {"circle": [0, -10], "d": 10.5}, {"circle": [0, 10], "d": 10.5}], "round": [[-5.25, -5.25, 0.75], [-5.25, 5.25, 0.75], [5.25, -5.25, 0.75], [5.25, 5.25, 0.75]]}, "round_top": 1}
+ ]
+}

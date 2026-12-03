@@ -1,0 +1,15 @@
+{
+ "_about": "A printed part, which forge makes from this file (Tools/printed/printed.py explains the steps). Measured once from Fusion's model, 2026-12-02. approved is the date the owner approved its drawing; the STL is made from then on.",
+ "kind": "printed part",
+ "revs": ["1.1", "1.0"],
+ "name": "Clock Helper Button",
+ "what": "Sits in its hole in the enclosure's top, over a switch, and presses it.",
+ "approved": "",
+ "frame": "centred on the switch; z 0 is its underside",
+ "sections": {"y": 0, "x": 0},
+ "steps": [
+  {"do": "add", "what": "the flange, under the top", "z": [0, 1.8], "plan": {"circle": [0, 0], "d": 8.5}},
+  {"do": "add", "what": "the button, up through the top", "z": [1.8, 7.7], "plan": {"circle": [0, 0], "d": 7}},
+  {"do": "cut", "what": "the socket for the switch's stem", "z": [0, 2.7], "plan": {"rect": [-1.4, -1.15, 1.4, 1.15]}}
+ ]
+}

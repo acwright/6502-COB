@@ -1,0 +1,17 @@
+{
+ "_about": "A printed part, which forge makes from this file (Tools/printed/printed.py explains the steps). Measured once from Fusion's model, 2026-12-02. approved is the date the owner approved its drawing; the STL is made from then on.",
+ "kind": "printed part",
+ "name": "Center Support",
+ "what": "Goes under the middle of the plate, with the Center Support Retainer on top. A rubber foot goes in the ring underneath.",
+ "approved": "",
+ "frame": "centred on the plate's four holes; z 0 is the plate's underside",
+ "sections": {"y": 7.5, "x": 0},
+ "steps": [
+  {"do": "add", "what": "the block", "z": [-3, 0], "plan": {"rect": [-12.5, -12.5, 12.5, 12.5], "r": 1}},
+  {"do": "add", "what": "a rim round each nut", "z": [-4, -3], "plan": {"hex": [0, 0], "flats": 7.6, "point": 0}, "at": [[-7.5, -7.5], [7.5, -7.5], [7.5, 7.5], [-7.5, 7.5]]},
+  {"do": "add", "what": "the rim round the foot", "z": [-4, -3], "plan": {"circle": [0, 0], "d": 12}},
+  {"do": "cut", "what": "the rubber foot's place", "z": [-4, -3], "plan": {"circle": [0, 0], "d": 10}},
+  {"do": "cut", "what": "each M3 nut's place", "z": [-4, -1.5], "plan": {"hex": [0, 0], "flats": 5.6, "point": 0}, "at": [[-7.5, -7.5], [7.5, -7.5], [7.5, 7.5], [-7.5, 7.5]]},
+  {"do": "cut", "what": "each M3 screw's hole", "z": [-1.5, 0], "plan": {"circle": [0, 0], "d": 3.2}, "at": [[-7.5, -7.5], [7.5, -7.5], [7.5, 7.5], [-7.5, 7.5]]}
+ ]
+}

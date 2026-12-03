@@ -16,6 +16,8 @@ kept beside the part, so it can be changed and checked without drawing it by han
 | an enclosure for several boards: its base | `CAD/Enclosures/<name>/Base.json` (kind `group enclosure base`) | `CAD/Drawings/<name>/<name> Enclosure Base Drawing.svg` and `.png`, and `CAD/Enclosures/<name>/Base.stl` once that drawing is approved |
 | an enclosure for several boards: its top | `CAD/Enclosures/<name>/Top.json` | `Top.svg` and `.stl`, `Top Mockup.png`, and `CAD/Drawings/<name>/<name> Enclosure Top Drawing.svg` and `.png` |
 | the cart shell | `CAD/Parts/<Shell>/<Shell>.json` (kind `cart shell`) | `CAD/Drawings/<Shell> Drawing.svg` and `.png`, `Cart Label Template.svg` and `.pdf`, and `<Shell> Back.stl` and `<Shell> Front.stl` once that drawing is approved |
+| a printed part: the Corner, the Reset Button, the Center Support, the Cable Bridge, the VGA Adapter | `CAD/Parts/<folder>/<Part>.json` (kind `printed part`) | `CAD/Drawings/<Part> Drawing.svg` and `.png`, and `<Part>.stl` beside the data once that drawing is approved |
+| a printed part that goes with an enclosure: a button, the D-pad | `CAD/Enclosures/<board>/<Part>.json` (kind `printed part`) | `CAD/Drawings/<board>/<board> <Part> Drawing.svg` and `.png`, and each revision's `Rev X/<Part>.stl` once that drawing is approved |
 | the cartridge label's symbols | `CAD/Parts/<Shell>/Symbols/Symbols.json` | an SVG for each symbol in each style, each BIOS release and each joined pair, beside it |
 | the keycap sheets | `CAD/Parts/Keycaps/Keycaps.json` | `<Machine> Keycaps.svg` and `.pdf` |
 

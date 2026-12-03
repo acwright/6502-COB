@@ -311,6 +311,58 @@
    ],
    "make": "cad/dimensioned.py:top_drawing"
   },
+  "printed-drawing": {
+   "about": "A printed part: its dimensioned drawing, SVG and PNG, from its data file (printed/drawing.py).",
+   "each": "CAD/Parts/{folder}/{part}.json",
+   "data_kind": "printed part",
+   "outputs": [
+    "CAD/Drawings/{part} Drawing.svg",
+    "CAD/Drawings/{part} Drawing.png"
+   ],
+   "code": [
+    "Tools/printed/drawing.py",
+    "Tools/printed/printed.py"
+   ],
+   "make": "printed/drawing.py:make"
+  },
+  "printed-stl": {
+   "about": "A printed part: its STL from its data file, once the owner has approved its drawing (printed/printed.py).",
+   "each": "CAD/Parts/{folder}/{part}.json",
+   "data_kind": "printed part",
+   "outputs": [
+    "CAD/Parts/{folder}/{part}.stl"
+   ],
+   "code": [
+    "Tools/printed/printed.py"
+   ],
+   "make": "printed/printed.py:make"
+  },
+  "enclosure-part-drawing": {
+   "about": "A printed part that goes with a board's enclosure (a button, the D-pad): its dimensioned drawing, SVG and PNG, from its data file (printed/drawing.py).",
+   "each": "CAD/Enclosures/{board}/{part}.json",
+   "data_kind": "printed part",
+   "outputs": [
+    "CAD/Drawings/{board}/{board} {part} Drawing.svg",
+    "CAD/Drawings/{board}/{board} {part} Drawing.png"
+   ],
+   "code": [
+    "Tools/printed/drawing.py",
+    "Tools/printed/printed.py"
+   ],
+   "make": "printed/drawing.py:make"
+  },
+  "enclosure-part-stl": {
+   "about": "A printed part that goes with a board's enclosure (a button, the D-pad): its STL, a copy in each revision its data file lists, from its data file, once the owner has approved its drawing (printed/printed.py).",
+   "each": "CAD/Enclosures/{board}/{part}.json",
+   "data_kind": "printed part",
+   "outputs": [
+    "CAD/Enclosures/{board}/Rev */{part}.stl"
+   ],
+   "code": [
+    "Tools/printed/printed.py"
+   ],
+   "make": "printed/printed.py:make"
+  },
   "jig": {
    "about": "A keyswitch jig: its plan and STL, and its drawing, from its data file and the boards it names (cad/parts.py:jig).",
    "each": "CAD/Parts/{jig}/{jig}.json",
