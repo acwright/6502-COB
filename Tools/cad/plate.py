@@ -70,7 +70,8 @@ def _layout(a):
                 p = _find(pos, x, y)
                 if p:
                     kind = p.spec['builds'][build['name']]
-                    p.use(build['name'], q.what(ref), kind)
+                    part = next((pp for pp in a.get('printed_parts', []) if pp['name'] == p.spec.get('part')), {})
+                    p.use(build['name'], q.what(ref), kind, part.get('stack'))    # a part's own screws, if it lists them
                     continue
                 h = _find(out, x, y)
                 if h is None:

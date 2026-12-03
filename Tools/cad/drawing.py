@@ -106,7 +106,8 @@ def hardware(a):
             groups.setdefault((build, kind, p.spec.get('part', '')), []).append(p.name)
     for (build, kind, part), names in groups.items():
         phrase = next(b.get('phrase', 'the ' + b['name']) for b in a['builds'] if b['name'] == build)
-        stack.append(st[kind]['text'].format(name=' and '.join(names), build=phrase, part=part).replace('on the the ', 'on the '))
+        screws = next((pp.get('stack') for pp in a.get('printed_parts', []) if pp['name'] == part), None)    # the part's own, if listed
+        stack.append((screws or st[kind])['text'].format(name=' and '.join(names), build=phrase, part=part).replace('on the the ', 'on the '))
     parts = [('Corners' if p['name'] == 'Corner' else 'the ' + p['name']) for p in a.get('printed_parts', [])
              if p['holes'] and not p.get('spare')]
     if parts:

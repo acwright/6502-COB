@@ -149,7 +149,9 @@ same, as the KIM's are.
 - **`printed_parts`**: the printed parts that screw to the plate, with their holes (`"corners"` for the Corners),
   the builds they're in, and a note for the drawing. A part with no holes (the ACE's VGA Adapter) is only outlined.
   `spare` marks holes nothing goes in, such as the ACE's two M2 holes under the keyboard, and `hole` gives a
-  diameter other than the plate's Ø3.2.
+  diameter other than the plate's Ø3.2. A part held at `positions` can list its own screws as `stack`, as a board can:
+  the sentence for the drawing (`{name}`, `{build}` and `{part}` filled in) and the hardware `below` and `above` each
+  position, in place of the standard `holds_part` stack. The ACE's VGA Adapter does: a countersunk screw from its top.
 - **`supports`**: a standoff under the middle of a board that has no hole there: where it is (`at`), the board that rests
   on it (`what`), and the builds it's in. The plate gets a hole, and the board and the top don't (the VCS Board).
 - **`same_holes_as`**: another plate cut the same (`plate`), and the holes only that plate's builds use (`its_own`), so either
