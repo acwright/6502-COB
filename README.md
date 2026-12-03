@@ -403,6 +403,7 @@ The DEV Board is the exception on `RESB`. It stands in for a Main Board, so it o
 - **Clock Card:** it drives `PHI2` and pulls `RESB` low, and U3 drives both.
 - **Clock Helper:** it halts and steps a real CPU through `RDY`. The DEV Board has its own Run/Stop and Step buttons.
 - **Blinkenlights Card:** the DEV's CPU and memory are inside the Teensy and their traffic stays there, so the LEDs wouldn't show the program running.
+- **Mega Helper:** its Arduino Mega is wired to drive the bus, and the DEV Board can't let go of it.
 
 The DEV Board can't release the bus, so `BE` is unsupported.
 
