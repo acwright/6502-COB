@@ -10,8 +10,7 @@ kept beside the part, so it can be changed and checked without drawing it by han
 |---|---|---|
 | a board's top | `CAD/Tops/<board>/Rev X/<board> Top.json` | `<board> Top.svg` and `.stl`, `<board> Top Mockup.png`, and `CAD/Drawings/<board>/Rev X/<board> Top Drawing.svg` and `.png` |
 | an enclosure's top | `CAD/Enclosures/<board>/Rev X/Top.json` | `Top.svg` and `.stl`, `Top Mockup.png`, and `CAD/Drawings/<board>/Rev X/<board> Enclosure Top Drawing.svg` and `.png` |
-| the plate | `CAD/Assembly.json` | `CAD/Parts/Plate/Plate.svg` and `.stl`, `CAD/Drawings/Plate Mounting Drawing` and `Plate Drawing`, each SVG and PNG |
-| a plate of its own, for a build that isn't on the machine's plate (the VCS Board) | `CAD/Parts/<Plate>/<Plate>.json` (kind `plate`) | `<Plate>.svg` and `.stl` beside it, `CAD/Drawings/<Plate> Mounting Drawing` and `<Plate> Drawing`, each SVG and PNG |
+| a plate | `CAD/Parts/<Plate>/<Plate>.json` (kind `plate`) | `<Plate>.svg` and `.stl` beside it, `CAD/Drawings/<Plate> Mounting Drawing` and `<Plate> Drawing`, each SVG and PNG |
 | a keyswitch jig | `CAD/Parts/<Jig>/<Jig>.json` | `<Jig>.svg` and `.stl`, and `CAD/Drawings/<Jig> Drawing.svg` and `.png` |
 | an enclosure's base | `CAD/Enclosures/<board>/Base.json` | each revision's `CAD/Drawings/<board>/Rev X/<board> Enclosure Base Drawing.svg` and `.png`, and its `Base.stl` once that drawing is approved |
 | an enclosure for several boards: its base | `CAD/Enclosures/<name>/Base.json` (kind `group enclosure base`) | `CAD/Drawings/<name>/<name> Enclosure Base Drawing.svg` and `.png`, and `CAD/Enclosures/<name>/Base.stl` once that drawing is approved |
@@ -52,15 +51,15 @@ change reaches need anything.
 | `keycaps.py` | The keycap legend sheets, for each sheet `CAD/Parts/Keycaps/Keycaps.json` lists: one set laid out like the keyboard, every legend its key's true size (12.5 mm for 1u, `u × 19.05 − 6.55` wider), the keyboard's spacing closed up only as far as the page needs, every column kept in line. Each key's legend is its switch's value on the PCB, its width the footprint's; `keycaps.json` beside it holds the printed forms (BACKSPACE as ←) and sizes. A one-character legend is black on white with its shifted character above it, read from the keyboard firmware's shift table; any other is white on black (owner, 2026-11-29). The check fails when a listed revision's keys aren't the drawn one's (within 0.3 mm; an `unlabelled` revision by place only) or a value has no printed form. US Letter landscape, kept inside A4's page too, printed at 100%. |
 | `jigs.py` | The keyswitch jigs: a printed plate with a square hole for every key switch, that holds the switches square while they are soldered, from `CAD/Parts/<Jig>/<Jig>.json` and the PCBs of the boards it names. Each switch hole is on its switch's 4 mm centre hole; the outline is a box or a union of boxes, less any notch for a part the builder may fit first (cut from that part's courtyard); the jig has a hole wherever a listed board has one it names. It fails when a listed revision's keys aren't the first board's (within 0.01 mm, or the tolerance its `near` gives), a named hole isn't there, or a hole or switch hole comes within the web of another or of the edge. |
 | `bases.py` | The enclosure bases: the printed tray a helper board screws into, off the plate, under its enclosure top, from `CAD/Enclosures/<board>/Base.json` and the board's PCB. A floor, the board's outline grown by the wall; a rim round the board, which drops into it; and a boss under each mounting hole, sized by the hole's drill, for the board to rest on. A boss that touches a straight edge of the rim joins it by its own width (a D-shaped pad), one on a corner follows the corner's curve, and every boss's foot is rounded into the floor, as Fusion's bases have them. The revisions `Base.json` lists must share their outline and holes, so one base fits them all; each revision's folder gets its own `Base.stl`, made only once the owner approves that revision's drawing, as C8 makes a part from its drawing. It fails when a revision's outline or holes differ, a part is on the board's underside, a hole's drill has no boss, or a boss runs off the base or into the rim. Needs a board that's a rounded rectangle. |
-| `groups.py` | An enclosure for several boards together (the KIM's Keypad LCD Helper and Keypad Helper): one base and one top over them all, off the plate. Its `Base.json` names a build in `CAD/Assembly.json`, whose layout it keeps (its `gap`, if given, closes the boards up front to back to that many mm), and each board with the revisions it holds. Each board drops into its own pocket, the box round its revisions' outlines, so one base fits every revision. The top is `tops.py`'s rules applied to every revision of every board at once: a part's openings from two revisions overlap and become one, so one top fits every pairing. Each opening's `refs` are `board|reference`. It fails when a board isn't in the build, its revisions' holes differ, a part is on a board's underside, or a revision's outline lies outside its pocket. |
+| `groups.py` | An enclosure for several boards together (the KIM's Keypad LCD Helper and Keypad Helper): one base and one top over them all, off the plate. Its `Base.json` names a build in a plate's data, whose layout it keeps (its `gap`, if given, closes the boards up front to back to that many mm), and each board with the revisions it holds. Each board drops into its own pocket, the box round its revisions' outlines, so one base fits every revision. The top is `tops.py`'s rules applied to every revision of every board at once: a part's openings from two revisions overlap and become one, so one top fits every pairing. Each opening's `refs` are `board|reference`. It fails when a board isn't in the build, its revisions' holes differ, a part is on a board's underside, or a revision's outline lies outside its pocket. |
 | `shells.py` | The cart shell: two printed halves round a cart, symmetrical about the card, and the cartridge label's template, from `CAD/Parts/<Shell>/<Shell>.json`, the card edge standard and the carts' PCBs. Two screws from the back, through the card's M3 holes, cut their own thread in the front half; two printed pins take its M2 holes; a lip and two snap tabs close the rest; a sleeve goes over the card connector. The label's place is a shallow groove in the front. The drawing's views and sections are cut from the solids themselves. It fails when a listed revision's outline or holes don't fit, a part or a lead is where a post is, the screw doesn't suit its holes or its post, the sleeve doesn't go over the connector or through a top's slot opening, or the label runs off the front. |
 | `symbols.py` | The cartridge label's symbols, from `CAD/Parts/<Shell>/Symbols/Symbols.json`: tiles that say what hardware a program on a cartridge expects. Solid is needed, outline is used if fitted, joined is either one (owner, 2026-12-02). The words are Bebas Neue's outlines. The label's template draws the strip they go in from the same data, and fails if they run past its safe area. |
-| `plate.py` | The plate from the assembly file: its outline, its holes and what uses each one in each build, and `Plate.svg`. |
-| `drawing.py` | The mounting drawing: both builds, the numbered holes, the boards, the hardware each build needs, counted from each hole's kind, and how a hole goes together. |
+| `plate.py` | A plate from its data: its outline, its holes and what uses each one in each build, and its cut file. |
+| `drawing.py` | The mounting drawing: the build, the numbered holes, the boards, the hardware each build needs, counted from each hole's kind, and how a hole goes together. |
 | `solid.py` | A flat part's STL from its cut file: each plate, top and enclosure top one 3 mm layer, for a builder who prints the part instead of cutting it (a slicer stretches it for a thicker part); a jig at the thickness its cut file names. |
-| `assembly.py` | Reads `CAD/Assembly.json`, places each board from its PCB, and checks it: every board hole on a plate hole or a listed position, every plate hole used, the margin and gaps kept. `-v` lists every plate hole and what uses it. |
-| `shared.py` | Checks that a part kept in more than one repository (a file under `CAD/Parts/`, but the Plate and the Keycaps) is the same bytes in each. |
-| `standards.json` | The family's standards, below, as numbers. An assembly file can override one for its own machine, and says why. |
+| `assembly.py` | Reads each plate's data, places each board from its PCB, and checks it: every board hole on a plate hole or a listed position, every plate hole used, the margin and gaps kept. `-v` lists every plate hole and what uses it. |
+| `shared.py` | Checks that a part kept in more than one repository (a file under `CAD/Parts/`, but the Keycaps) is the same bytes in each. |
+| `standards.json` | The family's standards, below, as numbers. A plate's data can override one for its own plate, and says why. |
 | `board_dump.py` | Writes one PCB's outline, mounting holes and parts as JSON. It runs with KiCad's Python, which has `pcbnew`, through `Tools/forge/kicad.py`, once per PCB content. |
 | `fusion.py` | Reads the plates and tops drawn in Fusion 360 and exported with the Shaper Origin add-in, and the generated ones, in millimetres. |
 
@@ -69,14 +68,14 @@ zsh Tools/forge/setup.sh                              # once: the Python that re
 Tools/forge/forge status                              # what's stale here, and why
 Tools/forge/forge build                               # make it
 Tools/forge/forge derive "top/ACE Board/1.1"          # propose a top's shape afresh, by the rules, for review
-python3 Tools/cad/assembly.py -v                      # check the assembly file, and list every plate hole and what uses it
+python3 Tools/cad/assembly.py -v                      # check each plate's data, and list every plate hole and what uses it
 ```
 
 ## The CAD folder
 
-Each machine's `CAD/` holds, beside the assembly file:
+Each machine's `CAD/` holds:
 
-- **`Parts/<Part>/`**: the parts of the whole computer, a folder each: the `Plate`, the printed `Corner`, `Reset
+- **`Parts/<Part>/`**: the parts of the whole computer, a folder each: its plates, the printed `Corner`, `Reset
   Button`, `Center Support`, `Cable Bridge` and `VGA Adapter` (a retainer with the part it holds), the VCS's `Cart
   Shell`, the `Keycaps` legend sheets, and the keyswitch jigs, the ACE's and the COB's `Keyboard Jig` and the KIM's
   `Keypad Jig`. Not versioned: they're the machine's, not a board's. A part kept in more than one repository is the
@@ -92,13 +91,18 @@ Each machine's `CAD/` holds, beside the assembly file:
 A Fusion 360 STEP export kept beside a part (an enclosure's) is the reference its drawing is made
 from, until the part is generated here.
 
-## The assembly file
+## A plate's data
 
-`CAD/Assembly.json` in each machine's repository. Positions are millimetres, looking down on the plate as the
-computer is used: x to the right and y towards the front, from the plate's back-left corner. A build that goes on a
-plate of its own has a file in the same form beside that plate, `CAD/Parts/<Plate>/<Plate>.json`, of kind `plate`.
+`CAD/Parts/<Plate>/<Plate>.json`, of kind `plate`, beside the plate it makes. Positions are millimetres, looking down on
+the plate as the computer is used: x to the right and y towards the front, from the plate's back-left corner.
 
-- **`builds`**: each way the machine can be built on the one plate (the KIM has two). A build lists its boards.
+**A plate's name says its computer and the kind of build it takes** (owner, 2026-12-02): `<Computer> Single-Board Plate`
+or `<Computer> Multi-Board Plate`, and the same name on its folder, its files and its drawings. The ACE's is
+`ACE Single-Board Plate`, which also holds the storage adapter in the ACE Board's cut-out. The COB's and the DEV's are
+Multi-Board. The KIM and the VCS have one of each. A computer built both ways has both plates even when the two are cut the
+same, as the KIM's are.
+
+- **`builds`**: the build that goes on the plate, and its boards.
 - **A board**: `board`, `rev`, and `repo` when it comes from another repository (the KIM's four-board build uses the
   COB's Backplane Helper and the VCS's Main Board). `at` is the board's own back-left corner as it sits on the plate.
   `rot` turns the board from its PCB file: 0, 90 (clockwise, looking down), 180 or 270. Most boards are drawn upside
@@ -141,11 +145,14 @@ plate of its own has a file in the same form beside that plate, `CAD/Parts/<Plat
   diameter other than the plate's Ø3.2.
 - **`supports`**: a standoff under the middle of a board that has no hole there: where it is (`at`), the board that rests
   on it (`what`), and the builds it's in. The plate gets a hole, and the board and the top don't (the VCS Board).
+- **`holes_of`**: another plate of the same size whose holes this one has too, besides its own build's. The KIM's two
+  plates name each other, so they are cut the same and either takes either build; the check holds them to it. `inputs`
+  then lists the other plate's data, and any board from another repository, so `forge` sees them change.
 - **`plate.added`**: a hole added to the plate after plates were made, with the note the drawing shows for it.
 - **`hardware`**, **`notes`**: what the drawing's hardware table and notes need beyond the stacks, which are in
   `standards.json`.
 - **`plate_drawing`**: when the owner approved the plate's dimensioned drawing (`approved`).
-- **Drawing hints**, which only place text: `drawing` (title, subtitle, and `notes` for the drawing's notes), a
+- **Drawing hints**, which only place text: `drawing` (subtitle, and `notes` for the drawing's notes), a
   build's `short` (its table column) and `phrase` ("the four-board build"), and a board's `label` (where its name
   goes), `title` (its name on the drawing, where another board can take its place: "Backplane or Backplane Pro")
   and `features` (parts, by `refs` or by text in their footprint's name, `fpid_has`, and named rule areas
@@ -162,7 +169,7 @@ model, and confirmed by the owner the same day. The owner's rulings on the diffe
 ### Material and stack
 
 - **Clear acrylic, 3 mm**, for every plate and every top.
-- **A plate is three layers**, each cut from the same `Plate.svg`.
+- **A plate is three layers**, each cut from the same cut file.
 - **Tops sit on 10 mm standoffs** above the board. M3 throughout, M2.5 for an LCD.
 - **Every standoff, screw, nut and washer is nylon** (owner, 2026-12-02), and the drawings' hardware lists say so. The
   cart shell's two self-tapping screws aren't part of this: they cut their own thread in the print.
@@ -181,7 +188,7 @@ model, and confirmed by the owner the same day. The owner's rulings on the diffe
 - **A printed Corner at each corner**, its hole 5 mm in from both edges.
 - **A Center Support**, where a plate needs one: four holes on a 15 mm square, centred on the plate (COB, VCS).
 - **Rubber feet**, Ø10, in the recess under each Corner and Center Support.
-- A machine's own holes are in its assembly file: the KIM's Cable Bridge, the ACE's two spare M2 holes
+- A machine's own holes are in its plate's data: the KIM's Cable Bridge, the ACE's two spare M2 holes
   (Ø2.2) under the keyboard.
 
 ### Board tops
@@ -210,13 +217,13 @@ the top's outline, and wherever the builder **needs to reach a short part**.
   cable, bus or GPIO, whose plug comes up through the top (owner, 2026-11-07: the Fusion tops of the Keypad Helper
   and Keypad LCD Helper had none, and needed them); and the reset button.
 - **Short parts never reached:** plain IC sockets, the oscillator can, the power switch at the board's edge.
-- **The owner's own choices**, named in the assembly file because no rule gives them: the sockets of chips a builder
+- **The owner's own choices**, named in the top's spec because no rule gives them: the sockets of chips a builder
   swaps, LCDs and keyboards. A socket that carries a module (the pico9918, the SID or ARMSID, the RTC Adapter) is a
   `module` opening, with 2.0 mm round it for breathing room (owner, 2026-11-29); where the module's board is larger
   than its socket, the opening goes round the board's `outline`.
 - **The keyboard keeps its tab** (owner, 2026-11-29): on the ACE and the COB Keyboard Helper the keyboard window
   leaves acrylic where no key is, beside the right-hand keys, so no gap shows between the keycaps. The tab is in the
-  assembly file as `keep` blocks, taken from Fusion's tops.
+  top's spec as `keep` blocks, taken from Fusion's tops.
 - **A right-angle pin header stays covered** (owner, 2026-11-29): it plugs in from the side, so nothing reaches it
   from above (the ACE CF Adapter's header into the ACE Board).
 - **A Rev 1.0 drawn with a pin header where a box header goes** (the COB Backplane Pro and the VCS Main Board) gets
@@ -289,7 +296,7 @@ mounting hole goes through, at the board's drill.
 ### The generated files
 
 - **Drawn as the computer is used, seen from above**, front edge at the bottom. Fusion's exports are sometimes turned
-  180° and sometimes not; `assembly.py` finds which way round a Fusion `Plate.svg` is by its holes.
+  180° and sometimes not; `assembly.py` finds which way round a Fusion plate's cut file is by its holes.
 - **Plate holes to 0.01 mm.** A board's edge can sit a few micrometres off its holes (the COB Backplane Helper's
   does), and that shouldn't reach the plate.
 - **Every STL** (`Plate.stl`, a top's) is one 3 mm layer lying flat, as a slicer expects: z up from 0 to 3, x to

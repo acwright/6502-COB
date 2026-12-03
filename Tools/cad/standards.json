@@ -1,5 +1,5 @@
 {
- "_about": "The family's standards for the flat parts, measured from today's plates and tops and confirmed by the owner (2026-11-07). The README explains each one. A machine's CAD/Assembly.json can override any of them for itself, and says why.",
+ "_about": "The family's standards for the flat parts, measured from today's plates and tops and confirmed by the owner (2026-11-07). The README explains each one. A plate's data can override any of them for itself, and says why.",
  "plate": {
   "margin": 10,
   "gap": 10,

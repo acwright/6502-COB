@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The rules that derive a board's top from its PCB, its STEP model, where the assembly file places the board, the
+"""The rules that derive a board's top from its PCB, its STEP model, where its plate's data places the board, the
 top's spec (in its data file) and the standards. forge derive runs them (topdata.py) and writes what they give to the
 top's data file, for review; nothing else does. Needs build123d and shapely: run it with Tools/work/venv.
 
@@ -15,14 +15,14 @@ The top is drawn as the board sits on the plate, seen from above, with its back-
     (standoff to standoff + sheet), lies inside the outline. The opening goes round the part's whole body;
   - an opening round every part a builder needs to reach: pin headers (not right-angle ones, which plug in from the
     side) and JST XH headers, card slots, box headers
-    for ribbon cables (bus and GPIO) and DIP switches, by footprint; a Ø3.3 hole over a reset button; and whatever the assembly file names;
+    for ribbon cables (bus and GPIO) and DIP switches, by footprint; a Ø3.3 hole over a reset button; and whatever the top's spec names;
   - a crystal gets a slot with round ends, and keys a window round them;
   - a ZIF socket gets a window along its lever's swing, from the centre of its knob on past the socket's end;
-  - a round hole the assembly file names is centred on the round feature at the top of the part's 3D model (a
+  - a round hole the spec names is centred on the round feature at the top of the part's 3D model (a
     trimmer's rotor), or on its body if it has none;
   - each opening is the part's 3D body grown by its kind's margin, then grown again to whole 0.5 mm, centred; an
-    opening the assembly file gives an outline goes round that instead (a module's board, a box header);
-  - acrylic the assembly file keeps (the keyboard's tab) stays, whatever opening it lies in;
+    opening the spec gives an outline goes round that instead (a module's board, a box header);
+  - acrylic the spec keeps (the keyboard's tab) stays, whatever opening it lies in;
   - openings that would leave less than 3 mm of acrylic between them become one: the narrow acrylic is cut away, and
     each keeps its own shape elsewhere;
   - no opening comes within keep_round_holes of a mounting hole: the screw head and standoff need the acrylic;
@@ -410,7 +410,7 @@ class Top:
                               'why': o.get('why', ''), 'poly': g})
 
     def keep(self):
-        """Acrylic the assembly file keeps, each a block from the board's back-left corner in its PCB file, is taken
+        """Acrylic the spec keeps, each a block from the board's back-left corner in its PCB file, is taken
         back out of the keyboard's window (the ACE keyboard's strip and tab, which fill the gaps beside the keys).
         Every corner is rounded as the window's own are, as on Fusion's tops (owner, 2026-12-01): each block's own
         corners, and the window's corners where a block meets the acrylic round the window. Each block is rounded

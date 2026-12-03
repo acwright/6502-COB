@@ -1,9 +1,9 @@
-"""The base plate, from a machine's assembly file: its outline, its holes, and what uses each hole in each build.
+"""The base plate, from its data file: its outline, its holes, and what uses each hole in each build.
 
   holes(a)        [Hole]: every plate hole, numbered in reading order (back to front, then left to right)
   positions(a)    [Hole]: the listed board holes with no plate hole under them (S1, S2), numbered after the plate's
-  svg(a)          Plate.svg's text: drawn as the computer is used, seen from above, in millimetres
-  compare(a)      how the generated plate differs from today's CAD/Parts/Plate/Plate.svg
+  svg(a)          the cut file's text: drawn as the computer is used, seen from above, in millimetres
+  compare(a)      how the generated plate differs from today's cut file
 
 A Hole has x, y, d (None for a listed position), its number or name, and uses: {build name: [(what, kind)]}, where
 kind is 'screwed' (a board screws to the plate here), 'resting' (a standoff stands on the plate, no plate hole),
@@ -50,7 +50,7 @@ def positions(a):
 
 
 def layout(a):
-    """(plate holes, listed positions), worked out once for each loaded assembly file."""
+    """(plate holes, listed positions), worked out once for each loaded plate."""
     if id(a) not in _layouts:
         _layouts[id(a)] = _layout(a)
     return _layouts[id(a)]
@@ -95,6 +95,12 @@ def _layout(a):
             out.append(h)
         for b in s['builds']:
             h.use(b, s['what'], 'support')
+    if a['_other']:    # the holes of the plate it shares them with, which none of its own builds uses
+        for h in holes(a['_other']):
+            if _find(out, h.x, h.y) is None:
+                if _find(pos, h.x, h.y):
+                    raise SystemExit(f"{a['_plate']}: {a['_other']['_plate']} has a hole at ({h.x:g}, {h.y:g}), where a position here has none")
+                out.append(Hole(h.x, h.y, h.d))
     for add in a['plate'].get('added', []):
         h = _find(out, *add['at'])
         if h:
@@ -110,7 +116,7 @@ def _f(v):
 
 
 def svg(a):
-    """Plate.svg: the outline black, the holes white, in the style of Fusion's Shaper Origin export so LightBurn takes
+    """The cut file: the outline black, the holes white, in the style of Fusion's Shaper Origin export so LightBurn takes
     it as before; in millimetres, drawn as the computer is used and seen from above."""
     W, H = plate_size(a)
     r = a['plate']['radius']
@@ -130,7 +136,7 @@ def svg(a):
 
 
 def compare(a):
-    """[(kind, text)] for every way the generated plate differs from today's Plate.svg, by more than TOL."""
+    """[(kind, text)] for every way the generated plate differs from today's cut file, by more than TOL."""
     import fusion
     diffs = []
     W, H = plate_size(a)

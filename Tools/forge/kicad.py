@@ -9,7 +9,8 @@
   render(pcb, args, like)      a kicad-cli pcb render, as a PNG path (like: a text keyed in the PCB's place)
   version()                    KiCad's version, from its Info.plist: no process started
   parallel(fn, items)          fn over items in parallel, to warm many exports at once
-  kept(kind, files, extra, fn) any slow result (JSON), kept by what it's made from: the 3D bodies of a STEP model
+  kept(kind, files, extra, fn) any slow result (JSON), kept by what it's made from: the 3D bodies of a STEP model, a
+                               flat part's STL
 
   kicad.py netlist FILE        prints the path of FILE's netlist, for the Node test suites
   kicad.py prefetch-netlists [--all]   makes every schematic's netlist, in parallel

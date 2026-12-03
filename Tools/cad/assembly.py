@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Reads a machine's assembly file, CAD/Assembly.json, and places its boards on the plate. A build on a plate of its own
-(the VCS Board's) has an assembly file beside that plate, CAD/Parts/<Plate>/<Plate>.json, of kind "plate", in the same form.
+"""Reads a plate's data, CAD/Parts/<Plate>/<Plate>.json, of kind "plate", and places its boards on the plate. A plate is
+named after its computer and the kind of build it takes: "KIM Single-Board Plate", "KIM Multi-Board Plate".
 
-  assembly.py           check this repository's assembly files against their boards and today's plates
-  assembly.py --all     the same for every repository that has one
+  assembly.py           check this repository's plates' data against their boards and today's cut files
+  assembly.py --all     the same for every repository
 
-The check: every mounting hole of every board, placed as the assembly file says, lands on a hole of today's plate or
-on a position the file lists (a hole that screws to a printed part, or a standoff with no plate hole under it); every
-hole of today's plate is used by a board, a printed part or a listed position; the boards keep the plate's margin and
+The check: every mounting hole of every board, placed as the data says, lands on a hole of today's plate or
+on a position the data lists (a hole that screws to a printed part, or a standoff with no plate hole under it); every
+hole of today's plate is used by a board, a printed part or a listed position, of this plate or of the one it shares
+its holes with (holes_of), whose cut file is then the same; the boards keep the plate's margin and
 the build's gap. Exit 1 on any fault.
 
 Placing a board. Each board's position is its top-left corner, as the computer is used: looking down on the plate,
@@ -25,7 +26,6 @@ sys.path.insert(0, CAD)
 from common import K, SCOPE, repo_dir, kicad  # noqa: E402
 import fusion  # noqa: E402
 
-FILE = 'CAD/Assembly.json'
 TOL = 0.05          # mm: a board hole and a plate hole are the same hole within this
 _boards = {}
 
@@ -91,29 +91,38 @@ def standards():
     return json.load(open(os.path.join(CAD, 'standards.json')))
 
 
-def own_plates(repo):
-    """The assembly files of the plates beside the machine's own: CAD/Parts/<Plate>/<Plate>.json, of kind "plate"."""
+def plates(repo):
+    """The repository's plates' data files: CAD/Parts/<Plate>/<Plate>.json, of kind "plate"."""
     root = repo_dir(repo)
     return [os.path.relpath(p, root) for p in sorted(glob.glob(f'{root}/CAD/Parts/*/*.json'))
             if os.path.basename(p)[:-5] == os.path.basename(os.path.dirname(p)) and json.load(open(p)).get('kind') == 'plate']
 
 
 def for_board(repo, board):
-    """The assembly that places a board: the machine's own, or that of the plate it has to itself."""
-    for rel in (FILE, *own_plates(repo)):
+    """The plate that places a board."""
+    for rel in plates(repo):
         a = load(repo, rel)
-        if a and any(q.name == board for q in [q for b in a['builds'] for q in b['_placed']] + a['_alternatives']):
+        if any(q.name == board for q in [q for b in a['builds'] for q in b['_placed']] + a['_alternatives']):
             return a
-    raise SystemExit(f'{board}: on no plate in CAD/Assembly.json or CAD/Parts/, which place every board a top is made for')
+    raise SystemExit(f"{board}: on no plate in CAD/Parts/, whose data place every board a top is made for")
 
 
-def load(repo, rel=FILE):
+def for_build(repo, build):
+    """The plate that a build goes on."""
+    for rel in plates(repo):
+        if any(b['name'] == build for b in json.load(open(f'{repo_dir(repo)}/{rel}'))['builds']):
+            return load(repo, rel)
+    raise SystemExit(f'{repo}: no plate in CAD/Parts/ has a build named {build!r}')
+
+
+def load(repo, rel, other=True):
+    """A plate's data, its boards placed. other: load the plate it shares its holes with too, as _other."""
     path = f'{repo_dir(repo)}/{rel}'
-    if not os.path.exists(path):
-        return None
     a = json.load(open(path))
     a['_data'] = rel
-    a['_plate'] = 'Plate' if rel == FILE else os.path.basename(rel)[:-5]
+    a['_plate'] = os.path.basename(rel)[:-5]
+    n = a.get('holes_of')
+    a['_other'] = load(repo, f'CAD/Parts/{n}/{n}.json', other=False) if n and other else None
     std = standards()
     a['plate'] = {**std['plate'], **a.get('plate', {})}
     a['_std'] = std
@@ -171,7 +180,7 @@ def plate_size(a):
 
 
 def today_plate(a):
-    """Today's cut file (CAD/Parts/Plate/Plate.svg): its holes turned into the plate's frame as used. Fusion's exports are sometimes
+    """Today's cut file (CAD/Parts/<Plate>/<Plate>.svg): its holes turned into the plate's frame as used. Fusion's exports are sometimes
     turned 180° and sometimes not, so the way round that puts the most board holes on plate holes is taken."""
     p = fusion.read(f"{repo_dir(a['_repo'])}/CAD/Parts/{a['_plate']}/{a['_plate']}.svg")
     board = [(x, y) for b in a['builds'] for q in b['_placed'] for _, x, y, _ in q.holes()]
@@ -260,10 +269,24 @@ def check(a):
         for b in a['builds']:
             if b['name'] in s['builds'] and not any(q.box[0] < s['at'][0] < q.box[2] and q.box[1] < s['at'][1] < q.box[3] for q in b['_placed']):
                 faults.append(f"{repo}: no board of {b['name']} rests on the support at {tuple(s['at'])}")
+    o = a['_other']
+    if o:
+        import plate as P
+        n = o['_plate']
+        if o.get('holes_of') != a['_plate']:
+            faults.append(f"{repo}: {a['_plate']} has {n}'s holes, but {n} doesn't have its")
+        if plate_size(o) != (W, H):
+            faults.append(f"{repo}: {a['_plate']} is {W:g} × {H:g} and {n}, whose holes it has, isn't")
+        for h in P.holes(o):
+            i = on_plate(h.x, h.y)
+            if i is None:
+                faults.append(f"{repo}: {n}'s hole at ({h.x:g}, {h.y:g}) isn't in {a['_plate']}.svg")
+            else:
+                used[i].append(n)
     for i, u in used.items():
         if not u:
             x, y, d = plate[i]
-            faults.append(f"{repo}: today's plate hole at ({x:.3f}, {y:.3f}) is used by nothing in the assembly file")
+            faults.append(f"{repo}: today's plate hole at ({x:.3f}, {y:.3f}) is used by nothing in {a['_data']}")
     own = {}
     for part in a.get('printed_parts', []):
         if 'hole' in part and part['holes'] != 'corners':
@@ -295,9 +318,7 @@ def corner_holes(a, W, H):
 if __name__ == '__main__':
     bad = 0
     n = 0
-    for a in [x for r in SCOPE for x in [load(r), *(load(r, p) for p in own_plates(r))]]:
-        if a is None:
-            continue
+    for a in [load(r, p) for r in SCOPE for p in plates(r)]:
         n += 1
         faults, notes, plate, used = check(a)
         for x in notes:
@@ -308,5 +329,5 @@ if __name__ == '__main__':
         for x in faults:
             print('FAULT', x)
         bad += len(faults)
-    print(f'{n} assembly files checked, {bad} faults')
+    print(f'{n} plates checked, {bad} faults')
     sys.exit(1 if bad else 0)

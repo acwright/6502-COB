@@ -1,8 +1,7 @@
 {
- "_about": "How the COB is put together: which boards, at which revision, where each sits on the plate and which way round, and where the printed parts go. Tools/cad/ reads it, and each top's data file beside the top (CAD/Tops/, CAD/Enclosures/) is the top itself; plate_drawing.approved is the date the owner approved the plate's dimensioned drawing; with the family's standards in Tools/cad/standards.json. Positions are mm, looking down on the plate as the computer is used: x to the right, y towards the front, from the plate's back-left corner. A board's position is its own back-left corner as it sits on the plate; rot turns it from its PCB file, clockwise looking down.",
- "machine": "COB",
+ "_about": "The COB's plate: two Backplanes, the Backplane Helper and the Keyboard Encoder Helper. Where each board sits and which way round, and where the printed parts go, are here; the rest is the family's standards, in Tools/cad/standards.json. Tools/cad/README.md explains the keys. Positions are mm, looking down on the plate as the computer is used: x to the right, y towards the front, from the plate's back-left corner. A board's position is its own back-left corner as it sits on the plate; rot turns it from its PCB file, clockwise looking down. plate_drawing.approved is the date the owner approved the plate's dimensioned drawing.",
+ "kind": "plate",
  "drawing": {
-  "title": "COB base plate: mounting drawing",
   "subtitle": "Looking down on the plate, as the computer is used. All dimensions in mm.",
   "notes": [
    "Each Backplane position takes a Backplane or a Backplane Pro. They have the same size and the same holes, in every revision. The Backplanes and the Backplane Helper are turned 180° from their PCB files, with their bus connectors to the left and their card slots toward the front.",

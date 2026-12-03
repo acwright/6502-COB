@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A part kept in more than one repository is the same part: every file under CAD/Parts/, but each
-machine's own Plate and Keycaps, must have the same bytes as the file at the same path in every other repository that
+machine's own Keycaps, must have the same bytes as the file at the same path in every other repository that
 has it, as the Corner, the Reset Button, the Center Support and the Keyboard Jig do. Fix one copy and copy it to the
 others.
 
@@ -16,7 +16,7 @@ def check(repo):
     bad = []
     for d, _, fs in os.walk(f'{root}/CAD/Parts'):
         rel_d = os.path.relpath(d, root)
-        if rel_d.startswith(('CAD/Parts/Plate', 'CAD/Parts/Keycaps')):
+        if rel_d.startswith('CAD/Parts/Keycaps'):
             continue
         for f in fs:
             if f.startswith('.'):

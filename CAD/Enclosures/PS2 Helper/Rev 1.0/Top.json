@@ -33,7 +33,7 @@
    "Hardware/PS2 Helper/Rev 1.1/PS2 Helper.kicad_pcb",
    "Tools/cad/standards.json"
   ],
-  "placed_by": "CAD/Assembly.json",
+  "placed_by": "CAD/Parts/COB Multi-Board Plate/COB Multi-Board Plate.json",
   "notes": [
    "J1: would have left 1.38 mm of acrylic at the board's edge, less than 3 mm, so it runs out through the edge",
    "J3: would have left 1.43 mm of acrylic at the board's edge, less than 3 mm, so it runs out through the edge",

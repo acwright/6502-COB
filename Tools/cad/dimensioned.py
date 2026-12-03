@@ -2,7 +2,7 @@
 anyone making one. Each is generated from the same data as the part, never edited by hand: a change is marked on the
 drawing, made in the data, and both generated again.
 
-  plate_svg(a)    CAD/Drawings/Plate Drawing.svg: the base plate, from the assembly file and the standards, the data
+  plate_svg(a)    CAD/Drawings/<Plate> Drawing.svg: a base plate, from its data and the standards, the data
                   Plate.svg is cut from
 
 The plate's holes carry the mounting drawing's numbers, so the two drawings name every hole alike.
@@ -209,9 +209,9 @@ def plate_svg(a):
     SW = RX + 130
     bx, bw = RX, SW - 12 - RX
     by = max(ry + 10, plan_bottom - 52)
-    rows = [('Part', f"{a['machine']} base plate"),
+    rows = [('Part', a['_plate']),
             ('Material', f'{sheet:g} mm {mat}, {WORDS[layers]} layers'),
-            ('Cut file', f"CAD/Parts/{a['_plate']}/{a['_plate']}.svg"),
+            ('Cut file', f"{a['_plate']}.svg, in CAD/Parts"),
             ('Scale', '1:1 printed at full size'),
             ('Status', status_of(a.get('plate_drawing', {}).get('approved')))]
     rh = 7.4
@@ -225,7 +225,7 @@ def plate_svg(a):
     line(bx + 23.5, by, bx + 23.5, by + rh * len(rows), INK, 0.2)
     SH = max(by + rh * len(rows), plan_bottom) + 20
 
-    t(L - 46, 17, f"{a['machine']} base plate: dimensioned drawing", 7.2, weight='bold')
+    t(L - 46, 17, f"{a['_plate']}: dimensioned drawing", 7.2, weight='bold')
     t(L - 46, 25, 'The plate as it is cut. Where its holes are for, and how it goes together, is the mounting drawing.', 3.6, fill=GREY)
     line(12, SH - 11, SW - 12, SH - 11)
     t(12, SH - 6, f"6502-{a['_repo']} · CAD/Drawings/{a['_plate']} Drawing.svg · {WORDS[layers]} layers of {sheet:g} mm {mat}", 3, fill=GREY)

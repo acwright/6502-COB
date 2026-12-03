@@ -59,7 +59,7 @@
    "CAD/Models/Keyboard Helper/Rev 1.1/Keyboard Helper.step",
    "Tools/cad/standards.json"
   ],
-  "placed_by": "CAD/Assembly.json",
+  "placed_by": "CAD/Parts/COB Multi-Board Plate/COB Multi-Board Plate.json",
   "notes": [
    "SW13+SW63+SW2: keeps acrylic for the keyboard's strip, the keyboard's tab",
    "J4+J3+J1: would have left 2.24 mm of acrylic at the board's edge, less than 3 mm, so it runs out through the edge",

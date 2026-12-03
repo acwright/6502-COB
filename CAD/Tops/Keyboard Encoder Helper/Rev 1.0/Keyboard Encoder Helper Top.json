@@ -31,7 +31,7 @@
    "Hardware/Keyboard Encoder Helper/Rev 1.1/Keyboard Encoder Helper.kicad_pcb",
    "Tools/cad/standards.json"
   ],
-  "placed_by": "CAD/Assembly.json",
+  "placed_by": "CAD/Parts/COB Multi-Board Plate/COB Multi-Board Plate.json",
   "notes": [
    "J4+J3: opening reaches the board's edge, a notch in the outline",
    "J2: opening reaches the board's edge, a notch in the outline",

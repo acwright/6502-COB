@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes a flat part's STL from its cut file: the plate's Plate.svg, a board's or an enclosure's Top.svg, each one
+"""Writes a flat part's STL from its cut file: a plate's <Plate>.svg, a board's or an enclosure's Top.svg, each one
 3 mm layer of acrylic; or a printed part drawn as a plan, a keyswitch jig's <Jig>.svg, at the thickness its <svg>
 names in data-thickness. Needs build123d: run it with Tools/work/venv; forge build does.
 
@@ -14,7 +14,8 @@ the SVG does seen from above; and the origin at the part's front-left corner (th
 header names the cut file it was made from, and nothing else, so an STL changes only when its part does.
 """
 import os, struct, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import fusion  # noqa: E402
 
 THICK = 3.0   # mm, one layer of acrylic, unless the SVG's data-thickness says otherwise
@@ -44,12 +45,21 @@ def area(points, H):
 
 def stl(svg_text, name):
     """A cut file's STL, as bytes, from its text: for forge, which writes it only if it differs. Its header names the
-    cut file it came from, and nothing else."""
-    import tempfile
-    with tempfile.TemporaryDirectory() as t:
-        src = os.path.join(t, name)
-        open(src, 'w').write(svg_text)
-        return _stl(src, f'{name}: made by Tools/forge')
+    cut file it came from, and nothing else. A large top takes build123d about ten seconds, so the STL is kept by what
+    it's made from (Tools/forge/kicad.py): the cut file less its comments, its name, this script, fusion.py and
+    build123d's version."""
+    import base64, hashlib, re, tempfile
+    from importlib.metadata import version
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'forge'))
+    import kicad
+
+    def run():
+        with tempfile.TemporaryDirectory() as t:
+            src = os.path.join(t, name)
+            open(src, 'w').write(svg_text)
+            return base64.b64encode(_stl(src, f'{name}: made by Tools/forge')).decode()
+    shape = hashlib.sha1(re.sub(r'<!--.*?-->', '', svg_text, flags=re.S).encode()).hexdigest()
+    return base64.b64decode(kicad.kept('stl', [os.path.abspath(__file__), fusion.__file__], (shape, name, version('build123d')), run))
 
 def _stl(src, header):
     from build123d import BuildPart, BuildSketch, Circle, Locations, Mode, Polygon, extrude

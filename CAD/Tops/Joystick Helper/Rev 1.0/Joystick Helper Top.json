@@ -29,7 +29,7 @@
    "Hardware/Joystick Helper/Rev 1.1/Joystick Helper.kicad_pcb",
    "Tools/cad/standards.json"
   ],
-  "placed_by": "CAD/Assembly.json",
+  "placed_by": "CAD/Parts/COB Multi-Board Plate/COB Multi-Board Plate.json",
   "notes": [
    "J2: one side pulled back 1.06 mm to keep 3.5 mm round a mounting hole",
    "J2: one side pulled back 0.94 mm to keep 3.5 mm round a mounting hole",

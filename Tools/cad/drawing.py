@@ -1,6 +1,6 @@
 """The plate's mounting drawing, for builders: every build on the plate, every hole numbered with what uses it, the
-boards, the hardware each build needs and how a hole goes together. Generated from the assembly file, the boards'
-PCBs and the standards; only the drawing hints in the assembly file (where a board's name sits, which parts are
+boards, the hardware each build needs and how a hole goes together. Generated from the plate's data, the boards'
+PCBs and the standards; only the drawing hints in that data (where a board's name sits, which parts are
 outlined) are typed in.
 
   svg(a) -> the drawing's SVG text
@@ -370,6 +370,8 @@ def svg(a):
     notes = [p['note'] for p in a.get('printed_parts', []) if p.get('note')]
     notes += [alt['note'] for alt in a.get('alternatives', []) if alt.get('note')]
     notes += dr.get('notes', [])
+    if a['_other']:
+        notes.append(f"The {a['_other']['_plate']} has the same holes, so one plate takes either build.")
     notes += [f"The plate is a stack of {WORDS[a['plate']['layers']]} {a['_std']['sheet']:g} mm {a['_std']['material']} layers, each cut from {a['_plate']}.svg.",
               'The SVG is drawn 1:1, so it can be printed at full size to check a plate.']
     t(rx, ry, 'Notes', 4.2, weight='bold')
@@ -406,7 +408,7 @@ def svg(a):
             t(hx, hy + i * 3.9, ln, 3)
         hy += len(ls) * 3.9 + 1.8
     SH = max(tbl_bottom, ry, hy) + 16
-    t(MARGIN + 8, 15, dr.get('title', f"{a['machine']} base plate: mounting drawing"), 7.2, weight='bold')
+    t(MARGIN + 8, 15, f"{a['_plate']}: mounting drawing", 7.2, weight='bold')
     t(MARGIN + 8, 23, dr.get('subtitle', 'Looking down on the plate, as the computer is used. All dimensions in mm.'), 3.6, fill=GREY)
     line(MARGIN, SH - 11, SW - MARGIN, SH - 11)
     t(MARGIN, SH - 6, f"6502-{a['_repo']} · CAD/Drawings/{a['_plate']} Mounting Drawing.svg · {WORDS[a['plate']['layers']]} layers of {a['_std']['sheet']:g} mm {a['_std']['material']}", 3, fill=GREY)

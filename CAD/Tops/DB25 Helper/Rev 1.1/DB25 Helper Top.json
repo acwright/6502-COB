@@ -29,7 +29,7 @@
    "CAD/Models/DB25 Helper/Rev 1.1/DB25 Helper.step",
    "Tools/cad/standards.json"
   ],
-  "placed_by": "CAD/Assembly.json",
+  "placed_by": "CAD/Parts/COB Multi-Board Plate/COB Multi-Board Plate.json",
   "notes": [
    "J1: opening reaches the board's edge, a notch in the outline",
    "J3: opening reaches the board's edge, a notch in the outline",

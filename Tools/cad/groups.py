@@ -2,7 +2,7 @@
 off the plate. The KIM's Keypad LCD Helper and Keypad Helper share one, so the keypad can be used away from the KIM's
 plate (with the COB and the Keypad Card, for example).
 
-Its data is CAD/Enclosures/<name>/Base.json, of kind "group enclosure base": the build in CAD/Assembly.json whose
+Its data is CAD/Enclosures/<name>/Base.json, of kind "group enclosure base": the build, of a plate's data, whose
 layout it keeps, and each board with the revisions it holds. The boards sit as that build places them; "gap", if
 given, closes them up front to back to that many mm between one board's outline and the next's, in the build's order
 (the keypad's: 2 mm, as the old Fusion enclosure had them, where the plate has 5). CAD/Enclosures/<name>/Top.json beside it is the top's data, as every top's is.
@@ -54,7 +54,7 @@ def frame(a, spec):
     faults = []
     build = next((b for b in a['builds'] if b['name'] == spec['build']), None)
     if build is None:
-        raise SystemExit(f"{spec['name']}: CAD/Assembly.json has no build named {spec['build']!r}")
+        raise SystemExit(f"{spec['name']}: {a['_data']} has no build named {spec['build']!r}")
     placed = {q.name: q for q in build['_placed']}
     qs = []
     for board, revs in spec['boards'].items():

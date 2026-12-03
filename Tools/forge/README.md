@@ -47,7 +47,7 @@ Nothing is stamped into the files and nothing is cached to decide this.
 that did: a CAD part is made in memory and compared with its files; each board revision's derived files are checked
 against its PCB; the README sections, `REVISIONS.md`, the build guides and the logos are checked by their own tools'
 `--check`; and the checks that make nothing (the BOM, the libraries, the schematics, the label shapes, the card edges,
-the logos' places, the production settings, the firmware twins, `Tools/` in sync, each machine's assembly file and
+the logos' places, the production settings, the firmware twins, `Tools/` in sync, each plate's data and
 its shared parts) run as they are. The machine's own test suite, `Tests/check-schematics.mjs` in the ACE, COB and KIM,
 runs when its schematics change. The revision audit runs first. A check never writes a file the repository tracks.
 

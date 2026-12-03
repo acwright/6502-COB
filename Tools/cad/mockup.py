@@ -87,8 +87,8 @@ def group_image(repo, name, g):
     laid out as they sit in it, MARGIN (plus the enclosure's growth g) round them. Returns (image, k) as
     board_image_at does: the top's own (0, 0), less g, is at (MARGIN*k, MARGIN*k)."""
     import groups
-    a = assembly.load(repo)
-    f = groups.frame(a, groups.load_spec(repo, name))
+    spec = groups.load_spec(repo, name)
+    f = groups.frame(assembly.for_build(repo, spec['build']), spec)
     first = {}
     for q, dx, dy in f['members']:
         first.setdefault(q.name, (q, dx, dy))

@@ -257,7 +257,7 @@
 <text x="418" y="150.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">left.</text>
 <text x="418" y="155.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Keyboard Encoder Helper Rev 1.0, the board on sale, has 88 × 39 mm holes. To fit one, drill holes 9 and 21</text>
 <text x="418" y="159.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">out to 5 mm, and put their screws 1 mm to the left of center.</text>
-<text x="418" y="165.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The plate is a stack of three 3 mm clear acrylic layers, each cut from Plate.svg.</text>
+<text x="418" y="165.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The plate is a stack of three 3 mm clear acrylic layers, each cut from COB Multi-Board Plate.svg.</text>
 <text x="418" y="171.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The SVG is drawn 1:1, so it can be printed at full size to check a plate.</text>
 <text x="418" y="180.9" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">Hardware</text>
 <text x="418" y="187.9" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Part</text>
@@ -284,8 +284,8 @@
 <text x="418" y="255.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Corners and the Center Support: an M3 × 16 nylon countersunk screw from the top, through the plate, into</text>
 <text x="418" y="259.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">a nylon nut in the part below.</text>
 <text x="418" y="264.85" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Rubber feet: one in the Ø10 recess under each Corner and Center Support.</text>
-<text x="42" y="15" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">COB base plate: mounting drawing</text>
+<text x="42" y="15" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">COB Multi-Board Plate: mounting drawing</text>
 <text x="42" y="23" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">Looking down on the plate, as the computer is used. All dimensions in mm.</text>
 <line x1="34" y1="337.2" x2="614" y2="337.2" stroke="#16202c" stroke-width="0.25"/>
-<text x="34" y="342.2" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">6502-COB · CAD/Drawings/Plate Mounting Drawing.svg · three layers of 3 mm clear acrylic</text>
+<text x="34" y="342.2" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">6502-COB · CAD/Drawings/COB Multi-Board Plate Mounting Drawing.svg · three layers of 3 mm clear acrylic</text>
 <text x="614" y="342.2" font-size="3" text-anchor="end" fill="#7b8794" font-weight="normal">© 2026 A.C. Wright Design</text></svg>

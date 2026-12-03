@@ -4,7 +4,7 @@ Every top has a data file beside its cut file: CAD/Tops/<board>/Rev X/<board> To
 CAD/Enclosures/<board>/Rev X/Top.json for an enclosure's. It holds the top as it is cut, explicitly: its outline,
 each opening (a rounded rectangle, or the polygons it was cut as) with what it is for, and each hole. Its "spec" is
 what a person decides and no rule gives: the openings named by hand, the acrylic kept beside the keyboard, the extra
-holes (as CAD/Assembly.json's top entries held them). "approved" is the date the owner approved the top's drawing.
+holes. "approved" is the date the owner approved the top's drawing.
 
   derive(ctx)    the rules (tops.py: margins round tall parts, openings merged under 3 mm, notches out through the
                  edge) applied to the board's PCB and 3D model and the spec: a new shape for the data file, for review.
@@ -50,12 +50,12 @@ def pts(coords):
 # derive: the rules, applied
 
 def placed(a, board, rev, spec):
-    """The board as the assembly file places it, at this revision, with the top's spec from its data file."""
+    """The board as its plate's data places it, at this revision, with the top's spec from its data file."""
     import assembly
     qs = [q for b in a['builds'] for q in b['_placed']] + a['_alternatives']
     q = next((q for q in qs if q.name == board and q.rev == rev), None) or next((q for q in qs if q.name == board), None)
     if q is None:
-        raise SystemExit(f'{board}: not in CAD/Assembly.json, which places every board a top is made for')
+        raise SystemExit(f'{board}: not in {a["_data"]}, which places every board a top is made for')
     s = {k: v for k, v in q.spec.items() if k != 'top'}
     s['top'] = spec
     s['rev'] = rev
@@ -162,8 +162,8 @@ def derive_group(ctx):
     from dimensioned import _parts_text
     name = ctx.values['enclosure']
     data = ctx.data
-    a = assembly.load(ctx.repo)
     spec = groups.load_spec(ctx.repo, name)
+    a = assembly.for_build(ctx.repo, spec['build'])
     rep = groups.GroupTop(a, spec).report()
     t = groups.GroupTop(a, spec)     # afresh: report() leaves each opening's polygon cut once already
     sh = shape(t, True)
@@ -217,7 +217,7 @@ def derive_group(ctx):
            'sheet': t.std['sheet'], 'material': t.std['material'], 'standoff': t.std['standoff'],
            'grow': t.std['top']['enclosure_grow'], 'rot': 0, 'size': [r3(W), r3(H)], 'outline': sh['outline'],
            'openings': openings, 'holes': holes, 'covers': covers,
-           'derived': {'from': sources + ['Tools/cad/standards.json'], 'placed_by': 'CAD/Assembly.json',
+           'derived': {'from': sources + ['Tools/cad/standards.json'], 'placed_by': a['_data'],
                        'notes': list(dict.fromkeys(rep['notes']))}}
     return {ctx.data_path: dump(out)}
 

@@ -143,35 +143,7 @@
    "make": "bom/gen_bom.py:bom"
   },
   "plate": {
-   "about": "The base plate: its cut file and STL, its mounting drawing and its dimensioned drawing (cad/parts.py:plate).",
-   "when": "CAD/Assembly.json",
-   "data": "CAD/Assembly.json",
-   "inputs": [
-    "Hardware/*.kicad_pcb",
-    "Tools/cad/standards.json"
-   ],
-   "outputs": [
-    "CAD/Parts/Plate/Plate.svg",
-    "CAD/Parts/Plate/Plate.stl",
-    "CAD/Drawings/Plate Mounting Drawing.svg",
-    "CAD/Drawings/Plate Mounting Drawing.png",
-    "CAD/Drawings/Plate Drawing.svg",
-    "CAD/Drawings/Plate Drawing.png"
-   ],
-   "code": [
-    "Tools/cad/parts.py",
-    "Tools/cad/plate.py",
-    "Tools/cad/drawing.py",
-    "Tools/cad/dimensioned.py",
-    "Tools/cad/solid.py",
-    "Tools/cad/assembly.py",
-    "Tools/cad/board_dump.py",
-    "Tools/cad/fusion.py"
-   ],
-   "make": "cad/parts.py:plate"
-  },
-  "own-plate": {
-   "about": "A plate of its own for a build that doesn't go on the machine's plate: the same files, from its own data file (cad/parts.py:plate).",
+   "about": "A base plate: its cut file and STL, its mounting drawing and its dimensioned drawing, from its data file (cad/parts.py:plate).",
    "each": "CAD/Parts/{plate}/{plate}.json",
    "data_kind": "plate",
    "inputs": [
@@ -284,7 +256,7 @@
    "each": "CAD/Enclosures/{enclosure}/Top.json",
    "inputs": [
     "CAD/Enclosures/{enclosure}/Base.json",
-    "CAD/Assembly.json",
+    "CAD/Parts/*Plate.json",
     "Hardware/*.kicad_pcb",
     "Models/"
    ],
@@ -381,7 +353,7 @@
    "each": "CAD/Enclosures/{enclosure}/Base.json",
    "data_kind": "group enclosure base",
    "inputs": [
-    "CAD/Assembly.json",
+    "CAD/Parts/*Plate.json",
     "Hardware/*.kicad_pcb"
    ],
    "outputs": [
@@ -739,9 +711,8 @@
    "cwd": "Tools/schematic"
   },
   "cad-assembly": {
-   "about": "CAD/Assembly.json, and any plate's own data file, against the boards and the plates (cad/assembly.py).",
+   "about": "Each plate's data against its boards and its cut file (cad/assembly.py).",
    "inputs": [
-    "CAD/Assembly.json",
     "CAD/Parts/*Plate.json",
     "CAD/Parts/*Plate.svg",
     "ALL:Hardware/*.kicad_pcb",
@@ -749,6 +720,7 @@
    ],
    "code": [
     "Tools/cad/assembly.py",
+    "Tools/cad/plate.py",
     "Tools/cad/board_dump.py",
     "Tools/cad/fusion.py",
     "Tools/common.py"
@@ -757,8 +729,7 @@
     "python3",
     "Tools/cad/assembly.py"
    ],
-   "cwd": "Tools/cad",
-   "when": "CAD/Assembly.json"
+   "cwd": "Tools/cad"
   },
   "cad-shared": {
    "about": "A part kept in several repositories has the same bytes in each (cad/shared.py).",

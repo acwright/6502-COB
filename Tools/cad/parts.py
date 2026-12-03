@@ -3,8 +3,8 @@ label's symbols and the keycap sheets.
 Each returns {path in the repository: content} for its target, from its own data file and the boards' PCBs; forge
 writes only what differs. A drawing's status is the "approved" date in the part's own data file.
 
-  plate(ctx)     CAD/Assembly.json, or a plate's own CAD/Parts/<Plate>/<Plate>.json: its cut file and STL, the mounting
-                 drawing and the plate's drawing
+  plate(ctx)     CAD/Parts/<Plate>/<Plate>.json: the plate's cut file and STL, its mounting drawing and its
+                 dimensioned drawing
   jig(ctx)       CAD/Parts/<Jig>/<Jig>.json: the jig's plan and STL, and its drawing
   base(ctx)      CAD/Enclosures/<board>/Base.json: each revision's drawing, and its Base.stl once that's approved
   group_base(ctx)  CAD/Enclosures/<name>/Base.json for an enclosure of several boards (groups.py): its drawing, and
@@ -44,24 +44,24 @@ def plate(ctx):
 
 
 def jig(ctx):
-    import assembly, jigs, dimensioned, solid
+    import jigs, dimensioned, solid
     name, spec = ctx.values['jig'], ctx.data
     g = jigs.geometry(ctx.repo, spec)
     if g['faults']:
         raise SystemExit('\n'.join(g['faults']))
     cut = jigs.svg(ctx.repo, name, spec)
-    dr = dimensioned.jig_svg(assembly.load(ctx.repo), name, spec, g)
+    dr = dimensioned.jig_svg({'_repo': ctx.repo}, name, spec, g)
     return {f'CAD/Parts/{name}/{name}.svg': cut, f'CAD/Parts/{name}/{name}.stl': solid.stl(cut, f'{name}.svg'),
             f'CAD/Drawings/{name} Drawing.svg': dr, f'CAD/Drawings/{name} Drawing.png': png(dr)}
 
 
 def base(ctx):
-    import assembly, bases, dimensioned
+    import bases, dimensioned
     board, spec = ctx.values['board'], ctx.data
     g = bases.geometry(ctx.repo, board, spec)
     if g['faults']:
         raise SystemExit('\n'.join(g['faults']))
-    a = assembly.load(ctx.repo)
+    a = {'_repo': ctx.repo}
     out = {}
     approved = spec.get('approved', {})
     stl = bases.stl_bytes(ctx.repo, board, spec) if approved else None
@@ -77,7 +77,7 @@ def base(ctx):
 def group_base(ctx):
     import assembly, groups, dimensioned
     name, spec = ctx.values['enclosure'], ctx.data
-    a = assembly.load(ctx.repo)
+    a = assembly.for_build(ctx.repo, spec['build'])
     g = groups.base_geometry(a, spec)
     if g['faults']:
         raise SystemExit('\n'.join(g['faults']))
