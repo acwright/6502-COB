@@ -632,7 +632,7 @@ It needs Node.js and KiCad's `kicad-cli`, which it finds on the `PATH`, at the m
 ## Libraries
 `Libraries/`
 
-Shared KiCad symbol and footprint libraries used across all AC6502 hardware projects, with their 3D models in `Models/`. A part is named for what it is and its shape, such as `RJ45 Jack LED` or `CR2032 Holder`, never for a manufacturer's part number, so a replacement part with the same footprint fits without renaming anything. The part numbers to buy are in [BOM.md](BOM.md). Every AC6502 repository carries the same copy of each part. The RP2350A and polarized inductor models come from Raspberry Pi's RP2350 minimal design, under the MIT licence in `Models/Raspberry Pi MIT License.txt`.
+Shared KiCad symbol and footprint libraries used across all AC6502 hardware projects, with their 3D models in `Models/`. A part is named for what it is and its shape, such as `RJ45 Jack LED` or `CR2032 Holder`, never for a manufacturer's part number, so a replacement part with the same footprint fits without renaming anything. The part numbers to buy are in [BOM.md](BOM.md). Every AC6502 repository carries the same copy of each part. The RP2350A and polarized inductor models come from Raspberry Pi's RP2350 minimal design, under the MIT licence in `Models/Raspberry Pi MIT License.txt`. The modules that plug into a chip's socket, the pico9918, the ARMSID and the DS1511Y, have no model anywhere, so theirs are made from the data file beside each (`Models/VDP Module DIP-40.json` and the others): their measurements, and their names written in the project's font.
 
 ## Bill of Materials
 

@@ -4749,9 +4749,20 @@
 			(uuid "9737c1a9-087c-48f9-904f-7b9f26c3a76e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-40_W15.24mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-40_W15.24mm_Socket.step"
 			(offset
 				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/VDP Module DIP-40.step"
+			(offset
+				(xyz 0 0 4.007)
 			)
 			(scale
 				(xyz 1 1 1)

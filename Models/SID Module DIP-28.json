@@ -1,0 +1,111 @@
+{
+ "_about": "A module's 3D model, which forge makes from this file (Tools/cad/modules.py): Models/SID Module DIP-28.step beside it. cad/chips.py seats it in each socket whose Value names it.",
+ "kind": "module model",
+ "name": "SID Module DIP-28",
+ "what": "The ARMSID on its pin headers, in a SID's socket: the ACE, the COB's Sound Card and the VCS. A flat black board with its name.",
+ "source": "The owner's ARMSID (owner, 2026-12-03): a flat black board on pin headers, about the DIP-28 socket's own size, 1 to 2 mm past the pins all round; taken as the socket's outline, 1.27 mm past the pins. The name in the project's font.",
+ "frame": "KiCad's DIP model's, as cad/modules.py says: pin 1 at the origin, pins 1 to N/2 down -y at 2.54 mm, the rest back up the row at x = row; z 0 the seating plane, on the socket's top. Millimetres.",
+ "pins": {
+  "count": 28,
+  "row": 15.24,
+  "size": [
+   0.64,
+   0.64
+  ],
+  "below": 3.3,
+  "above": 4.9,
+  "colour": "tin"
+ },
+ "headers": {
+  "height": 2.5,
+  "colour": "plastic",
+  "_about": "The pin headers' plastic, under the board, standing on the socket."
+ },
+ "board": {
+  "z": 2.5,
+  "thickness": 1.6,
+  "colour": "mask",
+  "outline": [
+   [
+    -1.27,
+    1.27
+   ],
+   [
+    16.51,
+    1.27
+   ],
+   [
+    16.51,
+    -34.29
+   ],
+   [
+    -1.27,
+    -34.29
+   ]
+  ]
+ },
+ "text": [
+  {
+   "text": "ARMSID",
+   "at": [
+    7.62,
+    -17.5
+   ],
+   "height": 4.2,
+   "angle": -90,
+   "colour": "silk"
+  },
+  {
+   "text": "NOBOMI",
+   "at": [
+    12.3,
+    -3.6
+   ],
+   "height": 1.6,
+   "angle": -90,
+   "colour": "silk"
+  }
+ ],
+ "colours": {
+  "mask": [
+   0.07,
+   0.07,
+   0.08
+  ],
+  "silk": [
+   0.95,
+   0.95,
+   0.95
+  ],
+  "tin": [
+   0.8,
+   0.8,
+   0.82
+  ],
+  "plastic": [
+   0.08,
+   0.08,
+   0.08
+  ],
+  "metal": [
+   0.78,
+   0.78,
+   0.8
+  ],
+  "ffc": [
+   0.92,
+   0.88,
+   0.78
+  ],
+  "lever": [
+   0.12,
+   0.12,
+   0.12
+  ],
+  "body": [
+   0.1,
+   0.1,
+   0.11
+  ]
+ }
+}

@@ -3905,6 +3905,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/VDP Module DIP-40.step"
+			(offset
+				(xyz 0 0 4.007)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:6502 Card Edge"
 		(layer "F.Cu")

@@ -1,0 +1,75 @@
+{
+ "_about": "A module's 3D model, which forge makes from this file (Tools/cad/modules.py): Models/RTC Module DIP-28.step beside it. cad/chips.py seats it in each socket whose Value names it.",
+ "kind": "module model",
+ "name": "RTC Module DIP-28",
+ "what": "The DS1511Y, the real-time clock with its battery and crystal sealed in: a black block on a chip's leads, in the ACE's and the COB's RTC Card's socket. Plain, as the other chips are.",
+ "source": "The owner (2026-12-03): the DS1511Y is the DIP-28 socket's own width and length, and 9.4 mm tall, which stands it about flush with the ACE's top. Its leads are KiCad's DIP chip's.",
+ "frame": "KiCad's DIP model's, as cad/modules.py says: pin 1 at the origin, pins 1 to N/2 down -y at 2.54 mm, the rest back up the row at x = row; z 0 the seating plane, on the socket's top. Millimetres.",
+ "pins": {
+  "count": 28,
+  "row": 15.24,
+  "size": [
+   0.25,
+   0.5
+  ],
+  "below": 3.3,
+  "above": 0.5,
+  "colour": "tin"
+ },
+ "body": {
+  "box": [
+   -1.27,
+   -34.29,
+   16.51,
+   1.27
+  ],
+  "z": [
+   0,
+   9.4
+  ],
+  "radius": 0.5,
+  "colour": "body"
+ },
+ "colours": {
+  "mask": [
+   0.07,
+   0.07,
+   0.08
+  ],
+  "silk": [
+   0.95,
+   0.95,
+   0.95
+  ],
+  "tin": [
+   0.8,
+   0.8,
+   0.82
+  ],
+  "plastic": [
+   0.08,
+   0.08,
+   0.08
+  ],
+  "metal": [
+   0.78,
+   0.78,
+   0.8
+  ],
+  "ffc": [
+   0.92,
+   0.88,
+   0.78
+  ],
+  "lever": [
+   0.12,
+   0.12,
+   0.12
+  ],
+  "body": [
+   0.1,
+   0.1,
+   0.11
+  ]
+ }
+}
