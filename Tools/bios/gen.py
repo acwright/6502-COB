@@ -16,7 +16,7 @@ expects, as the README's Jumpers table says; a card set to another window is the
 import os,sys,re,collections,glob
 H=os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0,os.path.dirname(H));from common import K,SCOPE,ALL,PLAN_REF,load
-BALL=load('bios.json')   # every repository's, for any one's section (forge builds each from one process)
+BALL=load('bios.json')   # every repository's, for any one's section (forge makes each from one process)
 B=[e for e in BALL if e['repo'] in SCOPE]
 BIOS={'ACE':'2.x'};BIOS.update({r:'1.x' for r in ALL if r!='ACE'})
 MACHINE={'ACE':'the ACE','COB':'the COB','DEV':'the DEV','KIM':'the KIM','VCS':'the VCS'}
@@ -52,7 +52,7 @@ def rows(repo):
 def section(repo):
     return intro(repo)+''.join(f"| {b} | {r} | **{c}** | {w} | {s} |\n" for b,r,c,w,s in rows(repo))+'\n'
 def readme(ctx):
-    """forge build: the README with its Works with the stock BIOS section made again."""
+    """forge make: the README with its Works with the stock BIOS section made again."""
     return {'README.md':updated(ctx.repo)[1]}
 def updated(repo):
     p=f'{K}6502-{repo}/README.md';t0=open(p,encoding='utf8').read();body=BEGIN+'\n'+section(repo)+END+'\n'

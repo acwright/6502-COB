@@ -606,7 +606,7 @@ def base_svg(a, board, rev, spec, g):
             line(U(0), Z(0) + 1, U(0), yc + 1, DIM, 0.12)
             line(U(c), yb + 1, U(c), yc + 1, DIM, 0.12)
             line(U(0), yc, U(c), yc, DIM, 0.2, ARW)
-            t(U(c / 2), yc + 4.4, f'{c:g}', 3, 'middle', DIM)
+            t(U(c / 2), yc + 4.4, f'{round(c, 2):g}', 3, 'middle', DIM)
         yt = Z(top + 2.6) - 3
         lo = c - r if not (from_edge and (join or c - r <= w + 0.01)) else w
         line(U(c + r), Z(fl + bh) - 1, U(c + r), yt - 1, DIM, 0.12)
@@ -730,7 +730,7 @@ def png_bytes(svg_text):
 
 
 def top_drawing(ctx):
-    """forge build: a top's dimensioned drawing, SVG and PNG, from its data file."""
+    """forge make: a top's dimensioned drawing, SVG and PNG, from its data file."""
     import topdata
     d = ctx.data
     group = 'boards' in d      # an enclosure for several boards (groups.py)

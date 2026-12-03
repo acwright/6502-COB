@@ -1,0 +1,15 @@
+{
+ "_about": "The Clock Helper's enclosure base, which forge makes (cad/bases.py): the printed tray the board screws into, off the plate, under its enclosure top. a_base_each: Rev 1.1's mounting holes aren't where Rev 1.0's are, so each revision has its own base, Rev X/Base.stl, made once the owner approves its drawing: approved gives the date for each revision whose drawing is approved. The numbers are Fusion's bases' (2026-11-30): floor, wall and height in mm, a boss's diameter for each mounting hole's drill, its height above the floor, and the radius its foot is rounded with. foot_into_rim: Rev 1.0's bosses are nearer the rim than that radius, and their feet run into it.",
+ "kind": "enclosure base",
+ "name": "Clock Helper Enclosure Base",
+ "revs": ["1.1", "1.0"],
+ "a_base_each": true,
+ "approved": {},
+ "floor": 2,
+ "wall": 2,
+ "height": 5,
+ "boss_height": 1.5,
+ "foot": 1,
+ "foot_into_rim": true,
+ "bosses": {"3.2": 10}
+}

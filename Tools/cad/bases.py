@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Enclosure bases: the printed tray a helper board screws into, off the plate, under its enclosure top.
-Generated from a data file and the board's PCB, so a base never disagrees with the board it holds.
+Generated from a data file and the board's measured data, so a base never disagrees with the board it holds.
 
   geometry(repo, board, spec) the base as drawn: its outline, the board's outline inside its rim, and a boss under
                               every mounting hole, in the base's own frame; and its faults: a listed revision whose
                               outline or holes aren't the first's, or a part on the board's underside
-  stl_bytes(repo, board, spec) the STL, with build123d (Tools/work/venv); forge build (parts.py:base) writes it
+  stl_bytes(repo, board, spec) the STL, with build123d (Tools/work/venv); forge make (parts.py:base) writes it
 
 The base, from the bottom up: a floor, the board's outline grown by the wall on every side, its corners rounded by
 the board's own radius plus the wall; a rim round the board's outline, as thick as the wall, up to the base's height;
@@ -28,7 +28,7 @@ towards the back, seen from above as the board is drawn, the origin at the base'
 """
 import os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from assembly import board_data, pcb_path  # noqa: E402
+import boards  # noqa: E402
 
 ENCLOSURES = 'CAD/Enclosures'
 TOL = 0.01
@@ -37,7 +37,7 @@ def _board(repo, board, rev):
     """(outline, holes, underside, box) of one revision, in its own frame (x right, y towards the front, from the
     board's back-left corner): outline [(x, y)], holes [(ref, x, y, drill)], underside [ref] of the parts on its
     back with a 3D model, box (W, H)."""
-    d = board_data(pcb_path(repo, {'board': board, 'rev': rev}))
+    d = boards.board(repo, board, rev)
     x0, y0, x1, y1 = d['edge_box']
     outline = [(round(x - x0, 4), round(y - y0, 4)) for x, y in d['outlines'][0]]
     holes = sorted(((h['ref'], round(h['x'] - x0, 4), round(h['y'] - y0, 4), h['drill']) for h in d['holes']),
@@ -75,7 +75,7 @@ def geometry(repo, board, spec):
     bosses = place_bosses(board, holes, bw, bh, R, w, spec, faults, (w, w))
     return {'W': round(bw + 2 * w, 4), 'H': round(bh + 2 * w, 4), 'board_W': bw, 'board_H': bh, 'board_R': R, 'wall': w,
             'floor': spec['floor'], 'height': spec['height'], 'boss_height': spec['boss_height'], 'foot': spec['foot'],
-            'corner': round(R + w, 4), 'bosses': bosses, 'pockets': [(w, w, bw, bh, R)], 'fits': fits, 'faults': faults}
+            'foot_into_rim': spec.get('foot_into_rim', False), 'corner': round(R + w, 4), 'bosses': bosses, 'pockets': [(w, w, bw, bh, R)], 'fits': fits, 'faults': faults}
 
 
 def place_bosses(board, holes, bw, bh, R, w, spec, faults, at):
@@ -87,6 +87,8 @@ def place_bosses(board, holes, bw, bh, R, w, spec, faults, at):
     rrect = sbox(0, 0, bw, bh).buffer(-R, join_style='mitre').buffer(R, quad_segs=64)
     out = []
     for ref, x, y, d in holes:
+        if ref in spec.get('skip_holes', []):
+            continue
         key = f'{d:g}'
         if key not in spec['bosses']:
             faults.append(f"{board}'s {ref} is Ø{d:g}, which the enclosure's Base.json gives no boss for")
@@ -103,14 +105,14 @@ def place_bosses(board, holes, bw, bh, R, w, spec, faults, at):
             elif dist < r - TOL and not (abs(dist - R) < TOL and abs(r - R) < TOL):
                 faults.append(f"{board}'s {ref}: its Ø{bd:g} boss runs into the rim")
         corner = abs(r - R) < TOL and any(abs(x - cx) < TOL and abs(y - cy) < TOL for cx in (R, bw - R) for cy in (R, bh - R))
-        if join is None and not corner and rrect.exterior.distance(Point(x, y)) < r + spec['foot'] - TOL:
+        if join is None and not corner and not spec.get('foot_into_rim') and rrect.exterior.distance(Point(x, y)) < r + spec['foot'] - TOL:
             faults.append(f"{board}'s {ref}: its Ø{bd:g} boss comes so close to the rim that its foot's round runs into it")
         out.append((ref, round(x + at[0], 4), round(y + at[1], 4), d, bd, join))
     return out
 
 def solid(g):
     """The base as a build123d part, in the STL's frame (y towards the back, origin at the front-left corner)."""
-    from build123d import Circle, GeomType, Pos, Rectangle, RectangleRounded, Sketch, extrude
+    from build123d import Align, Circle, Cylinder, Pos, Rectangle, RectangleRounded, Sketch, Torus, extrude
     W, H, w, f = g['W'], g['H'], g['wall'], g['foot']
     floor, top, bh = g['floor'], g['height'], g['boss_height']
     outer = Pos(W / 2, H / 2) * RectangleRounded(W, H, g['corner'])
@@ -133,18 +135,26 @@ def solid(g):
             and rim.distance(Point(e.center().X, e.center().Y)) > 0.05]
     # a free boss whose foot's round would just reach the rim (the Keypad Helper's, 1 mm from it: a tangent OCCT
     # can't fillet) is rounded 0.01 mm less, as Fusion's bases have it to the eye
-    tight = []
+    tight, collars = [], []
     for _, x, y, _, bd, join in g['bosses']:
         gap = rim.distance(Point(x, H - y)) - bd / 2
+        if not join and 0.05 < gap < f - 0.02 and g['foot_into_rim']:
+            # closer than its foot's round: the round is made as a ring and runs into the rim, as Fusion's Rev 1.0 bases have it
+            feet = [e for e in feet if Point(e.center().X, e.center().Y).distance(Point(x, H - y)) >= bd / 2 + 0.05]
+            collars.append((x, H - y, bd / 2))
+            continue
         if not join and 0.05 < gap < f + 0.005:
             near = [e for e in feet if Point(e.center().X, e.center().Y).distance(Point(x, H - y)) < bd / 2 + 0.05]
             tight.append((gap - 0.01, near))
     for _, near in tight:
         feet = [e for e in feet if e not in near]
-    part = part.fillet(f, feet)
+    if feet:
+        part = part.fillet(f, feet)
     for r_, near in tight:
         part = part.fillet(r_, [e for e in part.edges() if abs(e.bounding_box().min.Z - floor) < 1e-6
                                 and abs(e.bounding_box().max.Z - floor) < 1e-6 and any((e.center() - n.center()).length < 1e-3 for n in near)])
+    for X, Y, r in collars:
+        part += Pos(X, Y, floor) * (Cylinder(r + f, f, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Pos(0, 0, f) * Torus(r + f, f))
     part -= extrude(Sketch() + [Pos(x, H - y) * Circle(d / 2) for _, x, y, d, _, _ in g['bosses']], amount=top)
     return part.clean()
 

@@ -14,7 +14,7 @@ keyboard's spacing is closed up just enough to fit the page: x and y are each ma
 every key, so the keys of a column stay in line, and each legend keeps at least the standard gap from its neighbours.
 """
 import functools, json, os, re
-from assembly import board_data, pcb_path
+import boards
 from common import repo_dir
 
 CAD = os.path.dirname(os.path.abspath(__file__))
@@ -44,7 +44,7 @@ class Key:
 
 def keys(repo, board, rev):
     """[Key] for every key switch on the board, its place relative to the keyboard's back-left corner."""
-    d = board_data(pcb_path(repo, {'board': board, 'rev': rev}))
+    d = boards.board(repo, board, rev)
     out = []
     for p in d['parts']:
         m = re.search(r'SW_Cherry_MX_([\d.]+)u', p['fpid'])

@@ -1,12 +1,12 @@
 """Keyswitch jigs: a flat printed plate with a square hole for every key switch, that holds the switches
-square while they are soldered. A tool for the builder, not part of the computer. Generated from the boards' PCBs,
+square while they are soldered. A tool for the builder, not part of the computer. Generated from the boards' measured data,
 so a jig never disagrees with the keyboard it is for.
 
   geometry(repo, spec)  the jig as drawn: its size, its keys and its mounting holes, in the jig's own frame; and its
                         faults: a listed board whose keys aren't the frame board's, a hole that isn't there or that
                         meets a switch hole
   svg(repo, name)       CAD/Parts/<name>/<name>.svg: the jig's plan, in the cut files' style, which solid.py makes
-                        <name>.stl from at the jig's thickness; forge build (parts.py:jig) writes both
+                        <name>.stl from at the jig's thickness; forge make (parts.py:jig) writes both
 
 The data file names the boards the jig fits. The first is the frame: the jig's outline is a box, or the union of
 boxes, in that board's frame (x right, y towards the front, from the board's back-left corner), with its outside
@@ -21,10 +21,11 @@ holes the jig screws to it by, and the jig has a hole wherever any board has one
 of the given size on the switch's centre: its 4 mm locating hole on the PCB.
 
 The jig is the same part in every repository that keeps it (the ACE's and the COB's Keyboard Jig): it reads every
-board's PCB from its own repository, so all five repositories must be checked out beside each other.
+board's measured data from its own repository, so all five repositories must be checked out beside each other.
 """
 import math, os, re
-from assembly import board_data, pcb_path
+import boards
+from flat import Flat, path
 
 PARTS = 'CAD/Parts'
 TOL = 0.01
@@ -32,7 +33,7 @@ TOL = 0.01
 def board(b, rev):
     """(keys, holes, box) of one board revision, in its own frame: keys [(x, y, u, value, ref)] at their switches'
     centres, holes {ref: (x, y, drill)}, box (W, H)."""
-    d = board_data(pcb_path(b['repo'], {'repo': b['repo'], 'board': b['board'], 'rev': rev}))
+    d = boards.board(b['repo'], b['board'], rev)
     x0, y0, x1, y1 = d['edge_box']
     keys = []
     for p in d['parts']:
@@ -75,7 +76,7 @@ def geometry(repo, spec):
     shape = unary_union([sbox(b[0] - bx0, b[1] - by0, b[2] - bx0, b[3] - by0) for b in boxes])
     notches = []
     if spec.get('notches'):
-        fd = board_data(pcb_path(first['repo'], {'repo': first['repo'], 'board': first['board'], 'rev': first['revs'][0]}))
+        fd = boards.board(first['repo'], first['board'], first['revs'][0])
         ex0, ey0 = fd['edge_box'][0], fd['edge_box'][1]
         for n in spec['notches']:
             p = next((p for p in fd['parts'] if p['ref'] == n['part']), None)
@@ -160,13 +161,22 @@ def outline_path(shape, r):
             d.append(f"{'M' if not d else 'L'}{f(p[0])},{f(p[1])}")
     return ' '.join(d) + 'z'
 
+def flat(g):
+    """The jig's shape, for its STL (flat.py)."""
+    s = g['hole'] / 2
+    r3 = lambda v: round(v, 3)
+    return Flat(r3(g['W']), r3(g['H']), path(g['outline']),
+                [[(r3(x - s), r3(y - s)), (r3(x + s), r3(y - s)), (r3(x + s), r3(y + s)), (r3(x - s), r3(y + s))] for x, y, _, _ in g['keys']],
+                [(r3(x), r3(y), d) for x, y, d, _ in g['mounts']], g['thickness'])
+
+
 def svg(repo, name, spec):
     g = geometry(repo, spec)
     W, H, r, s = g['W'], g['H'], g['corner'], g['hole'] / 2
     f = lambda v: f'{round(v, 3):g}'
     white = 'fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.01" stroke-linecap="round" stroke-linejoin="round"'
     out = ['<?xml version="1.0" encoding="utf-8"?>',
-           f'<!-- Made by Tools/forge from {PARTS}/{name}/{name}.json and the boards\' PCBs. Edit those, not this file. -->',
+           f'<!-- Made by Tools/forge from {PARTS}/{name}/{name}.json and its boards\' measured data, CAD/Boards. Edit that, not this file. -->',
            f'<!-- {name}: a keyswitch jig, seen from above as it sits on the board. {f(g["thickness"])} mm, printed. -->',
            f'<svg xmlns="http://www.w3.org/2000/svg" width="{f(W)}mm" height="{f(H)}mm" viewBox="0 0 {f(W)} {f(H)}" version="1.1" '
            f'data-thickness="{f(g["thickness"])}" style="background-color:rgb(255,255,255)">',

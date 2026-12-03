@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """BOM.md and the Digi-Key and Mouser cart files of a repository, from its PCB files, assignment.json, catalogue.json,
-rules.json and Tools/data/bom.json. forge builds them (bom(ctx)); gen_bom.py [--all] writes them directly."""
+rules.json and Tools/data/bom.json. forge makes them (bom(ctx)); gen_bom.py [--all] writes them directly."""
 import re,os,sys,glob,json,csv,io,math,collections,urllib.parse
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','revision-audit'));import labels
 from apply import footprints,props,fp_ref,silk_value,FIT,DNP_REF,H,K,C,O,status,RULES,BOMDATA
@@ -233,7 +233,7 @@ def gen(repo):
     files['BOM.md']='\n'.join(o).rstrip()+'\n'
     return files
 def bom(ctx):
-    """forge build: BOM.md and the carts. A cart for a revision that no longer has one goes."""
+    """forge make: BOM.md and the carts. A cart for a revision that no longer has one goes."""
     files=gen(ctx.repo)
     for p in glob.glob(ctx.path('BOM/*/Rev */*.csv')):
         rel=os.path.relpath(p,ctx.root)

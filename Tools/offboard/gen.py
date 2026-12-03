@@ -101,7 +101,7 @@ def section(repo,faults):
     if not rows: return INTRO+NONE
     return INTRO+TABLE+''.join(f'| {b} | {rv} | {r} | `{v}` | {c} | {w} | {l} |\n' for b,rv,r,v,c,w,l in rows)+'\n'
 def readme(ctx):
-    """forge build: the README with its Off-board headers section made again (its faults are forge check's)."""
+    """forge make: the README with its Off-board headers section made again (its faults are forge check's)."""
     return {'README.md':updated(ctx.repo,[])[1]}
 def updated(repo,faults):
     p=f'{K}6502-{repo}/README.md';t0=open(p,encoding='utf8').read();body=BEGIN+'\n'+section(repo,faults)+END+'\n'

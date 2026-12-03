@@ -3,14 +3,14 @@
 top drawn over it as frosted acrylic, so the owner and a builder can see how the top lies on the board. A part the
 top covers but shouldn't is marked: red for one taller than the standoffs, orange for one a builder reaches.
 
-  from_data(ctx)         forge build: the mock-up, from the top's data file (its "covers" are the parts marked) and
+  from_data(ctx)         forge make: the mock-up, from the top's data file (its "covers" are the parts marked) and
                          the board's PCB, which KiCad renders (forge/kicad.py keeps each render, once per PCB content)
   problems(t, acrylic)   the parts a top covers that it shouldn't, by the rules: forge derive writes them to "covers"
 """
 import os, sys, tempfile
 CAD = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, CAD)
-import assembly, fusion  # noqa: E402
+import assembly, boards  # noqa: E402
 from shapely.geometry import Polygon, Point, box as sbox  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
@@ -88,7 +88,7 @@ def group_image(repo, name, g):
     board_image_at does: the top's own (0, 0), less g, is at (MARGIN*k, MARGIN*k)."""
     import groups
     spec = groups.load_spec(repo, name)
-    f = groups.frame(assembly.for_build(repo, spec['build']), spec)
+    f = groups.frame(groups.arranged(repo, spec), spec)
     first = {}
     for q, dx, dy in f['members']:
         first.setdefault(q.name, (q, dx, dy))
@@ -112,14 +112,13 @@ def group_image(repo, name, g):
     return canvas, k
 
 
-def part_shape(path, g):
-    """A top's SVG as shapely, in the board's frame as placed (back-left at 0, 0): (acrylic, outline)."""
-    p = fusion.read(path)
+def part_shape(p, g):
+    """A top's acrylic (its flat.Flat) as shapely, in the board's frame as placed (back-left at 0, 0)."""
     T = lambda x, y: (x - g, y - g)
-    outline = Polygon([T(x, y) for x, y in p.outline.points]).buffer(0)
-    cuts = [Polygon([T(x, y) for x, y in c.points]).buffer(0) for c in p.cutouts]
-    holes = [Point(*T(h.x, h.y)).buffer(h.d / 2, quad_segs=24) for h in p.holes]
-    return outline.difference(unary_union(cuts + holes)), outline
+    outline = Polygon([T(x, y) for x, y in p.outline]).buffer(0)
+    cuts = [Polygon([T(x, y) for x, y in c]).buffer(0) for c in p.cuts]
+    holes = [Point(*T(x, y)).buffer(d / 2, quad_segs=24) for x, y, d in p.holes]
+    return outline.difference(unary_union(cuts + holes))
 
 
 def problems(t, acrylic):
@@ -196,7 +195,7 @@ def wrap(text, font, width):
     return out + ([cur] if cur else [])
 
 def from_data(ctx):
-    """forge build: a top's mock-up, from its data file and the board's PCB: the board rendered by KiCad, turned as it
+    """forge make: a top's mock-up, from its data file and the board's PCB: the board rendered by KiCad, turned as it
     sits, with the top over it as frosted acrylic, and any part the data says it covers marked."""
     import io, topdata
     from shapely.affinity import translate
@@ -208,16 +207,13 @@ def from_data(ctx):
     else:
         board, rev = d['board'], d['rev']
         pcb = ctx.path(f'Hardware/{board}/Rev {rev}/{board}.kicad_pcb')
-        e = assembly.board_data(pcb)['edge_box']
+        e = boards.board(ctx.repo, board, rev)['edge_box']
         base, k = board_image_at(pcb, e, d['rot'], g)
     fsz = max(18, int(k * 4.2))
     font, small = ImageFont.truetype(FONT, fsz), ImageFont.truetype(FONT, max(12, int(k * 2.4)))
     big = ImageFont.truetype(FONT, int(fsz * 1.35))
     fname = os.path.basename(topdata.cut_path(ctx))
-    with tempfile.TemporaryDirectory() as t:
-        svg = os.path.join(t, fname)
-        open(svg, 'w').write(topdata.cut_svg(d, os.path.basename(ctx.data_path)))
-        acrylic, _ = part_shape(svg, g)
+    acrylic = part_shape(topdata.flat(d), g)
     probs = [(c['kind'], c['ref'].split('|')[-1], unary_union([Polygon(r) for r in c['area']])) for c in d.get('covers', [])]
     panel = draw(base, k, acrylic.buffer(0), probs, small) if not g else \
         draw(base, k, translate(acrylic, g, g), [(kd, r, translate(s, g, g)) for kd, r, s in probs], small)

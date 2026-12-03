@@ -1,5 +1,5 @@
 {
- "_about": "A top, as it is cut. spec: what a person decides and no rule gives, as forge derive reads it. approved: the date the owner approved its drawing. The rest is the top itself, which forge derive proposes from the board's PCB and 3D model by the rules and forge build makes the cut file, STL, mock-up and drawing from: size and outline (a rounded rectangle, or its points); each opening, what it is for, its box and corner radius, and how it is cut (a rounded rectangle, the polygons it was cut as, or none when it is a notch in the outline); each hole; the parts the top covers that it shouldn't (covers, none on an approved top). derived: the files the shape came from and the rules' notes on it, for agents. Millimetres, from the top's back-left corner, seen from above.",
+ "_about": "A top, as it is cut. spec: what a person decides and no rule gives, as forge derive reads it. approved: the date the owner approved its drawing. The rest is the top itself, which forge derive proposes from the board's measured data by the rules and forge make writes the cut file, STL, mock-up and drawing from: size and outline (a rounded rectangle, or its points); each opening, what it is for, its box and corner radius, and how it is cut (a rounded rectangle, the polygons it was cut as, or none when it is a notch in the outline); each hole; the parts the top covers that it shouldn't (covers, none on an approved top). derived: the files the shape came from and the rules' notes on it, for agents. Millimetres, from the top's back-left corner, seen from above.",
  "board": "DB25 Helper",
  "rev": "1.1",
  "part": "enclosure top",
@@ -26,11 +26,10 @@
  "covers": [],
  "derived": {
   "from": [
-   "Hardware/DB25 Helper/Rev 1.1/DB25 Helper.kicad_pcb",
-   "CAD/Models/DB25 Helper/Rev 1.1/DB25 Helper.step",
+   "CAD/Boards/DB25 Helper/Rev 1.1/Outline.json",
+   "CAD/Boards/DB25 Helper/Rev 1.1/Parts.json",
    "Tools/cad/standards.json"
   ],
-  "placed_by": "CAD/Parts/COB Multi-Board Plate/COB Multi-Board Plate.json",
   "notes": [
    "J1: would have left 1.38 mm of acrylic at the board's edge, less than 3 mm, so it runs out through the edge",
    "J2: would have left 1.38 mm of acrylic at the board's edge, less than 3 mm, so it runs out through the edge",

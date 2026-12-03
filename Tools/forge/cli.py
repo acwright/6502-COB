@@ -1,36 +1,33 @@
 #!/usr/bin/env python3
-"""forge: makes the files derived from the repositories' data, and only those whose data changed.
+"""forge: one command for the files derived from the repositories' data. You name what you're working on; it makes that, checks that,
+and touches nothing else.
 
-  forge status [TARGET…] [--all | --repo R] [--fetch] [--json]   what's stale, and why
-  forge list [TARGET…] [--all | --repo R] [--json]               every target
-  forge explain TARGET [--json]                                  what a target is made from, what it writes, what
-                                                                 is made after it, and what has changed
-  forge build [TARGET…] [--all | --repo R] [--dry-run] [--force] [--json]
-                                                                 make what's stale (or the targets named), in order
-  forge verify [TARGET…] [--all | --repo R] [--every] [--json]   make what changed in memory and compare it with the
-                                                                 files: writes nothing; exit 1 on a difference
-  forge derive TARGET… [--json]                                  propose a part's data from its sources, by the rules
-                                                                 (the tops' openings): review it, then build
-  forge check [TARGET…] [--all | --repo R] [--every] [--json]    check what changed since origin/main: 0 faults before
-                                                                 a push
-  forge apply [NAME ARGS…] [--repo R]                            run an editor by name (none: list them), from the
-                                                                 repository's root; then build and check
+  forge measure "BOARD/REV" [--again]   measure one board into CAD/Boards/: only when its outline, holes or parts changed
+  forge make NAME…  [--dry-run] [--force] [--go]    make what's out of date of what's named
+  forge check NAME… [--go]                          check what's named: 0 faults before a push
+  forge status [NAME…]                              what's out of date, and why; which boards need measuring
+  forge derive NAME…                                propose a top's data from its board's data, by the rules: review it, then make
+  forge explain NAME                                what a target is made from, what it writes, what is made after it
+  forge list [NAME…]                                every target
+  forge apply [EDITOR ARGS…]                        run an editor by name (none: list them)
 
-A target is REPO:kind or REPO:kind/instance, such as COB:bom or ACE:top/ACE Board/1.1. A TARGET given on the command
-line may leave out this repository's REPO: and may use * and ?: top/ACE Board/*, *:plate. What each kind reads, writes
-and runs is data, in registry.json beside this file; a part's own data file may name more of its inputs.
+NAME is a part or a board as its files are named: "Cart Shell", "Corner", "ACE Board/1.1", "KIM Single-Board Plate". Or a kind,
+top-cut, or one target, "top-cut/ACE Board/1.1"; * and ? match. REPO: in front names another repository. With no NAME, make and check
+only list what is out of date and what each would cost; --changed runs that list. --all is every repository beside this one.
 
-Staleness is a git diff. Every commit pushed to origin/main holds generated files that match its data, so what may be
-stale is what the files changed since origin/main (committed and not pushed, staged, changed or new) feed:
+The cost stop. Each run's time and memory are recorded (Tools/work/costs.json). A command expected to take over 30 s, or with a target
+that has never been timed, prints what it would run and what it costs, and stops; --go runs it. Decide first whether you need it.
+
+What each kind reads, writes and runs is data, in registry.json beside this file. A kind with "boards" reads the measured data of
+the boards its own data file names. Staleness is a git diff against origin/main, and git is the record:
   data      one of the target's inputs changed: it must be made again (an input marked exists: counts only a file
             added or deleted)
   code      the tooling that makes it changed: it's made again, and only files that come out different are written
-  derive    a source the part's data was derived from changed (its PCB, its 3D model): forge derive proposes new data
-            for review; forge build doesn't change the part until that data changes
+  derive    a board's measured data changed since the part's data was derived: forge derive proposes new data for review
   after     a kind it needs is stale here: it's made after that one, and only if that one wrote a file it reads
-A target forge makes itself (a "make" kind) and has already made since its inputs changed isn't stale: its outputs are
-newer than every changed input, as make tells. forge verify is the proof. --fetch runs git fetch first, so origin/main
-is the remote's. Nothing is cached or stamped: git is the record.
+  measure   a board's outline, holes or parts changed in its PCB, or one of its 3D models did: forge measure
+A target made since its inputs changed isn't stale: its outputs are newer than every changed input, as make tells.
+--json gives every answer as data; --fetch runs git fetch first.
 """
 import argparse, fnmatch, hashlib, importlib.util, json, os, re, subprocess, sys, time
 
@@ -150,7 +147,38 @@ class Target:
 
     def inputs(self):
         own = [self.data_path] if self.data_path else []
-        return own + self.spec.get('inputs', []) + self.data.get('inputs', [])
+        return own + self.spec.get('inputs', []) + self.data.get('inputs', []) + self.board_files()
+
+    def board_files(self):
+        """The measured data of the boards the target's data names, for a kind whose registry entry says which of it
+        is read ("boards"). A plate's alternatives and off_plate boards are for the tops' rules, not for the plate."""
+        names = self.spec.get('boards')
+        if not names:
+            return []
+        out = []
+
+        def add(repo, board, revs):
+            for rev in revs:
+                out.extend(f"{repo or self.repo}:CAD/Boards/{board}/Rev {rev}/{n}" for n in names)
+
+        def walk(d):
+            if isinstance(d, list):
+                for x in d:
+                    walk(x)
+            elif isinstance(d, dict):
+                if isinstance(d.get('board'), str) and ('rev' in d or 'revs' in d):
+                    add(d.get('repo'), d['board'], d.get('revs') or [d['rev']])
+                bs = d.get('boards')
+                if isinstance(bs, dict):
+                    for b, revs in bs.items():
+                        add(None, b, revs)
+                for k, v in d.items():
+                    if k not in ('alternatives', 'off_plate'):
+                        walk(v)
+        walk(self.data)
+        if 'board' in self.values and 'revs' in self.data:      # an enclosure's base
+            add(None, self.values['board'], self.data['revs'])
+        return list(dict.fromkeys(out))
 
     def outputs(self):
         return [plain(p, self.values) for p in self.spec.get('outputs', [])]
@@ -269,7 +297,7 @@ def assess(ts):
                 t.reasons.append(('data', d))
             if c:
                 t.reasons.append(('code', c))
-        src = hits(t.data.get('derived', {}).get('from', []), t.repo, t.values)
+        src = hits(t.data.get('derived', {}).get('from', []), t.repo, t.values) if t.spec.get('derive') else []
         if src:
             t.reasons.append(('derive', src))
     while True:
@@ -302,14 +330,98 @@ def order(ts):
 
 
 def select(ts, pats):
-    """The targets the command line names: REPO:kind[/instance], this repository's when REPO: is left out."""
+    """The targets the command line names: REPO:kind[/instance], or a part or board by its name; this repository's when REPO: is
+    left out."""
     if not pats:
         return ts
-    full = [p if REPO_PREFIX.match(p) or p.startswith('*:') else f'{THIS}:{p}' for p in pats]
-    out = [t for t in ts if any(fnmatch.fnmatchcase(t.id, p) or fnmatch.fnmatchcase(t.id, p + '/*') for p in full)]
-    if not out:
-        raise SystemExit(f'forge: no target matches {" ".join(pats)} (forge list shows them all)')
+    kinds = registry()
+    out = []
+    for p in pats:
+        m = REPO_PREFIX.match(p) or re.match(r'^(\*):(.*)$', p)
+        repo, rest = (m.group(1), m.group(2)) if m else (THIS, p)
+        mine = [t for t in ts if repo in ('*', 'ALL', t.repo)]
+        if any(fnmatch.fnmatchcase(k, rest.split('/')[0]) for k in kinds):
+            got = [t for t in mine if any(fnmatch.fnmatchcase(t.id.split(':', 1)[1], q) for q in (rest, rest + '/*'))]
+        else:       # a name: its folders, anywhere in the target's own
+            want = rest.split('/')
+            segs = lambda t: t.id.split(':', 1)[1].split('/')[1:]
+            got = [t for t in mine if any(all(fnmatch.fnmatchcase(x, y) for x, y in zip(segs(t)[i:], want)) and len(segs(t)[i:]) >= len(want)
+                                          for i in range(len(segs(t))))]
+        if not got:
+            raise SystemExit(f'forge: nothing here is called {p} (forge list shows every target)')
+        out += [t for t in got if t not in out]
     return out
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# what a run costs: each target's time and the process's memory, kept by forge for the cost stop
+
+LIMIT = 30      # seconds
+COSTS = os.path.join(TOOLS, 'work', 'costs.json')
+
+
+def costs():
+    out = {}
+    for r in present():
+        try:
+            for k, v in json.load(open(f'{root(r)}/Tools/work/costs.json')).items():
+                out[k] = max(out.get(k, [0, 0]), v)
+        except (OSError, ValueError):
+            pass
+    return out
+
+
+def record(did, t, seconds):
+    """Keep the longest of a target's runs: a later one may find its result kept and take no time."""
+    import resource
+    mb = max(resource.getrusage(w).ru_maxrss for w in (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN)) // (1 << 20 if sys.platform == 'darwin' else 1 << 10)
+    try:
+        c = json.load(open(COSTS))
+    except (OSError, ValueError):
+        c = {}
+    k = f'{did} {t if isinstance(t, str) else t.id}'
+    c[k] = max(c.get(k, [0, 0]), [round(seconds, 1), mb])
+    os.makedirs(os.path.dirname(COSTS), exist_ok=True)
+    tmp = f'{COSTS}.{os.getpid()}.tmp'
+    json.dump(c, open(tmp, 'w'), indent=0, sort_keys=True)
+    os.replace(tmp, COSTS)
+
+
+def expect(did, name, known):
+    """[seconds, MB] a target should take: its own longest run, or else the longest of its kind; None if never timed."""
+    if f'{did} {name}' in known:
+        return known[f'{did} {name}']
+    kind = name.split(':', 1)[1].split('/')[0]
+    like = [v for k, v in known.items() if k.startswith(did + ' ') and k.split(':', 1)[1].split('/')[0] == kind]
+    return max(like) if like else None
+
+
+def stop(did, names, a, why=None):
+    """True when a run should stop here: it only lists, or it would be long and --go isn't given. Prints each target and its
+    cost, whenever it stops or takes over 5 s."""
+    if os.environ.get('FORGE_ASKED'):
+        return False
+    known = costs()
+    each = [(n, expect(did, n, known)) for n in names]
+    total = sum(c[0] for _, c in each if c)
+    new = [n for n, c in each if c is None]
+    listing = why is not None
+    halt = listing or ((total > LIMIT or new) and not a.go)
+    if a.json:
+        if halt:
+            print(json.dumps({'stopped': True, 'seconds': round(total, 1), 'never_timed': new,
+                              'targets': [{'target': n, 'seconds': c and c[0], 'mb': c and c[1]} for n, c in each]}, indent=1))
+        return halt
+    if halt or total > 5:
+        for n, c in each:
+            print(f"  {n}: " + (f'about {c[0]:g} s' + (f', up to {c[1]} MB' if c[1] > 500 else '') if c else 'never timed'))
+        print(f"{len(each)} target{'s' if len(each) != 1 else ''}, about {total:.0f} s in all" + (f', and {len(new)} never timed' if new else '') + '.', flush=True)
+    if halt and not listing:
+        print('Stopped before running: ' + (f'that is over {LIMIT} s' if total > LIMIT else 'its cost isn\'t known') +
+              '. Do you need all of it? Name less, or add --go.')
+    elif listing:
+        print(why)
+    return halt
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -386,6 +498,7 @@ def in_venv():
         return
     if not os.path.exists(VENV):
         raise SystemExit('forge: making these needs Tools/work/venv: run zsh Tools/forge/setup.sh once')
+    os.environ['FORGE_ASKED'] = '1'     # its cost is already shown, or --go given
     os.execv(VENV, [VENV, os.path.abspath(__file__)] + sys.argv[1:])
 
 
@@ -413,9 +526,13 @@ def show(t):
 def cmd_status(a):
     ts = select([t for t in assess(targets(scope(a))) if t.buildable()], a.targets)
     stale = order([t for t in ts if t.stale()])
+    need = [] if a.targets else unmeasured(scope(a))
     if a.json:
-        print(json.dumps([t.json() for t in stale], indent=1))
+        print(json.dumps([{'target': f'{r}:measure/{n}', 'reasons': [{'why': 'measure', 'files': why}]} for r, n, why in need] +
+                         [t.json() for t in stale], indent=1))
         return 0
+    for r, n, why in need:
+        print(f"{r}:{n}\n    measure: {'; '.join(why)}  (forge measure \"{n}\")")
     if not stale:
         print(f'Nothing stale in {", ".join(scope(a))} ({len(ts)} targets).')
         return 0
@@ -423,7 +540,7 @@ def cmd_status(a):
         print(show(t))
     n = sum(1 for t in stale if any(w != 'derive' for w, _ in t.reasons))
     m = sum(1 for t in stale if any(w == 'derive' for w, _ in t.reasons))
-    print(f'{len(stale)} of {len(ts)} targets stale' + (f': {n} for forge build' if n else '')
+    print(f'{len(stale)} of {len(ts)} targets stale' + (f': {n} for forge make' if n else '')
           + (f'{", " if n else ": "}{m} to re-derive and review (forge derive)' if m else '') + '.')
     return 0
 
@@ -452,7 +569,7 @@ def cmd_explain(a):
             'code': [plain(p, v) for p in t.spec.get('code', [])],
             'outputs': t.outputs(), 'needs': t.spec.get('needs', []), 'made_after_it': after,
             'build': t.spec.get('make') or (t.command() if 'build' in t.spec else None), 'derive': t.spec.get('derive'),
-            'check': t.spec.get('check') or ('forge verify' if t.makes() else None),
+            'check': t.spec.get('check') or ('made in memory and compared with its files' if t.makes() else None),
             'notes': t.data.get('derived', {}).get('notes', []), 'stale': t.json()['reasons']}
     if a.json:
         print(json.dumps(info, indent=1))
@@ -470,7 +587,7 @@ def cmd_explain(a):
     for k in ('build', 'check'):
         b = info[k]
         if b:
-            print(f"  {k}: {b if isinstance(b, str) else ' '.join(repr(x) if ' ' in x else x for x in b)}  (from {root(t.repo)})")
+            print(f"  {k.replace('build', 'make')}: {b if isinstance(b, str) else ' '.join(repr(x) if ' ' in x else x for x in b)}  (from {root(t.repo)})")
     if info['derive']:
         print(f"  derive: {info['derive']}")
     print('  ' + ('stale:\n' + '\n'.join('  ' + l for l in show(t).splitlines()[1:]) if t.stale() else 'not stale'))
@@ -501,10 +618,13 @@ def reads(t, written):
     return False
 
 
-def cmd_build(a):
+def cmd_make(a):
     ts = [t for t in assess(targets(present())) if t.buildable()]
     chosen = select([t for t in ts if t.repo in scope(a) or a.targets], a.targets)
-    todo = order([t for t in chosen if a.force or any(w in ('data', 'code', 'after') for w, _ in t.reasons)])
+    todo = order([t for t in chosen if (a.force and a.targets) or any(w in ('data', 'code', 'after') for w, _ in t.reasons)])
+    if todo and not a.dry_run and stop('make', [t.id for t in todo], a, None if a.targets or a.changed else
+                                       'Nothing made: name what you are working on, or --changed makes all of these.'):
+        return 3 if a.targets or a.changed else 0
     if a.dry_run or not todo:
         if a.json:
             print(json.dumps([dict(t.json(), build=t.spec.get('make') or t.command()) for t in todo], indent=1))
@@ -527,6 +647,7 @@ def cmd_build(a):
             continue
         if not a.json:
             print(f'== {t.id}', flush=True)
+        t0 = time.time()
         if t.makes():
             try:
                 wrote, ok = write(t, produce(t)), True
@@ -538,6 +659,8 @@ def cmd_build(a):
             ok = subprocess.run(t.command(), cwd=root(t.repo)).returncode == 0
             after = snapshot(t.repo)
             wrote = sorted(p for p in after if after[p] != before.get(p))
+        if ok:
+            record('make', t, time.time() - t0)
         written |= {(t.repo, p) for p in wrote}
         results.append({'target': t.id, 'ok': ok, 'wrote': wrote})
         if not a.json:
@@ -548,34 +671,6 @@ def cmd_build(a):
     if a.json:
         print(json.dumps(results, indent=1))
     return 0 if all(x['ok'] for x in results) else 1
-
-
-def cmd_verify(a):
-    ts = assess(targets(present()))
-    chosen = select([t for t in ts if t.repo in scope(a) or a.targets], a.targets)
-    if not a.targets and not a.every:
-        # what changed since origin/main, built or not: the check before a push
-        chosen = [t for t in chosen if hits(t.inputs(), t.repo, t.values) or hits(t.spec.get('code', []), t.repo, t.values)]
-    makes = [t for t in chosen if t.makes()]
-    if makes:
-        in_venv()
-    out = []
-    for t in order(makes):
-        try:
-            diff = differs(t, produce(t))
-            out.append({'target': t.id, 'ok': not diff, 'differ': diff})
-        except Exception as e:     # noqa: BLE001
-            out.append({'target': t.id, 'ok': False, 'error': f'{type(e).__name__}: {e}'})
-    skipped = [t.id for t in chosen if not t.makes()]
-    if a.json:
-        print(json.dumps({'verified': out, 'not_verifiable_yet': skipped}, indent=1))
-    else:
-        for r in out:
-            if not r['ok']:
-                print(f"{r['target']}: " + (r.get('error') or 'differs: ' + ', '.join(r['differ'])))
-        print(f"{sum(r['ok'] for r in out)} of {len(out)} targets match their files"
-              + (f'; {len(skipped)} made by scripts forge can\'t verify yet' if skipped else '') + '.')
-    return 0 if all(r['ok'] for r in out) else 1
 
 
 def due(t):
@@ -610,6 +705,9 @@ def cmd_check(a):
     chosen = select([t for t in ts if (t.repo in scope(a) or a.targets) and t.checkable()], a.targets)
     if not a.targets and not a.every:
         chosen = [t for t in chosen if due(t)]
+    if chosen and stop('check', [t.id for t in order(chosen)], a, None if a.targets or a.changed or a.every else
+                       'Nothing checked: name what you worked on, or --changed checks all of these.'):
+        return 3 if a.targets or a.changed or a.every else 0
     # a check that reads the audit's report has the audit run first
     wants = {t.repo for t in chosen if 'audit' in t.spec.get('needs', [])}
     chosen += [t for t in ts if t.kind == 'audit' and t.repo in wants and t not in chosen]
@@ -619,6 +717,7 @@ def cmd_check(a):
     results = []
 
     def note(t, faults, dt):
+        record('check', t, dt)
         results.append({'target': t.id, 'ok': not faults, 'faults': faults, 'seconds': round(dt, 1)})
         if not a.json and faults:
             print(f'{t.id}:\n' + '\n'.join('    ' + l for f in faults for l in f.splitlines()), flush=True)
@@ -639,7 +738,7 @@ def cmd_check(a):
             t0 = time.time()
             try:
                 diff = differs(t, produce(t))
-                faults = [f'differs from its data: {", ".join(diff)} (forge build {t.id})'] if diff else []
+                faults = [f'differs from its data: {", ".join(diff)} (forge make {t.id})'] if diff else []
             except Exception as e:     # noqa: BLE001
                 faults = [f'{type(e).__name__}: {e}']
             note(t, faults, time.time() - t0)
@@ -656,15 +755,73 @@ def cmd_check(a):
     return 0 if all(r['ok'] for r in results) else 1
 
 
+def unmeasured(repos):
+    """[(repo, board/rev, why)]: the boards CAD uses whose outline, holes or parts changed in the PCB, or whose 3D models did, since
+    they were measured. Only the PCBs and models git says changed are looked at."""
+    sys.path.insert(0, os.path.join(TOOLS, 'measure'))
+    import measure
+    out = []
+    for r in repos:
+        ch = changes(r)
+        models = {os.path.basename(f): f for f in ch if f.startswith('Models/')}
+        for f in repo_files(r):
+            m = re.match(r'CAD/Boards/([^/]+)/Rev ([^/]+)/Parts\.json$', f)
+            if not m:
+                continue
+            b, v = m.groups()
+            pcb = f'Hardware/{b}/Rev {v}/{b}.kicad_pcb'
+            why = measure.moved(f'{root(r)}/{pcb}', os.path.dirname(f'{root(r)}/{f}')) if pcb in ch and ch[pcb] != 'D' else []
+            if models:
+                used = {os.path.basename(x) for p in json.load(open(f'{root(r)}/{f}'))['parts'] for x in p['models']}
+                why += [f'its model {n} changed' for n in sorted(used & models.keys()) if (mtime(r, models[n]) or 0) > mtime(r, f)]
+            if why:
+                out.append((r, f'{b}/{v}', why))
+    return out
+
+
+def cmd_measure(a):
+    """One board, its outline, holes and parts, into CAD/Boards/: the only command that reads a STEP."""
+    m = REPO_PREFIX.match(a.board)
+    repo, name = (m.group(1), m.group(2)) if m else (THIS, a.board)
+    if '/' not in name:
+        raise SystemExit('forge measure: name one board and its revision: "ACE Board/1.1"')
+    b, v = name.rsplit('/', 1)
+    d = root(repo)
+    pcb, step = f'Hardware/{b}/Rev {v}/{b}.kicad_pcb', f'CAD/Models/{b}/Rev {v}/{b}.step'
+    for f in (pcb, step):
+        if not os.path.exists(f'{d}/{f}'):
+            raise SystemExit(f'forge measure: no {f} in 6502-{repo}')
+    sys.path.insert(0, os.path.join(TOOLS, 'measure'))
+    import measure
+    out = f'{d}/CAD/Boards/{b}/Rev {v}'
+    if not a.again and not measure.moved(f'{d}/{pcb}', out):
+        print(f'{b}/{v}: nothing moved. Its outline, holes and parts are as measured, so it is not measured again.')
+        return 0
+    t = [t for t in assess(targets([repo])) if t.id == f'{repo}:step/{b}/{v}']
+    if t and any(w in ('data', 'code') for w, _ in t[0].reasons):
+        raise SystemExit(f'forge measure: {b}/{v}\'s STEP is older than its PCB. First: forge make "step/{b}/{v}"')
+    if stop('measure', [f'{repo}:measure/{b}/{v}'], a):
+        return 3
+    t0 = time.time()
+    ok = subprocess.run([VENV, os.path.join(TOOLS, 'measure', 'measure.py'), f'{d}/{pcb}', f'{d}/{step}', out] + (['--again'] if a.again else [])).returncode
+    if not ok:
+        record('measure', f'{repo}:measure/{b}/{v}', time.time() - t0)
+    return ok
+
+
 def cmd_derive(a):
     ts = targets(present())
     chosen = [t for t in select(ts, a.targets) if t.spec.get('derive')]
+    if chosen and stop('derive', [t.id for t in chosen], a, None if a.targets else 'Nothing derived: name the top.'):
+        return 3
     if not chosen:
         raise SystemExit('forge derive: none of those targets is derived (forge explain says which are)')
     in_venv()
     out = []
     for t in chosen:
+        t0 = time.time()
         wrote = write(t, produce(t, 'derive'))
+        record('derive', t, time.time() - t0)
         out.append({'target': t.id, 'wrote': wrote})
         if not a.json:
             print(f"{t.id}: {'wrote ' + ', '.join(wrote) if wrote else 'its data is unchanged'}")
@@ -707,29 +864,45 @@ def main(argv=None):
     s.add_argument('--json', action='store_true')
     s.add_argument('--all', action='store_true', help=argparse.SUPPRESS)
     s.add_argument('--repo', help=argparse.SUPPRESS)
-    s = sub.add_parser('build', help="make what's stale, or the targets named")
+    def go(s):
+        s.add_argument('--go', action='store_true', help='run it although it is long, or its cost is not known')
+
+    def changed(s):
+        s.add_argument('--changed', action='store_true', help='everything out of date, with no names')
+    s = sub.add_parser('measure', help='measure one board into CAD/Boards/')
+    s.add_argument('board', metavar='BOARD/REV')
+    s.add_argument('--again', action='store_true', help='although nothing moved: a 3D model changed')
+    s.add_argument('--json', action='store_true', help=argparse.SUPPRESS)
+    s.add_argument('--fetch', action='store_true', help=argparse.SUPPRESS)
+    go(s)
+    s = sub.add_parser('make', help="make what's out of date of what's named")
     common_args(s)
+    changed(s)
+    go(s)
     s.add_argument('--dry-run', action='store_true', help='say what would be made, and make nothing')
     s.add_argument('--force', action='store_true', help='make the targets named even if nothing changed')
-    s = sub.add_parser('verify', help='make in memory and compare with the files; write nothing')
+    s = sub.add_parser('check', help="check what's named; writes nothing")
     common_args(s)
-    s.add_argument('--every', action='store_true', help='every target in scope, not only what changed')
-    s = sub.add_parser('check', help='check what changed since origin/main (or --every target); write nothing')
-    common_args(s)
-    s.add_argument('--every', action='store_true', help='every target in scope, not only what changed')
+    changed(s)
+    go(s)
+    s.add_argument('--every', action='store_true', help='every target in scope: long')
     s = sub.add_parser('apply', help='run an editor by name; none: list them')
     s.add_argument('name', nargs='?')
     s.add_argument('args', nargs=argparse.REMAINDER)
     s.add_argument('--repo', choices=ALL, help='the repository to run it from')
     s.add_argument('--fetch', action='store_true', help=argparse.SUPPRESS)
-    s = sub.add_parser('derive', help="propose a part's data from its sources, for review")
+    s = sub.add_parser('derive', help="propose a top's data from its board's, for review")
     common_args(s)
+    go(s)
+    old = (sys.argv[1:] if argv is None else argv)[:1]
+    if old in (['build'], ['verify']):
+        raise SystemExit('forge build is now forge make NAME, and forge verify is forge check NAME')
     a = p.parse_args(argv)
     if a.fetch:
         for r in present():
             subprocess.run(['git', '-C', root(r), 'fetch', '-q'])
-    return {'status': cmd_status, 'list': cmd_list, 'explain': cmd_explain, 'build': cmd_build,
-            'verify': cmd_verify, 'check': cmd_check, 'apply': cmd_apply, 'derive': cmd_derive}[a.cmd](a)
+    return {'status': cmd_status, 'list': cmd_list, 'explain': cmd_explain, 'make': cmd_make,
+            'measure': cmd_measure, 'check': cmd_check, 'apply': cmd_apply, 'derive': cmd_derive}[a.cmd](a)
 
 
 if __name__ == '__main__':

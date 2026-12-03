@@ -1,5 +1,5 @@
 {
- "_about": "What forge makes, as data: one entry a kind of target. each: the file a target exists for, its {placeholders} naming the target (none: one target a repository). when: a path the repository must have for the kind to apply. inputs: the data a target is made from; outputs: what it writes; code: the tooling that makes it. A path is this repository's; ALL:path is that path in every repository checked out beside it, REPO:path one repository's. The data files in Tools/data/ are merged across repositories but split back by key, each repository's file holding its own boards, so a kind that reads only its own repository's entries names only its own file. A path ending in / is everything under it; *, ? and [] match as in a shell, * across folders too; exists:path counts only a file added or deleted, for a kind that reads which files there are, not what's in them. A board another repository's part is made from (the KIM's four-board build, the shared Keyboard Jig) is named here until each CAD part names its own inputs. needs: kinds whose outputs this kind reads, which are made first and make it stale in turn. build: the command, run from the repository's root, {repo} and the placeholders filled in; or make: a Python function (Tools/path.py:name) forge runs itself, which returns the files and is given the target's data file (data, or the each file when it is JSON; data_kind, a kind its data file must name). derive: a function that proposes the data file anew, by the rules, for review. A part's data file may name more inputs in its own \"inputs\" list, and the files its shape was derived from in \"derived\": \"from\". Edit this file, not cli.py, to change what forge knows. check: how forge check proves a target, run when its inputs or code changed: a command (from the repository's root, or cwd; a path starting Tools/ or Tests/ is the repository's own) that exits 0 on a pass, or a function (Tools/path.py:name) that returns its faults. A kind with a check and no build or make is only checked; a make kind is checked by making it in memory and comparing (forge verify).",
+ "_about": "What forge makes, as data: one entry a kind of target. each: the file a target exists for, its {placeholders} naming the target (none: one target a repository). when: a path the repository must have for the kind to apply. inputs: the data a target is made from; outputs: what it writes; code: the tooling that makes it. A path is this repository's; ALL:path is that path in every repository checked out beside it, REPO:path one repository's. The data files in Tools/data/ are merged across repositories but split back by key, each repository's file holding its own boards, so a kind that reads only its own repository's entries names only its own file. A path ending in / is everything under it; *, ? and [] match as in a shell, * across folders too; exists:path counts only a file added or deleted, for a kind that reads which files there are, not what's in them. A board another repository's part is made from (the KIM's four-board build, the shared Keyboard Jig) is named here until each CAD part names its own inputs. needs: kinds whose outputs this kind reads, which are made first and make it stale in turn. build: the command, run from the repository's root, {repo} and the placeholders filled in; or make: a Python function (Tools/path.py:name) forge runs itself, which returns the files and is given the target's data file (data, or the each file when it is JSON; data_kind, a kind its data file must name). derive: a function that proposes the data file anew, by the rules, for review. boards: the files of a board's measured data (CAD/Boards/<Board>/Rev X/) a kind reads, for the boards and revisions its data file names; its alternatives and off_plate boards aren't counted. One kind is one output. A part's data file may name more inputs in its own \"inputs\" list, and the files its shape was derived from in \"derived\": \"from\". Edit this file, not cli.py, to change what forge knows. check: how forge check proves a target, run when its inputs or code changed: a command (from the repository's root, or cwd; a path starting Tools/ or Tests/ is the repository's own) that exits 0 on a pass, or a function (Tools/path.py:name) that returns its faults. A kind with a check and no build or make is only checked; a make kind is checked by making it in memory and comparing (forge check).",
  "kinds": {
   "production": {
    "about": "A board revision's production files: for one drawn and not yet ordered, the zip and its CSVs from the Fabrication Toolkit run headlessly; for one made or ordered, only bom.csv (production/revision.py:production).",
@@ -142,78 +142,174 @@
    ],
    "make": "bom/gen_bom.py:bom"
   },
-  "plate": {
-   "about": "A base plate: its cut file and STL, its mounting drawing and its dimensioned drawing, from its data file (cad/parts.py:plate).",
+  "plate-cut": {
+   "about": "A base plate's cut file, one layer.",
    "each": "CAD/Parts/{plate}/{plate}.json",
    "data_kind": "plate",
    "inputs": [
-    "Hardware/*.kicad_pcb",
     "Tools/cad/standards.json"
    ],
+   "boards": [
+    "Outline.json"
+   ],
    "outputs": [
-    "CAD/Parts/{plate}/{plate}.svg",
-    "CAD/Parts/{plate}/{plate}.stl",
+    "CAD/Parts/{plate}/{plate}.svg"
+   ],
+   "code": [
+    "Tools/cad/assembly.py",
+    "Tools/cad/boards.py",
+    "Tools/cad/flat.py",
+    "Tools/cad/parts.py",
+    "Tools/cad/plate.py"
+   ],
+   "make": "cad/parts.py:plate_cut"
+  },
+  "plate-stl": {
+   "about": "A base plate's STL, one layer, for a builder who prints it.",
+   "each": "CAD/Parts/{plate}/{plate}.json",
+   "data_kind": "plate",
+   "inputs": [
+    "Tools/cad/standards.json"
+   ],
+   "boards": [
+    "Outline.json"
+   ],
+   "outputs": [
+    "CAD/Parts/{plate}/{plate}.stl"
+   ],
+   "code": [
+    "Tools/cad/assembly.py",
+    "Tools/cad/boards.py",
+    "Tools/cad/flat.py",
+    "Tools/cad/parts.py",
+    "Tools/cad/plate.py",
+    "Tools/cad/solid.py"
+   ],
+   "make": "cad/parts.py:plate_stl"
+  },
+  "plate-mounting": {
+   "about": "A base plate's mounting drawing, for builders, SVG and PNG.",
+   "each": "CAD/Parts/{plate}/{plate}.json",
+   "data_kind": "plate",
+   "inputs": [
+    "Tools/cad/standards.json"
+   ],
+   "boards": [
+    "Outline.json"
+   ],
+   "outputs": [
     "CAD/Drawings/{plate} Mounting Drawing.svg",
-    "CAD/Drawings/{plate} Mounting Drawing.png",
+    "CAD/Drawings/{plate} Mounting Drawing.png"
+   ],
+   "code": [
+    "Tools/cad/assembly.py",
+    "Tools/cad/boards.py",
+    "Tools/cad/dimensioned.py",
+    "Tools/cad/drawing.py",
+    "Tools/cad/flat.py",
+    "Tools/cad/parts.py",
+    "Tools/cad/plate.py"
+   ],
+   "make": "cad/parts.py:plate_mounting"
+  },
+  "plate-drawing": {
+   "about": "A base plate's dimensioned drawing, SVG and PNG.",
+   "each": "CAD/Parts/{plate}/{plate}.json",
+   "data_kind": "plate",
+   "inputs": [
+    "Tools/cad/standards.json"
+   ],
+   "boards": [
+    "Outline.json"
+   ],
+   "outputs": [
     "CAD/Drawings/{plate} Drawing.svg",
     "CAD/Drawings/{plate} Drawing.png"
    ],
    "code": [
-    "Tools/cad/parts.py",
-    "Tools/cad/plate.py",
-    "Tools/cad/drawing.py",
-    "Tools/cad/dimensioned.py",
-    "Tools/cad/solid.py",
     "Tools/cad/assembly.py",
-    "Tools/cad/board_dump.py",
-    "Tools/cad/fusion.py"
+    "Tools/cad/boards.py",
+    "Tools/cad/dimensioned.py",
+    "Tools/cad/flat.py",
+    "Tools/cad/parts.py",
+    "Tools/cad/plate.py"
    ],
-   "make": "cad/parts.py:plate"
+   "make": "cad/parts.py:plate_drawing"
   },
-  "top": {
-   "about": "A board's top: its cut file and STL, from its data file (cad/topdata.py). forge derive proposes its shape from the board by the rules (cad/tops.py).",
+  "top-cut": {
+   "about": "A board's top: its cut file, from its data file (cad/topdata.py). forge derive proposes its shape from the board by the rules (cad/tops.py).",
    "each": "CAD/Tops/{board}/Rev {rev}/{board} Top.json",
    "outputs": [
-    "CAD/Tops/{board}/Rev {rev}/{board} Top.svg",
+    "CAD/Tops/{board}/Rev {rev}/{board} Top.svg"
+   ],
+   "code": [
+    "Tools/cad/topdata.py"
+   ],
+   "make": "cad/topdata.py:cut",
+   "derive": "cad/topdata.py:derive"
+  },
+  "top-stl": {
+   "about": "A board's top: its STL, from its data file.",
+   "each": "CAD/Tops/{board}/Rev {rev}/{board} Top.json",
+   "outputs": [
     "CAD/Tops/{board}/Rev {rev}/{board} Top.stl"
    ],
    "code": [
-    "Tools/cad/topdata.py",
+    "Tools/cad/flat.py",
     "Tools/cad/solid.py",
-    "Tools/cad/fusion.py"
+    "Tools/cad/topdata.py"
+   ],
+   "make": "cad/topdata.py:stl"
+  },
+  "enclosure-top-cut": {
+   "about": "An enclosure's top: its cut file, from its data file (cad/topdata.py). forge derive proposes its shape.",
+   "each": "CAD/Enclosures/{board}/Rev {rev}/Top.json",
+   "outputs": [
+    "CAD/Enclosures/{board}/Rev {rev}/Top.svg"
+   ],
+   "code": [
+    "Tools/cad/topdata.py"
    ],
    "make": "cad/topdata.py:cut",
    "derive": "cad/topdata.py:derive"
   },
-  "enclosure-top": {
-   "about": "An enclosure's top: its cut file and STL, from its data file (cad/topdata.py). forge derive proposes its shape.",
+  "enclosure-top-stl": {
+   "about": "An enclosure's top: its STL, from its data file.",
    "each": "CAD/Enclosures/{board}/Rev {rev}/Top.json",
    "outputs": [
-    "CAD/Enclosures/{board}/Rev {rev}/Top.svg",
     "CAD/Enclosures/{board}/Rev {rev}/Top.stl"
    ],
    "code": [
-    "Tools/cad/topdata.py",
+    "Tools/cad/flat.py",
     "Tools/cad/solid.py",
-    "Tools/cad/fusion.py"
+    "Tools/cad/topdata.py"
    ],
-   "make": "cad/topdata.py:cut",
-   "derive": "cad/topdata.py:derive"
+   "make": "cad/topdata.py:stl"
   },
-  "group-top": {
-   "about": "The top of an enclosure for several boards (cad/groups.py): its cut file and STL, from its data file (cad/topdata.py). forge derive proposes its shape from every revision of every board its Base.json lists.",
+  "group-top-cut": {
+   "about": "The top of an enclosure for several boards (cad/groups.py): its cut file, from its data file (cad/topdata.py). forge derive proposes its shape from every revision of every board its Base.json lists.",
    "each": "CAD/Enclosures/{enclosure}/Top.json",
    "outputs": [
-    "CAD/Enclosures/{enclosure}/Top.svg",
-    "CAD/Enclosures/{enclosure}/Top.stl"
+    "CAD/Enclosures/{enclosure}/Top.svg"
    ],
    "code": [
-    "Tools/cad/topdata.py",
-    "Tools/cad/solid.py",
-    "Tools/cad/fusion.py"
+    "Tools/cad/topdata.py"
    ],
    "make": "cad/topdata.py:cut",
    "derive": "cad/topdata.py:derive_group"
+  },
+  "group-top-stl": {
+   "about": "The top of an enclosure for several boards (cad/groups.py): its STL, from its data file.",
+   "each": "CAD/Enclosures/{enclosure}/Top.json",
+   "outputs": [
+    "CAD/Enclosures/{enclosure}/Top.stl"
+   ],
+   "code": [
+    "Tools/cad/flat.py",
+    "Tools/cad/solid.py",
+    "Tools/cad/topdata.py"
+   ],
+   "make": "cad/topdata.py:stl"
   },
   "top-mockup": {
    "about": "A board's top over KiCad's render of the board, from its data file (cad/mockup.py).",
@@ -226,10 +322,11 @@
     "CAD/Tops/{board}/Rev {rev}/{board} Top Mockup.png"
    ],
    "code": [
+    "Tools/cad/assembly.py",
+    "Tools/cad/boards.py",
+    "Tools/cad/flat.py",
     "Tools/cad/mockup.py",
-    "Tools/cad/topdata.py",
-    "Tools/cad/fusion.py",
-    "Tools/cad/board_dump.py"
+    "Tools/cad/topdata.py"
    ],
    "make": "cad/mockup.py:from_data"
   },
@@ -244,10 +341,11 @@
     "CAD/Enclosures/{board}/Rev {rev}/Top Mockup.png"
    ],
    "code": [
+    "Tools/cad/assembly.py",
+    "Tools/cad/boards.py",
+    "Tools/cad/flat.py",
     "Tools/cad/mockup.py",
-    "Tools/cad/topdata.py",
-    "Tools/cad/fusion.py",
-    "Tools/cad/board_dump.py"
+    "Tools/cad/topdata.py"
    ],
    "make": "cad/mockup.py:from_data"
   },
@@ -256,21 +354,23 @@
    "each": "CAD/Enclosures/{enclosure}/Top.json",
    "inputs": [
     "CAD/Enclosures/{enclosure}/Base.json",
-    "CAD/Parts/*Plate.json",
-    "Hardware/*.kicad_pcb",
-    "Models/"
+    "Models/",
+    "Hardware/*.kicad_pcb"
    ],
    "outputs": [
     "CAD/Enclosures/{enclosure}/Top Mockup.png"
    ],
    "code": [
+    "Tools/cad/assembly.py",
+    "Tools/cad/boards.py",
+    "Tools/cad/flat.py",
+    "Tools/cad/groups.py",
     "Tools/cad/mockup.py",
     "Tools/cad/topdata.py",
-    "Tools/cad/groups.py",
-    "Tools/cad/fusion.py",
-    "Tools/cad/board_dump.py"
+    "Tools/cad/tops.py"
    ],
-   "make": "cad/mockup.py:from_data"
+   "make": "cad/mockup.py:from_data",
+   "boards_of": "CAD/Enclosures/{enclosure}/Base.json"
   },
   "top-drawing": {
    "about": "A board's top's dimensioned drawing, SVG and PNG, from its data file (cad/dimensioned.py).",
@@ -280,7 +380,11 @@
     "CAD/Drawings/{board}/Rev {rev}/{board} Top Drawing.png"
    ],
    "code": [
+    "Tools/cad/assembly.py",
+    "Tools/cad/boards.py",
     "Tools/cad/dimensioned.py",
+    "Tools/cad/flat.py",
+    "Tools/cad/plate.py",
     "Tools/cad/topdata.py"
    ],
    "make": "cad/dimensioned.py:top_drawing"
@@ -293,7 +397,11 @@
     "CAD/Drawings/{board}/Rev {rev}/{board} Enclosure Top Drawing.png"
    ],
    "code": [
+    "Tools/cad/assembly.py",
+    "Tools/cad/boards.py",
     "Tools/cad/dimensioned.py",
+    "Tools/cad/flat.py",
+    "Tools/cad/plate.py",
     "Tools/cad/topdata.py"
    ],
    "make": "cad/dimensioned.py:top_drawing"
@@ -306,7 +414,11 @@
     "CAD/Drawings/{enclosure}/{enclosure} Enclosure Top Drawing.png"
    ],
    "code": [
+    "Tools/cad/assembly.py",
+    "Tools/cad/boards.py",
     "Tools/cad/dimensioned.py",
+    "Tools/cad/flat.py",
+    "Tools/cad/plate.py",
     "Tools/cad/topdata.py"
    ],
    "make": "cad/dimensioned.py:top_drawing"
@@ -363,87 +475,231 @@
    ],
    "make": "printed/printed.py:make"
   },
-  "jig": {
-   "about": "A keyswitch jig: its plan and STL, and its drawing, from its data file and the boards it names (cad/parts.py:jig).",
+  "jig-cut": {
+   "about": "A keyswitch jig's plan.",
    "each": "CAD/Parts/{jig}/{jig}.json",
    "data_kind": "keyswitch jig",
+   "boards": [
+    "Outline.json",
+    "Parts.json"
+   ],
    "outputs": [
-    "CAD/Parts/{jig}/{jig}.svg",
-    "CAD/Parts/{jig}/{jig}.stl",
+    "CAD/Parts/{jig}/{jig}.svg"
+   ],
+   "code": [
+    "Tools/cad/boards.py",
+    "Tools/cad/flat.py",
+    "Tools/cad/jigs.py",
+    "Tools/cad/parts.py"
+   ],
+   "make": "cad/parts.py:jig_cut"
+  },
+  "jig-stl": {
+   "about": "A keyswitch jig's STL.",
+   "each": "CAD/Parts/{jig}/{jig}.json",
+   "data_kind": "keyswitch jig",
+   "boards": [
+    "Outline.json",
+    "Parts.json"
+   ],
+   "outputs": [
+    "CAD/Parts/{jig}/{jig}.stl"
+   ],
+   "code": [
+    "Tools/cad/boards.py",
+    "Tools/cad/flat.py",
+    "Tools/cad/jigs.py",
+    "Tools/cad/parts.py",
+    "Tools/cad/solid.py"
+   ],
+   "make": "cad/parts.py:jig_stl"
+  },
+  "jig-drawing": {
+   "about": "A keyswitch jig's drawing, SVG and PNG.",
+   "each": "CAD/Parts/{jig}/{jig}.json",
+   "data_kind": "keyswitch jig",
+   "boards": [
+    "Outline.json",
+    "Parts.json"
+   ],
+   "outputs": [
     "CAD/Drawings/{jig} Drawing.svg",
     "CAD/Drawings/{jig} Drawing.png"
    ],
    "code": [
-    "Tools/cad/parts.py",
-    "Tools/cad/jigs.py",
+    "Tools/cad/assembly.py",
+    "Tools/cad/boards.py",
     "Tools/cad/dimensioned.py",
-    "Tools/cad/solid.py",
-    "Tools/cad/fusion.py",
-    "Tools/cad/board_dump.py"
+    "Tools/cad/flat.py",
+    "Tools/cad/jigs.py",
+    "Tools/cad/parts.py",
+    "Tools/cad/plate.py"
    ],
-   "make": "cad/parts.py:jig"
+   "make": "cad/parts.py:jig_drawing"
   },
-  "base": {
-   "about": "An enclosure's base: each revision's drawing, and its STL once the owner approves that drawing (cad/parts.py:base).",
+  "base-drawing": {
+   "about": "An enclosure base's drawing for each revision, SVG and PNG.",
    "each": "CAD/Enclosures/{board}/Base.json",
+   "data_kind": "enclosure base",
+   "boards": [
+    "Outline.json",
+    "Parts.json"
+   ],
    "outputs": [
     "CAD/Drawings/{board}/Rev */{board} Enclosure Base Drawing.svg",
-    "CAD/Drawings/{board}/Rev */{board} Enclosure Base Drawing.png",
+    "CAD/Drawings/{board}/Rev */{board} Enclosure Base Drawing.png"
+   ],
+   "code": [
+    "Tools/cad/assembly.py",
+    "Tools/cad/bases.py",
+    "Tools/cad/boards.py",
+    "Tools/cad/dimensioned.py",
+    "Tools/cad/flat.py",
+    "Tools/cad/parts.py",
+    "Tools/cad/plate.py"
+   ],
+   "make": "cad/parts.py:base_drawing"
+  },
+  "base-stl": {
+   "about": "An enclosure base's STL for each revision whose drawing is approved.",
+   "each": "CAD/Enclosures/{board}/Base.json",
+   "data_kind": "enclosure base",
+   "boards": [
+    "Outline.json",
+    "Parts.json"
+   ],
+   "outputs": [
     "CAD/Enclosures/{board}/Rev */Base.stl"
    ],
    "code": [
-    "Tools/cad/parts.py",
     "Tools/cad/bases.py",
-    "Tools/cad/dimensioned.py",
-    "Tools/cad/board_dump.py"
+    "Tools/cad/boards.py",
+    "Tools/cad/parts.py"
    ],
-   "make": "cad/parts.py:base",
-   "data_kind": "enclosure base"
+   "make": "cad/parts.py:base_stl"
   },
-  "group-base": {
-   "about": "The base of an enclosure for several boards: its drawing, and its Base.stl once the owner approves that drawing (cad/parts.py:group_base). The STL isn't listed as an output, as it doesn't exist until then.",
+  "group-base-drawing": {
+   "about": "The base of an enclosure for several boards: its drawing, SVG and PNG.",
    "each": "CAD/Enclosures/{enclosure}/Base.json",
    "data_kind": "group enclosure base",
    "inputs": [
-    "CAD/Parts/*Plate.json",
-    "Hardware/*.kicad_pcb"
+    "Tools/cad/standards.json"
+   ],
+   "boards": [
+    "Outline.json",
+    "Parts.json"
    ],
    "outputs": [
     "CAD/Drawings/{enclosure}/{enclosure} Enclosure Base Drawing.svg",
     "CAD/Drawings/{enclosure}/{enclosure} Enclosure Base Drawing.png"
    ],
    "code": [
-    "Tools/cad/parts.py",
-    "Tools/cad/groups.py",
+    "Tools/cad/assembly.py",
     "Tools/cad/bases.py",
-    "Tools/cad/tops.py",
+    "Tools/cad/boards.py",
     "Tools/cad/dimensioned.py",
-    "Tools/cad/board_dump.py"
+    "Tools/cad/flat.py",
+    "Tools/cad/groups.py",
+    "Tools/cad/parts.py",
+    "Tools/cad/plate.py",
+    "Tools/cad/tops.py"
    ],
-   "make": "cad/parts.py:group_base"
+   "make": "cad/parts.py:group_base_drawing"
   },
-  "cart-shell": {
-   "about": "The cart shell: its drawing, the cartridge label's template, and its two halves' STLs once the owner approves that drawing (cad/parts.py:shell). The STLs aren't listed as outputs, as they don't exist until then.",
+  "group-base-stl": {
+   "about": "The base of an enclosure for several boards: its STL, once its drawing is approved.",
+   "each": "CAD/Enclosures/{enclosure}/Base.json",
+   "data_kind": "group enclosure base",
+   "inputs": [
+    "Tools/cad/standards.json"
+   ],
+   "boards": [
+    "Outline.json",
+    "Parts.json"
+   ],
+   "outputs": [
+    "CAD/Enclosures/{enclosure}/Base.stl"
+   ],
+   "code": [
+    "Tools/cad/assembly.py",
+    "Tools/cad/bases.py",
+    "Tools/cad/boards.py",
+    "Tools/cad/groups.py",
+    "Tools/cad/parts.py",
+    "Tools/cad/tops.py"
+   ],
+   "make": "cad/parts.py:group_base_stl"
+  },
+  "cart-shell-drawing": {
+   "about": "The cart shell's drawing, SVG and PNG.",
    "each": "CAD/Parts/{part}/{part}.json",
    "data_kind": "cart shell",
    "inputs": [
-    "Hardware/*.kicad_pcb",
-    "Tools/cardedge/standard.json",
-    "CAD/Parts/{part}/Symbols/Symbols.json"
+    "Tools/cardedge/standard.json"
+   ],
+   "boards": [
+    "Outline.json",
+    "Parts.json"
    ],
    "outputs": [
     "CAD/Drawings/{part} Drawing.svg",
-    "CAD/Drawings/{part} Drawing.png",
+    "CAD/Drawings/{part} Drawing.png"
+   ],
+   "code": [
+    "Tools/cad/assembly.py",
+    "Tools/cad/boards.py",
+    "Tools/cad/dimensioned.py",
+    "Tools/cad/flat.py",
+    "Tools/cad/parts.py",
+    "Tools/cad/plate.py",
+    "Tools/cad/shells.py"
+   ],
+   "make": "cad/parts.py:shell_drawing"
+  },
+  "cart-shell-label": {
+   "about": "The cartridge label's template, SVG and PDF.",
+   "each": "CAD/Parts/{part}/{part}.json",
+   "data_kind": "cart shell",
+   "inputs": [
+    "Tools/cardedge/standard.json",
+    "CAD/Parts/{part}/Symbols/Symbols.json"
+   ],
+   "boards": [
+    "Outline.json",
+    "Parts.json"
+   ],
+   "outputs": [
     "CAD/Parts/{part}/Cart Label Template.svg",
     "CAD/Parts/{part}/Cart Label Template.pdf"
    ],
    "code": [
+    "Tools/cad/boards.py",
     "Tools/cad/parts.py",
-    "Tools/cad/shells.py",
-    "Tools/cad/dimensioned.py",
-    "Tools/cad/board_dump.py"
+    "Tools/cad/shells.py"
    ],
-   "make": "cad/parts.py:shell"
+   "make": "cad/parts.py:shell_label"
+  },
+  "cart-shell-stl": {
+   "about": "The cart shell's two halves' STLs, once its drawing is approved.",
+   "each": "CAD/Parts/{part}/{part}.json",
+   "data_kind": "cart shell",
+   "inputs": [
+    "Tools/cardedge/standard.json"
+   ],
+   "boards": [
+    "Outline.json",
+    "Parts.json"
+   ],
+   "outputs": [
+    "CAD/Parts/{part}/{part} Back.stl",
+    "CAD/Parts/{part}/{part} Front.stl"
+   ],
+   "code": [
+    "Tools/cad/boards.py",
+    "Tools/cad/parts.py",
+    "Tools/cad/shells.py"
+   ],
+   "make": "cad/parts.py:shell_stl"
   },
   "cart-symbols": {
    "about": "The cartridge label's symbols, an SVG each, from Symbols.json: what hardware a program on a cartridge expects (cad/parts.py:symbols).",
@@ -455,9 +711,10 @@
     "CAD/Parts/{part}/Symbols/*.svg"
    ],
    "code": [
+    "Tools/cad/boards.py",
+    "Tools/cad/keycaps.py",
     "Tools/cad/parts.py",
-    "Tools/cad/symbols.py",
-    "Tools/cad/keycaps.py"
+    "Tools/cad/symbols.py"
    ],
    "make": "cad/parts.py:symbols"
   },
@@ -466,7 +723,6 @@
    "when": "CAD/Parts/Keycaps/Keycaps.json",
    "data": "CAD/Parts/Keycaps/Keycaps.json",
    "inputs": [
-    "Hardware/*.kicad_pcb",
     "Firmware/",
     "Tools/cad/keycaps.json",
     "Tools/logos/BebasNeue-Regular.woff2"
@@ -476,11 +732,15 @@
     "CAD/Parts/Keycaps/* Keycaps.pdf"
    ],
    "code": [
-    "Tools/cad/parts.py",
+    "Tools/cad/boards.py",
     "Tools/cad/keycaps.py",
-    "Tools/cad/board_dump.py"
+    "Tools/cad/parts.py"
    ],
-   "make": "cad/parts.py:keycaps"
+   "make": "cad/parts.py:keycaps",
+   "boards": [
+    "Outline.json",
+    "Parts.json"
+   ]
   },
   "guides": {
    "about": "A computer's printed build guide for one revision line, from its module in Tools/data/build-notes/ (build-notes/guides.py:guide).",
@@ -595,9 +855,7 @@
    ],
    "needs": [
     "audit",
-    "bom",
-    "top",
-    "enclosure-top"
+    "bom"
    ],
    "check": [
     "python3",
@@ -762,26 +1020,24 @@
    ],
    "cwd": "Tools/schematic"
   },
-  "cad-assembly": {
-   "about": "Each plate's data against its boards and its cut file (cad/assembly.py).",
+  "plate-check": {
+   "about": "A plate's data against its boards: every board hole on a plate hole or a listed position, the margin and gaps kept (cad/assembly.py).",
+   "each": "CAD/Parts/{plate}/{plate}.json",
+   "data_kind": "plate",
    "inputs": [
-    "CAD/Parts/*Plate.json",
-    "CAD/Parts/*Plate.svg",
-    "ALL:Hardware/*.kicad_pcb",
     "Tools/cad/standards.json"
+   ],
+   "boards": [
+    "Outline.json"
    ],
    "code": [
     "Tools/cad/assembly.py",
     "Tools/cad/plate.py",
-    "Tools/cad/board_dump.py",
-    "Tools/cad/fusion.py",
+    "Tools/cad/boards.py",
+    "Tools/cad/flat.py",
     "Tools/common.py"
    ],
-   "check": [
-    "python3",
-    "Tools/cad/assembly.py"
-   ],
-   "cwd": "Tools/cad"
+   "check": "cad/assembly.py:check_target"
   },
   "cad-shared": {
    "about": "A part kept in several repositories has the same bytes in each (cad/shared.py).",
@@ -930,10 +1186,36 @@
     "Firmware/SCP Controller/tests/bios/test_bios.c": "a test's comment cites a plan item; the built .uf2 carries the hash of every source beside it, tests included (firmware/twins.py), so changing it means building and releasing the firmware again: the owner's call",
     "Firmware/ASDA Controller/tests/bios/test_bios.c": "the SCP Controller's twin, the same comment"
    }
+  },
+  "forge-scope": {
+   "about": "forge marks exactly what an edit affects: each edit in scope.json (forge/checks.py:scope).",
+   "inputs": [
+    "Tools/forge/registry.json",
+    "Tools/forge/scope.json",
+    "CAD/Parts/*.json",
+    "CAD/Tops/*.json"
+   ],
+   "code": [
+    "Tools/forge/cli.py",
+    "Tools/forge/checks.py"
+   ],
+   "check": "forge/checks.py:scope"
+  },
+  "forge-code": {
+   "about": "Each CAD kind lists all the tooling it loads (forge/checks.py:loaded). Makes one target of each kind.",
+   "inputs": [
+    "Tools/forge/registry.json"
+   ],
+   "code": [
+    "Tools/cad/",
+    "Tools/printed/",
+    "Tools/forge/checks.py"
+   ],
+   "check": "forge/checks.py:loaded"
   }
  },
  "apply": {
-  "_about": "The editors: tools that change the KiCad files or the data themselves, which forge runs by name and never by staleness (forge apply NAME ARGS…). run: the command, from the repository's root, the arguments after NAME added at its end. After one, forge build and forge check.",
+  "_about": "The editors: tools that change the KiCad files or the data themselves, which forge runs by name and never by staleness (forge apply NAME ARGS…). run: the command, from the repository's root, the arguments after NAME added at its end. After one, forge make and forge check.",
   "bom-fields": {
    "about": "Write the parts catalogue into every schematic and PCB: supplier fields, BOM flags, DNP, and Value where the silk doesn't print it (--dry to report only, --all for five).",
    "run": [

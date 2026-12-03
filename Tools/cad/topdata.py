@@ -9,12 +9,12 @@ holes. "approved" is the date the owner approved the top's drawing.
   derive(ctx)    the rules (tops.py: margins round tall parts, openings merged under 3 mm, notches out through the
                  edge) applied to the board's PCB and 3D model and the spec: a new shape for the data file, for review.
                  forge derive runs it; nothing else does.
-  cut(ctx)       the cut file and its STL, from the data file alone. forge build runs it.
+  cut(ctx)       the cut file and its STL, from the data file alone. forge make runs it.
 
 The data file's "derived" names the files its shape came from, so forge status can say when one changes; and the
 rules' notes on what they did, for an agent (forge explain shows them). A drawing never shows them.
 """
-import json, os, sys, tempfile
+import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
@@ -23,7 +23,7 @@ BACKGROUND = 'background-color:rgb(255,255,255)'
 WHITE = 'fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.01" stroke-linecap="round" stroke-linejoin="round"'
 ABOUT = ("A top, as it is cut. spec: what a person decides and no rule gives, as forge derive reads it. "
          "approved: the date the owner approved its drawing. The rest is the top itself, which forge derive proposes "
-         "from the board's PCB and 3D model by the rules and forge build makes the cut file, STL, mock-up and drawing "
+         "from the board's measured data by the rules and forge make writes the cut file, STL, mock-up and drawing "
          "from: size and outline (a rounded rectangle, or its points); each opening, what it is for, its box and "
          "corner radius, and how it is cut (a rounded rectangle, the polygons it was cut as, or none when it is a "
          "notch in the outline); each hole; the parts the top covers that it shouldn't (covers, none on an approved "
@@ -97,6 +97,11 @@ def shape(t, enclosure):
             'holes': [(r3(x), r3(y), d) for x, y, d in holes], 'nmount': len(t.mount)}
 
 
+def measured(rel, q):
+    """A placed board's measured data, as paths from the repository's root."""
+    return [rel(os.path.join(q.data.dir, n)) for n in ('Outline.json', 'Parts.json')]
+
+
 def derive(ctx):
     """forge derive: the top's data file, its shape proposed afresh by the rules from the board and its spec."""
     import assembly, tops, mockup
@@ -129,28 +134,24 @@ def derive(ctx):
         holes.append({'at': [x, y], 'd': d, 'mount': m,
                       'for': 'the mounting holes, an M3 screw into each standoff' if m else whys.get((x, y), '')})
     # the parts the top covers that it shouldn't: none, on a top the owner approves (the mock-up marks them)
-    with tempfile.TemporaryDirectory() as tmp:
-        svg = os.path.join(tmp, 'top.svg')
-        cut_data = {'board': board, 'rev': rev, 'part': 'enclosure top' if enclosure else 'board top',
-                    'sheet': t.std['sheet'], 'material': t.std['material'], 'size': [r3(W), r3(H)],
-                    'outline': sh['outline'], 'openings': openings, 'holes': holes}
-        open(svg, 'w').write(cut_svg(cut_data, os.path.basename(ctx.data_path)))
-        acrylic, _ = mockup.part_shape(svg, sh['g'])
-        covers = [{'ref': r, 'kind': kd, 'area': [pts(list(p.exterior.coords)) for p in (list(s.geoms) if hasattr(s, 'geoms') else [s])
-                                                  if p.geom_type == 'Polygon' and not p.is_empty]}
-                  for kd, r, s in mockup.problems(t, acrylic)]
+    cut_data = {'board': board, 'rev': rev, 'part': 'enclosure top' if enclosure else 'board top',
+                'sheet': t.std['sheet'], 'size': [r3(W), r3(H)], 'outline': sh['outline'], 'openings': openings, 'holes': holes}
+    acrylic = mockup.part_shape(flat(cut_data), sh['g'])
+    covers = [{'ref': r, 'kind': kd, 'area': [pts(list(p.exterior.coords)) for p in (list(s.geoms) if hasattr(s, 'geoms') else [s])
+                                              if p.geom_type == 'Polygon' and not p.is_empty]}
+              for kd, r, s in mockup.problems(t, acrylic)]
     rel = lambda p: os.path.relpath(p, ctx.root)
-    sources = [rel(q.pcb), rel(assembly.step_path(ctx.repo, q.spec))]
+    sources = measured(rel, q)
     pr = assembly.placed_rev(a, q)
     if pr is not None:
-        sources.append(rel(pr.pcb))
+        sources += measured(rel, pr)
     out = {'_about': ABOUT, 'board': board, 'rev': rev, 'part': cut_data['part'],
            'spec': data.get('spec', {}), **({'approved': data['approved']} if data.get('approved') else {}),
            'sheet': t.std['sheet'], 'material': t.std['material'], 'standoff': t.std['standoff'],
            **({'grow': t.std['top']['enclosure_grow']} if enclosure else {}),
            'rot': q.rot, 'size': [r3(W), r3(H)], 'outline': sh['outline'], 'openings': openings, 'holes': holes,
            'covers': covers,
-           'derived': {'from': sources + ['Tools/cad/standards.json'], 'placed_by': a['_data'],
+           'derived': {'from': sources + ['Tools/cad/standards.json'],
                        'notes': list(dict.fromkeys(rep['notes']))}}
     return {ctx.data_path: dump(out)}
 
@@ -158,12 +159,12 @@ def derive(ctx):
 def derive_group(ctx):
     """forge derive: an enclosure top over several boards (groups.py), its shape proposed afresh by the rules from
     every revision of every board the enclosure's Base.json lists, each with its own top's spec."""
-    import assembly, groups, mockup
+    import groups, mockup
     from dimensioned import _parts_text
     name = ctx.values['enclosure']
     data = ctx.data
     spec = groups.load_spec(ctx.repo, name)
-    a = assembly.for_build(ctx.repo, spec['build'])
+    a = groups.arranged(ctx.repo, spec)
     rep = groups.GroupTop(a, spec).report()
     t = groups.GroupTop(a, spec)     # afresh: report() leaves each opening's polygon cut once already
     sh = shape(t, True)
@@ -195,20 +196,16 @@ def derive_group(ctx):
         m = i < sh['nmount']
         holes.append({'at': [x, y], 'd': d, 'mount': m,
                       'for': 'the mounting holes, an M3 screw into each standoff' if m else whys.get((x, y), '')})
-    with tempfile.TemporaryDirectory() as tmp:
-        svg = os.path.join(tmp, 'top.svg')
-        cut_data = {'name': name, 'boards': list(spec['boards']), 'part': 'enclosure top',
-                    'sheet': t.std['sheet'], 'material': t.std['material'], 'size': [r3(W), r3(H)],
-                    'outline': sh['outline'], 'openings': openings, 'holes': holes}
-        open(svg, 'w').write(cut_svg(cut_data, os.path.basename(ctx.data_path)))
-        acrylic, _ = mockup.part_shape(svg, sh['g'])
-        covers = [{'ref': r, 'kind': kd, 'area': [pts(list(p.exterior.coords)) for p in (list(s_.geoms) if hasattr(s_, 'geoms') else [s_])
-                                                  if p.geom_type == 'Polygon' and not p.is_empty]}
-                  for kd, r, s_ in t.covers(acrylic)]
+    cut_data = {'name': name, 'part': 'enclosure top', 'sheet': t.std['sheet'], 'size': [r3(W), r3(H)],
+                'outline': sh['outline'], 'openings': openings, 'holes': holes}
+    acrylic = mockup.part_shape(flat(cut_data), sh['g'])
+    covers = [{'ref': r, 'kind': kd, 'area': [pts(list(p.exterior.coords)) for p in (list(s_.geoms) if hasattr(s_, 'geoms') else [s_])
+                                              if p.geom_type == 'Polygon' and not p.is_empty]}
+              for kd, r, s_ in t.covers(acrylic)]
     rel = lambda p: os.path.relpath(p, ctx.root)
     sources = [f'CAD/Enclosures/{name}/Base.json']
     for q, _, _ in t.frame['members']:
-        sources += [rel(q.pcb), rel(assembly.step_path(ctx.repo, q.spec))]
+        sources += measured(rel, q)
         top = f'CAD/Tops/{q.name}/Rev {q.rev}/{q.name} Top.json'
         if os.path.exists(ctx.path(top)):
             sources.append(top)
@@ -217,7 +214,7 @@ def derive_group(ctx):
            'sheet': t.std['sheet'], 'material': t.std['material'], 'standoff': t.std['standoff'],
            'grow': t.std['top']['enclosure_grow'], 'rot': 0, 'size': [r3(W), r3(H)], 'outline': sh['outline'],
            'openings': openings, 'holes': holes, 'covers': covers,
-           'derived': {'from': sources + ['Tools/cad/standards.json'], 'placed_by': a['_data'],
+           'derived': {'from': sources + ['Tools/cad/standards.json'],
                        'notes': list(dict.fromkeys(rep['notes']))}}
     return {ctx.data_path: dump(out)}
 
@@ -243,9 +240,35 @@ def dump(d):
 # ---------------------------------------------------------------------------------------------------------------------
 # make: the files, from the data file alone
 
+def outline_d(d):
+    """The top's outline, as a path."""
+    (W, H), o = d['size'], d['outline']
+    if 'radius' in o:
+        r = o['radius']
+        return (f'M{f(r)},0 L{f(W - r)},0 A{f(r)},{f(r)} 0 0,1 {f(W)},{f(r)} L{f(W)},{f(H - r)} A{f(r)},{f(r)} 0 0,1 {f(W - r)},{f(H)} '
+                f'L{f(r)},{f(H)} A{f(r)},{f(r)} 0 0,1 0,{f(H - r)} L0,{f(r)} A{f(r)},{f(r)} 0 0,1 {f(r)},0z')
+    return 'M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in o['points']) + 'z'
+
+
+def cut_d(c):
+    """An opening's paths: one for a rounded rectangle, one a piece otherwise."""
+    if 'rect' in c:
+        (x0, y0, x1, y1), rad = c['rect'], c['radius']
+        return [f'M{f(x0 + rad)},{f(y0)} L{f(x1 - rad)},{f(y0)} A{f(rad)},{f(rad)} 0 0,1 {f(x1)},{f(y0 + rad)} L{f(x1)},{f(y1 - rad)} '
+                f'A{f(rad)},{f(rad)} 0 0,1 {f(x1 - rad)},{f(y1)} L{f(x0 + rad)},{f(y1)} A{f(rad)},{f(rad)} 0 0,1 {f(x0)},{f(y1 - rad)} '
+                f'L{f(x0)},{f(y0 + rad)} A{f(rad)},{f(rad)} 0 0,1 {f(x0 + rad)},{f(y0)}z']
+    return [' '.join('M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in ring) + 'z' for ring in piece) for piece in c['pieces']]
+
+
+def flat(d):
+    """The top's shape, for its STL and its mock-up (flat.py)."""
+    from flat import Flat, path
+    return Flat(*d['size'], path(outline_d(d)), [path(p) for o in d['openings'] if o['cut'] for p in cut_d(o['cut'])],
+                [(*h['at'], h['d']) for h in d['holes']], d['sheet'])
+
+
 def cut_svg(d, data_name):
     W, H = d['size']
-    o = d['outline']
     out = ['<?xml version="1.0" encoding="utf-8"?>',
            f'<!-- Made by Tools/forge from {data_name}, beside it. Edit that, not this file. -->',
            (f'<!-- The {d["name"]} enclosure\'s top, over {", ".join(d["boards"])}, seen from above, as the boards sit in it. {d["sheet"]:g} mm {d["material"]}. -->'
@@ -254,27 +277,14 @@ def cut_svg(d, data_name):
             if d['part'] == 'enclosure top' else
             f'<!-- {d["board"]} Rev {d["rev"]}: its top, as the board sits on the plate, seen from above. {d["sheet"]:g} mm {d["material"]}. -->'),
            f'<svg xmlns="http://www.w3.org/2000/svg" width="{f(W)}mm" height="{f(H)}mm" viewBox="0 0 {f(W)} {f(H)}" version="1.1" style="{BACKGROUND}">']
-    if 'radius' in o:
-        r = o['radius']
-        p = (f'M{f(r)},0 L{f(W - r)},0 A{f(r)},{f(r)} 0 0,1 {f(W)},{f(r)} L{f(W)},{f(H - r)} A{f(r)},{f(r)} 0 0,1 {f(W - r)},{f(H)} '
-             f'L{f(r)},{f(H)} A{f(r)},{f(r)} 0 0,1 0,{f(H - r)} L0,{f(r)} A{f(r)},{f(r)} 0 0,1 {f(r)},0z')
-    else:
-        p = 'M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in o['points']) + 'z'
+    p = outline_d(d)
     out.append(f'<path d="{p}" fill="rgb(0,0,0)" stroke-linecap="round" stroke-linejoin="round" />')
     for op in d['openings']:
         c = op['cut']
         if c is None:
             continue
-        if 'rect' in c:
-            (x0, y0, x1, y1), rad = c['rect'], c['radius']
-            p = (f'M{f(x0 + rad)},{f(y0)} L{f(x1 - rad)},{f(y0)} A{f(rad)},{f(rad)} 0 0,1 {f(x1)},{f(y0 + rad)} L{f(x1)},{f(y1 - rad)} '
-                 f'A{f(rad)},{f(rad)} 0 0,1 {f(x1 - rad)},{f(y1)} L{f(x0 + rad)},{f(y1)} A{f(rad)},{f(rad)} 0 0,1 {f(x0)},{f(y1 - rad)} '
-                 f'L{f(x0)},{f(y0 + rad)} A{f(rad)},{f(rad)} 0 0,1 {f(x0 + rad)},{f(y0)}z')
+        for p in cut_d(c):
             out.append(f'<path d="{p}" {WHITE} />')
-        else:
-            for piece in c['pieces']:
-                p = ' '.join('M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in ring) + 'z' for ring in piece)
-                out.append(f'<path d="{p}" {WHITE} />')
     for h in d['holes']:
         (x, y), rr = h['at'], h['d'] / 2
         out.append(f'<path d="M{f(x - rr)},{f(y)} a{f(rr)},{f(rr)} 0 1,1 {f(2 * rr)},0 a{f(rr)},{f(rr)} 0 1,1 {f(-2 * rr)},0z" {WHITE} />')
@@ -288,8 +298,12 @@ def cut_path(ctx):
 
 
 def cut(ctx):
-    """forge build: the cut file and its STL, from the data file."""
+    """The cut file, from the data file."""
+    return {cut_path(ctx): cut_svg(ctx.data, os.path.basename(ctx.data_path))}
+
+
+def stl(ctx):
+    """Its STL, from the data file."""
     import solid
-    svg = cut_svg(ctx.data, os.path.basename(ctx.data_path))
     p = cut_path(ctx)
-    return {p: svg, p[:-len('.svg')] + '.stl': solid.stl(svg, os.path.basename(p))}
+    return {p[:-len('.svg')] + '.stl': solid.stl(flat(ctx.data), os.path.basename(p))}

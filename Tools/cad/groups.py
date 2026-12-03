@@ -39,6 +39,11 @@ def load_spec(repo, name):
     return json.load(open(f'{repo_dir(repo)}/CAD/Enclosures/{name}/Base.json'))
 
 
+def arranged(repo, spec):
+    """The enclosure's boards where its own layout puts them."""
+    return assembly.arrange(repo, json.loads(json.dumps(spec['layout'])))
+
+
 def top_spec(repo, board, rev):
     """The board's own top's spec (CAD/Tops/<board>/Rev X/<board> Top.json): its openings named by hand and extra
     holes, which the enclosure's top follows."""
@@ -52,14 +57,11 @@ def frame(a, spec):
     back-left corner as placed) into the enclosure's."""
     from shapely.geometry import Polygon, box as sbox
     faults = []
-    build = next((b for b in a['builds'] if b['name'] == spec['build']), None)
-    if build is None:
-        raise SystemExit(f"{spec['name']}: {a['_data']} has no build named {spec['build']!r}")
-    placed = {q.name: q for q in build['_placed']}
+    placed = {q.name: q for q in a['builds'][0]['_placed']}
     qs = []
     for board, revs in spec['boards'].items():
         if board not in placed:
-            raise SystemExit(f"{spec['name']}: {spec['build']} doesn't place the {board}")
+            raise SystemExit(f"{spec['name']}: its layout doesn't place the {board}")
         for rev in sorted(revs, key=lambda r: r != placed[board].rev):
             # as the build places it; another revision where an alternative puts it (its own corner, on the same
             # holes), or else in the placed revision's place
@@ -137,7 +139,7 @@ def base_geometry(a, spec):
         pockets.append((round(px0 + w, 4), round(py0 + w, 4), round(px1 - px0, 4), round(py1 - py0, 4), pr))
         fits.append(f"{board} Rev " + ' and '.join(sorted({m[0].rev for m in f['members'] if m[0].name == board}, reverse=True)))
     return {'W': round(f['W'] + 2 * w, 4), 'H': round(f['H'] + 2 * w, 4), 'wall': w, 'floor': spec['floor'],
-            'height': spec['height'], 'boss_height': spec['boss_height'], 'foot': spec['foot'], 'corner': round(R + w, 4),
+            'height': spec['height'], 'boss_height': spec['boss_height'], 'foot': spec['foot'], 'foot_into_rim': spec.get('foot_into_rim', False), 'corner': round(R + w, 4),
             'bosses': bosses, 'pockets': pockets, 'fits': fits, 'faults': faults}
 
 

@@ -6,7 +6,7 @@ KiCad), with one set of settings. They're made in one of two ways, and both must
 
 - **In KiCad's PCB editor**, from the plugin's button. The plugin reads its settings from
   `fabrication-toolkit-options.json` in the revision's folder.
-- **Headlessly**, by `forge build` (`production/revision.py`), which runs `toolkit.py` on a scratch copy of the
+- **Headlessly**, by `forge make` (`production/revision.py`), which runs `toolkit.py` on a scratch copy of the
   revision.
 
 `options.json` here is the one set of settings. `production.py --sync` writes it, byte for byte, as every
@@ -30,7 +30,7 @@ window had it on. The placement files of 22 unmade revisions came out with their
 | `EXTRA_LAYERS` | `""` | No extra layers. |
 | `EXTEND_EDGE_CUT` | `false` | Would send User.1 as a V-cut layer. No board is panelised. |
 | `ALTERNATIVE_EDGE_CUT` | `false` | Would send User.2 as the outline instead of Edge.Cuts. The outline is Edge.Cuts. |
-| `ARCHIVE_NAME` | `""` | Empty: the plugin names the zip `<title>_<rev>.zip` from the title block, with spaces as `_`, and the CSVs plainly. This is the name the window and `forge build` both give. When the title changes (to `AC6502 <Board>`, for example), a regenerated revision's zip takes the new name, and `forge build` removes the old one. A made revision's zip is never regenerated. |
+| `ARCHIVE_NAME` | `""` | Empty: the plugin names the zip `<title>_<rev>.zip` from the title block, with spaces as `_`, and the CSVs plainly. This is the name the window and `forge make` both give. When the title changes (to `AC6502 <Board>`, for example), a regenerated revision's zip takes the new name, and `forge make` removes the old one. A made revision's zip is never regenerated. |
 | `BACKUP_OPT` | `true` | In plugin 5.3.0 the logic is inverted: it makes a timestamped backup zip when this is **false** (`thread.py`, `if not self.options[BACKUP_OPT]`). `true` means no backups. The git history keeps every version. |
 | `OPEN BROWSER` | `true` | Opens the output folder after a run from the window. It changes no file, and `toolkit.py` never opens one. |
 
@@ -72,7 +72,7 @@ The evidence covers `SOT-23-5` on the top side only. On the bottom side the plug
 it adds the table's row, so a bottom-side `SOT-23-5` would go out at `(180 - r) + 270`. No board has one. The table's
 `^SOT-23` row also catches the three-pin `SOT-23` (Q1 on the VCS Main Board), `SOT-23-6` and `SOT-23-8`. Those keep
 the table's 180° until a board shows otherwise. A new row in `rotations.json` is a reviewed change, like a plugin
-update: give its reason in `why`, run `production.py --sync`, regenerate each revision it changes with `forge build`,
+update: give its reason in `why`, run `production.py --sync`, regenerate each revision it changes with `forge make`,
 and run `forge check`.
 
 ## The plugin
@@ -90,7 +90,7 @@ package), so it stays at the version recorded here.
 2. Read its changes, especially `process.py` (`generate_tables`, `generate_positions`), `thread.py` and
    `transformations.csv`. If the new table corrects `SOT-23-5` itself, or the plugin reads `FT Rotation Offset`
    differently, change `rotations.json` to match.
-3. Regenerate one surface-mount card with `forge build --force production/<Board>/<rev>`, and compare its `positions.csv` with the last one. Then
+3. Regenerate one surface-mount card with `forge make --force production/<Board>/<rev>`, and compare its `positions.csv` with the last one. Then
    regenerate every revision that isn't made, and run `production.py --all --check`.
 4. Record it: `Tools/forge/forge apply production-pin VERSION` rewrites `plugin.json` from the installed
    files. Change this README if a setting changed meaning. Then sync and commit all five repositories.

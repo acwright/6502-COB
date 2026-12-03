@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The printed build guides: one per computer for each revision line, at
-Docs/Build Guide/Rev <rev>/<computer> Build Guide.pdf. forge builds each (guide(ctx)), from its module.
+Docs/Build Guide/Rev <rev>/<computer> Build Guide.pdf. forge makes each (guide(ctx)), from its module.
 
 A guide is a module in this repository's Tools/data/build-notes/, named rev<line>.py (rev10.py, rev11.py). It defines
 GUIDE, a dict:
@@ -87,7 +87,7 @@ def overflow(page):
 
 
 def guide(ctx):
-    """forge build: one guide's PDF, from its module, its boards' PCBs and images, and the records it reads."""
+    """forge make: one guide's PDF, from its module, its boards' PCBs and images, and the records it reads."""
     import same
     repo, name = ctx.repo, f"rev{ctx.values['line']}"
     mod = load(repo, name)

@@ -115,7 +115,7 @@ def table(head, rows, widths=None, style=''):
 
 
 def render(repo, board, rev, side='Front', width='100%', style=''):
-    """A board's render, from CAD/Images/, which forge builds from the PCB (board-images/render.py)."""
+    """A board's render, from CAD/Images/, which forge makes from the PCB (board-images/render.py)."""
     p = f'{K}6502-{repo}/CAD/Images/{board}/Rev {rev}/{side}.png'
     if not os.path.exists(p):
         raise SystemExit(f'build guide: no render at {p}')

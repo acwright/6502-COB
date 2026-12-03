@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 486 284" width="486mm" height="284mm" font-family="Helvetica, Arial, sans-serif"><!-- Made by Tools/forge from CAD/Enclosures/GPIO Helper/Base.json. Edit that, not this file. --><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9z" fill="#1f5fbf"/></marker></defs><rect width="486" height="284" fill="#fff"/><g transform="translate(58 66) scale(2)">
+<path d="M7,0 H97 A7,7 0 0,1 104,7 V47 A7,7 0 0,1 97,54 H7 A7,7 0 0,1 0,47 V7 A7,7 0 0,1 7,0z" fill="#c9d3de" stroke="#16202c" stroke-width="0.225"/>
+<path d="M7,2 H97 A5,5 0 0,1 102,7 V47 A5,5 0 0,1 97,52 H7 A5,5 0 0,1 2,47 V7 A5,5 0 0,1 7,2z" fill="#eef2f6" stroke="#16202c" stroke-width="0.15"/>
+<circle cx="8.2539" cy="7.6794" r="5" fill="#c9d3de" stroke="#16202c" stroke-width="0.15"/>
+<circle cx="96.2539" cy="7.6794" r="5" fill="#c9d3de" stroke="#16202c" stroke-width="0.15"/>
+<circle cx="8.2539" cy="46.6794" r="5" fill="#c9d3de" stroke="#16202c" stroke-width="0.15"/>
+<circle cx="96.2539" cy="46.6794" r="5" fill="#c9d3de" stroke="#16202c" stroke-width="0.15"/>
+<circle cx="8.2539" cy="7.6794" r="1.6" fill="#fff" stroke="#16202c" stroke-width="0.15"/>
+<circle cx="96.2539" cy="7.6794" r="1.6" fill="#fff" stroke="#16202c" stroke-width="0.15"/>
+<circle cx="8.2539" cy="46.6794" r="1.6" fill="#fff" stroke="#16202c" stroke-width="0.15"/>
+<circle cx="96.2539" cy="46.6794" r="1.6" fill="#fff" stroke="#16202c" stroke-width="0.15"/>
+</g>
+<circle cx="83.1078" cy="72.7588" r="2.4" fill="#1f5fbf"/>
+<text x="83.1078" y="73.8088" font-size="2.8" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
+<circle cx="259.108" cy="72.7588" r="2.4" fill="#1f5fbf"/>
+<text x="259.108" y="73.8088" font-size="2.8" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
+<circle cx="83.1078" cy="150.759" r="2.4" fill="#1f5fbf"/>
+<text x="83.1078" y="151.809" font-size="2.8" text-anchor="middle" fill="#fff" font-weight="bold">3</text>
+<circle cx="259.108" cy="150.759" r="2.4" fill="#1f5fbf"/>
+<text x="259.108" y="151.809" font-size="2.8" text-anchor="middle" fill="#fff" font-weight="bold">4</text>
+<line x1="70.3078" y1="81.3588" x2="78.7078" y2="81.3588" stroke="#7b8794" stroke-width="0.12"/>
+<line x1="74.5078" y1="77.1588" x2="74.5078" y2="85.5588" stroke="#7b8794" stroke-width="0.12"/>
+<line x1="74.5078" y1="81.3588" x2="74.5078" y2="66" stroke="#c9d1da" stroke-width="0.12" stroke-dasharray="1 0.8"/>
+<line x1="74.5078" y1="81.3588" x2="58" y2="81.3588" stroke="#c9d1da" stroke-width="0.12" stroke-dasharray="1 0.8"/>
+<line x1="246.308" y1="81.3588" x2="254.708" y2="81.3588" stroke="#7b8794" stroke-width="0.12"/>
+<line x1="250.508" y1="77.1588" x2="250.508" y2="85.5588" stroke="#7b8794" stroke-width="0.12"/>
+<line x1="250.508" y1="81.3588" x2="250.508" y2="66" stroke="#c9d1da" stroke-width="0.12" stroke-dasharray="1 0.8"/>
+<line x1="250.508" y1="81.3588" x2="58" y2="81.3588" stroke="#c9d1da" stroke-width="0.12" stroke-dasharray="1 0.8"/>
+<line x1="70.3078" y1="159.359" x2="78.7078" y2="159.359" stroke="#7b8794" stroke-width="0.12"/>
+<line x1="74.5078" y1="155.159" x2="74.5078" y2="163.559" stroke="#7b8794" stroke-width="0.12"/>
+<line x1="74.5078" y1="159.359" x2="74.5078" y2="66" stroke="#c9d1da" stroke-width="0.12" stroke-dasharray="1 0.8"/>
+<line x1="74.5078" y1="159.359" x2="58" y2="159.359" stroke="#c9d1da" stroke-width="0.12" stroke-dasharray="1 0.8"/>
+<line x1="246.308" y1="159.359" x2="254.708" y2="159.359" stroke="#7b8794" stroke-width="0.12"/>
+<line x1="250.508" y1="155.159" x2="250.508" y2="163.559" stroke="#7b8794" stroke-width="0.12"/>
+<line x1="250.508" y1="159.359" x2="250.508" y2="66" stroke="#c9d1da" stroke-width="0.12" stroke-dasharray="1 0.8"/>
+<line x1="250.508" y1="159.359" x2="58" y2="159.359" stroke="#c9d1da" stroke-width="0.12" stroke-dasharray="1 0.8"/>
+<text x="58" y="51.5" font-size="3.2" text-anchor="middle" fill="#1f5fbf" font-weight="normal" transform="rotate(-90 58 51.5)">0</text>
+<line x1="58" y1="65" x2="58" y2="54" stroke="#1f5fbf" stroke-width="0.15"/>
+<polyline points="74.5,65 74.5,60 74.5,57 74.5,54" fill="none" stroke="#1f5fbf" stroke-width="0.15"/>
+<text x="75.6" y="53" font-size="3.2" text-anchor="start" fill="#1f5fbf" font-weight="normal" transform="rotate(-90 75.6 53)">8.25</text>
+<polyline points="250.5,65 250.5,60 250.5,57 250.5,54" fill="none" stroke="#1f5fbf" stroke-width="0.15"/>
+<text x="251.6" y="53" font-size="3.2" text-anchor="start" fill="#1f5fbf" font-weight="normal" transform="rotate(-90 251.6 53)">96.25</text>
+<text x="44" y="67.1" font-size="3.2" text-anchor="end" fill="#1f5fbf" font-weight="normal">0</text>
+<line x1="57" y1="66" x2="46" y2="66" stroke="#1f5fbf" stroke-width="0.15"/>
+<polyline points="57,81.36 52,81.36 49,81.36 46,81.36" fill="none" stroke="#1f5fbf" stroke-width="0.15"/>
+<text x="45" y="82.46" font-size="3.2" text-anchor="end" fill="#1f5fbf" font-weight="normal">7.68</text>
+<polyline points="57,159.36 52,159.36 49,159.36 46,159.36" fill="none" stroke="#1f5fbf" stroke-width="0.15"/>
+<text x="45" y="160.46" font-size="3.2" text-anchor="end" fill="#1f5fbf" font-weight="normal">46.68</text>
+<line x1="58" y1="50" x2="58" y2="30.5" stroke="#1f5fbf" stroke-width="0.15"/>
+<line x1="266" y1="65" x2="266" y2="30.5" stroke="#1f5fbf" stroke-width="0.15"/>
+<line x1="58" y1="32" x2="266" y2="32" stroke="#1f5fbf" stroke-width="0.22" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="162" y="30.7" font-size="3.4" text-anchor="middle" fill="#1f5fbf" font-weight="normal">104</text>
+<line x1="32" y1="66" x2="16.5" y2="66" stroke="#1f5fbf" stroke-width="0.15"/>
+<line x1="57" y1="174" x2="16.5" y2="174" stroke="#1f5fbf" stroke-width="0.15"/>
+<line x1="18" y1="66" x2="18" y2="174" stroke="#1f5fbf" stroke-width="0.22" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="16.7" y="120" font-size="3.4" text-anchor="middle" fill="#1f5fbf" font-weight="normal" transform="rotate(-90 16.7 120)">54</text>
+<text x="266" y="180" font-size="3" text-anchor="end" fill="#1f5fbf" font-weight="normal">R7, 4 corners. Rim 2 thick; inside it, the board's outline: 100 × 50, R5</text>
+<text x="58" y="180" font-size="3.2" text-anchor="start" fill="#7b8794" font-weight="normal">Seen from above, as the board sits in it. Scale 2:1.</text>
+<g>
+<path d="M58,238 L132.718,238 L132.718,230 L112.718,230 L112.195,229.966 L111.682,229.864 L111.187,229.696 L110.718,229.464 L110.283,229.173 L109.889,228.828 L109.544,228.435 L109.253,228 L109.022,227.531 L108.854,227.035 L108.752,226.522 L108.718,226 L108.718,224 L95.1176,224 L95.1176,238 L82.3176,238 L82.3176,224 L68.7176,224 L68.7176,226 L68.6834,226.522 L68.5813,227.035 L68.4131,227.531 L68.1817,228 L67.891,228.435 L67.546,228.828 L67.1526,229.173 L66.7176,229.464 L66.2483,229.696 L65.7529,229.864 L65.2397,229.966 L66,230 L66,230 L66,218 L58,218z" fill="#c9d3de" stroke="#16202c" stroke-width="0.35" fill-rule="evenodd"/>
+<rect x="66" y="217.6" width="66.7176" height="6.4" fill="none" stroke="#7b8794" stroke-width="0.3" stroke-dasharray="2 1.2"/>
+<text x="131.718" y="216.1" font-size="2.8" text-anchor="end" fill="#7b8794" font-weight="normal">the board</text>
+<line x1="88.7176" y1="241.2" x2="88.7176" y2="207.6" stroke="#7b8794" stroke-width="0.15" stroke-dasharray="3 1 0.6 1"/>
+</g>
+<line x1="51" y1="230" x2="57" y2="230" stroke="#1f5fbf" stroke-width="0.12"/>
+<line x1="51" y1="224" x2="57" y2="224" stroke="#1f5fbf" stroke-width="0.12"/>
+<line x1="51" y1="218" x2="57" y2="218" stroke="#1f5fbf" stroke-width="0.12"/>
+<line x1="51" y1="238" x2="57" y2="238" stroke="#1f5fbf" stroke-width="0.12"/>
+<line x1="48" y1="238" x2="48" y2="230" stroke="#1f5fbf" stroke-width="0.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="46.8" y="234" font-size="3" text-anchor="middle" fill="#1f5fbf" font-weight="normal" transform="rotate(-90 46.8 234)">2</text>
+<line x1="41" y1="238" x2="41" y2="224" stroke="#1f5fbf" stroke-width="0.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="39.8" y="231" font-size="3" text-anchor="middle" fill="#1f5fbf" font-weight="normal" transform="rotate(-90 39.8 231)">3.5</text>
+<line x1="34" y1="238" x2="34" y2="218" stroke="#1f5fbf" stroke-width="0.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="32.8" y="228" font-size="3" text-anchor="middle" fill="#1f5fbf" font-weight="normal" transform="rotate(-90 32.8 228)">5</text>
+<line x1="82.3176" y1="239" x2="82.3176" y2="248.2" stroke="#1f5fbf" stroke-width="0.12"/>
+<line x1="95.1176" y1="239" x2="95.1176" y2="248.2" stroke="#1f5fbf" stroke-width="0.12"/>
+<line x1="82.3176" y1="247.2" x2="95.1176" y2="247.2" stroke="#1f5fbf" stroke-width="0.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="96.6176" y="248.3" font-size="3" text-anchor="start" fill="#1f5fbf" font-weight="normal">Ø3.2</text>
+<line x1="58" y1="239" x2="58" y2="258.2" stroke="#1f5fbf" stroke-width="0.12"/>
+<line x1="88.7176" y1="248.2" x2="88.7176" y2="258.2" stroke="#1f5fbf" stroke-width="0.12"/>
+<line x1="58" y1="257.2" x2="88.7176" y2="257.2" stroke="#1f5fbf" stroke-width="0.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="73.3588" y="261.6" font-size="3" text-anchor="middle" fill="#1f5fbf" font-weight="normal">7.68</text>
+<line x1="108.718" y1="223" x2="108.718" y2="203.6" stroke="#1f5fbf" stroke-width="0.12"/>
+<line x1="68.7176" y1="223" x2="68.7176" y2="203.6" stroke="#1f5fbf" stroke-width="0.12"/>
+<line x1="68.7176" y1="204.6" x2="108.718" y2="204.6" stroke="#1f5fbf" stroke-width="0.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="88.7176" y="203.2" font-size="3" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Ø10</text>
+<line x1="58" y1="217" x2="58" y2="203.6" stroke="#1f5fbf" stroke-width="0.12"/>
+<line x1="58" y1="204.6" x2="66" y2="204.6" stroke="#1f5fbf" stroke-width="0.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="62" y="203.2" font-size="3" text-anchor="middle" fill="#1f5fbf" font-weight="normal">2</text>
+<polyline points="109.918,228.8 115.918,220.8 123.918,220.8" fill="none" stroke="#1f5fbf" stroke-width="0.15"/>
+<text x="124.418" y="221.6" font-size="3" text-anchor="start" fill="#1f5fbf" font-weight="normal">R1</text>
+<text x="58" y="195.6" font-size="3.6" text-anchor="start" fill="#16202c" font-weight="bold">Section through hole 1, a boss beside the rim, 4:1</text>
+<text x="296" y="46" font-size="4.4" text-anchor="start" fill="#16202c" font-weight="bold">Holes and bosses</text>
+<text x="342" y="46" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">centres from the back-left corner</text>
+<text x="296" y="53" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">No.</text>
+<text x="305" y="53" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Hole</text>
+<text x="326" y="53" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Boss</text>
+<text x="344" y="53" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">x</text>
+<text x="358" y="53" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">y</text>
+<text x="372" y="53" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Board</text>
+<line x1="296" y1="54.4" x2="392" y2="54.4" stroke="#16202c" stroke-width="0.25"/>
+<text x="296" y="59" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">1</text>
+<text x="305" y="59" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Ø3.2 through</text>
+<text x="326" y="59" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Ø10</text>
+<text x="344" y="59" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">8.25</text>
+<text x="358" y="59" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">7.68</text>
+<text x="372" y="59" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">H1</text>
+<text x="296" y="64.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">2</text>
+<text x="305" y="64.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Ø3.2 through</text>
+<text x="326" y="64.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Ø10</text>
+<text x="344" y="64.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">96.25</text>
+<text x="358" y="64.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">7.68</text>
+<text x="372" y="64.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">H2</text>
+<text x="296" y="69.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">3</text>
+<text x="305" y="69.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Ø3.2 through</text>
+<text x="326" y="69.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Ø10</text>
+<text x="344" y="69.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">8.25</text>
+<text x="358" y="69.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">46.68</text>
+<text x="372" y="69.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">H3</text>
+<text x="296" y="74.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">4</text>
+<text x="305" y="74.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Ø3.2 through</text>
+<text x="326" y="74.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Ø10</text>
+<text x="344" y="74.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">96.25</text>
+<text x="358" y="74.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">46.68</text>
+<text x="372" y="74.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">H4</text>
+<text x="296" y="86.2" font-size="4.4" text-anchor="start" fill="#16202c" font-weight="bold">Fits</text>
+<text x="296" y="92.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">GPIO Helper Rev 1.0</text>
+<text x="296" y="104.75" font-size="4.4" text-anchor="start" fill="#16202c" font-weight="bold">Notes</text>
+<text x="296" y="111.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">3D-printed, flat, floor down: 104 × 54 × 5. A floor 2 thick, the board's outline grown by 2 on</text>
+<text x="296" y="115.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">every side, and a rim 2 thick round the board, 3 above the floor.</text>
+<text x="296" y="120.65" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The board drops into the rim and rests on the bosses, 1.5 above the floor: trim its leads to</text>
+<text x="296" y="124.55" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">clear the floor.</text>
+<text x="296" y="130.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">4 × Ø3.2 through, each on a Ø10 boss.</text>
+<text x="296" y="135.55" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Printed whole, as drawn, even where it is bigger than a printer's bed: a builder with a smaller</text>
+<text x="296" y="139.45" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">bed splits it.</text>
+<text x="296" y="144.95" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">All dimensions in mm.</text>
+<rect x="296" y="220" width="178" height="37" fill="none" stroke="#16202c" stroke-width="0.4"/>
+<text x="298.5" y="225" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Part</text>
+<text x="322" y="225" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="bold">GPIO Helper Rev 1.0 enclosure base</text>
+<line x1="296" y1="227.4" x2="474" y2="227.4" stroke="#16202c" stroke-width="0.2"/>
+<text x="298.5" y="232.4" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Material</text>
+<text x="322" y="232.4" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">3D-printed, 5 mm tall</text>
+<line x1="296" y1="234.8" x2="474" y2="234.8" stroke="#16202c" stroke-width="0.2"/>
+<text x="298.5" y="239.8" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Print file</text>
+<text x="322" y="239.8" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">CAD/Enclosures/GPIO Helper/Rev 1.0/Base.stl</text>
+<line x1="296" y1="242.2" x2="474" y2="242.2" stroke="#16202c" stroke-width="0.2"/>
+<text x="298.5" y="247.2" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Scale</text>
+<text x="322" y="247.2" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">2:1, sections 4:1, printed at full size</text>
+<line x1="296" y1="249.6" x2="474" y2="249.6" stroke="#16202c" stroke-width="0.2"/>
+<text x="298.5" y="254.6" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Status</text>
+<text x="322" y="254.6" font-size="3.3" text-anchor="start" fill="#b4561e" font-weight="normal">Draft, for the owner’s approval</text>
+<line x1="319.5" y1="220" x2="319.5" y2="257" stroke="#16202c" stroke-width="0.2"/>
+<text x="12" y="17" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">GPIO Helper Rev 1.0 enclosure base: dimensioned drawing</text>
+<text x="12" y="25" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">The base as it is printed, each hole numbered, and sections through its bosses.</text>
+<line x1="12" y1="273" x2="474" y2="273" stroke="#16202c" stroke-width="0.25"/>
+<text x="12" y="278" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">6502-COB · CAD/Drawings/GPIO Helper/Rev 1.0/GPIO Helper Enclosure Base Drawing.svg</text>
+<text x="474" y="278" font-size="3" text-anchor="end" fill="#7b8794" font-weight="normal">© 2026 A.C. Wright Design</text></svg>

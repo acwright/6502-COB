@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Front and back images of a board revision, all made the same way: forge builds them (production/revision.py:images).
+"""Front and back images of a board revision, all made the same way: forge makes them (production/revision.py:images).
 
   one(repo, board, rev, out)   writes Front.png and Back.png (white background) and Front Transparent.png and
                                Back Transparent.png into out, for CAD/Images/<Board>/Rev X/. Each render uses a temporary copy of the project: the copy gets a stackup with

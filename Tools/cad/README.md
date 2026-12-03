@@ -35,40 +35,48 @@ for agents (`forge explain` shows them).
 **To change an opening, edit the data file** (owner, 2026-12-02). When the board hasn't changed and you know what the
 opening should be, as when a margin here changes, change that opening's `box` and `cut` (and the outline's points,
 where it's a notch) in each top it's in, take out `approved`, change the rule in `standards.json` so the next derive
-agrees, and run `forge build`. It takes seconds. `forge derive` starts again from the board's 3D model, which takes
-minutes on a large board, and writes every opening afresh, the ones nothing changed included: it's for a board that
-changed, or a new one. `forge status` says `derive` for every top when `standards.json` changes; only the tops the
-change reaches need anything.
+agrees, and run `forge make` on that top. `forge derive` writes every opening afresh, the ones nothing changed included: it's for a
+board that changed, or a new one, after `forge measure`. `forge status` says `derive` for every top when `standards.json` changes; only the
+tops the change reaches need anything.
+
+## Where a part's numbers come from
+
+```
+ PCB + STEP ── forge measure (one board, when its outline, holes or parts changed) ──▶ CAD/Boards/<Board>/Rev X/Outline.json, Parts.json
+ a part's own data file, and the measured data of the boards it names ── forge make ──▶ its cut file, its STL, its drawing
+```
+
+A part is made from data files alone. Nothing under `cad/` or `printed/` reads a PCB or a STEP but the mock-ups, which are pictures of the
+board, and nothing reads a cut file back in: the STL and the cut file come from the same data.
 
 ## What's here
 
 | File | What it does |
 |---|---|
-| `topdata.py` | A top's data file: `derive` (forge derive) applies the rules to the board and the spec and writes the shape; `cut` (forge build) writes the cut file and its STL from the data alone. |
-| `parts.py` | forge's make functions for the plate, the jigs, the bases (a board's, and an enclosure's for several boards), the cart shell, its label's symbols and the keycap sheets. |
-| `tops.py` | The rules a top's shape is derived by, from its PCB, its 3D model and its spec: the openings, merged and kept clear of the mounting holes; `--compare OLD.svg` lists how a top differs from another, such as Fusion's. Run by `forge derive`, never by a build. |
-| `bodies.py` | Reads the parts' 3D bodies from a board's STEP model: each part's box, a profile of it in 1 mm bands above the standoffs, and any round feature at its top. Minutes on a large board, so kept by the STEP's content (`Tools/forge/kicad.py`). |
+| `topdata.py` | A top's data file: `derive` (forge derive) applies the rules to the board's measured data and the spec and writes the shape; `cut` and `stl` (forge make) write the cut file and its STL from the data alone. |
+| `tops.py` | The rules a top's shape is derived by, from its board's measured data and its spec: the openings, merged and kept clear of the mounting holes. Run by `forge derive`, never by `forge make`. |
 | `mockup.py` | A top's mock-up, from its data: the board rendered top-down by KiCad, to scale and turned as it sits, with the top over it as frosted acrylic, and any part the data says it covers marked, red if it's taller than the standoffs and orange if a builder reaches it. At most 2000 px wide, in 256 colours (owner, 2026-11-29). |
 | `dimensioned.py` | The dimensioned drawings: the plate's, each top's, each jig's and each base's, from the same data as the part, with the drawing's status from the part's data. |
 | `keycaps.py` | The keycap legend sheets, for each sheet `CAD/Parts/Keycaps/Keycaps.json` lists: one set laid out like the keyboard, every legend its key's true size (12.5 mm for 1u, `u × 19.05 − 6.55` wider), the keyboard's spacing closed up only as far as the page needs, every column kept in line. Each key's legend is its switch's value on the PCB, its width the footprint's; `keycaps.json` beside it holds the printed forms (BACKSPACE as ←) and sizes. A one-character legend is black on white with its shifted character above it, read from the keyboard firmware's shift table; any other is white on black (owner, 2026-11-29). The check fails when a listed revision's keys aren't the drawn one's (within 0.3 mm; an `unlabelled` revision by place only) or a value has no printed form. US Letter landscape, kept inside A4's page too, printed at 100%. |
-| `jigs.py` | The keyswitch jigs: a printed plate with a square hole for every key switch, that holds the switches square while they are soldered, from `CAD/Parts/<Jig>/<Jig>.json` and the PCBs of the boards it names. Each switch hole is on its switch's 4 mm centre hole; the outline is a box or a union of boxes, less any notch for a part the builder may fit first (cut from that part's courtyard); the jig has a hole wherever a listed board has one it names. It fails when a listed revision's keys aren't the first board's (within 0.01 mm, or the tolerance its `near` gives), a named hole isn't there, or a hole or switch hole comes within the web of another or of the edge. |
-| `bases.py` | The enclosure bases: the printed tray a helper board screws into, off the plate, under its enclosure top, from `CAD/Enclosures/<board>/Base.json` and the board's PCB. A floor, the board's outline grown by the wall; a rim round the board, which drops into it; and a boss under each mounting hole, sized by the hole's drill, for the board to rest on. A boss that touches a straight edge of the rim joins it by its own width (a D-shaped pad), one on a corner follows the corner's curve, and every boss's foot is rounded into the floor, as Fusion's bases have them. The revisions `Base.json` lists must share their outline and holes, so one base fits them all; each revision's folder gets its own `Base.stl`, made only once the owner approves that revision's drawing, as C8 makes a part from its drawing. It fails when a revision's outline or holes differ, a part is on the board's underside, a hole's drill has no boss, or a boss runs off the base or into the rim. Needs a board that's a rounded rectangle. |
-| `groups.py` | An enclosure for several boards together (the KIM's Keypad LCD Helper and Keypad Helper): one base and one top over them all, off the plate. Its `Base.json` names a build in a plate's data, whose layout it keeps (its `gap`, if given, closes the boards up front to back to that many mm), and each board with the revisions it holds. Each board drops into its own pocket, the box round its revisions' outlines, so one base fits every revision. The top is `tops.py`'s rules applied to every revision of every board at once: a part's openings from two revisions overlap and become one, so one top fits every pairing. Each opening's `refs` are `board|reference`. It fails when a board isn't in the build, its revisions' holes differ, a part is on a board's underside, or a revision's outline lies outside its pocket. |
-| `shells.py` | The cart shell: two printed halves round a cart, symmetrical about the card, and the cartridge label's template, from `CAD/Parts/<Shell>/<Shell>.json`, the card edge standard and the carts' PCBs. Two screws from the back, through the card's M3 holes, cut their own thread in the front half; two printed pins take its M2 holes; a lip and two snap tabs close the rest; a sleeve goes over the card connector. The label's place is a shallow groove in the front. The drawing's views and sections are cut from the solids themselves. It fails when a listed revision's outline or holes don't fit, a part or a lead is where a post is, the screw doesn't suit its holes or its post, the sleeve doesn't go over the connector or through a top's slot opening, or the label runs off the front. |
+| `jigs.py` | The keyswitch jigs: a printed plate with a square hole for every key switch, that holds the switches square while they are soldered, from `CAD/Parts/<Jig>/<Jig>.json` and the measured data of the boards it names. Each switch hole is on its switch's 4 mm centre hole; the outline is a box or a union of boxes, less any notch for a part the builder may fit first (cut from that part's courtyard); the jig has a hole wherever a listed board has one it names. It fails when a listed revision's keys aren't the first board's (within 0.01 mm, or the tolerance its `near` gives), a named hole isn't there, or a hole or switch hole comes within the web of another or of the edge. |
+| `bases.py` | The enclosure bases: the printed tray a helper board screws into, off the plate, under its enclosure top, from `CAD/Enclosures/<board>/Base.json` and the board's measured data. A floor, the board's outline grown by the wall; a rim round the board, which drops into it; and a boss under each mounting hole, sized by the hole's drill, for the board to rest on. A boss that touches a straight edge of the rim joins it by its own width (a D-shaped pad), one on a corner follows the corner's curve, and every boss's foot is rounded into the floor, as Fusion's bases have them. The revisions `Base.json` lists must share their outline and holes, so one base fits them all; each revision's folder gets its own `Base.stl`, made only once the owner approves that revision's drawing, as C8 makes a part from its drawing. It fails when a revision's outline or holes differ, a part is on the board's underside, a hole's drill has no boss, or a boss runs off the base or into the rim. Needs a board that's a rounded rectangle. |
+| `groups.py` | An enclosure for several boards together (the KIM's Keypad LCD Helper and Keypad Helper): one base and one top over them all, off the plate. Its `Base.json` holds its own layout (its `gap`, if given, closes the boards up front to back to that many mm), and each board with the revisions it holds. Each board drops into its own pocket, the box round its revisions' outlines, so one base fits every revision. The top is `tops.py`'s rules applied to every revision of every board at once: a part's openings from two revisions overlap and become one, so one top fits every pairing. Each opening's `refs` are `board|reference`. It fails when a board isn't in the layout, its revisions' holes differ, a part is on a board's underside, or a revision's outline lies outside its pocket. |
+| `shells.py` | The cart shell: two printed halves round a cart, symmetrical about the card, and the cartridge label's template, from `CAD/Parts/<Shell>/<Shell>.json`, the card edge standard and the carts' measured data. Two screws from the back, through the card's M3 holes, cut their own thread in the front half; two printed pins take its M2 holes; a lip and two snap tabs close the rest; a sleeve goes over the card connector. The label's place is a shallow groove in the front. The drawing's views and sections are cut from the solids themselves. It fails when a listed revision's outline or holes don't fit, a part or a lead is where a post is, the screw doesn't suit its holes or its post, the sleeve doesn't go over the connector or through a top's slot opening, or the label runs off the front. |
 | `symbols.py` | The cartridge label's symbols, from `CAD/Parts/<Shell>/Symbols/Symbols.json`: tiles that say what hardware a program on a cartridge expects. Solid is needed, outline is used if fitted, joined is either one (owner, 2026-12-02). The words are Bebas Neue's outlines. The label's template draws the strip they go in from the same data, and fails if they run past its safe area. |
 | `plate.py` | A plate from its data: its outline, its holes and what uses each one in each build, and its cut file. |
 | `drawing.py` | The mounting drawing: the build, the numbered holes, the boards, the hardware each build needs, counted from each hole's kind, and how a hole goes together. |
-| `solid.py` | A flat part's STL from its cut file: each plate, top and enclosure top one 3 mm layer, for a builder who prints the part instead of cutting it (a slicer stretches it for a thicker part); a jig at the thickness its cut file names. |
-| `assembly.py` | Reads each plate's data, places each board from its PCB, and checks it: every board hole on a plate hole or a listed position, every plate hole used, the margin and gaps kept. `-v` lists every plate hole and what uses it. |
+| `assembly.py` | Reads each plate's data, places each board as measured, and checks it: every board hole on a plate hole or a listed position, the margin and gaps kept. `-v` lists every plate hole and what uses it. |
 | `shared.py` | Checks that a part kept in more than one repository (a file under `CAD/Parts/`, but the Keycaps) is the same bytes in each. |
 | `standards.json` | The family's standards, below, as numbers. A plate's data can override one for its own plate, and says why. |
-| `board_dump.py` | Writes one PCB's outline, mounting holes and parts as JSON. It runs with KiCad's Python, which has `pcbnew`, through `Tools/forge/kicad.py`, once per PCB content. |
-| `fusion.py` | Reads the plates and tops drawn in Fusion 360 and exported with the Shaper Origin add-in, and the generated ones, in millimetres. |
+| `parts.py` | forge's make functions for the plates, the jigs, the bases, the cart shell, its label's symbols and the keycap sheets: one function an output. |
+| `boards.py` | Reads a board's measured data (`forge measure`, `Tools/measure/`). |
+| `flat.py` | A flat part's shape as points, from its data: what its STL is extruded from and its mock-up drawn with. |
+| `solid.py` | A flat part's STL from its shape: each plate, top and enclosure top one 3 mm layer, for a builder who prints the part instead of cutting it (a slicer stretches it for a thicker part); a jig at its own thickness. |
 
 ```sh
 zsh Tools/forge/setup.sh                              # once: the Python that reads the STEP models and writes the STLs
 Tools/forge/forge status                              # what's stale here, and why
-Tools/forge/forge build                               # make it
+Tools/forge/forge make                               # make it
 Tools/forge/forge derive "top/ACE Board/1.1"          # propose a top's shape afresh, by the rules, for review
 python3 Tools/cad/assembly.py -v                      # check each plate's data, and list every plate hole and what uses it
 ```
@@ -90,8 +98,7 @@ Each machine's `CAD/` holds:
   revision of its boards, and its drawings are in `Drawings/<name>/`.
 - **`Models/`, `Images/`, `Logos/`**: made from the boards' files.
 
-A Fusion 360 STEP export kept beside a part (an enclosure's) is the reference its drawing is made
-from, until the part is generated here.
+A Fusion 360 STEP export kept beside an enclosure is from before its base was generated, and goes when the base's drawing is approved.
 
 ## A plate's data
 
@@ -147,9 +154,8 @@ same, as the KIM's are.
   diameter other than the plate's Ø3.2.
 - **`supports`**: a standoff under the middle of a board that has no hole there: where it is (`at`), the board that rests
   on it (`what`), and the builds it's in. The plate gets a hole, and the board and the top don't (the VCS Board).
-- **`holes_of`**: another plate of the same size whose holes this one has too, besides its own build's. The KIM's two
-  plates name each other, so they are cut the same and either takes either build; the check holds them to it. `inputs`
-  then lists the other plate's data, and any board from another repository, so `forge` sees them change.
+- **`same_holes_as`**: another plate cut the same (`plate`), and the holes only that plate's builds use (`its_own`), so either
+  takes either build: the KIM's two plates name each other. The check holds them to it.
 - **`plate.added`**: a hole added to the plate after plates were made, with the note the drawing shows for it.
 - **`hardware`**, **`notes`**: what the drawing's hardware table and notes need beyond the stacks, which are in
   `standards.json`.
@@ -157,8 +163,8 @@ same, as the KIM's are.
 - **Drawing hints**, which only place text: `drawing` (subtitle, and `notes` for the drawing's notes), a
   build's `short` (its table column) and `phrase` ("the four-board build"), and a board's `label` (where its name
   goes), `title` (its name on the drawing, where another board can take its place: "Backplane or Backplane Pro")
-  and `features` (parts, by `refs` or by text in their footprint's name, `fpid_has`, and named rule areas
-  outlined on the drawing).
+  and `features` (boxes outlined on the
+  drawing, such as the keyboard: `label`, `kind`, `part` or `area`, `box` from the board's back-left corner, and `rows`).
 
 Keys that start with `_` are notes for the reader, such as why a build keeps its own gap.
 
@@ -212,8 +218,7 @@ the top's outline, and wherever the builder **needs to reach a short part**.
   the edges (DB9, DB25, PS/2, the power jack, RJ45) stand taller than 10 mm only past the board's edge, so the
   outline clears them. Two that reach in without an opening, the Backplane Pro 1.1 and 1.2's power jack and the DB9
   under the Joystick Helper's enclosure top, get openings (owner). The RCA jacks stand about 13 mm high inside the
-  edge too, flush with the top's face, and get notches (owner, 2026-11-29): their 3D model came back empty when
-  sliced whole, so `bodies.py` slices a part solid by solid when that happens.
+  edge too, flush with the top's face, and get notches (owner, 2026-11-29).
 - **Short parts to reach**, on every top: every upright pin header and JST XH header, so every jumper
   (`Tools/data/jumpers.json`) and off-board header (`Tools/data/offboard.json`); every box header for a ribbon
   cable, bus or GPIO, whose plug comes up through the top (owner, 2026-11-07: the Fusion tops of the Keypad Helper
@@ -297,8 +302,7 @@ mounting hole goes through, at the board's drill.
 
 ### The generated files
 
-- **Drawn as the computer is used, seen from above**, front edge at the bottom. Fusion's exports are sometimes turned
-  180° and sometimes not; `assembly.py` finds which way round a Fusion plate's cut file is by its holes.
+- **Drawn as the computer is used, seen from above**, front edge at the bottom.
 - **Plate holes to 0.01 mm.** A board's edge can sit a few micrometres off its holes (the COB Backplane Helper's
   does), and that shouldn't reach the plate.
 - **Every STL** (`Plate.stl`, a top's) is one 3 mm layer lying flat, as a slicer expects: z up from 0 to 3, x to
@@ -313,7 +317,7 @@ mounting hole goes through, at the board's drill.
   notch, an opening that runs out through the edge, is cut out of the black outline, so without it the page would
   show through a notch while every opening inside the outline is drawn white. A white shape over the notch would add
   a cut line across its mouth, and holes drawn into the outline would leave the Shaper style; the style adds nothing
-  LightBurn or `fusion.py` reads. Browsers paint it; `rsvg-convert` doesn't, so render with `-b white`.
+  LightBurn reads. Browsers paint it; `rsvg-convert` doesn't, so render with `-b white`.
 - **LightBurn files aren't kept** (owner, 2026-11-29): they are made from the SVGs on the computer that does the
   cutting, so nothing here tracks which needs remaking. `.lbrn2`, with the slicer's `.3mf` and `.bgcode`, are in
   `.gitignore`.

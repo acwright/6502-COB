@@ -1,0 +1,21 @@
+{
+ "_about": "What an edit may mark: exactly these targets of the repository, no more and no fewer. forge-scope (checks.py:scope) makes each edit in memory and fails if forge's answer differs. A pattern matches as in a shell. derive lists the tops to re-derive. A board's silkscreen or traces are never here: they don't change its measured data, so no CAD part sees them.",
+ "edits": [
+  {"why": "the Cart Shell's data: only the Cart Shell", "repo": "VCS", "edit": "CAD/Parts/Cart Shell/Cart Shell.json",
+   "marks": ["cart-shell-drawing/Cart Shell", "cart-shell-label/Cart Shell", "cart-shell-stl/Cart Shell"]},
+  {"why": "a part moved on the ACE Board: not the plate, not its drawings", "repo": "ACE", "edit": "CAD/Boards/ACE Board/Rev 1.1/Parts.json",
+   "marks": ["jig-*/Keyboard Jig", "keycaps"],
+   "derive": ["top-cut/ACE Board/1.0", "top-cut/ACE Board/1.1"]},
+  {"why": "the ACE Board's outline or holes: the plate too", "repo": "ACE", "edit": "CAD/Boards/ACE Board/Rev 1.1/Outline.json",
+   "marks": ["plate-*/ACE Single-Board Plate", "jig-*/Keyboard Jig", "keycaps"],
+   "derive": ["top-cut/ACE Board/1.0", "top-cut/ACE Board/1.1"]},
+  {"why": "one of the KIM's plates: not the other, not the Keypad enclosure", "repo": "KIM", "edit": "CAD/Parts/KIM Single-Board Plate/KIM Single-Board Plate.json",
+   "marks": ["plate-*/KIM Single-Board Plate"]},
+  {"why": "one top's data: its four files", "repo": "COB", "edit": "CAD/Tops/Backplane/Rev 1.1/Backplane Top.json",
+   "marks": ["top-cut/Backplane/1.1", "top-stl/Backplane/1.1", "top-mockup/Backplane/1.1", "top-drawing/Backplane/1.1"]},
+  {"why": "a printed part: its own two files", "repo": "ACE", "edit": "CAD/Parts/Corner/Corner.json",
+   "marks": ["printed-drawing/Corner/Corner", "printed-stl/Corner/Corner"]},
+  {"why": "how a printed part is drawn: the printed parts' drawings", "repo": "ACE", "edit": "Tools/printed/drawing.py",
+   "marks": ["printed-drawing/*"]}
+ ]
+}

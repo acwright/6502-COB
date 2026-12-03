@@ -1,6 +1,6 @@
 """The plate's mounting drawing, for builders: every build on the plate, every hole numbered with what uses it, the
 boards, the hardware each build needs and how a hole goes together. Generated from the plate's data, the boards'
-PCBs and the standards; only the drawing hints in that data (where a board's name sits, which parts are
+measured data and the standards; only the drawing hints in that data (where a board's name sits, which parts are
 outlined) are typed in.
 
   svg(a) -> the drawing's SVG text
@@ -119,31 +119,11 @@ def board_drawing(q):
     d = q.data
     outline = [q.place(x, y) for x, y in d['outlines'][0]] if d['outlines'] else None
     feats = []
-    e = d['edge_box']
-    for ft in q.spec.get('features', []):
-        if 'zone' in ft or 'block' in ft:
-            if 'block' in ft:
-                (bx, by), (bw, bh) = ft['block']['at'], ft['block']['size']
-                zb = [e[0] + bx, e[1] + by, e[0] + bx + bw, e[1] + by + bh]
-            else:
-                zb = next(z for z in d['zones'] if z['name'] == ft['zone'])['box']
-            (x0, y0), (x1, y1) = q.place(zb[0], zb[1]), q.place(zb[2], zb[3])
-            x0, x1, y0, y1 = min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1)
-            n = ft.get('rows', 1)
-            for i in range(n):
-                feats.append(('area', ft['label'], x0, y0 + (y1 - y0) * i / n, x1, y0 + (y1 - y0) * (i + 1) / n))
-            continue
-        xs, ys = [], []
-        for p in d['parts']:
-            if p['ref'] not in ft.get('refs', []) and not ('fpid_has' in ft and ft['fpid_has'] in p['fpid']):
-                continue
-            for bx in (p['pads'], p['courtyard'], p['drawn']):
-                if bx:
-                    for x, y in ((bx[0], bx[1]), (bx[2], bx[3])):
-                        u, v = q.place(x, y)
-                        xs.append(u)
-                        ys.append(v)
-        feats.append(('part', ft['label'], min(xs), min(ys), max(xs), max(ys)))
+    for ft in q.spec.get('features', []):      # each a box in the plate's data, from the board's own corner as placed
+        x0, y0, x1, y1 = (v + q.at[i % 2] for i, v in enumerate(ft['box']))
+        n = ft.get('rows', 1)
+        for i in range(n):
+            feats.append((ft['kind'], ft['label'], x0, y0 + (y1 - y0) * i / n, x1, y0 + (y1 - y0) * (i + 1) / n))
     return outline, feats
 
 
@@ -370,8 +350,8 @@ def svg(a):
     notes = [p['note'] for p in a.get('printed_parts', []) if p.get('note')]
     notes += [alt['note'] for alt in a.get('alternatives', []) if alt.get('note')]
     notes += dr.get('notes', [])
-    if a['_other']:
-        notes.append(f"The {a['_other']['_plate']} has the same holes, so one plate takes either build.")
+    if a.get('same_holes_as'):
+        notes.append(f"The {a['same_holes_as']['plate']} has the same holes, so one plate takes either build.")
     notes += [f"The plate is a stack of {WORDS[a['plate']['layers']]} {a['_std']['sheet']:g} mm {a['_std']['material']} layers, each cut from {a['_plate']}.svg.",
               'The SVG is drawn 1:1, so it can be printed at full size to check a plate.']
     t(rx, ry, 'Notes', 4.2, weight='bold')

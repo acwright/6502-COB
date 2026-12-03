@@ -15,7 +15,7 @@ between the pads, and Jumper:SolderJumper_2_Open, whose footprint doesn't. This 
 the schematic (the symbol, its Value, its Footprint and the symbol's definition in lib_symbols) and in the PCB (the
 footprint's name, its strip of copper and its net tie). The pads, their nets and every other item stay where they are,
 so the only copper that changes is the strip between the two pads. The symbol and footprint are taken from KiCad's own
-libraries. Then run DRC, Tools/forge/forge build and forge check; Tools/data/jumpers.json says
+libraries. Then run DRC, Tools/forge/forge make and forge check; Tools/data/jumpers.json says
 how each jumper ships."""
 import os, re, sys, uuid
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

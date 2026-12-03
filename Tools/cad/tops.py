@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""The rules that derive a board's top from its PCB, its STEP model, where its plate's data places the board, the
+"""The rules that derive a board's top from its measured data, where its plate's data places the board, the
 top's spec (in its data file) and the standards. forge derive runs them (topdata.py) and writes what they give to the
-top's data file, for review; nothing else does. Needs build123d and shapely: run it with Tools/work/venv.
+top's data file, for review; nothing else does. Needs shapely: run it with Tools/work/venv.
 
   tops.py --report REPO BOARD REV    print the openings and why each is there, as JSON
-  tops.py --compare REPO BOARD REV OLD.svg   how the derived top differs from another (one drawn in Fusion)
-  add --enclosure to either for the top of the board's enclosure: the board's outline grown by enclosure_grow
+  add --enclosure for the top of the board's enclosure: the board's outline grown by enclosure_grow
   on every side, its corner radius grown to match, with the same openings and holes
 
 The top is drawn as the board sits on the plate, seen from above, with its back-left corner at (0, 0). What goes in it:
@@ -54,10 +53,6 @@ RULES = [  # (text in the footprint's name, kind): the first that matches
 ]
 
 
-step_path = assembly.step_path
-from bodies import norm, bodies  # noqa: E402
-
-
 def grow(o, n):
     return n if o is None else [min(o[0], n[0]), min(o[1], n[1]), max(o[2], n[2]), max(o[3], n[3])]
 
@@ -69,35 +64,6 @@ def band(p, z0, z1=1e9):
         if z + 1 > z0 + 1e-6 and z < z1 - 1e-6:
             out = grow(out, b)
     return out
-
-
-def match(parts, bs):
-    """Give each footprint the boxes of its STEP children: matched by model name, then by overlap."""
-    for p in parts:
-        p['body'] = None
-        p['profile'] = []
-        p['height'] = None
-        p['top'] = None
-        p['_top_z'] = None
-    for label, bb, prof, tb in bs:
-        best = None
-        for p in parts:
-            ref = p['courtyard'] or p['pads']
-            if not ref or not any(norm(label)[:12] == norm(m)[:12] for m in p['models']):
-                continue
-            ox = min(bb[2], ref[2]) - max(bb[0], ref[0])
-            oy = min(bb[3], ref[3]) - max(bb[1], ref[1])
-            score = max(0, ox) * max(0, oy)
-            if best is None or score > best[0]:
-                best = (score, p)
-        if best is None or best[0] <= 0:
-            continue
-        p = best[1]
-        p['body'] = grow(p['body'], bb[:4])
-        p['height'] = max(p['height'] or 0, bb[4])
-        p['profile'] += prof
-        if tb and (p['_top_z'] is None or bb[4] > p['_top_z']):
-            p['top'], p['_top_z'] = tb, bb[4]
 
 
 def round_out(b, step):
@@ -121,7 +87,6 @@ class Top:
         sh = std['sheet']
         z0 = std['standoff']
         self.z0, self.z1 = z0, z0 + sh
-        match(q.data['parts'], bodies(step_path(a['_repo'], q.spec), z0, z0 + sh))
         for p in q.data['parts']:
             p['slice'] = band(p, z0, z0 + sh)
         x0, y0 = q.at
@@ -614,84 +579,10 @@ class Top:
                 'mount': [[round(x + g, 3), round(y + g, 3)] for x, y in self.mount], 'notes': self.notes}
 
 
-def compare(t, path):
-    """How the generated top differs from another top's SVG (today's, from Fusion): that file is turned and shifted to
-    lie on the generated one by the mounting holes first. Returns lines of text."""
-    import fusion
-    old = fusion.read(path)
-    rep = t.report()
-    mount = rep['mount']
-    best = None
-    for rot in (0, 90, 180, 270):
-        a_ = math.radians(rot)
-        R = lambda x, y: (x * math.cos(a_) - y * math.sin(a_), x * math.sin(a_) + y * math.cos(a_))
-        M = [R(h.x, h.y) for h in old.holes if 2.9 <= h.d <= 3.6]
-        for mx, my in M[:1] if M else []:
-            for gx, gy in mount:
-                dx, dy = gx - mx, gy - my
-                n = sum(any(math.hypot(x + dx - u, y + dy - v) < 0.6 for u, v in mount) for x, y in M)
-                # holes in a rectangle fit several ways round: take the one where the openings overlap most
-                ov = 0
-                for c in old.cutouts:
-                    pts = [R(c.box[0], c.box[1]), R(c.box[2], c.box[3])]
-                    b = [min(p[0] for p in pts) + dx, min(p[1] for p in pts) + dy, max(p[0] for p in pts) + dx, max(p[1] for p in pts) + dy]
-                    for o in rep['openings']:
-                        g = o['box']
-                        ov += max(0, min(g[2], b[2]) - max(g[0], b[0])) * max(0, min(g[3], b[3]) - max(g[1], b[1]))
-                for h in old.holes:
-                    if h.d > 3.6 or h.d < 2.9:
-                        x, y = R(h.x, h.y)
-                        ov -= min((math.hypot(x + dx - g['at'][0], y + dy - g['at'][1]) for g in rep['holes']), default=0)
-                if best is None or (n, ov) > best[0]:
-                    best = ((n, ov), rot, dx, dy)
-    (n, _), rot, dx, dy = best
-    a_ = math.radians(rot)
-    T = lambda x, y: (x * math.cos(a_) - y * math.sin(a_) + dx, x * math.sin(a_) + y * math.cos(a_) + dy)
-
-    def tbox(b):
-        pts = [T(b[0], b[1]), T(b[2], b[3])]
-        return [min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts)]
-    lines = [f"today's top lies on the generated one turned {rot}°, {n} of {len(mount)} mounting holes matched"]
-    ob = tbox(old.outline.box)
-    gb = [0, 0] + rep['size']
-    d = [round(g - o, 2) for g, o in zip(gb, ob)]
-    if max(abs(x) for x in d) > 0.05:
-        lines.append(f'outline: today {ob[2] - ob[0]:.2f} × {ob[3] - ob[1]:.2f}, generated {rep["size"][0]:g} × {rep["size"][1]:g}; edges move {d} (left, back, right, front)')
-    olds = [tbox(c.box) for c in old.cutouts]
-    used = set()
-    for o in rep['openings']:
-        g = o['box']
-        ov = [(max(0, min(g[2], b[2]) - max(g[0], b[0])) * max(0, min(g[3], b[3]) - max(g[1], b[1])), i) for i, b in enumerate(olds)]
-        ov = [x for x in ov if x[0] > 0]
-        name = '+'.join(o['refs'][:4]) + ('…' if len(o['refs']) > 4 else '')
-        if not ov:
-            lines.append(f"new opening: {name} ({o['why']}), {g[2] - g[0]:g} × {g[3] - g[1]:g}")
-            continue
-        i = max(ov)[1]
-        used.add(i)
-        b = olds[i]
-        mv = [round(g[0] - b[0], 2), round(g[1] - b[1], 2), round(g[2] - b[2], 2), round(g[3] - b[3], 2)]
-        if max(abs(x) for x in mv) > 0.05:
-            lines.append(f"{name}: today {b[2] - b[0]:.2f} × {b[3] - b[1]:.2f}, generated {g[2] - g[0]:g} × {g[3] - g[1]:g}; edges move {mv}")
-        else:
-            lines.append(f"{name}: the same within 0.05 mm")
-    for i, b in enumerate(olds):
-        if i not in used:
-            lines.append(f"today's opening at ({b[0]:.1f}, {b[1]:.1f}), {b[2] - b[0]:.2f} × {b[3] - b[1]:.2f}, isn't in the generated top")
-    gh = [(m[0], m[1], t.std['top']['hole'], 'mounting') for m in mount] + [(h['at'][0], h['at'][1], h['d'], '+'.join(h['refs'])) for h in rep['holes']]
-    for h in old.holes:
-        x, y = T(h.x, h.y)
-        m = min(gh, key=lambda g: math.hypot(g[0] - x, g[1] - y))
-        dist = math.hypot(m[0] - x, m[1] - y)
-        if dist > 0.05 or abs(m[2] - h.d) > 0.01:
-            lines.append(f"hole {m[3]}: today Ø{h.d:g} at ({x:.2f}, {y:.2f}), generated Ø{m[2]:g} at ({m[0]:.2f}, {m[1]:.2f}), {dist:.2f} mm apart")
-    return lines + [f'note: {x}' for x in rep['notes']]
-
-
 if __name__ == '__main__':
     import topdata
     args = [x for x in sys.argv[1:] if not x.startswith('--')]
-    if len(args) < 3 or not ({'--report', '--compare'} & set(sys.argv)):
+    if len(args) < 3 or '--report' not in sys.argv:
         sys.exit(__doc__)
     repo, board, rev = args[:3]
     enc = '--enclosure' in sys.argv
@@ -700,7 +591,4 @@ if __name__ == '__main__':
             f"{repo_dir(repo)}/CAD/Tops/{board}/Rev {rev}/{board} Top.json")
     spec = json.load(open(data)).get('spec', {}) if os.path.exists(data) else {}
     t = Top(a, topdata.placed(a, board, rev, spec), enclosure=enc)
-    if '--report' in sys.argv:
-        print(json.dumps(t.report(), indent=1))
-    else:
-        print('\n'.join(compare(t, args[3])))
+    print(json.dumps(t.report(), indent=1))

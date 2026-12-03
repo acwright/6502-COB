@@ -1,5 +1,5 @@
 """The cart shell: the two printed halves that close round a cart, and the cartridge label's template, from
-CAD/Parts/<Shell>/<Shell>.json, the card edge standard (Tools/cardedge/standard.json) and the carts' PCBs.
+CAD/Parts/<Shell>/<Shell>.json, the card edge standard (Tools/cardedge/standard.json) and the carts' measured data.
 
   geometry(repo, spec)      the shell's numbers, in the card's frame, and its faults: a cart whose outline or holes
                             the shell doesn't take, a part or a lead where a post is, a sleeve that doesn't clear the
@@ -22,7 +22,7 @@ The label's place is a shallow groove round it in the front face.
 """
 import json, math, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from assembly import board_data, pcb_path  # noqa: E402
+import boards  # noqa: E402
 from common import repo_dir  # noqa: E402
 
 CARDEDGE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'cardedge', 'standard.json')
@@ -60,7 +60,7 @@ def geometry(repo, spec):
     play = {**{h: (3.2 - sc['hole']) / 2 for h in sc['holes']}, **{h: (2.2 - pn['pin']) / 2 for h in pn['holes']}}
     for board, revs in spec['boards'].items():
         for rev in revs:
-            d = board_data(pcb_path(repo, {'board': board, 'rev': rev}))
+            d = boards.board(repo, board, rev)
             x0, y0, x1, y1 = d['edge_box']
             what = f'{board} Rev {rev}'
             if abs(x1 - x0 - cw) > 0.01 or abs(y1 - y0 - tall) > 0.01:

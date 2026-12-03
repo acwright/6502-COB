@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write REVISIONS.md, and the README's "Which revision to make" section, in each AC6502 KiCad repo from audit.json,
-orders.json and the saved Tindie listings. The labels come from labels.py. forge builds them (register(ctx)).
+orders.json and the saved Tindie listings. The labels come from labels.py. forge makes them (register(ctx)).
 It also checks that every revision is explained: each revision has a History entry in REVISIONS.md, and
 each made revision that a newer one supersedes has a "Building a Rev X" note under its board in BOM.md's build notes
 ("Building a board made as Rev X" for boards whose revision's design was replaced). It can't judge the wording.
@@ -145,7 +145,7 @@ def revisions(repo):
     if HS in keep: out=out.rstrip('\n')+'\n\n'+keep[keep.index(HS):]
     return out,cnt
 def register(ctx):
-    """forge build: REVISIONS.md and the README's section. A revision not explained is forge check's fault."""
+    """forge make: REVISIONS.md and the README's section. A revision not explained is forge check's fault."""
     return {'REVISIONS.md':revisions(ctx.repo)[0],'README.md':readme(ctx.repo)}
 if __name__=='__main__':
     CHECK='--check' in sys.argv;STALE=[];UNEXPLAINED=[]
@@ -159,5 +159,5 @@ if __name__=='__main__':
         if not CHECK: print(repo,dict(revisions(repo)[1]))
     for x in UNEXPLAINED: print(x)
     if CHECK:
-        for x in STALE: print(x,'is out of date: run Tools/forge/forge build')
+        for x in STALE: print(x,'is out of date: run Tools/forge/forge make')
     sys.exit(1 if STALE or UNEXPLAINED else 0)

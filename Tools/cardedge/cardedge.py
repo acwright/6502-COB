@@ -16,7 +16,7 @@ What the standard sets, and so what is checked and applied:
 
 Applying edits the PCB as text, leaving what already matches the standard as it was; then KiCad refills the pours
 against the new outline and holes, and saves the board. Tracks, pads and vias don't move: gproof.py --no-fill shows the
-copper unchanged but for the pours. Then run DRC, Tools/forge/forge build and forge check, and give the revision its label
+copper unchanged but for the pours. Then run DRC, Tools/forge/forge make and forge check, and give the revision its label
 and History entry.
 
 A newest revision waiting for its fix (a made board needs a new revision) is listed in Tools/data/cardedge.json under
@@ -366,7 +366,7 @@ def apply_to(path):
     left = faults(Board(path))
     print(f'{bd.tag}: ' + ('; '.join(said) if said else 'already to the standard'))
     if left: raise SystemExit('still differs: ' + '; '.join(left))
-    if said: print('Next: kicad-cli pcb drc, Tools/forge/forge build, gproof.py --no-fill, forge check, the label and the History entry')
+    if said: print('Next: kicad-cli pcb drc, Tools/forge/forge make, gproof.py --no-fill, forge check, the label and the History entry')
 
 
 if __name__ == '__main__':

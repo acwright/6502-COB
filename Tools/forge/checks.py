@@ -145,3 +145,61 @@ def revision(ctx):
     if not os.path.exists(ctx.path(f'CAD/Images/{b}/{rv}/Front.png')):
         out.append(f'{tag}: no images')
     return out
+
+
+def scope(ctx):
+    """Each edit in forge/scope.json that is in this repository, made in memory: forge must mark exactly what it lists."""
+    import fnmatch, json, os, sys
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, here)
+    import cli
+    cli.built = lambda t, changed: False        # as if nothing had been made since
+    out = []
+    for e in json.load(open(os.path.join(here, 'scope.json')))['edits']:
+        if e['repo'] != ctx.repo:
+            continue
+        cli._changed.clear()
+        cli._changed.update({r: {} for r in cli.present()})
+        cli._changed[ctx.repo][e['edit']] = 'M'
+        ts = cli.assess(cli.targets([ctx.repo]))
+        for what, why, reasons in (('marks', 'make', ('data', 'code', 'after')), ('derive', 'derive', ('derive',))):
+            got = {t.id.split(':', 1)[1] for t in ts if t.buildable() and any(w in reasons for w, _ in t.reasons)}
+            want = e.get(what, [])
+            extra = sorted(g for g in got if not any(fnmatch.fnmatchcase(g, w) for w in want))
+            short = [w for w in want if not any(fnmatch.fnmatchcase(g, w) for g in got)]
+            if extra:
+                out.append(f"{e['edit']} ({e['why']}): also marks {', '.join(extra)} for forge {why}")
+            if short:
+                out.append(f"{e['edit']} ({e['why']}): doesn't mark {', '.join(short)} for forge {why}")
+    return out
+
+
+def loaded(ctx):
+    """Each CAD kind's listed tooling is all that making one of its targets loads: a script missing from "code" could change
+    without its parts being marked."""
+    import os, subprocess, sys
+    here = os.path.dirname(os.path.abspath(__file__))
+    code = ('import sys, os, json; sys.path.insert(0, %r); sys.argv = ["forge"]\n'
+            'import cli\n'
+            'want = sys.stdin.read().strip()\n'
+            't = [t for t in cli.targets([%r]) if t.id == want][0]\n'
+            'cli.produce(t)\n'
+            'T = cli.TOOLS + os.sep\n'
+            'print(json.dumps(sorted({"Tools/" + m.__file__[len(T):] for m in sys.modules.values() if getattr(m, "__file__", None) and '
+            'm.__file__.startswith(T) and "/work/" not in m.__file__})))')
+    sys.path.insert(0, here)
+    import cli, json
+    out, done = [], set()
+    for t in cli.targets([ctx.repo]):
+        if t.kind in done or not t.makes() or not t.spec['make'].startswith(('cad/', 'printed/')):
+            continue
+        done.add(t.kind)
+        r = subprocess.run([cli.VENV, '-B', '-c', code % (here, ctx.repo)], input=t.id, capture_output=True, text=True)
+        if r.returncode:
+            out.append(f'{t.id}: {r.stderr.strip()[-300:]}')
+            continue
+        skip = {'Tools/forge/cli.py', 'Tools/forge/forge', 'Tools/forge/kicad.py', 'Tools/common.py'}
+        miss = sorted((set(json.loads(r.stdout.splitlines()[-1])) | {'Tools/' + t.spec['make'].split(':')[0]}) - set(t.spec['code']) - skip)
+        if miss:
+            out.append(f"registry.json: {t.kind} also loads {', '.join(miss)}, which its code doesn't list")
+    return out

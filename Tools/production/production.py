@@ -224,7 +224,7 @@ def check():
             elif ref not in exp: bad.append(f'{repo} {board} {rev}: {ref} in positions.csv but not placed by the PCB')
             elif abs((got[ref][0] - exp[ref][0] + 180) % 360 - 180) > 0.01 or got[ref][1] != exp[ref][1]:
                 bad.append(f'{repo} {board} {rev}: {ref} at {got[ref][0]:g}° {got[ref][1]}, '
-                           f'the plugin gives {exp[ref][0]:g}° {exp[ref][1]} (regenerate with Tools/forge/forge build)')
+                           f'the plugin gives {exp[ref][0]:g}° {exp[ref][1]} (regenerate with Tools/forge/forge make)')
         n += 1
     for b in bad: print(b)
     print(f'production check: {n} placement files, {len(bad)} faults')
