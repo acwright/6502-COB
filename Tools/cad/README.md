@@ -157,6 +157,10 @@ same, as the KIM's are.
 - **`plate.added`**: a hole added to the plate after plates were made, with the note the drawing shows for it.
 - **`hardware`**, **`notes`**: what the drawing's hardware table and notes need beyond the stacks, which are in
   `standards.json`.
+- **`cards`**: a card that stands in a placed board's slot, off the plate, and needs hardware of its own, such as the
+  COB's VGA Card and the printed part that holds its video adapter: the card (`board`), the `builds` it's in, its
+  `hardware` (counted once in each of those builds), `optional` when a build can leave the card out (its rows then
+  read *Optional VGA Card: …*), and a `note` for the drawing.
 - **`plate_drawing`**: when the owner approved the plate's dimensioned drawing (`approved`).
 - **Drawing hints**, which only place text: `drawing` (subtitle, and `notes` for the drawing's notes), a
   build's `short` (its table column) and `phrase` ("the four-board build"), and a board's `label` (where its name

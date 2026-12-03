@@ -34,6 +34,10 @@
   {"board": "PS2 Helper", "rev": "1.1", "rot": 180},
   {"board": "Keyboard Helper", "rev": "1.1", "rot": 0}
  ],
+ "cards": [
+  {"board": "VGA Card", "builds": ["COB"], "optional": true, "hardware": [["M3 × 6 nylon pan head", 2], ["M3 nylon nut", 2]],
+   "note": "A COB with a VGA Card holds the pico9918's VGA adapter on a printed part under the card, on the card's two M3 holes by its back edge: the Card VGA Adapter on Rev 1.1, the VGA Card 1.0 VGA Adapter on Rev 1.0. One M3 × 6 nylon pan head each side goes down through the adapter and the card into a nylon nut in the part. For an HDMI or SCART adapter, the Card HDMI SCART Adapter or the VGA Card 1.0 HDMI SCART Adapter goes on top of the card in its place: two M3 × 8 nylon countersunk screws and two nylon nuts hold it to the card, and the two M3 × 6 nylon pan heads and two more nylon nuts hold the adapter."}
+ ],
  "printed_parts": [
   {"name": "Corner", "holes": "corners", "builds": ["COB"], "note": "Corners go on all four corners of the plate."},
   {"name": "Center Support", "holes": [[167.5, 52.5], [182.5, 52.5], [167.5, 67.5], [182.5, 67.5]], "builds": ["COB"],

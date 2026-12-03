@@ -65,6 +65,11 @@ def hardware(a):
         for q in b['_placed']:
             for item, n in a.get('hardware', {}).get(q.name, []):
                 counts[b['name']][('', item)] += n
+        for c in a.get('cards', []):     # a card in a slot, off the plate, with hardware of its own
+            if b['name'] in c['builds']:
+                into = optional[b['name']] if c.get('optional') else counts[b['name']]
+                for item, n in c['hardware']:
+                    into[(c['board'] if c.get('optional') else '', item)] += n
         feet = sum(4 if p['holes'] == 'corners' else 1 for p in a.get('printed_parts', [])
                    if p['name'] in st['feet']['under'] and b['name'] in p['builds'])
         if feet:
@@ -349,6 +354,7 @@ def svg(a):
     ry += 3
     notes = [p['note'] for p in a.get('printed_parts', []) if p.get('note')]
     notes += [alt['note'] for alt in a.get('alternatives', []) if alt.get('note')]
+    notes += [c['note'] for c in a.get('cards', []) if c.get('note')]
     notes += dr.get('notes', [])
     if a.get('same_holes_as'):
         notes.append(f"The {a['same_holes_as']['plate']} has the same holes, so one plate takes either build.")
