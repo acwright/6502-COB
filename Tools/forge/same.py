@@ -10,7 +10,8 @@ in KiCad's window (with its own time in it) stays as good as one made here.
   zip_same(a, b)              two production zips with the same files, each the same but for its time
   pdf_same(a, b)              two PDFs the same but for their creation and modification dates, and the number Chrome
                               starts its table headers' IDs from
-  step_same(a, b)             two STEP models with the same entities, whatever their order, numbering and file name
+  step_same(a, b)             two STEP models with the same entities, whatever their order, numbering (assemblies'
+                              included) and file name
   png_same(a, b)              two PNGs with the same picture, however compressed: no pixel more than 32 levels apart
                               (an image saved by an older Pillow, or rendered by an older KiCad)
 """
@@ -67,6 +68,7 @@ def _entities(b):
         e = re.sub(r'\s+', '', e)
         e = re.sub(r'#\d+', '#', e)
         e = re.sub(r"PRODUCT\('[^']*','[^']*'", "PRODUCT('','')", e)
+        e = re.sub(r"NEXT_ASSEMBLY_USAGE_OCCURRENCE\('\d+'", "NEXT_ASSEMBLY_USAGE_OCCURRENCE(''", e)   # numbered per session
         out[re.sub(r'\(#(,#)*\)', '(#*)', e)] += 1   # a list of references, whatever its length
     return out
 

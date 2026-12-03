@@ -888,6 +888,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Plus Sign Over Equals Sign.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -1243,6 +1265,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Down Arrow.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -1602,6 +1646,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Exclamation Mark Over 1.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.25u_PCB"
 		(layer "F.Cu")
@@ -1957,6 +2023,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1.25u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1.25u ALT.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -2316,6 +2404,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Left Arrow.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -2671,6 +2781,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u O.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -3568,6 +3700,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1.25u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1.25u CTRL.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -3923,6 +4077,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Up Arrow.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -4776,6 +4952,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1.5u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1.5u Vertical Line Over Reverse Solidus.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -5131,6 +5329,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u B.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -5490,6 +5710,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u U.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -5845,6 +6087,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u W.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -6204,6 +6468,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u J.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -6559,6 +6845,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Right Arrow.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -7028,6 +7336,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Right Parenthesis Over 0.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -7502,6 +7832,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u N.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -7859,6 +8211,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u K.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -8214,6 +8588,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u DEL.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -9215,6 +9611,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Right Curly Bracket Over Right Square Bracket.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.50u_PCB"
 		(layer "F.Cu")
@@ -9570,6 +9988,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1.5u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1.5u TAB.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -9929,6 +10369,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u F.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -10286,6 +10748,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u R.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -10641,6 +11125,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u G.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -11245,6 +11751,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Percent Sign Over 5.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -11879,6 +12407,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 2.25u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 2.25u Enter Arrow.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -12234,6 +12784,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Z.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -13111,6 +13683,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u ESC.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -13468,6 +14062,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Low Line Over Hyphen-Minus.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -13823,6 +14439,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u V.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -14590,6 +15228,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Colon Over Semicolon.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal"
 		(layer "F.Cu")
@@ -15194,6 +15854,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1.25u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1.25u FN.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -15549,6 +16231,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Ampersand Over 7.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -15908,6 +16612,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Commercial At Over 2.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -16265,6 +16991,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Number Sign Over 3.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -16620,6 +17368,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u INS.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -17617,6 +18387,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u M.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -17972,6 +18764,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Less-Than Sign Over Comma.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -18443,6 +19257,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Left Parenthesis Over 9.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -18798,6 +19634,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Quotation Mark Over Apostrophe.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -19157,6 +20015,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Dollar Sign Over 4.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -19514,6 +20394,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Left Curly Bracket Over Left Square Bracket.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.25u_PCB"
 		(layer "F.Cu")
@@ -19869,6 +20771,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1.25u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1.25u CTRL.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -20722,6 +21646,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Circumflex Accent Over 6.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -21079,6 +22025,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u T.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -21434,6 +22402,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Tilde Over Grave Accent.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -22727,6 +23717,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 2.25u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 2.25u SHIFT.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal"
 		(layer "F.Cu")
@@ -23331,6 +24343,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u P.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -23688,6 +24722,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u L.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -24043,6 +25099,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Question Mark Over Solidus.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -24510,6 +25588,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u D.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -25277,6 +26377,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1.25u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1.25u ALT.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal"
 		(layer "F.Cu")
@@ -25996,6 +27118,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u C.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -26351,6 +27495,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u X.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -26738,6 +27904,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 2u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 2u Back Arrow.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -27093,6 +28281,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u A.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -27452,6 +28662,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u I.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -27807,6 +29039,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u E.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -28194,6 +29448,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 2.25u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 2.25u SHIFT.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_6.25u_PCB"
 		(layer "F.Cu")
@@ -28577,6 +29853,17 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 6.25u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -29911,6 +31198,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u H.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -30266,6 +31575,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u MENU.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -30872,6 +32203,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Y.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -31229,6 +32582,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Asterisk Over 8.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.75u_PCB"
 		(layer "F.Cu")
@@ -31584,6 +32959,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1.75u Black.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1.75u CAPS LOCK.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -32190,6 +33587,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Greater-Than Sign Over Full Stop.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -32547,6 +33966,28 @@
 				(xyz -90 -0 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u Q.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:SW_Cherry_MX_1.00u_PCB"
 		(layer "F.Cu")
@@ -32902,6 +34343,28 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap 1u White.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Keycap Legend 1u S.stpZ"
+			(offset
+				(xyz -2.54 -5.08 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
