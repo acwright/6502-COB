@@ -1274,6 +1274,13 @@
     "Tools/revision-audit/newrev.py"
    ]
   },
+  "chips": {
+   "about": "Put each socketed chip into its socket in a board's 3D models, by the rule in cad/chips.json: chips REPO \"Board\" REV [--dry|--remove]. Models only; then forge measure the board.",
+   "run": [
+    "python3",
+    "Tools/cad/chips.py"
+   ]
+  },
   "jumper": {
    "about": "Set a solder jumper's default on a revision not yet made: jumper REPO \"Board\" REV REF bridged|open, or jumper REPO \"Board\" REV remove REF….",
    "run": [

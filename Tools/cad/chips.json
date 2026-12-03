@@ -1,0 +1,23 @@
+{
+ "_about": "The chips in their sockets, for the 3D models only: what Tools/cad/chips.py adds to a board's PCB, so its images, STEP and measured data show the board as built. One rule for every board: a socket's size gives its chip, KiCad's plain black chip of that size, seated on the socket's top. Nothing here reaches the production files, the BOM, a plate or a drawing.",
+ "dip": {
+  "_about": "A footprint Package_DIP:DIP-<pins>_W<width>mm_Socket_LongPads (or _Socket) takes KiCad's Package_DIP:DIP-<pins>_W<width>mm chip, pin 1 on pin 1, its seating plane on the top of KiCad's DIP socket model: 4.007 mm, measured from DIP-*_Socket.step (every size the same).",
+  "chip": "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-{pins}_W{width}mm.step",
+  "seat": 4.007
+ },
+ "zif": {
+  "_about": "A ZIF socket's chip, by the ZIF's 3D model: its seating plane on the ZIF's top plate, measured from the model (ZIF Socket 28.step: 11.938 mm above the board). The footprint's pins are a DIP's, pin 1 at its origin.",
+  "ZIF Socket 28.step": {
+   "chip": "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-28_W15.24mm.step",
+   "seat": 11.938
+  }
+ },
+ "modules": {
+  "_about": "A socket whose part isn't a plain chip, by a word in its Value: the part is a module with its own 3D model, made separately, so the socket is left empty here.",
+  "words": [
+   "Pico9918",
+   "ARMSID",
+   "DS1511Y"
+  ]
+ }
+}
