@@ -215,10 +215,10 @@ def sheet_keys(repo, board, rev):
                 refs = _refs(repo, board, rev, ks)
                 if rev in b.get('unlabelled', []):
                     first = sh['boards'][0]
-                    named = {(round(k.x, 1), round(k.y, 1)): k for k in keycaps.keys(repo, first['board'], first['revs'][0])}
-                    for k in ks:
-                        n = named.get((round(k.x, 1), round(k.y, 1)))
-                        if n is None or n.u != k.u:
+                    named = keycaps.keys(repo, first['board'], first['revs'][0])
+                    for k in ks:      # the nearest key within 0.3 mm, as the sheet's check matches them
+                        n = min(named, key=lambda n: abs(n.x - k.x) + abs(n.y - k.y))
+                        if abs(n.x - k.x) > 0.3 or abs(n.y - k.y) > 0.3 or n.u != k.u:
                             raise SystemExit(f'{board} {rev}: no key of {first["board"]} where {refs[k]} is')
                         k.value, k.legend, k.char = n.value, n.legend, n.char
                 return [(k, refs[k]) for k in ks], shifted
