@@ -1,5 +1,5 @@
 {
- "_about": "The chips in their sockets, for the 3D models only: what Tools/cad/chips.py adds to a board's PCB, so its images, STEP and measured data show the board as built. One rule for every board: a socket's size gives its chip, KiCad's plain black chip of that size, seated on the socket's top. Nothing here reaches the production files, the BOM, a plate or a drawing.",
+ "_about": "The chips in their sockets, for the 3D models only: what Tools/cad/chips.py adds to a board's PCB, so its images, STEP and measured data show the board as built. One rule for every board: a socket's size gives its chip, KiCad's plain black chip of that size, seated on the socket's top; a module (the pico9918, the ARMSID, the DS1511Y) its own model, made from its data in Models/ (cad/modules.py), seated the same way. Nothing here reaches the production files, the BOM, a plate or a drawing.",
  "dip": {
   "_about": "A footprint Package_DIP:DIP-<pins>_W<width>mm_Socket_LongPads (or _Socket) takes KiCad's Package_DIP:DIP-<pins>_W<width>mm chip, pin 1 on pin 1, its seating plane on the top of KiCad's DIP socket model: 4.007 mm, measured from DIP-*_Socket.step (every size the same).",
   "chip": "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-{pins}_W{width}mm.step",
@@ -10,14 +10,25 @@
   "ZIF Socket 28.step": {
    "chip": "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-28_W15.24mm.step",
    "seat": 11.938
+  },
+  "ZIF Socket 40.step": {
+   "chip": "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-40_W15.24mm.step",
+   "seat": 11.938,
+   "_about": "The ZIF Socket 28's profile, longer: the same height and top plate (its model's cross-section is the 28's to the micrometre), so the same seat."
   }
  },
  "modules": {
-  "_about": "A socket whose part isn't a plain chip, by a word in its Value: the part is a module with its own 3D model, made separately, so the socket is left empty here.",
-  "words": [
-   "Pico9918",
-   "ARMSID",
-   "DS1511Y"
-  ]
+  "_about": "A socket whose part isn't a plain chip, by a word in its Value: the module's own model, Models/<model>.step, made from Models/<model>.json, seated as a chip is in that socket. A module on a plain DIP footprint, whose model is the chip and no socket (the COB's VGA Card 1.0), is in a socket as built (owner, 2026-12-03): its chip model becomes KiCad's socket of that size, and the module sits on it.",
+  "path": "${KIPRJMOD}/../../../Models/{model}.step",
+  "words": {
+   "Pico9918": "VDP Module DIP-40",
+   "ARMSID": "SID Module DIP-28",
+   "DS1511Y": "RTC Module DIP-28"
+  }
+ },
+ "plain": {
+  "_about": "A plain DIP footprint's chip model, and the socket it becomes under a module.",
+  "chip": "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-{pins}_W{width}mm.step",
+  "socket": "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-{pins}_W{width}mm_Socket.step"
  }
 }

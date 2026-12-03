@@ -20,7 +20,8 @@ The top is drawn as the board sits on the plate, seen from above, with its back-
   - a round hole the spec names is centred on the round feature at the top of the part's 3D model (a
     trimmer's rotor), or on its body if it has none;
   - each opening is the part's 3D body grown by its kind's margin, then grown again to whole 0.5 mm, centred; an
-    opening the spec gives an outline goes round that instead (a module's board, a box header);
+    opening the spec gives an outline goes round that instead (a module's board, a box header), and a module's
+    goes round the socket under it (cad/chips.py's models: the pico9918, the ARMSID, the DS1511Y);
   - acrylic the spec keeps (the keyboard's tab) stays, whatever opening it lies in;
   - openings that would leave less than 3 mm of acrylic between them become one: the narrow acrylic is cut away, and
     each keeps its own shape elsewhere;
@@ -64,6 +65,20 @@ def band(p, z0, z1=1e9):
         if z + 1 > z0 + 1e-6 and z < z1 - 1e-6:
             out = grow(out, b)
     return out
+
+
+CHIPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chips.json')))
+
+
+def socket(p):
+    """The socket under a module (cad/chips.py seats the module's model on it), as a box: what of the part lies below
+    the module's seat, so a module's window goes round its socket, as ruled, and not round the module's own board,
+    which may run past the socket under the acrylic (the pico9918's does, 4.4 mm past pin 1). None for any other part."""
+    names = {CHIPS['modules']['path'].replace('{model}', m) for m in CHIPS['modules']['words'].values()}
+    if not names & set(p.get('models') or []):
+        return None
+    seat = next((z['seat'] for m in p['models'] for k, z in CHIPS['zif'].items() if m.endswith('/' + k)), CHIPS['dip']['seat'])
+    return band(p, 0, seat - 0.5)
 
 
 def round_out(b, step):
@@ -237,7 +252,7 @@ class Top:
             if 'outline' in o:
                 bs = [self.outline_box(parts[r], o['outline']) for r in o['refs']]
             else:
-                bs = [self.tb(parts[r]['body'] or parts[r]['courtyard']) for r in o['refs']]
+                bs = [self.tb(socket(parts[r]) or parts[r]['body'] or parts[r]['courtyard']) for r in o['refs']]
             self.add(o['refs'], o['kind'], [min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)], o.get('why', o['kind']),
                      margin=o.get('margin', self.std['openings'][o['kind']].get('margin', 0)))
         for h in spec.get('holes', []):

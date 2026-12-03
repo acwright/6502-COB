@@ -69,6 +69,7 @@ board, and nothing reads a cut file back in: the STL and the cut file come from 
 | `shared.py` | Checks that a part kept in more than one repository (a file under `CAD/Parts/`, but the Keycaps) is the same bytes in each. |
 | `standards.json` | The family's standards, below, as numbers. A plate's data can override one for its own plate, and says why. |
 | `parts.py` | forge's make functions for the plates, the jigs, the bases, the cart shell, its label's symbols and the keycap sheets: one function an output. |
+| `modules.py` | A module's 3D model, from its data file beside it in `Models/`: a part that plugs into a DIP socket in place of a chip, which KiCad's library has no model for (the pico9918, the ARMSID, the DS1511Y). A board on pin headers, with its parts and its name, or a body on a chip's leads, in KiCad's DIP model's frame, coloured; the name in Bebas Neue, never another project's artwork. `chips.py` seats it in each socket whose Value names it, and a module's top window goes round the socket under it (`tops.py`). |
 | `boards.py` | Reads a board's measured data (`forge measure`, `Tools/measure/`). |
 | `flat.py` | A flat part's shape as points, from its data: what its STL is extruded from and its mock-up drawn with. |
 | `solid.py` | A flat part's STL from its shape: each plate, top and enclosure top one 3 mm layer, for a builder who prints the part instead of cutting it (a slicer stretches it for a thicker part); a jig at its own thickness. |

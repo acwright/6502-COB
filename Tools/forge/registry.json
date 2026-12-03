@@ -43,6 +43,23 @@
    ],
    "make": "production/revision.py:schematic_pdf"
   },
+  "module-model": {
+   "about": "A module's 3D model, from its data file beside it (cad/modules.py): a part that plugs into a DIP socket in place of a chip, which KiCad's library has no model for (the pico9918, the ARMSID, the DS1511Y). cad/chips.py seats it.",
+   "each": "Models/{model}.json",
+   "data_kind": "module model",
+   "inputs": [
+    "Tools/logos/BebasNeue-Regular.woff2"
+   ],
+   "outputs": [
+    "Models/{model}.step"
+   ],
+   "code": [
+    "Tools/cad/modules.py",
+    "Tools/forge/same.py",
+    "Tools/forge/kicad.py"
+   ],
+   "make": "cad/modules.py:make"
+  },
   "step": {
    "about": "A board revision's 3D model, with every part's model in it (production/revision.py:step).",
    "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
@@ -59,7 +76,10 @@
     "Tools/forge/same.py",
     "Tools/common.py"
    ],
-   "make": "production/revision.py:step"
+   "make": "production/revision.py:step",
+   "needs": [
+    "module-model"
+   ]
   },
   "board-images": {
    "about": "A board revision's images, front and back, on white and transparent (production/revision.py:images, board-images/render.py).",
@@ -80,7 +100,10 @@
     "Tools/board-images/render.py",
     "Tools/common.py"
    ],
-   "make": "production/revision.py:images"
+   "make": "production/revision.py:images",
+   "needs": [
+    "module-model"
+   ]
   },
   "audit": {
    "about": "The revision audit every revision is held to; Tools/work/audit.json, which bom, register and readme-offboard read (untracked).",
@@ -328,7 +351,10 @@
     "Tools/cad/mockup.py",
     "Tools/cad/topdata.py"
    ],
-   "make": "cad/mockup.py:from_data"
+   "make": "cad/mockup.py:from_data",
+   "needs": [
+    "module-model"
+   ]
   },
   "enclosure-mockup": {
    "about": "An enclosure's top over KiCad's render of the board, from its data file (cad/mockup.py).",
@@ -347,7 +373,10 @@
     "Tools/cad/mockup.py",
     "Tools/cad/topdata.py"
    ],
-   "make": "cad/mockup.py:from_data"
+   "make": "cad/mockup.py:from_data",
+   "needs": [
+    "module-model"
+   ]
   },
   "group-mockup": {
    "about": "The top of an enclosure for several boards over KiCad's renders of its boards, laid out as they sit in it, from its data file (cad/mockup.py).",
@@ -370,7 +399,10 @@
     "Tools/cad/tops.py"
    ],
    "make": "cad/mockup.py:from_data",
-   "boards_of": "CAD/Enclosures/{enclosure}/Base.json"
+   "boards_of": "CAD/Enclosures/{enclosure}/Base.json",
+   "needs": [
+    "module-model"
+   ]
   },
   "top-drawing": {
    "about": "A board's top's dimensioned drawing, SVG and PNG, from its data file (cad/dimensioned.py).",
@@ -912,7 +944,10 @@
     "Tools/common.py"
    ],
    "check": "forge/checks.py:revision",
-   "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb"
+   "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
+   "needs": [
+    "module-model"
+   ]
   },
   "tools-sync": {
    "about": "Tools/ the same in every repository but Tools/data/ (sync.py --check).",

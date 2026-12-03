@@ -8,8 +8,10 @@
 KiCad's DIP sockets and ZIF sockets are drawn empty. This adds a second 3D model to each socket's footprint: the chip
 that goes in it, by the one rule in chips.json (the socket's size gives the chip's, seated on the socket's top). A
 footprint may hold several models, each with its own offset, so the chip moves with its socket and every render, the
-STEP and the measured data get it. A socket whose Value names a module (chips.json "modules") is left empty: the
-module's own model is made separately.
+STEP and the measured data get it. A socket whose Value names a module (chips.json "modules": the pico9918, the ARMSID,
+the DS1511Y) gets that module's own model instead, made from its data in Models/ (cad/modules.py), seated the same way.
+A module on a plain DIP footprint, whose model is a chip and no socket, is in a socket as built: that chip becomes
+KiCad's socket of its size, and the module sits on it.
 
 Only the footprints' model lists change, as text, so the production files, the BOM and the drawings don't; this may be
 run on a made revision too. Running it twice changes nothing. Then forge measure "Board/Rev", forge make and forge check
@@ -20,6 +22,19 @@ from common import repo_dir
 
 RULES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chips.json')))
 DIP = re.compile(r'^Package_DIP:DIP-(\d+)_W([\d.]+)mm_Socket(?:_LongPads)?$')
+PLAIN = re.compile(r'^Package_DIP:DIP-(\d+)_W([\d.]+)mm(?:_LongPads)?$')
+
+
+def module_for(value):
+    """The model of the module a Value names, or None."""
+    for w, model in RULES['modules']['words'].items():
+        if w.lower() in value.lower():
+            return RULES['modules']['path'].replace('{model}', model)
+    return None
+
+
+def size(template, m):
+    return template.replace('{pins}', m.group(1)).replace('{width}', m.group(2))
 
 
 def block_end(t, i):
@@ -52,16 +67,19 @@ def models(b):
 
 
 def chip_for(fpid, value, paths):
-    """(chip model, seat) for a socket, or (None, why) for a footprint that gets none."""
-    if any(w.lower() in value.lower() for w in RULES['modules']['words']):
-        return None, 'a module, left for its own model'
+    """(chip model, seat, swap) for a socket, or (None, None, None) for a footprint that gets none. swap is
+    (chip, socket) on a plain DIP footprint under a module: its own model's path, and what it becomes."""
+    module = module_for(value)
     m = DIP.match(fpid)
     if m:
-        return RULES['dip']['chip'].replace('{pins}', m.group(1)).replace('{width}', m.group(2)), RULES['dip']['seat']
+        return module or size(RULES['dip']['chip'], m), RULES['dip']['seat'], None
     for p in paths:
         z = RULES['zif'].get(p.rsplit('/', 1)[-1])
-        if z: return z['chip'], z['seat']
-    return None, None
+        if z: return module or z['chip'], z['seat'], None
+    m = PLAIN.match(fpid)
+    if m and module:
+        return module, RULES['dip']['seat'], (size(RULES['plain']['chip'], m), size(RULES['plain']['socket'], m))
+    return None, None, None
 
 
 def block(path, seat):
@@ -76,29 +94,36 @@ def chips(text, remove=False):
         b = text[s:e]
         ref = re.search(r'\(property "Reference" "([^"]*)"', b).group(1)
         value = re.search(r'\(property "Value" "([^"]*)"', b).group(1)
-        ms = models(b)
-        chip, seat = chip_for(fpid, value, [p for p, _, _ in ms])
+        chip, seat, swap = chip_for(fpid, value, [p for p, _, _ in models(b)])
         if chip is None:
-            if seat: done.append((ref, value, 'skipped: ' + seat))
             continue
+        nb = b
+        if swap:                                     # the plain footprint's chip is a socket under the module
+            frm, to = (swap[1], swap[0]) if remove else swap
+            nb = nb.replace(f'(model "{frm}"', f'(model "{to}"')
+        ms = models(nb)
         have = [(p, ms_, me) for p, ms_, me in ms if p == chip]
+        what = []
         if remove:
-            if not have: continue
-            nb = b
             for p, ms_, me in reversed(have):
                 nb = nb[:ms_ - 1] + nb[me:]          # with the newline before it
-            done.append((ref, value, 'chip removed'))
+            if have: what.append('chip removed')
         else:
             want = block(chip, seat)
             if have:
                 p, ms_, me = have[0]
-                if b[ms_:me] == want: continue
-                nb = b[:ms_] + want + b[me:]
-                done.append((ref, value, f'chip moved to {seat:g} mm'))
+                if nb[ms_:me] != want:
+                    nb = nb[:ms_] + want + nb[me:]
+                    what.append(f'chip moved to {seat:g} mm')
             else:
-                end = ms[-1][2] if ms else b.rindex('\n\t)')
-                nb = b[:end] + '\n' + want + b[end:]
-                done.append((ref, value, f'{chip.rsplit("/", 1)[-1][:-5]} at {seat:g} mm'))
+                end = ms[-1][2] if ms else nb.rindex('\n\t)')
+                nb = nb[:end] + '\n' + want + nb[end:]
+                what.append(f'{chip.rsplit("/", 1)[-1][:-5]} at {seat:g} mm')
+        if nb != b and swap:
+            what.append('its chip model ' + ('back from the socket' if remove else 'now the socket'))
+        if nb == b:
+            continue
+        done.append((ref, value, ', '.join(what)))
         out.append(text[at:s]); out.append(nb); at = e
     out.append(text[at:])
     return ''.join(out), done
@@ -113,7 +138,7 @@ def main():
     new, done = chips(text, remove='--remove' in sys.argv)
     for ref, value, what in sorted(done, key=lambda d: (re.sub(r'\d+', '', d[0]), int(re.sub(r'\D', '', d[0]) or 0))):
         print(f'  {ref:5} {value:20} {what}')
-    changed = sum(1 for d in done if not d[2].startswith('skipped'))
+    changed = len(done)
     if new == text:
         print(f'{repo} {board} {rev}: nothing to change'); return
     if '--dry' in sys.argv:
