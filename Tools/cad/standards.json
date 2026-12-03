@@ -66,14 +66,14 @@
  "stacks": {
   "_about": "How each kind of hole goes together, and the hardware it takes, for the mounting drawing. 'below' is under the board, 'above' over it (the same for every board hole), 'part' each hole of a printed part.",
   "screwed": {
-   "text": "A normal hole, from the bottom up: an M3 × 12 pan head through the back of the plate, a female-male nylon standoff, the board, a female-female nylon standoff, the top, and an M3 × 6 pan head.",
+   "text": "A normal hole, from the bottom up: an M3 × 12 nylon pan head through the back of the plate, a female-male nylon standoff, the board, a female-female nylon standoff, the top, and an M3 × 6 nylon pan head.",
    "below": [
     [
      "M3 × 10 nylon standoff, female-male",
      1
     ],
     [
-     "M3 × 12 pan head",
+     "M3 × 12 nylon pan head",
      1
     ]
    ]
@@ -88,38 +88,38 @@
    ]
   },
   "on_part": {
-   "text": "{name} on {build}: an M3 × 8 countersunk screw comes up through the {part} and the board into a female-female nylon standoff, then the top.",
+   "text": "{name} on {build}: an M3 × 8 nylon countersunk screw comes up through the {part} and the board into a female-female nylon standoff, then the top.",
    "below": [
     [
-     "M3 × 8 countersunk",
+     "M3 × 8 nylon countersunk",
      1
     ]
    ]
   },
   "holds_part": {
-   "text": "{name} on {build}: an M3 × 6 pan head down through the board into a nut in the {part}. Nothing goes to the plate, and the top has no hole there.",
+   "text": "{name} on {build}: an M3 × 6 nylon pan head down through the board into a nylon nut in the {part}. Nothing goes to the plate, and the top has no hole there.",
    "below": [
     [
-     "M3 nut",
+     "M3 nylon nut",
      1
     ]
    ],
    "above": [
     [
-     "M3 × 6 pan head",
+     "M3 × 6 nylon pan head",
      1
     ]
    ]
   },
   "support": {
-   "text": "Hole {name} is a support: an M3 × 12 pan head through the back of the plate into a female-female nylon standoff, and the {board} rests on it. The board and the top have no hole there. Never a metal standoff: tracks and vias run under its face.",
+   "text": "Hole {name} is a support: an M3 × 12 nylon pan head through the back of the plate into a female-female nylon standoff, and the {board} rests on it. The board and the top have no hole there. Never a metal standoff: tracks and vias run under its face.",
    "below": [
     [
      "M3 × 10 nylon standoff, female-female",
      1
     ],
     [
-     "M3 × 12 pan head",
+     "M3 × 12 nylon pan head",
      1
     ]
    ],
@@ -131,19 +131,19 @@
     1
    ],
    [
-    "M3 × 6 pan head",
+    "M3 × 6 nylon pan head",
     1
    ]
   ],
   "part": {
-   "text": "{parts}: an M3 × 16 countersunk screw from the top, through the plate, into a nut in the part below.",
+   "text": "{parts}: an M3 × 16 nylon countersunk screw from the top, through the plate, into a nylon nut in the part below.",
    "each": [
     [
-     "M3 × 16 countersunk",
+     "M3 × 16 nylon countersunk",
      1
     ],
     [
-     "M3 nut",
+     "M3 nylon nut",
      1
     ]
    ]
@@ -161,10 +161,10 @@
   "M3 × 10 nylon standoff, female-male",
   "M3 × 10 nylon standoff, female-female",
   "M3 × 11 nylon standoff, female-female",
-  "M3 × 12 pan head",
-  "M3 × 6 pan head",
-  "M3 × 16 countersunk",
-  "M3 × 8 countersunk",
-  "M3 nut"
+  "M3 × 12 nylon pan head",
+  "M3 × 6 nylon pan head",
+  "M3 × 16 nylon countersunk",
+  "M3 × 8 nylon countersunk",
+  "M3 nylon nut"
  ]
 }

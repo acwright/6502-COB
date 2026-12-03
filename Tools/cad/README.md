@@ -164,9 +164,10 @@ model, and confirmed by the owner the same day. The owner's rulings on the diffe
 - **Clear acrylic, 3 mm**, for every plate and every top.
 - **A plate is three layers**, each cut from the same `Plate.svg`.
 - **Tops sit on 10 mm standoffs** above the board. M3 throughout, M2.5 for an LCD.
-- **Every standoff is nylon** (owner, 2026-12-02), and the drawings' hardware lists say so.
-- **A normal mounting hole**, from the bottom up: an M3 × 12 pan head through the back of the plate, a female-male
-  nylon standoff, the board, a female-female nylon standoff, the top, and an M3 × 6 pan head.
+- **Every standoff, screw, nut and washer is nylon** (owner, 2026-12-02), and the drawings' hardware lists say so. The
+  cart shell's two self-tapping screws aren't part of this: they cut their own thread in the print.
+- **A normal mounting hole**, from the bottom up: an M3 × 12 nylon pan head through the back of the plate, a female-male
+  nylon standoff, the board, a female-female nylon standoff, the top, and an M3 × 6 nylon pan head.
 
 ### Plates
 

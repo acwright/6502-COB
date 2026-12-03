@@ -228,7 +228,7 @@ def from_data(ctx):
     nmount = sum(1 for h in d['holes'] if h.get('mount'))
     lines = [f'Clear acrylic, {d["sheet"]:g} mm, {W0:.1f} × {H0:.1f} mm, cut from {fname}. Seen from above, as the '
              f'computer is used.',
-             f'It sits on {d["standoff"]:g} mm standoffs over the {"boards" if "boards" in d else "board"}, with an M3 × 6 pan head at each of its '
+             f'It sits on {d["standoff"]:g} mm standoffs over the {"boards" if "boards" in d else "board"}, with an M3 × 6 nylon pan head at each of its '
              f'{nmount} mounting holes.']
     legend = [(SWATCH, 'the top, frosted here so it shows')]
     if any(p[0] == 'tall' for p in probs):
