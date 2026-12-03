@@ -60,6 +60,31 @@
    ],
    "make": "cad/modules.py:make"
   },
+  "keycap-models": {
+   "about": "The keycaps' 3D models (cad/keycaps3d.py): a cap for each width and colour and a legend for each printed legend, every one the boards on the keycap sheets use, in Models/; cad/keycaps3d.py puts them on the key switches.",
+   "when": "CAD/Parts/Keycaps/Keycaps.json",
+   "data": "CAD/Parts/Keycaps/Keycaps.json",
+   "inputs": [
+    "Firmware/*/main.cpp",
+    "Tools/cad/keycaps.json",
+    "Tools/logos/BebasNeue-Regular.woff2"
+   ],
+   "boards": [
+    "Outline.json",
+    "Parts.json"
+   ],
+   "outputs": [
+    "Models/Keycap *.stpZ"
+   ],
+   "code": [
+    "Tools/cad/boards.py",
+    "Tools/cad/keycaps.py",
+    "Tools/cad/keycaps3d.py",
+    "Tools/forge/kicad.py",
+    "Tools/forge/same.py"
+   ],
+   "make": "cad/keycaps3d.py:make"
+  },
   "step": {
    "about": "A board revision's 3D model, with every part's model in it (production/revision.py:step).",
    "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",

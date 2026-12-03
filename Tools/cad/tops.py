@@ -15,7 +15,7 @@ The top is drawn as the board sits on the plate, seen from above, with its back-
   - an opening round every part a builder needs to reach: pin headers (not right-angle ones, which plug in from the
     side) and JST XH headers, card slots, box headers
     for ribbon cables (bus and GPIO) and DIP switches, by footprint; a Ø3.3 hole over a reset button; and whatever the top's spec names;
-  - a crystal gets a slot with round ends, and keys a window round them;
+  - a crystal gets a slot with round ends, and keys a window round them (round the switches, under their caps);
   - a ZIF socket gets a window along its lever's swing, from the centre of its knob on past the socket's end (its
     knob is what stands above the lever's height, and above any module in the ZIF);
   - a round hole the spec names is centred on the round feature at the top of the part's 3D model (a
@@ -69,6 +69,18 @@ def band(p, z0, z1=1e9):
 
 
 CHIPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chips.json')))
+
+
+KEYCAP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'keycaps.json')))['model']
+
+
+def switch(p):
+    """A key switch under its keycap (cad/keycaps3d.py puts the cap on it), as a box: what of the part lies below the
+    cap's skirt, so the keys' windows go round the switches as they always have; the caps stand in them. None for any
+    other part."""
+    if any('/Models/Keycap ' in m for m in p.get('models') or []):
+        return band(p, 0, KEYCAP['seat'] - 0.5)
+    return None
 
 
 def module(p):
@@ -254,7 +266,7 @@ class Top:
                          "past the socket's end, with room round it for fingers, pliers or tweezers", margin=lever['margin'])
         # one window per key; the merge rule below joins keys that sit together into one window
         for p in keys:
-            self.add([p['ref']], 'keys', self.tb(p['body']), 'the keys')
+            self.add([p['ref']], 'keys', self.tb(switch(p) or p['body']), 'the keys')
         e = q.data['edge_box']
         for o in self.spec_openings:
             if 'lever' in o:

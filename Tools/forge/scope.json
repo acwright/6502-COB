@@ -4,10 +4,10 @@
   {"why": "the Cart Shell's data: only the Cart Shell", "repo": "VCS", "edit": "CAD/Parts/Cart Shell/Cart Shell.json",
    "marks": ["cart-shell-drawing/Cart Shell", "cart-shell-label/Cart Shell", "cart-shell-stl/Cart Shell"]},
   {"why": "a part moved on the ACE Board: not the plate, not its drawings", "repo": "ACE", "edit": "CAD/Boards/ACE Board/Rev 1.1/Parts.json",
-   "marks": ["jig-*/Keyboard Jig", "keycaps"],
+   "marks": ["jig-*/Keyboard Jig", "keycap-models", "keycaps"],
    "derive": ["top-cut/ACE Board/1.0", "top-cut/ACE Board/1.1"]},
   {"why": "the ACE Board's outline or holes: the plate too", "repo": "ACE", "edit": "CAD/Boards/ACE Board/Rev 1.1/Outline.json",
-   "marks": ["plate-*/ACE Single-Board Plate", "jig-*/Keyboard Jig", "keycaps"],
+   "marks": ["plate-*/ACE Single-Board Plate", "jig-*/Keyboard Jig", "keycap-models", "keycaps"],
    "derive": ["top-cut/ACE Board/1.0", "top-cut/ACE Board/1.1"]},
   {"why": "one of the KIM's plates: not the other, not the Keypad enclosure", "repo": "KIM", "edit": "CAD/Parts/KIM Single-Board Plate/KIM Single-Board Plate.json",
    "marks": ["plate-*/KIM Single-Board Plate"]},
@@ -16,7 +16,7 @@
   {"why": "a printed part: its own two files", "repo": "ACE", "edit": "CAD/Parts/Corner/Corner.json",
    "marks": ["printed-drawing/Corner/Corner", "printed-stl/Corner/Corner"]},
   {"why": "a firmware's README: no keycap sheet", "repo": "COB", "edit": "Firmware/KEH Controller/README.md", "marks": []},
-  {"why": "the keyboard firmware's shift table: the keycap sheets", "repo": "COB", "edit": "Firmware/KEH Controller/src/main.cpp", "marks": ["keycaps"]},
+  {"why": "the keyboard firmware's shift table: the keycap sheets, and the keycaps' legends", "repo": "COB", "edit": "Firmware/KEH Controller/src/main.cpp", "marks": ["keycap-models", "keycaps"]},
   {"why": "how a printed part is drawn: the printed parts' drawings", "repo": "ACE", "edit": "Tools/printed/drawing.py",
    "marks": ["printed-drawing/*"]}
  ]

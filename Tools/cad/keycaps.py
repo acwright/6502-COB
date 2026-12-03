@@ -133,9 +133,9 @@ def _font():
     return f.getGlyphSet(), f.getBestCmap(), f['OS/2'].sCapHeight
 
 
-def text(s, cap, cx, base, fill, maxw=None):
-    """An SVG path of s in Bebas Neue, its cap height cap, centred on cx with its baseline at base; shrunk to maxw."""
-    from fontTools.pens.svgPathPen import SVGPathPen
+def _draw(s, cap, cx, base, pen, maxw=None):
+    """Draws s in Bebas Neue into a fontTools pen, its cap height cap, centred on cx with its baseline at base (y down,
+    as on the sheet); shrunk to maxw."""
     from fontTools.pens.transformPen import TransformPen
     gs, cmap, ch = _font()
     names = [cmap[ord(c)] for c in s]
@@ -144,54 +144,88 @@ def text(s, cap, cx, base, fill, maxw=None):
     if maxw and adv * k > maxw:
         k = maxw / adv
     x = cx - adv * k / 2
-    pen = SVGPathPen(gs)
     for n in names:
         gs[n].draw(TransformPen(pen, (k, 0, 0, -k, x, base)))
         x += gs[n].width * k
+
+
+def text(s, cap, cx, base, fill, maxw=None):
+    """An SVG path of s in Bebas Neue, its cap height cap, centred on cx with its baseline at base; shrunk to maxw."""
+    from fontTools.pens.svgPathPen import SVGPathPen
+    gs, _, _ = _font()
+    pen = SVGPathPen(gs)
+    _draw(s, cap, cx, base, pen, maxw)
     return f'<path d="{pen.getCommands()}" fill="{fill}"/>'
 
 
-def arrow(a, cx, cy, size, fill, w):
-    """An arrow legend as a shape: the font has none."""
+def arrow_parts(a, cx, cy, size, w):
+    """An arrow legend as shapes, the font having none: ('fill', points) or ('stroke', points, width)."""
     h = size
     if a in '▲▼◀▶':
         t = h * 1.08     # the triangle's side
         pts = {'▲': [(0, -h / 2), (t / 2, h / 2), (-t / 2, h / 2)], '▼': [(0, h / 2), (t / 2, -h / 2), (-t / 2, -h / 2)],
                '◀': [(-h / 2, 0), (h / 2, -t / 2), (h / 2, t / 2)], '▶': [(h / 2, 0), (-h / 2, -t / 2), (-h / 2, t / 2)]}[a]
-        return '<path d="M' + ' L'.join(f'{cx + x:.3f},{cy + y:.3f}' for x, y in pts) + f'z" fill="{fill}"/>'
+        return [('fill', [(cx + x, cy + y) for x, y in pts])]
     sw = 0.55
     hw, hl = h * 0.5, h * 0.55          # the head's width and length
     if a == '←':
         L = min(w - 7, 4.5 * h)
         x0, x1 = cx - L / 2, cx + L / 2
-        return (f'<path d="M{x0:.3f},{cy:.3f} L{x0 + hl:.3f},{cy - hw / 2:.3f} L{x0 + hl:.3f},{cy + hw / 2:.3f}z" fill="{fill}"/>'
-                f'<line x1="{x0 + hl - 0.1:.3f}" y1="{cy:.3f}" x2="{x1:.3f}" y2="{cy:.3f}" stroke="{fill}" stroke-width="{sw}"/>')
+        return [('fill', [(x0, cy), (x0 + hl, cy - hw / 2), (x0 + hl, cy + hw / 2)]),
+                ('stroke', [(x0 + hl - 0.1, cy), (x1, cy)], sw)]
     # ↵: down from the top right, then left to the head
     L = min(w - 7, 3.2 * h)
     x0, x1, yt = cx - L / 2, cx + L / 2, cy - h * 0.55
     yb = cy + h * 0.3
-    return (f'<path d="M{x0:.3f},{yb:.3f} L{x0 + hl:.3f},{yb - hw / 2:.3f} L{x0 + hl:.3f},{yb + hw / 2:.3f}z" fill="{fill}"/>'
-            f'<polyline points="{x1:.3f},{yt:.3f} {x1:.3f},{yb:.3f} {x0 + hl - 0.1:.3f},{yb:.3f}" fill="none" stroke="{fill}" '
-            f'stroke-width="{sw}" stroke-linejoin="miter"/>')
+    return [('fill', [(x0, yb), (x0 + hl, yb - hw / 2), (x0 + hl, yb + hw / 2)]),
+            ('stroke', [(x1, yt), (x1, yb), (x0 + hl - 0.1, yb)], sw)]
+
+
+def arrow(a, cx, cy, size, fill, w):
+    """An arrow legend as SVG."""
+    out = ''
+    for part in arrow_parts(a, cx, cy, size, w):
+        if part[0] == 'fill':
+            out += '<path d="M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in part[1]) + f'z" fill="{fill}"/>'
+        elif len(part[1]) == 2:
+            (x1, y1), (x2, y2) = part[1]
+            out += f'<line x1="{x1:.3f}" y1="{y1:.3f}" x2="{x2:.3f}" y2="{y2:.3f}" stroke="{fill}" stroke-width="{part[2]}"/>'
+        else:
+            out += (f'<polyline points="{" ".join(f"{x:.3f},{y:.3f}" for x, y in part[1])}" fill="none" stroke="{fill}" '
+                    f'stroke-width="{part[2]}" stroke-linejoin="miter"/>')
+    return out
+
+
+def dark(k):
+    """A key printed white on black: any but a character key (owner, 2026-11-29)."""
+    return not k.char
+
+
+def marks(k, cx, cy, shifted):
+    """What is printed on a key, centred on (cx, cy), y down: ('arrow', a, cx, cy, size, w) or ('text', s, cap, cx,
+    base, maxw). The sheet draws them, and so does the keycap's 3D legend (cad/keycaps3d.py)."""
+    cap = STD['cap']
+    if k.legend in ARROWS:
+        return [('arrow', k.legend, cx, cy, cap['arrow'], k.w)]
+    if dark(k):
+        return [('text', k.legend, cap['word'], cx, cy + cap['word'] / 2, k.w - 2.6)]
+    if shifted.get(k.legend, k.legend) != k.legend:
+        return [('text', shifted[k.legend], cap['two'], cx, cy - 0.9, None),
+                ('text', k.legend, cap['two'], cx, cy + 0.9 + cap['two'], None)]
+    return [('text', k.legend, cap['one'], cx, cy + cap['one'] / 2, None)]
 
 
 def legend(k, x, y, shifted):
-    cap = STD['cap']
     r = STD['radius']
     cx, cy = x + k.w / 2, y + k.h / 2
-    dark = not k.char
-    fg = PAPER if dark else INK
+    fg = PAPER if dark(k) else INK
     out = [f'<rect x="{x:.3f}" y="{y:.3f}" width="{k.w:g}" height="{k.h:g}" rx="{r:g}" '
-           + (f'fill="{INK}"/>' if dark else f'fill="{PAPER}" stroke="{LINE}" stroke-width="0.25"/>')]
-    if k.legend in ARROWS:
-        out.append(arrow(k.legend, cx, cy, cap['arrow'], fg, k.w))
-    elif dark:
-        out.append(text(k.legend, cap['word'], cx, cy + cap['word'] / 2, fg, k.w - 2.6))
-    elif shifted.get(k.legend, k.legend) != k.legend:
-        out.append(text(shifted[k.legend], cap['two'], cx, cy - 0.9, fg))
-        out.append(text(k.legend, cap['two'], cx, cy + 0.9 + cap['two'], fg))
-    else:
-        out.append(text(k.legend, cap['one'], cx, cy + cap['one'] / 2, fg))
+           + (f'fill="{INK}"/>' if dark(k) else f'fill="{PAPER}" stroke="{LINE}" stroke-width="0.25"/>')]
+    for m in marks(k, cx, cy, shifted):
+        if m[0] == 'arrow':
+            out.append(arrow(m[1], m[2], m[3], m[4], fg, m[5]))
+        else:
+            out.append(text(m[1], m[2], m[3], m[4], fg, m[5]))
     return out
 
 

@@ -19,6 +19,9 @@
   "R SHIFT": "SHIFT",
   "SPACE": ""
  },
+ "model": {"inset": 0.45, "taper": 2.3, "height": 8.0, "seat": 8.5, "radius": {"base": 1.0, "top": 2.0}, "fillet": 0.8, "print": 0.03, "simplify": 0.03,
+  "colours": {"white": [0.93, 0.92, 0.94], "black": [0.13, 0.13, 0.14], "ink": [0.05, 0.05, 0.06], "paper": [0.97, 0.97, 0.97]}},
+ "_model": "The keycaps in 3D (cad/keycaps3d.py), a uniform profile as the made ACE's and KIM's are: every row the same. A cap's base is its key's pitch less inset each side (18.15 mm for 1u), its top taper less again each side (13.55 mm: room for the 12.5 mm legend), height tall, the top's edge rounded by fillet; its skirt's foot stands seat above the board, 3.5 mm over the Cherry MX's flange, its top 1.5 mm over the stem's. The legend is printed print thick on the top, its outline kept to within simplify (no render shows less; it keeps the models small). Colours as the made ACE's: white caps with ink legends, black caps with paper ones.",
  "legend": 12.5,
  "_legend": "A 1u key's legend is 12.5 mm square, the KIM sheet's (owner, 2026-11-29); a wider key's is as much wider as the key: u × 19.05 − 6.55.",
  "radius": 1.5,
