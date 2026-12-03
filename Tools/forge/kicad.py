@@ -21,7 +21,7 @@ exported once. The results live in Tools/work/extract/ (ignored by git) in each 
 five. Deleting them costs time, never correctness: they're KiCad's output for exact inputs, not a record of anything.
 A netlist's header names the schematic it was first made from and when; no tool reads those two lines.
 """
-import concurrent.futures, glob, hashlib, json, os, plistlib, shutil, subprocess, sys, tempfile
+import concurrent.futures, glob, hashlib, json, os, plistlib, re, shutil, subprocess, sys, tempfile
 
 APP = '/Applications/KiCad/KiCad.app'
 KC = f'{APP}/Contents/MacOS/kicad-cli'
@@ -123,16 +123,32 @@ def gerbers(pcb, args=(), drill=False, drill_args=()):
     return _store(key('gerbers', [pcb], *args, drill, *drill_args), make)
 
 
+def models(pcb):
+    """The repository's own 3D models a PCB shows (${KIPRJMOD} paths), which a render is kept by as well as the PCB: a
+    model changed in Models/ (a module made again from its data) changes the picture with no change to the PCB.
+    KiCad's library models change only with KiCad, whose version is in every key."""
+    t = open(pcb, encoding='utf8', errors='surrogateescape').read()
+    d = os.path.dirname(os.path.abspath(pcb))
+    out = []
+    for m in sorted(set(re.findall(r'\(model "\$\{KIPRJMOD\}/([^"]+)"', t))):
+        f = os.path.normpath(os.path.join(d, m))
+        if os.path.exists(f):
+            out.append(f)
+    return out
+
+
 def render(pcb, args, like=None):
     """like, when given, stands for the PCB in the key: the board images give what a render shows of it, so a PCB
-    changed only where no render looks (a part's supplier field, a UUID) reuses its render."""
+    changed only where no render looks (a part's supplier field, a UUID) reuses its render. Either way the key holds
+    the repository's models the PCB shows (models())."""
     def make(t):
         _run([KC, 'pcb', 'render', *args, '-o', t + '.png', pcb])
         os.replace(t + '.png', t)
+    ms = models(pcb)
     if like is None:
-        return _store(key('render', [pcb], *args), make)
-    have = find(key('render', [pcb], *args))     # this very file rendered already
-    return _store(key('render-like', [], hashlib.sha1(like.encode()).hexdigest(), *args),
+        return _store(key('render', [pcb] + ms, *args), make)
+    have = find(key('render', [pcb] + ms, *args))     # this very file rendered already
+    return _store(key('render-like', ms, hashlib.sha1(like.encode()).hexdigest(), *args),
                   (lambda t: shutil.copyfile(have, t)) if have else make)
 
 
