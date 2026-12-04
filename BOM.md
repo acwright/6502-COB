@@ -1269,7 +1269,7 @@ Cart files: [digikey.csv](BOM/RTC%20Adapter/Rev%201.1/digikey.csv), [mouser.csv]
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
-- **J1:** Machined round pins, which plug into a DIP socket without spreading its contacts. Cut a piece for each row of pins: a DIP-28 plug takes two of 14.
+- **J1:** Machined round pins: cut a piece for each row of pins, two of 14 for a DIP-28 plug and two of 7 for a DIP-14. In a DIP socket they don't spread its contacts.
 - **U1:** The RTC Adapter's RTC, in SOIC: solder it by hand, at 1.27 mm pitch.
 - **Y1:** The DS1501's crystal. It must be 6 pF: a 12.5 pF crystal needs a BIOS change. Lay the can flat on its pad and solder it there.
 

@@ -3647,7 +3647,7 @@
   "mouser_stock": 274,
   "lcsc": null,
   "other": null,
-  "note": "Machined round pins, which plug into a DIP socket without spreading its contacts. Cut a piece for each row of pins: a DIP-28 plug takes two of 14.",
+  "note": "Machined round pins: cut a piece for each row of pins, two of 14 for a DIP-28 plug and two of 7 for a DIP-14. In a DIP socket they don't spread its contacts.",
   "review": null,
   "jameco": null
  },
