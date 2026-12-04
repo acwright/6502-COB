@@ -85,6 +85,27 @@
    ],
    "make": "cad/keycaps3d.py:make"
   },
+  "hardware-models": {
+   "about": "The nylon standoffs, screws, nuts and washers and the rubber feet as 3D models (cad/hardware.py), each piece the repository's plates' mounting drawings count, in Models/; cad/hardware.py places them, from the same stacks the drawings count.",
+   "inputs": [
+    "Tools/cad/hardware.json"
+   ],
+   "outputs": [
+    "Models/Nylon *.step",
+    "Models/Rubber Foot *.step"
+   ],
+   "code": [
+    "Tools/cad/assembly.py",
+    "Tools/cad/boards.py",
+    "Tools/cad/drawing.py",
+    "Tools/cad/flat.py",
+    "Tools/cad/hardware.py",
+    "Tools/cad/plate.py",
+    "Tools/forge/kicad.py",
+    "Tools/forge/same.py"
+   ],
+   "make": "cad/hardware.py:make"
+  },
   "step": {
    "about": "A board revision's 3D model, with every part's model in it (production/revision.py:step).",
    "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
