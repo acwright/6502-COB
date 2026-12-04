@@ -10,11 +10,15 @@
                                       are, a board thicker or thinner than the model was made for)
   plugs.py DATA.json OUT              a plug's pins' STEP, by hand
 
-A small board that plugs into a DIP socket on another board (the ACE Alliance RAM Patch, the RTC Adapter) does it on
-two strips of machined round pins soldered into its plug footprint, their plastic under the board. KiCad draws that
-footprint bare. This adds the pins to the footprint as its 3D model, so every render, the STEP and the measured data
-get them. Which model: plugs.json, one rule a plug footprint, so every footprint of that name gets the same pins, and a
-revision whose build trims the pins flush on top (plugs.json "boards") gets the trimmed model instead.
+A small board that plugs into a DIP socket on another board (the ACE Alliance RAM Patch, the RTC Adapter, the ACE RAM
+Patch Rev 1.0) does it on two strips of machined round pins soldered into its plug footprint, their plastic under the
+board; the ACE RAM Patch Rev 1.1 hangs under the ACE Board on the same strips, their plastic on its front and their
+heads soldered into the ACE's holes. KiCad draws a plug footprint bare, and a plain DIP footprint used for the pins
+with a chip on it. This adds the pins to the footprint as its 3D model, so every render, the STEP and the measured data
+get them. Which model: plugs.json, one rule a plug footprint, so every footprint of that name gets the same pins; and,
+by revision and reference (plugs.json "boards"), a footprint whose build differs (pins trimmed flush, or the strips
+above the board) or that isn't a plug footprint. Such an entry may name the model it "replaces", the chip KiCad's
+footprint carries: that block is swapped for the pins in its place, and --remove puts it back as it was.
 
 The model is drawn in the footprint's own frame, as KiCad's DIP models are: pin 1 at the origin, the first row running
 towards -y (y up) at the pitch, the second row the row spacing over at +x and back; z 0 the board's top. So it is drawn
@@ -26,8 +30,9 @@ forge make and forge check for that board (and forge measure, where the board is
 
 The model is made by build123d (Tools/work/venv; forge runs it there), from its data file in Models/: each row's
 plastic strip a block under the board, a little below it, held off by each pin's shoulder; each pin's collar let into
-the strip's underside, its round head below that, its end rounded, and its thinner round tail up through the board, its
-end rounded, or cut flush with the board's top where the data says the pins are trimmed. Its
+the strip's underside, its round head below that, its end rounded, or cut flat where the data gives it no rounding
+(clipped); and its thinner round tail up through the board, its end rounded, or cut flush with the board's top where the
+data says the pins are trimmed. With the data's side "above", all of it mirrored in the board's middle. Its
 bytes are kept by what they're made from (Tools/forge/kicad.py), and a model made again that is the same STEP in all but
 OpenCASCADE's order is kept as it was (Tools/forge/same.py), so its bytes stay the same in every repository that has it.
 """
@@ -62,9 +67,10 @@ def _pin(diameter, z0, z1, tip, end):
 
 
 def _solids(d):
-    """[(colour name, label, solid)] of the plug's pins and their strips. Down from the board's underside: each pin's
-    shoulder, which the board stops, then the strip, then the head, which plugs into the socket; up from it the tail,
-    through the board and out of its top."""
+    """[(colour name, label, solid)] of the pins and their strips. With the strips below the board (side "below", a
+    plug): down from the board's underside each pin's shoulder, which the board stops, then the strip, then the head,
+    which plugs into the socket; up from it the tail, through the board and out of its top. With the strips above it
+    (side "above", a header under another board): the same, mirrored in the board's middle, so the heads point up."""
     from build123d import Box, Compound, Cone, Cylinder, Pos
     t, S, H, T, C = d['board'], d['strip'], d['head'], d['tail'], d['shoulder']
     n, p = d['pins'] // 2, d['pitch']
@@ -84,6 +90,13 @@ def _solids(d):
     shoulder = Pos(0, 0, -t - C['height'] / 2) * Cone(C['diameter'] / 2, T['diameter'] / 2, C['height'])
     for x, y in pins(d).values():
         metal += [Pos(x, y, 0) * s for s in (head, collar, shoulder, tail)]
+    side = d.get('side', 'below')
+    if side == 'above':                                 # the same pins the other way up: mirrored in the board's middle
+        from build123d import Plane, mirror
+        flip = lambda ss: [mirror(s, about=Plane.XY.offset(-t / 2)) for s in ss]
+        strips, metal = flip(strips), flip(metal)
+    elif side != 'below':
+        raise SystemExit(f'{d["name"]}: side is "below" or "above", not {side!r}')
     return [(S['colour'], 'strips', Compound(children=strips)),
             (H['colour'], 'pins', Compound(children=metal))]
 
@@ -170,8 +183,19 @@ def fit(b, text, path, where):
                          f'{d["board"]:g}')
 
 
+def _cut(b, spans):
+    """b without the model blocks at spans (each with the newline before it), and where the first one was."""
+    first = None
+    for ms, me in sorted(spans, reverse=True):
+        b = b[:ms - 1] + b[me:]
+        first = ms - 1
+    return b, first
+
+
 def plugs(text, key, where, remove=False):
-    """The PCB's text with its plugs' pins added (or removed), and what was done to each footprint."""
+    """The PCB's text with its plugs' pins added (or removed), and what was done to each footprint. A board entry with
+    "replaces" swaps that model block (a chip KiCad's footprint carries) for the pins, in its place, and --remove puts
+    it back as it was."""
     sys.path.insert(0, HERE)
     from chips import footprints, models
     rules = json.load(open(DATA))
@@ -185,24 +209,31 @@ def plugs(text, key, where, remove=False):
         path = rule_for(key, ref, fpid, rules)
         if path is None and not ours:
             continue
-        add = []
-        if path and not remove:
+        old = (rules['boards'].get(key, {}).get(ref) or {}).get('replaces')
+        theirs = [(ms, me) for p, ms, me in models(b) if old and p == old]
+        for ms, me in theirs:
+            if b[ms:me] != block(old):
+                raise SystemExit(f'{where} {ref}: its {os.path.basename(old)} block isn\'t at (0, 0, 0), unscaled and not '
+                                 f'turned, so --remove couldn\'t give it back as it was')
+        if remove:
+            if not ours:
+                continue
+            base, first = _cut(b, ours + theirs)
+            nb = base[:first] + '\n' + block(old) + base[first:] if old else base
+        else:
             if '\n\t\t(layer "F.Cu")' not in b:
                 raise SystemExit(f'{where} {ref}: not on the front, which plugs.py doesn\'t draw')
             fit(b, text, path, f'{where} {ref}')
-            add = [block(path)]
-        base = b
-        for ms, me in reversed(ours):
-            base = base[:ms - 1] + base[me:]                # with the newline before it
-        nb = base
-        if add:
-            ms = models(base)
-            end = ms[-1][2] if ms else base.rindex('\n\t)')
-            nb = base[:end] + ''.join('\n' + w for w in add) + base[end:]
+            base, first = _cut(b, ours + theirs)
+            if not theirs:                                  # the pins go after the footprint's own models
+                ms = models(base)
+                first = ms[-1][2] if ms else base.rindex('\n\t)')
+            nb = base[:first] + '\n' + block(path) + base[first:]
         if nb == b:
             continue
         name = os.path.splitext(os.path.basename(path))[0] if path else 'pins'
-        done.append((ref, f'{name} removed' if remove else name + (' (again)' if ours else '')))
+        swap = f', {os.path.splitext(os.path.basename(old))[0]} ' + ('back' if remove else 'replaced') if old else ''
+        done.append((ref, (f'{name} removed' if remove else name + (' (again)' if ours else '')) + swap))
         out.append(text[at:s]); out.append(nb); at = e
     out.append(text[at:])
     return ''.join(out), done
@@ -237,8 +268,12 @@ def check():
                     if fpid.startswith('6502 Parts:') and word.search(fpid.split(':')[-1]):
                         faults.append(f'{key}: {fpid} looks like a plug, and plugs.json has no rule for it')
                     continue
-                rows.append(f'{key:36} {ref:4} {fpid.split(":")[1]:14} {os.path.splitext(os.path.basename(path))[0]:38} '
+                rows.append(f'{key:30} {ref:4} {fpid.split(":")[1]:24} {os.path.splitext(os.path.basename(path))[0]:34} '
                             f'{"drawn" if new == text else "not drawn"}')
+            refs = set(re.findall(r'\(property "Reference" "([^"]*)"', text))
+            for ref in rules['boards'].get(key, {}):
+                if ref not in refs:
+                    faults.append(f'{key}: plugs.json names {ref}, which the PCB doesn\'t have')
     for key in rules['boards']:
         repo, board, rev = key.split('|')
         if repo in present() and not os.path.exists(f'{repo_dir(repo)}/Hardware/{board}/Rev {rev}'):
