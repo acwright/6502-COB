@@ -189,7 +189,13 @@ model, and confirmed by the owner the same day. The owner's rulings on the diffe
 - **Every standoff, screw, nut and washer is nylon** (owner, 2026-12-02), and the drawings' hardware lists say so. The
   cart shell's two self-tapping screws aren't part of this: they cut their own thread in the print.
 - **A normal mounting hole**, from the bottom up: an M3 × 12 nylon pan head through the back of the plate, a female-male
-  nylon standoff, the board, a female-female nylon standoff, the top, and an M3 × 6 nylon pan head.
+  nylon standoff, the board, a female-female nylon standoff, the top, and an M3 × 6 nylon pan head. The plate is never
+  countersunk.
+- **A board's corner hole, under a Corner** (owner, 2026-12-03): 16 mm from the plate's corner (`corner_board_hole`), on the
+  Corner's rubber foot. An M3 × 16 nylon countersunk comes up through the countersink in the Corner's floor, under the foot,
+  and the plate, into the female-male standoff; the rest of the stack is the normal one (`stacks.under_corner`). The plate
+  check faults a board hole under a Corner's floor (`corner_floor`, 24 mm) that isn't on its foot. A plate whose board's
+  corner holes don't land there takes another margin: the ACE's is 11, its board's holes being 5 mm in where others' are 6.
 
 ### Plates
 

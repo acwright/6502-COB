@@ -1,21 +1,23 @@
 {
- "_about": "A printed part, which forge makes from this file (Tools/printed/printed.py explains the steps). Measured once from Fusion's model, 2026-12-02. approved is the date the owner approved its drawing; the STL is made from then on.",
+ "_about": "A printed part, which forge makes from this file (Tools/printed/printed.py explains the steps). Measured once from Fusion's model, 2026-12-02; redesigned 2026-12-03 (owner): the rubber foot moved over the board's corner hole, 16 mm from the plate's corner (standards.json corner_board_hole), with a countersink in the floor under it for that hole's flat head screw, and the floor grown from 22 to 24 to hold the foot's ring. approved is the date the owner approved its drawing; the STL is made from then on.",
  "kind": "printed part",
  "name": "Corner",
- "what": "Holds the three layers of the plate together at each corner. A rubber foot goes in the ring underneath.",
- "approved": "2026-12-02",
+ "what": "Holds the three layers of the plate together at each corner. A rubber foot goes in the ring underneath, over the countersunk screw of the board's corner hole.",
+ "approved": "2026-12-03",
  "frame": "from the plate's corner; z 0 is the plate's underside",
- "sections": {"y": 5, "x": 12},
+ "sections": {"y": 5, "x": 16},
  "steps": [
-  {"do": "add", "what": "the floor, under the plate", "z": [-3, 0], "plan": {"rect": [-3, -3, 22, 22], "r": [0, 0, 10, 0]}},
+  {"do": "add", "what": "the floor, under the plate", "z": [-3, 0], "plan": {"rect": [-3, -3, 24, 24], "r": [0, 0, 10, 0]}},
   {"do": "add", "what": "the walls, round the plate", "z": [0, 9], "plan": {"rect": [-3, -3, 22, 22]}},
   {"do": "cut", "what": "the plate: three 3 mm layers, with its 5 mm corner", "z": [0, 9], "plan": {"rect": [0, 0, 22, 22], "r": [5, 0, 0, 0]}},
   {"do": "add", "what": "the lip, over the plate, with a boss round the screw", "z": [9, 12], "plan": {"union": [{"rect": [-3, -3, 22, 5]}, {"rect": [-3, -3, 5, 22]}, {"circle": [5, 5], "d": 10}], "round": [[22, 5, 1], [5, 22, 1], [10, 5, 1], [5, 10, 1]]}},
   {"do": "keep", "what": "the outside: its corner rounded, its edges chamfered", "z": [-3, 12], "plan": {"rect": [-3, -3, 60, 60], "r": [8, 0, 0, 0]}, "chamfer": {"bottom": 2.5, "top": 2.5}},
-  {"do": "add", "what": "the rim round the nut and the foot", "z": [-4, -3], "plan": {"union": [{"hex": [5, 5], "flats": 7.6, "point": 45}, {"circle": [12, 12], "d": 14}]}},
-  {"do": "cut", "what": "the rubber foot's place", "z": [-4, -3], "plan": {"circle": [12, 12], "d": 10}},
+  {"do": "add", "what": "the rim round the nut and the foot", "z": [-4, -3], "plan": {"union": [{"hex": [5, 5], "flats": 7.6, "point": 45}, {"circle": [16, 16], "d": 14}]}},
+  {"do": "cut", "what": "the rubber foot's place", "z": [-4, -3], "plan": {"circle": [16, 16], "d": 10}},
   {"do": "cut", "what": "the M3 nut's place", "z": [-4, -1.5], "plan": {"hex": [5, 5], "flats": 5.6, "point": 45}},
   {"do": "cut", "what": "the M3 screw's hole", "z": [-1.5, 12], "plan": {"circle": [5, 5], "d": 3.2}},
-  {"do": "cut", "what": "the screw's countersink", "z": [10.45, 12], "plan": {"circle": [5, 5], "d": 3.2, "d_top": 6.3}}
+  {"do": "cut", "what": "the screw's countersink", "z": [10.45, 12], "plan": {"circle": [5, 5], "d": 3.2, "d_top": 6.3}},
+  {"do": "cut", "what": "the board's corner screw's hole, through the floor", "z": [-3, 0], "plan": {"circle": [16, 16], "d": 3.2}},
+  {"do": "cut", "what": "its countersink, from below", "z": [-3, -1.45], "plan": {"circle": [16, 16], "d": 6.3, "d_top": 3.2}}
  ]
 }

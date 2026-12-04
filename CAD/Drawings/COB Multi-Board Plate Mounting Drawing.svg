@@ -274,11 +274,11 @@
 <text x="418" y="224.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 10 nylon standoff, female-female</text>
 <text x="510" y="224.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
 <text x="418" y="229.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 12 nylon pan head</text>
-<text x="510" y="229.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
+<text x="510" y="229.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">12</text>
 <text x="418" y="234.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 6 nylon pan head</text>
 <text x="510" y="234.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">16</text>
 <text x="418" y="239.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 16 nylon countersunk</text>
-<text x="510" y="239.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">8</text>
+<text x="510" y="239.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">12</text>
 <text x="418" y="244.35" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 nylon nut</text>
 <text x="510" y="244.35" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">8</text>
 <text x="418" y="249.4" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Rubber foot, Ø10</text>
@@ -291,9 +291,12 @@
 <text x="418" y="277.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">A normal hole, from the bottom up: an M3 × 12 nylon pan head through the back of the plate, a</text>
 <text x="418" y="280.95" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">female-male nylon standoff, the board, a female-female nylon standoff, the top, and an M3 × 6 nylon pan</text>
 <text x="418" y="284.85" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">head.</text>
-<text x="418" y="290.55" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Corners and the Center Support: an M3 × 16 nylon countersunk screw from the top, through the plate, into</text>
-<text x="418" y="294.45" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">a nylon nut in the part below.</text>
-<text x="418" y="300.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Rubber feet: one in the Ø10 recess under each Corner and Center Support.</text>
+<text x="418" y="290.55" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">A board's corner hole, under a Corner, from the bottom up: an M3 × 16 nylon countersunk up through the</text>
+<text x="418" y="294.45" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Corner's floor, under its rubber foot, and the plate, a female-male nylon standoff, the board, a</text>
+<text x="418" y="298.35" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">female-female nylon standoff, the top, and an M3 × 6 nylon pan head.</text>
+<text x="418" y="304.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Corners and the Center Support: an M3 × 16 nylon countersunk screw from the top, through the plate, into</text>
+<text x="418" y="307.95" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">a nylon nut in the part below.</text>
+<text x="418" y="313.65" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Rubber feet: one in the Ø10 recess under each Corner and Center Support.</text>
 <text x="42" y="15" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">COB Multi-Board Plate: mounting drawing</text>
 <text x="42" y="23" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">Looking down on the plate, as the computer is used. All dimensions in mm.</text>
 <line x1="34" y1="337.2" x2="614" y2="337.2" stroke="#16202c" stroke-width="0.25"/>

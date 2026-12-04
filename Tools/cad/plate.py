@@ -10,7 +10,8 @@ kind is 'screwed' (a board screws to the plate here), 'resting' (a standoff stan
 'on_part' (the board screws to a printed part), 'holds_part' (a printed part bolts to the board, with nothing to the
 plate or the top), 'part' (a printed part screws to the plate), 'support' (a standoff on the plate that a board rests
 on, with no hole in the board) or 'spare' (a hole nothing goes in). A board that
-goes together its own way (the ACE SD Adapter, two boards stacked) has its stack in Hole.stacks, by the same what.
+goes together its own way (the ACE SD Adapter, two boards stacked) has its stack in Hole.stacks, by the same what, and
+so does a board's corner hole under a Corner's foot (standards.json's under_corner, at the plate's corner_board_hole).
 """
 import math
 from assembly import TOL, plate_size, corner_holes
@@ -87,6 +88,17 @@ def _layout(a):
                 out.append(h)
             for b in part['builds']:
                 h.use(b, part['name'] + (' (optional)' if part.get('optional') else ''), 'spare' if part.get('spare') else 'part')
+    # a board's corner hole under a Corner, on its foot: a countersunk screw up through the Corner's floor, under the foot
+    c = a['plate']['corner_board_hole']
+    for part in a.get('printed_parts', []):
+        if part['holes'] != 'corners':
+            continue
+        for x, y in [(c, c), (W - c, c), (c, H - c), (W - c, H - c)]:
+            h = _find(out, x, y)
+            for build, uses in (h.uses.items() if h else []):
+                for what, kind in uses:
+                    if kind == 'screwed' and what not in h.stacks:
+                        h.stacks[what] = {**a['_std']['stacks']['under_corner'], 'above': a['_std']['stacks']['above']}
     for s in a.get('supports', []):
         h = _find(out, *s['at'])
         if h is None:

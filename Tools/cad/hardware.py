@@ -14,7 +14,8 @@ put them, its countersink, its nut's place, its foot's place, with its frame pla
 
 A Piece's place is the plate's frame, as the plate's data has it: x to the right and y towards the front, from the
 plate's back-left corner, looking down; z up, from the plate's underside. up is whether the model's own z points up:
-a screw whose head is under the plate, pointing up, has up False.
+a screw whose head is under the plate, pointing up, has up False. angle is its turn about its own z, in degrees
+anticlockwise looking down, done before it's turned over: a nut's, so its hex fits its part's trap.
 """
 import base64, collections, glob, hashlib, json, math, os, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -144,7 +145,7 @@ def make(ctx):
 # ---------------------------------------------------------------------------------------------------------------------
 # where each piece goes
 
-Piece = collections.namedtuple('Piece', 'name model x y z up why')
+Piece = collections.namedtuple('Piece', 'name model x y z up why angle', defaults=(0,))
 
 
 def _levels(a, q=None):
@@ -196,11 +197,12 @@ def _countersink(a, name, head, opening, q=None):
 
 
 def _nut(a, name, height, q=None):
-    """A nut's underside in a part's nut trap, against its end nearer the screw's head (above): None if it has none."""
+    """(underside, angle) of a nut in a part's nut trap, against its end nearer the screw's head (above), its hex turned
+    as the trap's is in the part's frame: None if it has none."""
     hits = _steps(a, name, lambda s: 'hex' in s['plan'] and 'nut' in s.get('what', ''))
     if not hits:
         return None
-    return _frame(a, name, q) + hits[0]['z'][1] - height
+    return _frame(a, name, q) + hits[0]['z'][1] - height, hits[0]['plan'].get('point', 0)
 
 
 def _top_over(a, q, x, y):
@@ -225,14 +227,14 @@ def _stack(a, build, h, what, kind):
     # a support stands under a board with no hole in it: the board it holds up gives the heights
     q = next(q for q in build['_placed'] if q.name == what) if kind == 'support' else _board_at(build, h.x, h.y)
     lv = _levels(a, q)
-    part = h.spec.get('part') if hasattr(h, 'spec') else None
     own = h.stacks.get(what)
+    part = (own or {}).get('part') or (h.spec.get('part') if hasattr(h, 'spec') else None)
     below = own['below'] if own else st[kind]['below']
     above = own['above'] if own else st[kind].get('above', st['above'])
     out = []
 
-    def put(name, z, up, why):
-        out.append(Piece(name, piece(name)['model'], h.x, h.y, round(z, 4), up, why))
+    def put(name, z, up, why, angle=0):
+        out.append(Piece(name, piece(name)['model'], h.x, h.y, round(z, 4), up, why, angle))
 
     for name, n in below:
         p = piece(name)
@@ -244,7 +246,8 @@ def _stack(a, build, h, what, kind):
             elif p['shape'] == 'countersunk' and part:
                 put(name, _countersink(a, part, p['head'], 'down', q), False, f'{what}: up through the {part}')
             elif p['shape'] == 'nut' and part:
-                put(name, _nut(a, part, p['height'], q), True, f'{what}: in the {part}')
+                z, angle = _nut(a, part, p['height'], q)
+                put(name, z, True, f'{what}: in the {part}', (angle - q.rot) % 360)    # the part turns with its board
             else:
                 raise SystemExit(f"{a['_plate']}: {what}: can't place {name} below the board")
     z = lv['board_top']
@@ -279,6 +282,7 @@ def _stack(a, build, h, what, kind):
 def _part_hole(a, h, name):
     """A printed part's screw and nut at one plate hole."""
     st = a['_std']['stacks']
+    corner = next(p for p in a['printed_parts'] if p['name'] == name)['holes'] == 'corners'
     heads = DATA['parts'].get(name, {}).get('heads', name)
     out = []
     for item, n in st['part']['each']:
@@ -287,11 +291,19 @@ def _part_hole(a, h, name):
             if p['shape'] == 'countersunk':
                 z, up, why = _countersink(a, heads, p['head'], 'up'), True, f'{name}: down through the plate'
             elif p['shape'] == 'nut':
-                z = _nut(a, name, p['height'])
-                z, up, why = (-p['height'], True, f'{name}: under the plate') if z is None else (z, True, f'{name}: in it')
+                trap = _nut(a, name, p['height'])
+                z, up, why = (-p['height'], True, f'{name}: under the plate') if trap is None else (trap[0], True, f'{name}: in it')
+                if trap:
+                    angle = trap[1]
+                    if corner:                            # a Corner's frame is mirrored onto each corner of the plate
+                        import assembly
+                        W, H = assembly.plate_size(a)
+                        angle = 180 - angle if h.x > W / 2 else angle
+                        angle = -angle if h.y < H / 2 else angle
+                    angle %= 360
             else:
                 raise SystemExit(f"standards.json: can't place a printed part's {item}")
-            out.append(Piece(item, p['model'], h.x, h.y, round(z, 4), up, why))
+            out.append(Piece(item, p['model'], h.x, h.y, round(z, 4), up, why, angle if p['shape'] == 'nut' and trap else 0))
     return out
 
 
@@ -310,12 +322,10 @@ def _feet(a, build):
             raise SystemExit(f"{part['name']}: {len(foot)} foot's places, not one")
         u, v = foot[0]['plan']['circle']
         z = _frame(a, part['name']) + foot[0]['z'][1]
-        if part['holes'] == 'corners':
-            hole = _steps(a, part['name'], lambda s: "screw's hole" in s.get('what', '') and 'd_top' not in s['plan'])
-            hu, hv = hole[0]['plan']['circle']
-            for x, y in assembly.corner_holes(a, W, H):
-                sx, sy = (1 if x < W / 2 else -1), (1 if y < H / 2 else -1)
-                out.append(Piece(st['row'], p['model'], x + sx * (u - hu), y + sy * (v - hv), z, True, f"{part['name']}: under it"))
+        if part['holes'] == 'corners':        # its frame from the plate's corner, inwards
+            for cx, cy in ((0, 0), (W, 0), (0, H), (W, H)):
+                sx, sy = (1 if cx == 0 else -1), (1 if cy == 0 else -1)
+                out.append(Piece(st['row'], p['model'], cx + sx * u, cy + sy * v, z, True, f"{part['name']}: under it"))
         else:
             cx = sum(x for x, _ in part['holes']) / len(part['holes'])
             cy = sum(y for _, y in part['holes']) / len(part['holes'])

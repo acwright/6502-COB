@@ -228,6 +228,19 @@ def check(a):
                 faults.append(f"{repo}: {part['name']} hole ({x}, {y}) is on no plate hole")
             else:
                 used[i].append(part['name'])
+    # under a Corner's floor, a board's screw goes only through the countersink on the Corner's foot
+    if any(p['holes'] == 'corners' for p in a.get('printed_parts', [])):
+        c, reach = a['plate']['corner_board_hole'], a['plate']['corner_floor'] + 3
+        for i, (x, y, _) in enumerate(plate):
+            u, v = min(x, W - x), min(y, H - y)
+            boards = [w for w in used[i] if w not in [p['name'] for p in a.get('printed_parts', [])]]
+            if boards and u < reach and v < reach and math.hypot(u - c, v - c) > TOL:
+                faults.append(f"{repo}: {', '.join(boards)} at ({x:g}, {y:g}) is under a Corner's floor but not on its foot at "
+                              f"{c} mm from the corner, where its countersink is")
+        corner = json.load(open(f'{repo_dir(repo)}/CAD/Parts/Corner/Corner.json'))
+        sinks = [s['plan']['circle'] for s in corner['steps'] if s['do'] == 'cut' and 'd_top' in s['plan'] and s['plan']['d_top'] < s['plan']['d']]
+        if sinks != [[c, c]]:
+            faults.append(f"{repo}: the Corner's countersink from below is at {sinks}, not on the board's corner hole at ({c}, {c})")
     for s in a.get('supports', []):
         i = on_plate(*s['at'])
         if i is None:
