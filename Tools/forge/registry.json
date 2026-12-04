@@ -106,6 +106,20 @@
    ],
    "make": "cad/hardware.py:make"
   },
+  "adapter-model": {
+   "about": "A pico9918 video adapter's 3D model (the VGA, HDMI and SCART adapters), from its data file beside it (cad/adapters.py): a board with its socket and flat cable socket as simple solids, coloured. cad/adapters.py places it in its printed holder on each board that takes one.",
+   "each": "Models/{model}.json",
+   "data_kind": "adapter model",
+   "outputs": [
+    "Models/{model}.step"
+   ],
+   "code": [
+    "Tools/cad/adapters.py",
+    "Tools/forge/same.py",
+    "Tools/forge/kicad.py"
+   ],
+   "make": "cad/adapters.py:make"
+  },
   "step": {
    "about": "A board revision's 3D model, with every part's model in it (production/revision.py:step).",
    "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
@@ -1128,6 +1142,27 @@
     "Tools/common.py"
    ],
    "check": "cad/hardware.py:check_target"
+  },
+  "adapter-fit": {
+   "about": "The pico9918's video adapters in their printed holders, on every board of the repository that takes one (cad/adapters.py, placed by cad/adapters.json): no adapter meets its holder or its board, beyond the misfits adapters.json lists, each rests on one of them, and the holes line up.",
+   "when": "Models/VDP VGA Adapter.json",
+   "inputs": [
+    "Tools/cad/adapters.json",
+    "Models/VDP * Adapter.json",
+    "CAD/Parts/*Adapter*/*.json",
+    "CAD/Boards/*/Rev */Outline.json"
+   ],
+   "code": [
+    "Tools/cad/adapters.py",
+    "Tools/cad/boards.py",
+    "Tools/printed/printed.py",
+    "Tools/common.py"
+   ],
+   "check": [
+    "Tools/work/venv/bin/python",
+    "Tools/cad/adapters.py",
+    "{repo}"
+   ]
   },
   "plate-check": {
    "about": "A plate's data against its boards: every board hole on a plate hole or a listed position, the margin and gaps kept (cad/assembly.py).",

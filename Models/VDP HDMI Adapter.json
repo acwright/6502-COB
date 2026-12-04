@@ -1,0 +1,38 @@
+{
+ "_about": "An adapter's 3D model, which forge makes from this file (Tools/cad/adapters.py): Models/VDP HDMI Adapter.step beside it. adapters.py places it in its printed holder on each board that takes one (Tools/cad/adapters.json).",
+ "kind": "adapter model",
+ "name": "VDP HDMI Adapter",
+ "what": "The pico9918's HDMI adapter (Digital A/V v1.1), the owner's: a black board with an HDMI socket at one edge, the flat cable's socket at the other, its converter chip and crystal, and a two-pin audio header. An alternative to the VGA adapter.",
+ "source": "Measured from the pico9918 project's published files (github.com/visrealm/pico9918, pcb/hdmi): the board (22.74 × 31.37, R3.175 on the socket's side, R6.0 on the far side) from its Gerber; the mounting holes, the socket's shell legs and the audio header's pins from its drill file; the HDMI socket's outline (15.60 wide, 2.57 past the board's edge, 8.30 deep) and the flat cable socket's (3.30 deep, 7.87 wide, its front at the far edge) from its silkscreen; the converter chip (6 × 6) and the crystal (3.2 × 2.5) from its placement file and BOM. The board's thickness, 1.6, is the owner's (2026-12-02), who has this adapter; the socket's lip past the edge he puts at 'about 2.7', the silkscreen at 2.57. Not in any file, and so typical values: the socket 6.1 tall (as C9 took it) with a 14.0 × 4.5 opening 6 deep and its tongue; the converter chip 0.85 tall, the crystal 0.8; the audio header's plastic 2.5 tall and its pins 6.0 above it; every pin's and leg's tail 2.0 below the board (the depth C9 checked the holders' clearance to, and the owner's 2.2 is enough); the flat cable socket 1.4 tall, its lever 1.5 (as the VDP Module's). Only the numbers: none of the pico9918's artwork, whose licence (CERN-OHL-S) differs from this repository's.",
+ "frame": "As Tools/cad/adapters.py says: x across the board, 0 at the middle of its width; y 0 at the socket's edge, the socket pointing +y and the board running back to y -22.74; z 0 the board's underside. Millimetres.",
+ "board": {
+  "width": 31.37,
+  "depth": 22.74,
+  "thickness": 1.6,
+  "radius": {"socket_edge": 3.175, "far_edge": 6.0},
+  "holes": [[-12.358, -3.335, 3.2], [12.356, -3.335, 3.2]],
+  "colour": "mask"
+ },
+ "parts": [
+  {"what": "the HDMI socket", "colour": "metal", "shape": "box", "box": [-7.805, -5.73, 1.6, 7.795, 2.57, 7.7],
+   "less": [{"shape": "box", "box": [-7.005, -3.43, 2.4, 6.995, 2.67, 6.9]}]},
+  {"what": "the HDMI socket's tongue", "colour": "plastic", "shape": "box", "box": [-5.605, -3.43, 4.3, 5.595, 1.57, 5.6]},
+  {"what": "the HDMI socket's legs, under the board", "colour": "metal", "shape": "rod", "axis": "z", "z": [-2.0, 0], "d": 0.8,
+   "at": [[-7.251, -0.95], [7.25, -0.95], [-7.251, -6.651], [7.25, -6.651]]},
+  {"what": "the converter chip", "colour": "body", "shape": "box", "box": [-4.715, -17.237, 1.6, 1.285, -11.237, 2.45]},
+  {"what": "the crystal", "colour": "metal", "shape": "box", "box": [-9.315, -13.927, 1.6, -6.815, -10.727, 2.4]},
+  {"what": "the audio header's plastic", "colour": "plastic", "shape": "box", "box": [-15.558, -11.057, 1.6, -10.478, -8.517, 4.1]},
+  {"what": "the audio header's pins", "colour": "tin", "shape": "pins", "size": 0.64, "z": [-2.0, 10.1], "at": [[-14.288, -9.787], [-11.748, -9.787]]},
+  {"what": "the flat cable's socket", "colour": "ffc", "shape": "box", "box": [-3.935, -22.34, 1.6, 3.935, -19.44, 3.0]},
+  {"what": "the flat cable socket's lever", "colour": "lever", "shape": "box", "box": [-3.935, -22.74, 1.6, 3.935, -22.34, 3.1]}
+ ],
+ "colours": {
+  "mask": [0.07, 0.07, 0.08],
+  "metal": [0.78, 0.78, 0.8],
+  "plastic": [0.08, 0.08, 0.08],
+  "body": [0.1, 0.1, 0.11],
+  "tin": [0.8, 0.8, 0.82],
+  "ffc": [0.92, 0.88, 0.78],
+  "lever": [0.12, 0.12, 0.12]
+ }
+}
