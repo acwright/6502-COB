@@ -85,27 +85,6 @@
    ],
    "make": "cad/keycaps3d.py:make"
   },
-  "hardware-models": {
-   "about": "The nylon standoffs, screws, nuts and washers and the rubber feet as 3D models (cad/hardware.py), each piece the repository's plates' mounting drawings count, in Models/; cad/hardware.py places them, from the same stacks the drawings count.",
-   "inputs": [
-    "Tools/cad/hardware.json"
-   ],
-   "outputs": [
-    "Models/Nylon *.step",
-    "Models/Rubber Foot *.step"
-   ],
-   "code": [
-    "Tools/cad/assembly.py",
-    "Tools/cad/boards.py",
-    "Tools/cad/drawing.py",
-    "Tools/cad/flat.py",
-    "Tools/cad/hardware.py",
-    "Tools/cad/plate.py",
-    "Tools/forge/kicad.py",
-    "Tools/forge/same.py"
-   ],
-   "make": "cad/hardware.py:make"
-  },
   "adapter-model": {
    "about": "A pico9918 video adapter's 3D model (the VGA, HDMI and SCART adapters), from its data file beside it (cad/adapters.py): a board with its socket and flat cable socket as simple solids, coloured. cad/adapters.py places it in its printed holder on each board that takes one.",
    "each": "Models/{model}.json",
@@ -1178,34 +1157,6 @@
     "--check"
    ],
    "cwd": "Tools/schematic"
-  },
-  "plate-hardware": {
-   "about": "A plate's hardware placed piece by piece (cad/hardware.py), against its mounting drawing's counts: every piece the drawing counts has its place, and nothing else is placed.",
-   "each": "CAD/Parts/{plate}/{plate}.json",
-   "data_kind": "plate",
-   "inputs": [
-    "Tools/cad/standards.json",
-    "Tools/cad/hardware.json",
-    "CAD/Parts/Corner/Corner.json",
-    "CAD/Parts/Center Support/*.json",
-    "CAD/Parts/Cable Bridge/Cable Bridge.json",
-    "CAD/Parts/VGA Adapter/VGA Adapter.json",
-    "CAD/Parts/Card VGA Adapter/Card VGA Adapter.json"
-   ],
-   "boards": [
-    "Outline.json",
-    "Parts.json"
-   ],
-   "code": [
-    "Tools/cad/assembly.py",
-    "Tools/cad/boards.py",
-    "Tools/cad/drawing.py",
-    "Tools/cad/flat.py",
-    "Tools/cad/hardware.py",
-    "Tools/cad/plate.py",
-    "Tools/common.py"
-   ],
-   "check": "cad/hardware.py:check_target"
   },
   "adapter-fit": {
    "about": "The pico9918's video adapters in their printed holders, on every board of the repository that takes one (cad/adapters.py, placed by cad/adapters.json): no adapter meets its holder or its board, beyond the misfits adapters.json lists, each rests on one of them, and the holes line up.",

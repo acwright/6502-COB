@@ -3,7 +3,6 @@ Tools/work/venv; forge runs it there.
 
   make(ctx)                  forge: Models/<name>.step, from Models/<name>.json (kind "adapter model")
   poses(repo)                [Pose]: each adapter each board can take, in its printed holder, in the board's frame
-  in_plate(a)                {build: [Pose]}: the adapter each board of a plate's builds is built with, in the plate's frame
   adapters.py REPO           the poses and the fit, and the check's faults: forge check runs it (it needs build123d,
                              so it is a command under Tools/work/venv, not a function in forge's own Python)
   adapters.py DATA.json OUT  a model's STEP, by hand
@@ -24,11 +23,11 @@ STEP in all but OpenCASCADE's order is kept as it was (Tools/forge/same.py), so 
 repository that carries it.
 
 Where it sits: adapters.json. The board's frame, because the holder bolts to the board alone: the ACE Board and VCS
-Board, on a plate, and the VGA Card, which stands in a Backplane's slot with no place on a plate, are all treated alike,
-and in_plate() turns a plate-mounted board's pose into the plate's frame. A Pose's x and y are the PCB file's (mm, y
-towards the board's front as KiCad draws it); z is up from the board's top face, as a footprint's 3D model's is; angle
-is the model's turn about its own z, in degrees anticlockwise looking down, done before it is moved. So a renderer that
-reads the PCB file's frame, y flipped, puts the model at Pos(x, -y, z) * Rot(0, 0, angle), as the hardware's previews do.
+Board, on a plate, and the VGA Card, which stands in a Backplane's slot with no place on a plate, are all treated alike.
+A Pose's x and y are the PCB file's (mm, y towards the board's front as KiCad draws it); z is up from the board's top
+face, as a footprint's 3D model's is; angle is the model's turn about its own z, in degrees anticlockwise looking down,
+done before it is moved. So a renderer that reads the PCB file's frame, y flipped, puts the model at
+Pos(x, -y, z) * Rot(0, 0, angle).
 
 Every number of a pose comes from data: the holder's frame on the board from the two holes it bolts to (the board's
 measured holes, by reference, against the holder's own cut steps), and the adapter's place in the holder from the
@@ -255,25 +254,6 @@ def _pose(repo, e, rev, adapter):
 def poses(repo):
     """[Pose]: every adapter each of this repository's boards can take, in its holder, in the board's frame."""
     return [_pose(repo, e, rev, a)[0] for e in _entries(repo) for rev in e['revs'] for a in e['holders']]
-
-
-def in_plate(a):
-    """{build: [Pose]}: the adapter each board of a plate's builds is built with (its default), in the plate's frame:
-    x right and y towards the front from the plate's back-left corner, z up from the plate's underside, as
-    hardware.placed's pieces are."""
-    import hardware
-    out = {}
-    for b in a['builds']:
-        out[b['name']] = []
-        for q in b['_placed']:
-            for e in _entries(q.repo):
-                if e['board'] == q.name and q.rev in e['revs']:
-                    p = _pose(q.repo, e, q.rev, e['default'])[0]
-                    x, y = q.place(p.x, p.y)
-                    out[b['name']].append(p._replace(x=round(x, 4), y=round(y, 4),
-                                                     z=round(p.z + hardware._levels(a, q)['board_top'], 4),
-                                                     angle=round((p.angle - q.rot) % 360, 4)))
-    return out
 
 
 def scene(repo, e, rev, adapter):
