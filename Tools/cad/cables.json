@@ -1,0 +1,158 @@
+{
+ "_about": "The cables inside each computer (Tools/cad/cables.py surveys, models and fits them): every cable of each page build (the one build that stands for each machine on the landing page, the owner's ruling of 2026-12-03) and of the other documented builds, with its kind, its two ends, its length where a document gives one, its colours, and where each fact comes from. A cable with a model makes a 3D model from its ends' measured positions and its route's few hints, so a moved connector moves the cable. Everything outside the computer (the power supply, the monitor's, serial, audio and joystick cables in the photos' everything-connected.jpg) is not here. Millimetres.",
+
+ "kinds": {
+  "ribbon 1.27": {"what": "flat ribbon cable at 1.27 mm pitch, 28 AWG, its wires side by side, each a round-edged strip", "pitch": 1.27, "thickness": 0.9,
+   "_source": "the 2.54 mm box headers' IDC plugs take 1.27 mm ribbon; the 0.9 thickness is 28 AWG PVC ribbon's usual, not measured"},
+  "ffc 0.5": {"what": "flat flexible cable (FFC), 0.5 mm pitch, contacts on the same side at both ends, a stiffener on the other side at each end", "pitch": 0.5, "thickness": 0.12,
+   "stiffener": {"length": 6.0, "thickness": 0.2, "out": 1.0},
+   "_source": "the pico9918 project: 'a 12-pin FFC interface' (pcb/README.md), '12 pin 0.5mm pitch FFC cables', 'insert the FFC cable into the connector with the contacts facing down' (docs/README.md), the AFC05-S12FIA-00 socket on the module and every adapter (their BOMs). The width is the 0.5 mm FFC's usual (ways + 1) × pitch, 6.5 for 12 ways; the thickness 0.12, the stiffener's 6 long and 0.2 thick and its 1 mm showing out of the socket are typical, not measured (the made ACE's photo shows the blue stiffener a little out of each socket)"},
+  "db-25": {"what": "a round DB-25 cable, female at both ends (the Keyboard Encoder Helper's J4 and the Keyboard Helper's J7 are both male)", "_source": "the KEH Controller README: 'Its J7 DB-25 takes the whole keyboard cable from KEH's J4'; both footprints are DSUB-25_Pins (male). Not modelled yet."},
+  "jumper wire": {"what": "single female-to-female jumper wires", "_source": "the DEV's BOM.md, Option 2 (no test on record). Not modelled."}
+ },
+
+ "plug": {
+  "what": "the IDC socket crimped on a ribbon, in a box header: a black block with its polarising key on the side of the even-numbered pins, where the box header's notch is",
+  "length_extra": 5.08, "width": 6.0, "height": 9.2, "key": [4.5, 1.0, 5.0],
+  "_source": "the box header's own 3D model (Models/6502 Bus Connector.step, measured 2026-12-04): the cavity 56.36 × 6.36, its floor 2.35 above the board, the shroud 8.85 tall; BOM.md: 'the notch faces the even-numbered pins'. The plug's length (pitch rows × 2.54 + 5.08, 55.88 for 40 ways), width 6.0, height 9.2 above the cavity's floor and the key's 4.5 × 1.0 × 5.0 are typical IDC sockets', not measured. The ribbon is folded back over the plug's top, as the VCS photo shows it.",
+  "floor": 2.35
+ },
+
+ "colours": {
+  "brown": [0.42, 0.24, 0.1], "red": [0.85, 0.1, 0.08], "orange": [0.98, 0.5, 0.05], "yellow": [0.98, 0.85, 0.1], "green": [0.1, 0.6, 0.2],
+  "blue": [0.1, 0.3, 0.85], "violet": [0.5, 0.2, 0.7], "grey": [0.55, 0.55, 0.57], "white": [0.94, 0.94, 0.94], "black": [0.08, 0.08, 0.08],
+  "plug": [0.1, 0.1, 0.11], "ffc": [0.93, 0.93, 0.9], "stiffener": [0.15, 0.42, 0.85]
+ },
+ "_schemes": "The wires' colours, wire 1 (pin 1) first, repeating: rainbow is the standard ribbon's order, as every ribbon in the photos (cob.jpg, vcs.jpg, kim.jpg) shows it; ffc the made ACE's white cable with blue stiffeners (ace.jpg).",
+ "schemes": {
+  "rainbow": ["brown", "red", "orange", "yellow", "green", "blue", "violet", "grey", "white", "black"],
+  "ffc": ["ffc"]
+ },
+
+ "_cables": "Each cable: repo is the repository whose computer it belongs to; builds the plate builds (or the single board) it's in; page true for the page builds; kind and ways; ends, each a board, its revision, the connector's reference, the repository the board is in when it isn't repo's, and pin 1's side where it's known; length a document's, or null; colours a scheme; sources where each fact comes from, photos included; unknowns what no document says. model, for a cable that has one: frame 'board' (a board's PCB frame, y flipped, z up from its top face) or 'plate' (a plate's frame, y flipped, z up from its underside), and the route's hints, which cables.py reads (its docstring explains them). Every guessed number of a route is in its unknowns.",
+ "cables": [
+  {"id": "ACE pico9918 flat cable", "repo": "ACE", "builds": ["ACE"], "page": true, "kind": "ffc 0.5", "ways": 12, "colours": "ffc",
+   "ends": [{"board": "ACE Board", "rev": "1.1", "ref": "U3", "at": "the pico9918's flat cable socket, at pin 1's end"},
+            {"board": "ACE Board", "rev": "1.1", "ref": "VGA adapter", "at": "the VGA adapter's flat cable socket, in its holder in the notch (Tools/cad/adapters.json, on H6 and H7)"}],
+   "length": null,
+   "sources": ["ace.jpg: a short white cable, blue at both ends, straight from the module's socket over U5 to the adapter",
+               "pico9918 pcb/README.md and docs/README.md: 12 pins, 0.5 mm pitch, contacts facing down",
+               "Models/VDP Module DIP-40.json and Models/VDP VGA Adapter.json: each socket's place; Tools/cad/adapters.json: the adapter's place"],
+   "unknowns": ["the cable's length: the pico9918 ships with one, its length in no document found; the model's is the route's",
+                "the slot's height in each socket, 0.5 above its base (typical)",
+                "where the cable starts down to the adapter: the made ACE's photo shows it level over U5 (the 74HC163), then down to the adapter; U5's socket ends 2.65 mm from the adapter's socket, so the cable goes down in that space: level to 2.5 mm from the adapter's socket, down over 1.0, in straight over 1.5, bends of 1.0 (all guesses that fit)"],
+   "model": {"frame": "board", "board": "ACE Board", "rev": "1.1", "route": "ffc",
+             "a": {"module": "U3"}, "b": {"adapter": "default"},
+             "slot": 0.5, "drop": 1.0, "arrive": 1.5, "bend": 1.0}},
+
+  {"id": "DEV bus ribbon", "repo": "DEV", "builds": ["DEV"], "page": true, "kind": "ribbon 1.27", "ways": 40, "colours": "rainbow",
+   "ends": [{"board": "Backplane", "repo": "COB", "rev": "1.1", "ref": "J6", "pin1": "the back end, as the plate has it"},
+            {"board": "DEV Board", "rev": "1.1", "ref": "J5", "pin1": "the back end, as the plate has it"}],
+   "length": null,
+   "sources": ["the DEV Multi-Board Plate's notes: 'Both boards are turned 180° from their PCB files, each with a bus connector along its left edge'",
+               "cob.jpg and vcs.jpg: the bus ribbon folded back over its plug's top toward the board's left edge, then down into the gap beside the board and under the board on its left",
+               "the KIM Multi-Board Plate's Cable Bridge note: 'the 40-pin BUS ribbon cable, which runs under the boards'"],
+   "unknowns": ["which of the Backplane's two bus headers, J6 (left edge) or J7 (back edge): no document says; J6 is taken, being the one 'along its left edge' like the DEV Board's J5",
+                "the route: no document gives it; the model's follows the photos' habit, over the plug's top toward the left edge, down the gap, along the plate under the DEV Board, up past the DEV Board's left edge into J5",
+                "the colours: no photo of a DEV with a Backplane; rainbow as every ribbon in the photos",
+                "the cable's length: no BOM orders it; the model's is the route's",
+                "no photo of the DEV with a Backplane exists, and no document says which cards it takes, so none is placed"],
+   "model": {"frame": "plate", "plate": "DEV Multi-Board Plate", "build": "DEV", "route": "under",
+             "a": {"board": "Backplane", "ref": "J6", "leave": "left"}, "b": {"board": "DEV Board", "ref": "J5", "leave": "left"},
+             "bend": 1.5, "clear": 0.1}},
+
+  {"id": "COB bus ribbon", "repo": "COB", "builds": ["COB"], "page": true, "kind": "ribbon 1.27", "ways": 40, "colours": "rainbow",
+   "ends": [{"board": "Backplane", "rev": "1.1", "ref": "J6 or J7", "at": "the first Backplane, plate (10, 10)"},
+            {"board": "Backplane", "rev": "1.1", "ref": "J6 or J7", "at": "the second Backplane, plate (120, 10)"},
+            {"board": "Backplane Helper", "rev": "1.1", "ref": "J3"}],
+   "length": null,
+   "sources": ["the COB Multi-Board Plate: two Backplanes and the Backplane Helper, 'with their bus connectors to the left'",
+               "cob.jpg: a rainbow plug on the Backplane Helper's J3, its ribbon folded toward the gap on its left, and a rainbow ribbon under the second Backplane"],
+   "unknowns": ["the topology: one cable with three plugs, or two cables; which of each Backplane's two headers; no document says",
+                "the route and the length",
+                "with a Backplane Pro in the first place (the plate's alternative), its one bus header J9"]},
+
+  {"id": "COB keyboard encoder ribbons", "repo": "COB", "builds": ["COB"], "page": true, "kind": "ribbon 1.27", "ways": 12, "colours": "rainbow", "count": 2,
+   "ends": [{"board": "Keyboard Encoder Helper", "rev": "1.1", "ref": "J2 (PORT A) and J1 (PORT B)"},
+            {"board": "GPIO Card", "rev": "1.1", "ref": "J3 (PORT A) and J4 (PORT B)"}],
+   "length": null,
+   "sources": ["README.md: the Keyboard Encoder Helper is 'a helper behind the GPIO Card'; the KEH Controller README: J1 PORT B, J2 PORT A, 2×6 box headers",
+               "the owner, 2026-12-03: the page's COB has the Keyboard Encoder Helper joined to the GPIO Card and mounted on the plate",
+               "cob.jpg: two rainbow ribbons from the KEH's headers up to the card standing in the Backplane Helper"],
+   "unknowns": ["which slot the GPIO Card is in: no data places the COB's cards (cob.jpg shows it in the Backplane Helper)",
+                "the route (the photo: up from the KEH's plugs, a loop, into the card's headers at its top edge) and the length"]},
+
+  {"id": "COB keyboard cable", "repo": "COB", "builds": ["COB"], "page": true, "kind": "db-25", "ways": 25, "colours": null,
+   "ends": [{"board": "Keyboard Encoder Helper", "rev": "1.1", "ref": "J4 (KEYBOARD, DB-25 male)"},
+            {"board": "Keyboard Helper", "rev": "1.1", "ref": "J7 (KEYBOARD, DB-25 male)"}],
+   "length": null,
+   "sources": ["the KEH Controller README: 'Its J7 DB-25 takes the whole keyboard cable from KEH's J4'", "the owner, 2026-12-03: the Keyboard Helper, in its enclosure, joins the Keyboard Encoder Helper by its DB-25, and is in the pictures"],
+   "unknowns": ["the cable's colour, length and shape: no photo shows it", "where the Keyboard Helper's enclosure stands in front of the plate: no data"]},
+
+  {"id": "VCS Board pico9918 flat cable", "repo": "VCS", "builds": ["VCS Board"], "page": true, "kind": "ffc 0.5", "ways": 12, "colours": "ffc",
+   "ends": [{"board": "VCS Board", "rev": "1.0", "ref": "U3"}, {"board": "VCS Board", "rev": "1.0", "ref": "VGA adapter", "at": "in its holder in the notch, on H5 and H6"}],
+   "length": null,
+   "sources": ["as the ACE's: the same module, adapter and holder (Tools/cad/adapters.json)"],
+   "unknowns": ["as the ACE's; the VCS Board has never been built, so no photo"]},
+
+  {"id": "VCS Board joystick ribbons", "repo": "VCS", "builds": ["VCS Board"], "page": false, "kind": "ribbon 1.27", "ways": 12, "colours": "rainbow", "count": 2,
+   "ends": [{"board": "VCS Board", "rev": "1.0", "ref": "J1 (PORT A) or J2 (PORT B)"}, {"board": "GPIO Helper", "repo": "COB", "rev": "1.1", "ref": "J1 (PORT A)"}],
+   "length": null,
+   "sources": ["README.md: 'Join its J1 (PORT A) to a port header with a 12-way ribbon cable, one helper for each player'"],
+   "unknowns": ["whether the page shows them: a GPIO Helper beside the VCS Board's hero was suggested, not ruled", "where the helper's enclosure stands, the route and the length"]},
+
+  {"id": "KIM Board", "repo": "KIM", "builds": ["KIM Board"], "page": true, "kind": null, "ways": null, "colours": null, "ends": [], "length": null,
+   "sources": ["the mock-ups' survey of missing models (2026-12-02): the ACE, the KIM Board and the VCS Board have none but the flat video cable, and the KIM Board has no pico9918"],
+   "unknowns": ["none: no cable; its BUS header J5 takes a ribbon to a COB Backplane only when it grows into a bigger machine (README.md)"]},
+
+  {"id": "ACE joystick ribbon", "repo": "ACE", "builds": ["ACE"], "page": false, "kind": "ribbon 1.27", "ways": 12, "colours": "rainbow",
+   "ends": [{"board": "ACE Board", "rev": "1.1", "ref": "J10 (PORT A) or J9 (PORT B)"}, {"board": "GPIO Helper", "repo": "COB", "rev": "1.1", "ref": "J1 (PORT A)"}],
+   "length": null, "sources": ["README.md and the build notes: 'Join the helper's J1 (PORT A) to the header with a 12-way ribbon cable'"],
+   "unknowns": ["the route and the length; an alternative to the DB-9 sticks, not the page build"]},
+
+  {"id": "ACE bus ribbon", "repo": "ACE", "builds": [], "page": false, "kind": "ribbon 1.27", "ways": 40, "colours": "rainbow",
+   "ends": [{"board": "ACE Board", "rev": "1.1", "ref": "J18 (BUS)"}, {"board": "a COB Backplane", "ref": null}],
+   "length": null, "sources": ["BOM.md: 'J18: Male box header with a keying notch, for a 40-way ribbon cable'"], "unknowns": ["no documented build uses it"]},
+
+  {"id": "VCS three-board bus ribbon", "repo": "VCS", "builds": ["VCS"], "page": false, "kind": "ribbon 1.27", "ways": 40, "colours": "rainbow",
+   "ends": [{"board": "Output Board", "rev": "1.1", "ref": "J8"}, {"board": "Main Board", "rev": "1.1", "ref": "J10"}, {"board": "Input Board", "rev": "1.1", "ref": "J4"}],
+   "length": null,
+   "sources": ["README.md: 'the Main Board, the Input Board and the Output Board joined by ribbon cable'", "the VCS Multi-Board Plate: 'All three boards ... with their bus connectors to the left'", "vcs.jpg: rainbow plugs on the Output Board's and the Input Board's headers, each folded back toward the board's left edge"],
+   "unknowns": ["one header a board, so presumably one cable with three plugs; no document says", "the route and the length"]},
+
+  {"id": "VCS three-board keyboard and joysticks", "repo": "VCS", "builds": ["VCS"], "page": false, "kind": "ribbon 1.27 and db-25", "ways": null, "colours": "rainbow",
+   "ends": [{"board": "Input Board", "rev": "1.1", "ref": "J1 (PORT B), J2 (PORT A), J5 (KEYBOARD, DB-25)"}, {"board": "GPIO Helper, Joystick Helper or Keyboard Helper", "repo": "COB", "ref": null}],
+   "length": null, "sources": ["README.md: the joysticks 'come in on the J1 PORT B and J2 PORT A box headers'; the default is the GPIO Helper"], "unknowns": ["which helpers a build takes, routes and lengths"]},
+
+  {"id": "VCS Output Board pico9918 flat cable", "repo": "VCS", "builds": ["VCS"], "page": false, "kind": "ffc 0.5", "ways": 12, "colours": "ffc",
+   "ends": [{"board": "Output Board", "rev": "1.1", "ref": "U1"}, {"board": "Output Board", "rev": "1.1", "ref": "VGA adapter", "at": "the Card VGA Adapter, on H6 and H5"}],
+   "length": null, "sources": ["Tools/cad/adapters.json"], "unknowns": ["the length and the route"]},
+
+  {"id": "COB VGA Card pico9918 flat cable", "repo": "COB", "builds": ["COB"], "page": false, "kind": "ffc 0.5", "ways": 12, "colours": "ffc",
+   "ends": [{"board": "VGA Card", "rev": "1.0 or 1.1", "ref": "U1"}, {"board": "VGA Card", "ref": "VGA adapter"}],
+   "length": null,
+   "sources": ["BOM.md (VGA Card): on a Rev 1.0 'the flat cable (FFC) between them leaves the left side of the pico9918, runs under the card, twists, and reaches the adapter. Use a cable long enough for that route. Rev 1.1 turns U1 round so a shorter cable runs straight to the jack'"],
+   "unknowns": ["the page's COB takes the Video Card, not the VGA Card (cob.jpg); the length"]},
+
+  {"id": "KIM four-board bus ribbon", "repo": "KIM", "builds": ["Four-board build"], "page": false, "kind": "ribbon 1.27", "ways": 40, "colours": "rainbow",
+   "ends": [{"board": "Backplane Helper", "repo": "COB", "rev": "1.0", "ref": "J3"}, {"board": "Main Board", "repo": "VCS", "rev": "1.1", "ref": "J10"}, {"board": "Breadboard Helper", "repo": "COB", "rev": "1.1", "ref": "J1", "at": "on the breadboard"}],
+   "length": null,
+   "sources": ["the KIM Multi-Board Plate's Cable Bridge: 'the 40-pin BUS ribbon cable, which runs under the boards from the Backplane Helper to the Breadboard Helper'", "kim.jpg: a rainbow 40-way ribbon to the Breadboard Helper"],
+   "unknowns": ["whether the Main Board's J10 is on the same cable", "where the Breadboard Helper sits: the plate's data doesn't place the four-board build's breadboards", "the length"]},
+
+  {"id": "KIM four-board keypad ribbons", "repo": "KIM", "builds": ["Four-board build"], "page": false, "kind": "ribbon 1.27", "ways": 12, "colours": "rainbow", "count": 3,
+   "ends": [{"board": "Keypad LCD Helper", "rev": "1.1", "ref": "J1 (PORT A), J2 (PORT B) and J3 (KEYPAD HELPER)"}, {"board": "the card in the Backplane Helper's ports; the Keypad Helper's J1 (PORT)", "ref": null}],
+   "length": null, "sources": ["kim.jpg: two short rainbow ribbons at the Keypad LCD Helper's back, one between it and the Keypad Helper", "README.md: J3 takes the cable to the Keypad Helper"],
+   "unknowns": ["which card (Keypad Card or GPIO Card) and its slot; the routes and the lengths"]},
+
+  {"id": "DEV Teensy jumper wires", "repo": "DEV", "builds": [], "page": false, "kind": "jumper wire", "ways": 12, "colours": null,
+   "ends": [{"board": "DEV Board", "rev": "1.1", "ref": "J7 (USB HOST), J9 (ETHERNET), J1 (VBAT)"}, {"board": "the Teensy 4.1's top headers", "ref": null}],
+   "length": null,
+   "sources": ["BOM.md, Option 2: 'six 2.54 mm female-to-female jumper wires, and six 2 mm ones or the ribbon cable from PJRC's Ethernet kit. Allow about 30 mm above the board for the plugs.'"],
+   "unknowns": ["the page build is Option 1 (tested), under the Teensy, with no wires"]},
+
+  {"id": "COB other helpers", "repo": "COB", "builds": [], "page": false, "kind": "ribbon 1.27", "ways": null, "colours": "rainbow",
+   "ends": [{"board": "Joystick Helper J1, PS2 Helper J1/J2/J4, DB25 Helper J1/J2, GPIO Breadboard Helper J1/J4, GPIO Helper J1/J2 (12-way); Breadboard Helper J1, Mega Helper J1, VERA Helper J1 (40-way)", "ref": null}, {"board": "a port header or a Backplane", "ref": null}],
+   "length": null, "sources": ["their PCBs' box headers"], "unknowns": ["no documented build places them"]}
+ ]
+}
