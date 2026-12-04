@@ -850,6 +850,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Jumper Shunt 2.54mm.step"
+			(offset
+				(xyz 0 -1.27 2.54)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 90)
+			)
+		)
 	)
 	(footprint "Package_DIP:DIP-16_W7.62mm_Socket_LongPads"
 		(layer "F.Cu")
@@ -5999,6 +6010,17 @@
 		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_2x08_P2.54mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Jumper Shunt 2.54mm.step"
+			(offset
+				(xyz 1.27 -17.78 2.54)
 			)
 			(scale
 				(xyz 1 1 1)

@@ -182,7 +182,7 @@
    "1.1"
   ],
   "category": "not used",
-  "reason": "The BIOS doesn't look for it: its 65C22 VIA goes in a window no other card uses, and your own software drives the LCD.",
+  "reason": "Your own software drives the LCD: the BIOS has no LCD support. The card's 65C22 VIA goes in IO 6 (`$9400`), the GPIO window, or in a window no other card uses in a machine with a GPIO Card.",
   "source": "README [Jumpers](#jumpers); BIOS 1.x `Kernal.asm`"
  },
  {
@@ -332,7 +332,7 @@
    "1.1"
   ],
   "category": "not used",
-  "reason": "The BIOS doesn't look for it: the VERA module isn't a TMS9918A, and the board goes in a window no other card uses.",
+  "reason": "Your own software drives the VERA module: the BIOS has no VERA support. The board goes in IO 8 (`$9C00`), the video window, or in a window no other card uses in a machine with a VGA Card or Video Card.",
   "source": "README [Jumpers](#jumpers); BIOS 1.x `Kernal.asm` `ProbeVideo`"
  },
  {

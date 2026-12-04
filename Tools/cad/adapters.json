@@ -30,8 +30,5 @@
    "holders": {"VGA": "VGA Card 1.0 VGA Adapter", "HDMI": "VGA Card 1.0 HDMI SCART Adapter", "SCART": "VGA Card 1.0 HDMI SCART Adapter"}, "default": "VGA"}
  ],
  "_misfits": "Overlaps the check knows of and lets pass, each with its volume in mm³ and why: the check fails if one changes, or is gone. with is holder, board, or holder and board.",
- "misfits": [
-  {"board": "ACE Board", "revs": ["1.0", "1.1"], "adapter": "VGA", "with": "board", "volume": 62.83, "why": "The VGA adapter v1.3 as drawn in C9 is 20.00 deep and its holes 7.50 from its flat cable's edge; bolted on the VGA Adapter's holes for it, level with the board, that edge reaches 1.5 past the notch's inner edge (the holder's lip, 1.5 deep, is over the board there, not over the adapter), so the adapter's end meets the board, 1.5 × its width. C9 knew it: 'only 18.5 fits between the notch and the print's edge, so 20 would stand 1.5 past it'; the owner, 2026-12-02: 'I think 20 is correct'. Open: the made ACE's adapter, its depth and how it sits, settles it."},
-  {"board": "VCS Board", "revs": ["1.0"], "adapter": "VGA", "with": "board", "volume": 62.83, "why": "The same notch, holder and adapter as the ACE Board's: see its misfit."}
- ]
+ "misfits": []
 }

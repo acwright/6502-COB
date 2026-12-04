@@ -7010,7 +7010,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Audio L"
+		(property "Value" "AUDIO L"
 			(at 236.22 52.3631 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7148,7 +7148,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Audio R"
+		(property "Value" "AUDIO R"
 			(at 234.95 71.4131 0)
 			(show_name no)
 			(do_not_autoplace no)

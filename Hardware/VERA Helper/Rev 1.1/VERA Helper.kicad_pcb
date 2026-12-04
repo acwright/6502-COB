@@ -850,6 +850,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Jumper Shunt 2.54mm.step"
+			(offset
+				(xyz 0 -1.27 2.54)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 90)
+			)
+		)
 	)
 	(footprint "Package_DIP:DIP-16_W7.62mm_Socket_LongPads"
 		(layer "F.Cu")
@@ -2721,7 +2732,7 @@
 				)
 			)
 		)
-		(property "Value" "Audio R"
+		(property "Value" "AUDIO R"
 			(at 5.9625 -3.35 270)
 			(layer "F.SilkS")
 			(uuid "20b372e9-8908-44f8-926a-a5b7bf493927")
@@ -4434,7 +4445,7 @@
 				)
 			)
 		)
-		(property "Value" "Audio L"
+		(property "Value" "AUDIO L"
 			(at -6.0375 -3.45 90)
 			(layer "F.SilkS")
 			(uuid "8d04493f-1f15-44e8-a13e-467c06970e6d")
@@ -5704,6 +5715,17 @@
 		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_2x08_P2.54mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../../../Models/Jumper Shunt 2.54mm.step"
+			(offset
+				(xyz 1.27 -17.78 2.54)
 			)
 			(scale
 				(xyz 1 1 1)

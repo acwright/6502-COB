@@ -156,7 +156,7 @@
   ],
   "what": "I/O window: one shunt picks the 1 KB window the board answers in.",
   "shipped": "No shunt.",
-  "do": "Fit the shunt beside a window no other card uses. The BIOS doesn't look for this board.",
+  "do": "Fit the shunt beside `$9400`: IO 6, the GPIO window, as the card's VIA is a 65C22, the GPIO Card's chip. The BIOS has no LCD support, so your own software drives the LCD. Two boards can't share a window: in a machine with a GPIO Card, which the BIOS needs in IO 6, fit the shunt beside a window no other card uses.",
   "need": "To run",
   "shunts": 1
  },
@@ -510,7 +510,7 @@
   ],
   "what": "I/O window: one shunt picks the 1 KB window the board answers in.",
   "shipped": "No shunt.",
-  "do": "Fit the shunt beside a window no other card uses. The BIOS doesn't look for this board.",
+  "do": "Fit the shunt beside `$9C00`: IO 8, the video window. The BIOS has no VERA support, so your own software drives the VERA module. Two boards can't share a window: in a machine with a VGA Card or Video Card, which the BIOS needs in IO 8, fit the shunt beside a window no other card uses.",
   "need": "To run",
   "shunts": 1
  },
@@ -526,7 +526,7 @@
   ],
   "what": "Interrupt: one shunt sends the board's interrupt to `IRQB` or `NMIB`.",
   "shipped": "No shunt.",
-  "do": "Fit the shunt on `IRQB` or `NMIB`, as your program needs. `IRQB` is the usual choice; the BIOS doesn't use this interrupt. With no shunt the interrupt reaches neither.",
+  "do": "Fit the shunt on `IRQB`, pins 1 and 2. The BIOS doesn't use this interrupt, so move it to `NMIB`, pins 2 and 3, if your program needs that instead. With no shunt the interrupt reaches neither. On Rev 1.0, cut JP2 first.",
   "need": "For interrupts",
   "shunts": 1
  },

@@ -88,14 +88,18 @@
   },
   "COB|LCD Card|1.0": {
    "J3": {
-    "pairs": null,
-    "source": "Tools/data/jumpers.json: \"Fit the shunt beside a window no other card uses. The BIOS doesn't look for this board.\" In a COB with every card, IO 1 to IO 8 are all taken. No document names one, so no shunt is drawn: for the owner."
+    "pairs": [
+     {"pins": [11, 12], "net": "/$9400"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9400`: IO 6, the GPIO window, as the card's VIA is a 65C22, the GPIO Card's chip.\" Pins 11 and 12 are the pair beside `$9400` (pin 11's net is /$9400)."
    }
   },
   "COB|LCD Card|1.1": {
    "J3": {
-    "pairs": null,
-    "source": "Tools/data/jumpers.json: \"Fit the shunt beside a window no other card uses. The BIOS doesn't look for this board.\" In a COB with every card, IO 1 to IO 8 are all taken. No document names one, so no shunt is drawn: for the owner."
+    "pairs": [
+     {"pins": [11, 12], "net": "/$9400"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9400`: IO 6, the GPIO window, as the card's VIA is a 65C22, the GPIO Card's chip.\" Pins 11 and 12 are the pair beside `$9400` (pin 11's net is /$9400)."
    }
   },
   "COB|Memory Card|1.0": {
@@ -266,22 +270,30 @@
   },
   "COB|VERA Helper|1.0": {
    "J5": {
-    "pairs": null,
-    "source": "Tools/data/jumpers.json: \"Fit the shunt on `IRQB` or `NMIB`, as your program needs. `IRQB` is the usual choice; the BIOS doesn't use this interrupt.\" A choice, not a default (on Rev 1.0, JP2 must be cut first). No document names one, so no shunt is drawn: for the owner."
+    "pairs": [
+     {"pins": [1, 2], "net": "IRQB"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on `IRQB`, pins 1 and 2.\" Pin 1 is IRQB, pin 2 the board's interrupt (through D1). On Rev 1.0, JP2 is cut first, which a model can't show."
    },
    "J6": {
-    "pairs": null,
-    "source": "Tools/data/jumpers.json: \"Fit the shunt beside a window no other card uses. The BIOS doesn't look for this board.\" In a COB with every card, IO 1 to IO 8 are all taken. No document names one, so no shunt is drawn: for the owner."
+    "pairs": [
+     {"pins": [15, 16], "net": "/$9C00"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9C00`: IO 8, the video window.\" Pins 15 and 16 are the pair beside `$9C00` (pin 15's net is /$9C00)."
    }
   },
   "COB|VERA Helper|1.1": {
    "J5": {
-    "pairs": null,
-    "source": "Tools/data/jumpers.json: \"Fit the shunt on `IRQB` or `NMIB`, as your program needs. `IRQB` is the usual choice; the BIOS doesn't use this interrupt.\" A choice, not a default (on Rev 1.0, JP2 must be cut first). No document names one, so no shunt is drawn: for the owner."
+    "pairs": [
+     {"pins": [1, 2], "net": "IRQB"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on `IRQB`, pins 1 and 2.\" Pin 1 is IRQB, pin 2 the board's interrupt (through D1). On Rev 1.0, JP2 is cut first, which a model can't show."
    },
    "J6": {
-    "pairs": null,
-    "source": "Tools/data/jumpers.json: \"Fit the shunt beside a window no other card uses. The BIOS doesn't look for this board.\" In a COB with every card, IO 1 to IO 8 are all taken. No document names one, so no shunt is drawn: for the owner."
+    "pairs": [
+     {"pins": [15, 16], "net": "/$9C00"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9C00`: IO 8, the video window.\" Pins 15 and 16 are the pair beside `$9C00` (pin 15's net is /$9C00)."
    }
   },
   "COB|VGA Card|1.0": {
@@ -342,14 +354,18 @@
   },
   "DEV|DEV LCD Board|1.0": {
    "J2": {
-    "pairs": null,
-    "source": "Tools/data/jumpers.json: \"Fit the shunt beside a window no other card uses. The BIOS doesn't look for this board.\" No document names one, so no shunt is drawn: for the owner."
+    "pairs": [
+     {"pins": [11, 12], "net": "/$9400"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9400`: IO 6, the GPIO window, as the board's VIA is a 65C22, the GPIO Card's chip.\" Pins 11 and 12 are the pair beside `$9400` (pin 11's net is /$9400)."
    }
   },
   "DEV|DEV LCD Board|1.1": {
    "J2": {
-    "pairs": null,
-    "source": "Tools/data/jumpers.json: \"Fit the shunt beside a window no other card uses. The BIOS doesn't look for this board.\" No document names one, so no shunt is drawn: for the owner."
+    "pairs": [
+     {"pins": [11, 12], "net": "/$9400"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9400`: IO 6, the GPIO window, as the board's VIA is a 65C22, the GPIO Card's chip.\" Pins 11 and 12 are the pair beside `$9400` (pin 11's net is /$9400)."
    }
   },
   "KIM|KIM Board|1.0": {
