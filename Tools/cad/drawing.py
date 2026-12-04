@@ -7,7 +7,7 @@ outlined) are typed in.
 """
 import collections
 from assembly import plate_size, repo_dir
-from plate import holes, positions
+from plate import holes, positions, layers as plate_layers
 
 INK, BLUE, GRN, RED, GREY, PUR = '#16202c', '#1f5fbf', '#17803d', '#c0392b', '#7b8794', '#7b3fbf'
 GUT, TOP, MARGIN, RH = 62, 62, 34, 5.05
@@ -359,7 +359,7 @@ def svg(a):
     notes += dr.get('notes', [])
     if a.get('same_holes_as'):
         notes.append(f"The {a['same_holes_as']['plate']} has the same holes, so one plate takes either build.")
-    notes += [f"The plate is a stack of {WORDS[a['plate']['layers']]} {a['_std']['sheet']:g} mm {a['_std']['material']} layers, each cut from {a['_plate']}.svg.",
+    notes += [f"The plate is a stack of {WORDS[a['plate']['layers']]} {a['_std']['sheet']:g} mm {a['plate']['material']} layers, {plate_layers(a)}, each cut from {a['_plate']}.svg.",
               'The SVG is drawn 1:1, so it can be printed at full size to check a plate.']
     t(rx, ry, 'Notes', 4.2, weight='bold')
     ry += 6.5
@@ -398,7 +398,7 @@ def svg(a):
     t(MARGIN + 8, 15, f"{a['_plate']}: mounting drawing", 7.2, weight='bold')
     t(MARGIN + 8, 23, dr.get('subtitle', 'Looking down on the plate, as the computer is used. All dimensions in mm.'), 3.6, fill=GREY)
     line(MARGIN, SH - 11, SW - MARGIN, SH - 11)
-    t(MARGIN, SH - 6, f"6502-{a['_repo']} · CAD/Drawings/{a['_plate']} Mounting Drawing.svg · {WORDS[a['plate']['layers']]} layers of {a['_std']['sheet']:g} mm {a['_std']['material']}", 3, fill=GREY)
+    t(MARGIN, SH - 6, f"6502-{a['_repo']} · CAD/Drawings/{a['_plate']} Mounting Drawing.svg · {WORDS[a['plate']['layers']]} layers of {a['_std']['sheet']:g} mm {a['plate']['material']}", 3, fill=GREY)
     t(SW - MARGIN, SH - 6, '© ' + dr.get('year', '2026') + ' A.C. Wright Design', 3, 'end', GREY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
             f'font-family="Helvetica, Arial, sans-serif">'

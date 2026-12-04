@@ -333,6 +333,33 @@ def _feet(a, build):
     return out
 
 
+def _on_parts(a, build):
+    """The stacks under each part a board holds up on hardware of its own (the LCD), for a board the plate's data lists
+    hardware for."""
+    out = []
+    for q in build['_placed']:
+        if not a.get('hardware', {}).get(q.name):
+            continue
+        lv = _levels(a, q)
+        for part in q.data['parts']:
+            spec = DATA['on_parts'].get(part['value'])
+            if not spec:
+                continue
+            if part['side'] != 'F':
+                raise SystemExit(f"{q.name} {part['ref']}: hardware.json's on_parts stacks on the front only")
+            for dx, dy, _ in part['drills']:
+                x, y = q.place(dx, dy)
+                why = f"{q.name} {part['ref']}, {spec['what']}"
+                out.append(Piece(spec['under'], piece(spec['under'])['model'], x, y, lv['board_under'], False, f'{why}: up into its standoff'))
+                z = lv['board_top']
+                for name in spec['up']:
+                    out.append(Piece(name, piece(name)['model'], x, y, round(z, 4), True, f'{why}: on the board'))
+                    z += piece(name).get('length', piece(name).get('height'))
+                z += spec['thickness']
+                out.append(Piece(spec['over'], piece(spec['over'])['model'], x, y, round(z, 4), True, f"{why}: on {spec['what']}"))
+    return out
+
+
 def placed(a):
     """{build name: [Piece]}: every piece of hardware a plate's builds take, where it goes. Optional parts aren't fitted."""
     from plate import holes, positions
@@ -349,7 +376,7 @@ def placed(a):
                 else:
                     out[build] += _stack(a, b, h, what, kind)
     for b in a['builds']:
-        out[b['name']] += _feet(a, b['name'])
+        out[b['name']] += _feet(a, b['name']) + _on_parts(a, b)
     return out
 
 

@@ -28,6 +28,13 @@
   "VGA Adapter": {"z0": ["board_under", -2.25]},
   "Card VGA Adapter": {"z0": ["board_top", 0], "head": ["board_top", 1.6], "_head": "the pan heads bear on the pico9918's VGA adapter, a 1.6 mm board on the board's top"}
  },
+ "_on_parts": "A part a board holds up on its own hardware, by its Value: at each of its drills (its measured data's), the screw under the board, pointing up; then from the board's top, each piece of up in turn; the part's own board, thickness thick; and the screw on top. The LCD's washer makes up the height between its 10 mm standoff and its socket and header (owner, 2026-12-03); with it, the LCD's board is 10.5 above the KIM's, where KiCad's model puts it at 10.6.",
+ "on_parts": {
+  "LCD-16X2": {"what": "the LCD", "thickness": 1.6,
+   "under": "M2.5 × 6 nylon pan head, for the LCD",
+   "up": ["M2.5 nylon washer, for the LCD", "M2.5 × 10 nylon standoff, female-female, for the LCD"],
+   "over": "M2.5 × 6 nylon pan head, for the LCD"}
+ },
  "_caps": "What a board's own stack puts on its top standoffs, where a top would go: its thickness.",
  "caps": {
   "ACE SD Adapter Bottom": {"what": "the ACE SD Adapter Top", "thickness": 1.6}

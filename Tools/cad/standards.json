@@ -8,7 +8,10 @@
   "corner_hole": 5,
   "corner_board_hole": 16,
   "corner_floor": 24,
-  "layers": 3
+  "layers": 3,
+  "material": "opaque acrylic",
+  "colours": ["white", "black", "white"],
+  "_colours": "The plate's layers from the bottom up (owner, 2026-12-03): opaque white, black, white. The tops are clear acrylic (material, below)."
  },
  "sheet": 3,
  "material": "clear acrylic",

@@ -1101,6 +1101,34 @@
    ],
    "cwd": "Tools/schematic"
   },
+  "plate-hardware": {
+   "about": "A plate's hardware placed piece by piece (cad/hardware.py), against its mounting drawing's counts: every piece the drawing counts has its place, and nothing else is placed.",
+   "each": "CAD/Parts/{plate}/{plate}.json",
+   "data_kind": "plate",
+   "inputs": [
+    "Tools/cad/standards.json",
+    "Tools/cad/hardware.json",
+    "CAD/Parts/Corner/Corner.json",
+    "CAD/Parts/Center Support/*.json",
+    "CAD/Parts/Cable Bridge/Cable Bridge.json",
+    "CAD/Parts/VGA Adapter/VGA Adapter.json",
+    "CAD/Parts/Card VGA Adapter/Card VGA Adapter.json"
+   ],
+   "boards": [
+    "Outline.json",
+    "Parts.json"
+   ],
+   "code": [
+    "Tools/cad/assembly.py",
+    "Tools/cad/boards.py",
+    "Tools/cad/drawing.py",
+    "Tools/cad/flat.py",
+    "Tools/cad/hardware.py",
+    "Tools/cad/plate.py",
+    "Tools/common.py"
+   ],
+   "check": "cad/hardware.py:check_target"
+  },
   "plate-check": {
    "about": "A plate's data against its boards: every board hole on a plate hole or a listed position, the margin and gaps kept (cad/assembly.py).",
    "each": "CAD/Parts/{plate}/{plate}.json",

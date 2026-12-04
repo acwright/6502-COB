@@ -120,6 +120,12 @@ def _layout(a):
     return out, pos
 
 
+def layers(a):
+    """The plate's layers in words: "white, black and white, from the bottom"."""
+    c = a['plate']['colours']
+    return (', '.join(c[:-1]) + ' and ' + c[-1] if len(c) > 1 else c[0]) + ', from the bottom'
+
+
 def _f(v):
     return f'{round(v, 4):g}'
 

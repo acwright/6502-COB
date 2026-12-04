@@ -9,7 +9,7 @@ The plate's holes carry the mounting drawing's numbers, so the two drawings name
 """
 import collections, json, math, os
 from assembly import plate_size, repo_dir
-from plate import holes
+from plate import holes, layers as plate_layers
 
 INK, DIM, GREY, FAINT = '#16202c', '#1f5fbf', '#7b8794', '#c9d1da'
 WORDS = {1: 'one', 2: 'two', 3: 'three', 4: 'four'}
@@ -77,7 +77,7 @@ def plate_svg(a):
     W, H = plate_size(a)
     R = a['plate']['radius']
     std = a['_std']
-    sheet, layers, mat = std['sheet'], a['plate']['layers'], std['material']
+    sheet, layers, mat = std['sheet'], a['plate']['layers'], a['plate']['material']
     hs = holes(a)
     o = []
     A = o.append
@@ -198,7 +198,7 @@ def plate_svg(a):
     notes = [f'Outline {W:g} × {H:g}, corners R{R:g}. Every hole goes through.',
              f'Hole numbers are the mounting drawing’s, which says what each hole is for.',
              f'Material: {sheet:g} mm {mat}. Cut {WORDS[layers]} layers from {a["_plate"]}.svg, the cut file generated with '
-             f'this drawing, and stack them.',
+             f'this drawing, and stack them: {plate_layers(a)}.',
              'All dimensions in mm.']
     for s in notes:
         for i, ln in enumerate(_wrap(s, 62)):
@@ -210,7 +210,7 @@ def plate_svg(a):
     bx, bw = RX, SW - 12 - RX
     by = max(ry + 10, plan_bottom - 52)
     rows = [('Part', a['_plate']),
-            ('Material', f'{sheet:g} mm {mat}, {WORDS[layers]} layers'),
+            ('Material', f'{sheet:g} mm {mat}, {WORDS[layers]} layers: ' + ', '.join(a['plate']['colours'])),
             ('Cut file', f"{a['_plate']}.svg, in CAD/Parts"),
             ('Scale', '1:1 printed at full size'),
             ('Status', status_of(a.get('plate_drawing', {}).get('approved')))]

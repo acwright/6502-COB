@@ -183,7 +183,8 @@ model, and confirmed by the owner the same day. The owner's rulings on the diffe
 
 ### Material and stack
 
-- **Clear acrylic, 3 mm**, for every plate and every top.
+- **Acrylic, 3 mm**: every top is clear; a plate's three layers are opaque white, black and white, from the bottom up
+  (owner, 2026-12-03; `plate.material` and `plate.colours`).
 - **A plate is three layers**, each cut from the same cut file.
 - **Tops sit on 10 mm standoffs** above the board. M3 throughout, M2.5 for an LCD.
 - **Every standoff, screw, nut and washer is nylon** (owner, 2026-12-02), and the drawings' hardware lists say so. The
