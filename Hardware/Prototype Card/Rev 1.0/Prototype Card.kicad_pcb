@@ -362,6 +362,17 @@
 			(layer "F.Fab")
 			(uuid "015f23b8-b601-4e9e-b4f1-5edab8369ad0")
 		)
+		(model "${KIPRJMOD}/../../../Models/Breadboard 170 Black.stpZ"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:Breadboard Mini"
 		(layer "F.Cu")
@@ -600,6 +611,17 @@
 			(fill none)
 			(layer "F.Fab")
 			(uuid "b714e641-ad3d-461e-8bbf-a2e1885597a6")
+		)
+		(model "${KIPRJMOD}/../../../Models/Breadboard 170 Black.stpZ"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
 		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"

@@ -1,0 +1,27 @@
+{
+ "_about": "The solderless breadboards stuck on boards, for the 3D models only: what Tools/cad/breadboards.py adds to a board's PCB, so its images and STEP show the board as built. footprints: a footprint drawn for a breadboard, and the model every footprint of that name gets, on its origin (at, in the footprint's frame, y up) and turned by turn. boards: breadboards with no footprint of their own, on one revision (REPO|Board|Rev): the model; the footprint they hang on (carrier, one that never moves on the board, not turned, on the front); the area they fill (area: a plate's data file, the board, and the label of that board's feature there, whose box in mm from the board's back-left corner is split into its rows, one breadboard a row, each the model's own size); and the board's named rule area that must hold them (rule_area, from its measured Outline.json). breadboards.py works out each offset from those. Nothing here reaches the production files, the BOM, a plate or a drawing.",
+ "footprints": {
+  "6502 Parts:Breadboard Mini": {
+   "model": "${KIPRJMOD}/../../../Models/Breadboard 170 Black.stpZ",
+   "at": [0, 0],
+   "turn": 0,
+   "_why": "The Prototype Card's B1 and B2: the footprint's silkscreen box, 45.72 x 35.56 (1.8 x 1.4 in), is the breadboard's place, centred on the footprint's origin with its long side along x, as the model's is. The footprint has no pads; the breadboard sticks on with its own adhesive."
+  }
+ },
+ "boards": {
+  "KIM|KIM Board|1.0": {
+   "model": "${KIPRJMOD}/../../../Models/Breadboard 830 White.stpZ",
+   "carrier": "H9",
+   "area": {"plate": "KIM Single-Board Plate", "board": "KIM Board", "feature": "Breadboard"},
+   "rule_area": "BREADBOARDS",
+   "_why": "The two breadboards the owner sticks on the board (the plate's _breadboards note: 165 x 108, each 54 deep, 8 mm from the board's left edge, centred on the line 154.85 from its back edge). H9 is the mounting hole at their back-left corner: like every mounting hole it never moves on the board, and forge measure takes it as a hole, never a part, so the breadboards stay out of Parts.json and no top is cut round them. J6, the breadboard headers beside them, was not used: it is a part the top's spec opens a window for by its reference. Rev 1.0's BREADBOARDS area (165.1 x 114.3) and silkscreen are a little larger than the breadboards; they hold them."
+  },
+  "KIM|KIM Board|1.1": {
+   "model": "${KIPRJMOD}/../../../Models/Breadboard 830 White.stpZ",
+   "carrier": "H9",
+   "area": {"plate": "KIM Single-Board Plate", "board": "KIM Board", "feature": "Breadboard"},
+   "rule_area": "BREADBOARDS",
+   "_why": "As Rev 1.0's; Rev 1.1's BREADBOARDS area is drawn at exactly the breadboards' size and place."
+  }
+ }
+}

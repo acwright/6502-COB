@@ -1,0 +1,22 @@
+{
+ "_about": "A solderless breadboard's 3D model, which forge makes from this file (Tools/cad/breadboards.py): Models/Breadboard 170 Black.stpZ beside it, gzipped STEP. breadboards.py stands one on each Breadboard Mini footprint (the Prototype Card's B1 and B2), by Tools/cad/breadboards.json.",
+ "kind": "breadboard model",
+ "name": "Breadboard 170 Black",
+ "what": "A mini solderless breadboard, black, 170 tie points: 17 columns of 5 + 5 holes either side of the centre channel, no power rails, no numbers or letters.",
+ "source": "The BOM's breadboard for the Prototype Card's B1 and B2, SparkFun PRT-12047 (Mouser 474-PRT-12047), by SparkFun's product page: \"Breadboard - Mini Modular (Black)\", 170 tie points, 47 x 35 x 10 mm, \"not numbered or lettered\", self-adhesive. Guessed, not published: the holes' 1.0 mm square opening and the 1.5 mm skin they go through; the centre channel's 2.0 width and 2.5 depth; the corner radius 1.0; the rows across the short side and the columns along the long one, as every 170-point mini breadboard has them. The body is drawn 45.72 long, not the published 47: the Prototype Card puts its two footprints 45.72 (1.8 in, the footprint's own \"Area: 1.8 x 1.4 inch\") apart, side by side as two such breadboards snap together, so the 47 is taken to include the dovetail it snaps to its neighbour by, which is left off (a guess: it keeps the columns on the 2.54 grid across the joint). The 10 mm height is taken to include its adhesive backing, so no tape is drawn.",
+ "frame": "Centred on the breadboard's middle in x and y, its long side along x, row A's side towards +y, column 1 towards +x; z 0 its underside, which sits on the board. Millimetres.",
+ "body": {
+  "size": [45.72, 35.0, 10.0],
+  "tape": 0,
+  "radius": 1.0,
+  "colour": "plastic"
+ },
+ "pitch": 2.54,
+ "hole": {"size": 1.0, "skin": 1.5, "colour": "contacts"},
+ "terminals": {"columns": 17, "rows": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "channel": 7.62},
+ "channel": {"width": 2.0, "depth": 2.5},
+ "colours": {
+  "plastic": [0.08, 0.08, 0.08],
+  "contacts": [0.3, 0.3, 0.3]
+ }
+}

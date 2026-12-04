@@ -152,6 +152,24 @@
    ],
    "make": "cad/cards.py:make"
   },
+  "breadboard-model": {
+   "about": "A solderless breadboard's 3D model (the KIM Board's full-size breadboards, the Prototype Card's minis), from its data file beside it (cad/breadboards.py), gzipped STEP, which KiCad's library has no model for. cad/breadboards.py stands it where each breadboard is stuck, by cad/breadboards.json.",
+   "each": "Models/{model}.json",
+   "data_kind": "breadboard model",
+   "inputs": [
+    "Tools/logos/BebasNeue-Regular.woff2"
+   ],
+   "outputs": [
+    "Models/{model}.stpZ"
+   ],
+   "code": [
+    "Tools/cad/breadboards.py",
+    "Tools/cad/modules.py",
+    "Tools/forge/same.py",
+    "Tools/forge/kicad.py"
+   ],
+   "make": "cad/breadboards.py:make"
+  },
   "step": {
    "about": "A board revision's 3D model, with every part's model in it (production/revision.py:step).",
    "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
@@ -1491,6 +1509,13 @@
    "run": [
     "python3",
     "Tools/cad/cards.py"
+   ]
+  },
+  "breadboards": {
+   "about": "Stand the solderless breadboards stuck on a board, in its 3D models, by cad/breadboards.json: on each breadboard footprint, or on a carrier footprint offset to the area a plate's data gives them: breadboards REPO \"Board\" REV [--dry|--remove]; breadboards --check lists every one. Models only; then forge make and forge check the board.",
+   "run": [
+    "python3",
+    "Tools/cad/breadboards.py"
    ]
   },
   "jumper": {
