@@ -1,0 +1,17 @@
+{
+ "_about": "The pins of the DIP plugs, for the 3D models only: what Tools/cad/plugs.py adds to a board's PCB, so its images and STEP show the board as built. footprints: a plug footprint, and the model of its pins every footprint of that name gets, drawn in the footprint's own frame with no offset or turn. boards: a revision (REPO|Board|Rev) whose build differs, by reference: the model that footprint gets there instead. plugs.py checks every pad against the model's pins and the board's thickness against the model's. Nothing here reaches the production files, the BOM, a plate or a drawing.",
+ "footprints": {
+  "6502 Parts:DIP-28 Plug": {
+   "model": "${KIPRJMOD}/../../../Models/DIP-28 Plug Machined Pins.step",
+   "_why": "Two 14-pin pieces of the machined round-pin strip every BOM orders for it (Mill-Max 800-10-064-10-001000), one per row, their plastic under the board, soldered from the top (6502-COB BOM.md, the RTC Adapter's build notes). Its tails stand out of the top as soldered."
+  }
+ },
+ "boards": {
+  "ACE|ACE Alliance RAM Patch|1.0": {
+   "J1": {
+    "model": "${KIPRJMOD}/../../../Models/DIP-28 Plug Machined Pins Trimmed.step",
+    "_why": "6502-ACE BOM.md, the patch's build notes: \"trim all 28 pins flush on the top: J1's right-hand row lies inside U1's socket, under its body.\""
+   }
+  }
+ }
+}

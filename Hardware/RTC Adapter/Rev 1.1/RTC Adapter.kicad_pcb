@@ -588,6 +588,17 @@
 			(uuid "c71e31e2-d943-4e74-b92e-64b535ed8b3e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../../Models/DIP-28 Plug Machined Pins.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "A.C. Wright Logo:A.C. Wright Logo 5mm"
 		(layer "F.Cu")

@@ -170,6 +170,20 @@
    ],
    "make": "cad/breadboards.py:make"
   },
+  "plug-model": {
+   "about": "The pins of a DIP plug, as a 3D model (the DIP-28 plugs of the RTC Adapter and the ACE Alliance RAM Patch), from its data file beside it (cad/plugs.py): two strips of machined round pins, plastic under the board, which KiCad's library has no model for. cad/plugs.py puts it on each plug footprint, by cad/plugs.json.",
+   "each": "Models/{model}.json",
+   "data_kind": "plug model",
+   "outputs": [
+    "Models/{model}.step"
+   ],
+   "code": [
+    "Tools/cad/plugs.py",
+    "Tools/forge/same.py",
+    "Tools/forge/kicad.py"
+   ],
+   "make": "cad/plugs.py:make"
+  },
   "step": {
    "about": "A board revision's 3D model, with every part's model in it (production/revision.py:step).",
    "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
@@ -1516,6 +1530,13 @@
    "run": [
     "python3",
     "Tools/cad/breadboards.py"
+   ]
+  },
+  "plugs": {
+   "about": "Put the pins on each DIP plug footprint, in a board's 3D models, by cad/plugs.json: plugs REPO \"Board\" REV [--dry|--remove]; plugs --check lists every plug and checks its pads and the board's thickness against the pins' model. Models only; then forge make and forge check the board.",
+   "run": [
+    "python3",
+    "Tools/cad/plugs.py"
    ]
   },
   "jumper": {

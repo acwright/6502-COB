@@ -17,6 +17,7 @@
    "marks": ["printed-drawing/Corner/Corner", "printed-stl/Corner/Corner"]},
   {"why": "where the video adapters sit: nothing to make, only the fit to check", "repo": "ACE", "edit": "Tools/cad/adapters.json", "marks": []},
   {"why": "which header pins take a shunt: nothing to make until forge apply shunts edits a PCB", "repo": "ACE", "edit": "Tools/cad/shunts.json", "marks": []},
+  {"why": "which plug footprints take which pins: nothing to make until forge apply plugs edits a PCB", "repo": "ACE", "edit": "Tools/cad/plugs.json", "marks": []},
   {"why": "where the cards sit in their sockets: nothing to make until forge apply cards edits a PCB, only the fit to check", "repo": "ACE", "edit": "Tools/cad/cards.json", "marks": []},
   {"why": "a firmware's README: no keycap sheet", "repo": "COB", "edit": "Firmware/KEH Controller/README.md", "marks": []},
   {"why": "the keyboard firmware's shift table: the keycap sheets, and the keycaps' legends", "repo": "COB", "edit": "Firmware/KEH Controller/src/main.cpp", "marks": ["keycap-models", "keycaps"]},
