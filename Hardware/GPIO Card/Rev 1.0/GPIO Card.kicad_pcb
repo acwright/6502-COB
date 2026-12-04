@@ -3226,6 +3226,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/Jumper Shunt 2.54mm.step"
+			(offset
+				(xyz 1.27 -12.7 2.54)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Parts:6502 GPIO Connector"
 		(layer "F.Cu")

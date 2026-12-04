@@ -120,6 +120,20 @@
    ],
    "make": "cad/adapters.py:make"
   },
+  "shunt-model": {
+   "about": "The jumper shunt's 3D model, from its data file beside it (cad/shunts.py): the 2-pin shunt every BOM orders, which KiCad's library has no model for. cad/shunts.py seats it on each pair of header pins cad/shunts.json gives.",
+   "each": "Models/{model}.json",
+   "data_kind": "shunt model",
+   "outputs": [
+    "Models/{model}.step"
+   ],
+   "code": [
+    "Tools/cad/shunts.py",
+    "Tools/forge/same.py",
+    "Tools/forge/kicad.py"
+   ],
+   "make": "cad/shunts.py:make"
+  },
   "step": {
    "about": "A board revision's 3D model, with every part's model in it (production/revision.py:step).",
    "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
@@ -1423,6 +1437,13 @@
    "run": [
     "python3",
     "Tools/cad/chips.py"
+   ]
+  },
+  "shunts": {
+   "about": "Put a jumper shunt on each pair of header pins a builder fits one on, in a board's 3D models, by cad/shunts.json: shunts REPO \"Board\" REV [--dry|--remove]; shunts --check lists every header jumper and checks the data against jumpers.json and the PCBs. Models only; then forge measure the board.",
+   "run": [
+    "python3",
+    "Tools/cad/shunts.py"
    ]
   },
   "jumper": {

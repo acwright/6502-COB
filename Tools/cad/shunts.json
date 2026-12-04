@@ -1,0 +1,457 @@
+{
+ "_about": "The jumper shunts, for the 3D models only: what Tools/cad/shunts.py adds to a board's PCB, so its images, STEP and measured data show the board as built. Each revision's header jumpers (Tools/jumpers/find.py's, less the solder jumpers, which take no shunt), by reference: the pairs of pins a builder fits a shunt on, as Tools/data/jumpers.json's \"What to do\" and the build guides give them, each with a net one of its pins carries, which shunts.py checks against the PCB. pairs [] is a header left empty as built; null is one no document gives a setting for, which gets no shunt until the owner rules. Nothing here reaches the production files, the BOM, a plate or a drawing.",
+ "model": "${KIPRJMOD}/../../../Models/Jumper Shunt 2.54mm.step",
+ "seat": 2.54,
+ "_seat": "The shunt's underside on the top of KiCad's 2.54 mm pin header's plastic: 2.54 mm above the board, measured from PinHeader_1x03_P2.54mm_Vertical.step (every 2.54 mm header the same).",
+ "boards": {
+  "ACE|ACE Board|1.0": {
+   "J1": {
+    "pairs": [
+     {"pins": [1, 2], "net": "PHI2_1MHZ"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on pins 1 and 2, 1 MHz\"; the Rev 1.0 build guide (rev10.py): \"J1: keep the shunt on pins 1 and 2\"."
+   },
+   "J2": {
+    "pairs": [
+     {"pins": [1, 2], "net": "GND"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on pins 1 and 2, ground, as the boards are built.\""
+   },
+   "J4": {
+    "pairs": [
+     {"pins": [1, 2], "net": "GND"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on pins 1 and 2, ground, as the boards are built.\""
+   }
+  },
+  "ACE|ACE Board|1.1": {
+   "J1": {
+    "pairs": [
+     {"pins": [1, 2], "net": "PHI2_1MHZ"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on pins 1 and 2, 1 MHz\"; the Rev 1.0 build guide (rev10.py): \"J1: keep the shunt on pins 1 and 2\"."
+   },
+   "J2": {
+    "pairs": [
+     {"pins": [1, 2], "net": "GND"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on pins 1 and 2, ground, as the boards are built.\""
+   },
+   "J4": {
+    "pairs": [
+     {"pins": [1, 2], "net": "GND"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on pins 1 and 2, ground, as the boards are built.\""
+   }
+  },
+  "COB|CPU Card Pro|1.1": {
+   "J3": {
+    "pairs": [],
+    "source": "Tools/data/jumpers.json: \"Leave it empty unless a project needs one.\" No shunt (BOM: none)."
+   }
+  },
+  "COB|CPU Card|1.0": {
+   "J2": {
+    "pairs": [],
+    "source": "Tools/data/jumpers.json: \"Leave both open for a 65C02.\" No shunt (BOM: none)."
+   },
+   "J3": {
+    "pairs": [],
+    "source": "Tools/data/jumpers.json: \"Leave it empty unless a project needs one.\" No shunt (BOM: none)."
+   }
+  },
+  "COB|CPU Card|1.1": {
+   "J2": {
+    "pairs": [],
+    "source": "Tools/data/jumpers.json: \"Leave both open for a 65C02.\" No shunt (BOM: none)."
+   },
+   "J3": {
+    "pairs": [],
+    "source": "Tools/data/jumpers.json: \"Leave it empty unless a project needs one.\" No shunt (BOM: none)."
+   }
+  },
+  "COB|GPIO Card|1.0": {
+   "J2": {
+    "pairs": [
+     {"pins": [11, 12], "net": "/$9400"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9400`: IO 6, where the BIOS looks for the GPIO Card.\" Pins 11 and 12 are the pair beside `$9400` (pin 11's net is /$9400)."
+   }
+  },
+  "COB|GPIO Card|1.1": {
+   "J2": {
+    "pairs": [
+     {"pins": [11, 12], "net": "/$9400"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9400`: IO 6, where the BIOS looks for the GPIO Card.\" Pins 11 and 12 are the pair beside `$9400` (pin 11's net is /$9400)."
+   }
+  },
+  "COB|LCD Card|1.0": {
+   "J3": {
+    "pairs": null,
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside a window no other card uses. The BIOS doesn't look for this board.\" In a COB with every card, IO 1 to IO 8 are all taken. No document names one, so no shunt is drawn: for the owner."
+   }
+  },
+  "COB|LCD Card|1.1": {
+   "J3": {
+    "pairs": null,
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside a window no other card uses. The BIOS doesn't look for this board.\" In a COB with every card, IO 1 to IO 8 are all taken. No document names one, so no shunt is drawn: for the owner."
+   }
+  },
+  "COB|Memory Card|1.0": {
+   "J2": {
+    "pairs": [],
+    "source": "Tools/data/jumpers.json: \"Fit two shunts on J2, or bridge JP1 and JP2, in a COB that takes cartridges. Leave them open to keep `EXP0` and `EXP1` free.\" Shipped open, no shunts, and the BOM orders none."
+   },
+   "J3": {
+    "pairs": [],
+    "source": "Tools/data/jumpers.json: \"Leave it open: R2 holds `/WE` high.\" No shunt (BOM: none)."
+   }
+  },
+  "COB|Memory Card|1.1": {
+   "J2": {
+    "pairs": [],
+    "source": "Tools/data/jumpers.json: \"Fit two shunts on J2, or bridge JP1 and JP2, in a COB that takes cartridges. Leave them open to keep `EXP0` and `EXP1` free.\" Shipped open, no shunts, and the BOM orders none."
+   },
+   "J3": {
+    "pairs": [],
+    "source": "Tools/data/jumpers.json: \"Leave it open: R2 holds `/WE` high.\" No shunt (BOM: none)."
+   }
+  },
+  "COB|RAM Card|1.0": {
+   "J2": {
+    "pairs": [],
+    "source": "Tools/data/jumpers.json: \"Leave it.\" (LATCH EN) No shunt (BOM: none)."
+   },
+   "J3": {
+    "pairs": [
+     {"pins": [1, 2], "net": "/$8000"},
+     {"pins": [3, 4], "net": "/$8400"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit one shunt beside `$8000` (IO 1) and one beside `$8400` (IO 2), where the BIOS looks for the RAM Card.\" Pins 1 and 2, and 3 and 4."
+   }
+  },
+  "COB|RAM Card|1.1": {
+   "J3": {
+    "pairs": [
+     {"pins": [1, 2], "net": "/$8000"},
+     {"pins": [3, 4], "net": "/$8400"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit one shunt beside `$8000` (IO 1) and one beside `$8400` (IO 2), where the BIOS looks for the RAM Card.\" Pins 1 and 2, and 3 and 4."
+   }
+  },
+  "COB|RTC Card|1.0": {
+   "J3": {
+    "pairs": [
+     {"pins": [1, 2], "net": "IRQB"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on `IRQB`, which the BIOS expects.\" Pin 1 is IRQB, pin 2 the card's interrupt."
+   },
+   "J4": {
+    "pairs": [
+     {"pins": [5, 6], "net": "/$8800"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$8800`: IO 3, where the BIOS looks for the RTC Card.\" Pins 5 and 6 are the pair beside `$8800` (pin 5's net is /$8800)."
+   }
+  },
+  "COB|RTC Card|1.1": {
+   "J3": {
+    "pairs": [
+     {"pins": [1, 2], "net": "IRQB"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on `IRQB`, which the BIOS expects.\" Pin 1 is IRQB, pin 2 the card's interrupt."
+   },
+   "J4": {
+    "pairs": [
+     {"pins": [5, 6], "net": "/$8800"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$8800`: IO 3, where the BIOS looks for the RTC Card.\" Pins 5 and 6 are the pair beside `$8800` (pin 5's net is /$8800)."
+   }
+  },
+  "COB|Serial Card Pro|1.0": {
+   "J3": {
+    "pairs": [
+     {"pins": [9, 10], "net": "/$9000"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9000`: IO 5, where the BIOS looks for the Serial Card Pro.\" Pins 9 and 10 are the pair beside `$9000` (pin 9's net is /$9000)."
+   },
+   "J4": {
+    "pairs": [
+     {"pins": [1, 2], "net": "GND"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on pins 1 and 2, ground, as the boards are built.\""
+   }
+  },
+  "COB|Serial Card Pro|1.1": {
+   "J3": {
+    "pairs": [
+     {"pins": [9, 10], "net": "/$9000"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9000`: IO 5, where the BIOS looks for the Serial Card Pro.\" Pins 9 and 10 are the pair beside `$9000` (pin 9's net is /$9000)."
+   },
+   "J4": {
+    "pairs": [
+     {"pins": [1, 2], "net": "GND"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on pins 1 and 2, ground, as the boards are built.\""
+   }
+  },
+  "COB|Serial Card|1.0": {
+   "J3": {
+    "pairs": [
+     {"pins": [9, 10], "net": "/$9000"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9000`: IO 5, where the BIOS looks for the Serial Card.\" Pins 9 and 10 are the pair beside `$9000` (pin 9's net is /$9000)."
+   },
+   "J4": {
+    "pairs": [
+     {"pins": [2, 3], "net": "GND"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on pins 2 and 3, ground, as the boards are built.\""
+   }
+  },
+  "COB|Serial Card|1.1": {
+   "J3": {
+    "pairs": [
+     {"pins": [9, 10], "net": "/$9000"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9000`: IO 5, where the BIOS looks for the Serial Card.\" Pins 9 and 10 are the pair beside `$9000` (pin 9's net is /$9000)."
+   },
+   "J4": {
+    "pairs": [
+     {"pins": [2, 3], "net": "GND"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on pins 2 and 3, ground, as the boards are built.\""
+   }
+  },
+  "COB|Sound Card|1.0": {
+   "J5": {
+    "pairs": [
+     {"pins": [13, 14], "net": "/$9800"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9800`: IO 7, where the BIOS looks for the Sound Card.\" Pins 13 and 14 are the pair beside `$9800` (pin 13's net is /$9800)."
+   }
+  },
+  "COB|Sound Card|1.1": {
+   "J5": {
+    "pairs": [
+     {"pins": [13, 14], "net": "/$9800"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9800`: IO 7, where the BIOS looks for the Sound Card.\" Pins 13 and 14 are the pair beside `$9800` (pin 13's net is /$9800)."
+   }
+  },
+  "COB|Storage Card Pro|1.1": {
+   "J5": {
+    "pairs": [
+     {"pins": [7, 8], "net": "/$8C00"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$8C00`: IO 4, where the BIOS looks for its CompactFlash card.\" Pins 7 and 8."
+   }
+  },
+  "COB|Storage Card|1.0": {
+   "J2": {
+    "pairs": [
+     {"pins": [7, 8], "net": "/$8C00"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$8C00`: IO 4, where the BIOS looks for the Storage Card.\" Pins 7 and 8 are the pair beside `$8C00` (pin 7's net is /$8C00)."
+   }
+  },
+  "COB|Storage Card|1.1": {
+   "J2": {
+    "pairs": [
+     {"pins": [7, 8], "net": "/$8C00"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$8C00`: IO 4, where the BIOS looks for the Storage Card.\" Pins 7 and 8 are the pair beside `$8C00` (pin 7's net is /$8C00)."
+   }
+  },
+  "COB|VERA Helper|1.0": {
+   "J5": {
+    "pairs": null,
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on `IRQB` or `NMIB`, as your program needs. `IRQB` is the usual choice; the BIOS doesn't use this interrupt.\" A choice, not a default (on Rev 1.0, JP2 must be cut first). No document names one, so no shunt is drawn: for the owner."
+   },
+   "J6": {
+    "pairs": null,
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside a window no other card uses. The BIOS doesn't look for this board.\" In a COB with every card, IO 1 to IO 8 are all taken. No document names one, so no shunt is drawn: for the owner."
+   }
+  },
+  "COB|VERA Helper|1.1": {
+   "J5": {
+    "pairs": null,
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on `IRQB` or `NMIB`, as your program needs. `IRQB` is the usual choice; the BIOS doesn't use this interrupt.\" A choice, not a default (on Rev 1.0, JP2 must be cut first). No document names one, so no shunt is drawn: for the owner."
+   },
+   "J6": {
+    "pairs": null,
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside a window no other card uses. The BIOS doesn't look for this board.\" In a COB with every card, IO 1 to IO 8 are all taken. No document names one, so no shunt is drawn: for the owner."
+   }
+  },
+  "COB|VGA Card|1.0": {
+   "J2": {
+    "pairs": [
+     {"pins": [1, 2], "net": "IRQB"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on `IRQB`, which the BIOS expects.\" Pin 1 is IRQB, pin 2 the card's interrupt."
+   },
+   "J3": {
+    "pairs": [
+     {"pins": [15, 16], "net": "/$9C00"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9C00`: IO 8, where the BIOS looks for the VGA Card.\" Pins 15 and 16 are the pair beside `$9C00` (pin 15's net is /$9C00)."
+   }
+  },
+  "COB|VGA Card|1.1": {
+   "J2": {
+    "pairs": [
+     {"pins": [1, 2], "net": "IRQB"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on `IRQB`, which the BIOS expects.\" Pin 1 is IRQB, pin 2 the card's interrupt."
+   },
+   "J3": {
+    "pairs": [
+     {"pins": [15, 16], "net": "/$9C00"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9C00`: IO 8, where the BIOS looks for the VGA Card.\" Pins 15 and 16 are the pair beside `$9C00` (pin 15's net is /$9C00)."
+   }
+  },
+  "COB|Video Card|1.0": {
+   "J1": {
+    "pairs": [
+     {"pins": [1, 2], "net": "IRQB"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on `IRQB`, which the BIOS expects.\" Pin 1 is IRQB, pin 2 the card's interrupt."
+   },
+   "J3": {
+    "pairs": [
+     {"pins": [15, 16], "net": "/$9C00"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9C00`: IO 8, where the BIOS looks for the Video Card.\" Pins 15 and 16 are the pair beside `$9C00` (pin 15's net is /$9C00)."
+   }
+  },
+  "COB|Video Card|1.1": {
+   "J1": {
+    "pairs": [
+     {"pins": [1, 2], "net": "IRQB"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on `IRQB`, which the BIOS expects.\" Pin 1 is IRQB, pin 2 the card's interrupt."
+   },
+   "J3": {
+    "pairs": [
+     {"pins": [15, 16], "net": "/$9C00"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9C00`: IO 8, where the BIOS looks for the Video Card.\" Pins 15 and 16 are the pair beside `$9C00` (pin 15's net is /$9C00)."
+   }
+  },
+  "DEV|DEV LCD Board|1.0": {
+   "J2": {
+    "pairs": null,
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside a window no other card uses. The BIOS doesn't look for this board.\" No document names one, so no shunt is drawn: for the owner."
+   }
+  },
+  "DEV|DEV LCD Board|1.1": {
+   "J2": {
+    "pairs": null,
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside a window no other card uses. The BIOS doesn't look for this board.\" No document names one, so no shunt is drawn: for the owner."
+   }
+  },
+  "KIM|KIM Board|1.0": {
+   "J1": {
+    "pairs": [
+     {"pins": [1, 2], "net": "KIMB"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on pins 1 and 2 for the KC Monitor, the keypad and the LCD\"; the build guide's first power-on (_kim_common.py): \"J1, KIM ENABLE, on pins 1 and 2 (KIM)\"."
+   },
+   "J3": {
+    "pairs": [
+     {"pins": [2, 3], "net": "GND"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on pins 2 and 3, ground, as the boards are built.\""
+   }
+  },
+  "KIM|KIM Board|1.1": {
+   "J1": {
+    "pairs": [
+     {"pins": [1, 2], "net": "KIMB"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on pins 1 and 2 for the KC Monitor, the keypad and the LCD\"; the build guide's first power-on (_kim_common.py): \"J1, KIM ENABLE, on pins 1 and 2 (KIM)\"."
+   },
+   "J3": {
+    "pairs": [
+     {"pins": [2, 3], "net": "GND"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on pins 2 and 3, ground, as the boards are built.\""
+   }
+  },
+  "VCS|Input Board|1.0": {
+   "J6": {
+    "pairs": [
+     {"pins": [11, 12], "net": "/$9400"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9400`: IO 6, where the BIOS looks for the Input Board.\" Pins 11 and 12 are the pair beside `$9400` (pin 11's net is /$9400)."
+   }
+  },
+  "VCS|Input Board|1.1": {
+   "J6": {
+    "pairs": [
+     {"pins": [11, 12], "net": "/$9400"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9400`: IO 6, where the BIOS looks for the Input Board.\" Pins 11 and 12 are the pair beside `$9400` (pin 11's net is /$9400)."
+   }
+  },
+  "VCS|Main Board|1.0": {
+   "J2": {
+    "pairs": [],
+    "source": "Tools/data/jumpers.json: \"Leave it open: R1 holds `/WE` high.\" No shunt (BOM: none)."
+   },
+   "J5": {
+    "pairs": [
+     {"pins": [1, 2], "net": "EXP1"},
+     {"pins": [3, 4], "net": "EXP0"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit two shunts on J5, or bridge JP3 and JP4\": the BOM orders the two shunts (its Shunt row), so they are drawn on J5, each joining EXP1 or EXP0 to HRDB."
+   },
+   "J7": {
+    "pairs": [],
+    "source": "Tools/data/jumpers.json: \"Leave both open for a 65C02.\" No shunt (BOM: none)."
+   },
+   "J8": {
+    "pairs": [],
+    "source": "Tools/data/jumpers.json: \"Leave it empty: the VCS takes cartridges.\" No shunt (BOM: none)."
+   }
+  },
+  "VCS|Output Board|1.0": {
+   "J6": {
+    "pairs": [
+     {"pins": [1, 2], "net": "IRQB"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on `IRQB`, which the BIOS expects.\" Pin 1 is IRQB, pin 2 the card's interrupt."
+   },
+   "J7": {
+    "pairs": [
+     {"pins": [13, 14], "net": "/$9800"},
+     {"pins": [15, 16], "net": "/$9C00"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit one shunt beside `$9800` (IO 7) for the sound chip and one beside `$9C00` (IO 8) for the video chip.\" Pins 13 and 14, and 15 and 16."
+   }
+  },
+  "VCS|Output Board|1.1": {
+   "J6": {
+    "pairs": [
+     {"pins": [1, 2], "net": "IRQB"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit the shunt on `IRQB`, which the BIOS expects.\" Pin 1 is IRQB, pin 2 the card's interrupt."
+   },
+   "J7": {
+    "pairs": [
+     {"pins": [13, 14], "net": "/$9800"},
+     {"pins": [15, 16], "net": "/$9C00"}
+    ],
+    "source": "Tools/data/jumpers.json: \"Fit one shunt beside `$9800` (IO 7) for the sound chip and one beside `$9C00` (IO 8) for the video chip.\" Pins 13 and 14, and 15 and 16."
+   }
+  },
+  "VCS|ROM Cart|1.1": {
+   "J2": {
+    "pairs": [],
+    "source": "Tools/data/jumpers.json: \"Not fitted. R1 holds the ROM on its upper 16K (`HI`).\" No header is fitted, so no shunt."
+   }
+  }
+ }
+}

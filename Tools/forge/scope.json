@@ -16,6 +16,7 @@
   {"why": "a printed part: its own two files", "repo": "ACE", "edit": "CAD/Parts/Corner/Corner.json",
    "marks": ["printed-drawing/Corner/Corner", "printed-stl/Corner/Corner"]},
   {"why": "where the video adapters sit: nothing to make, only the fit to check", "repo": "ACE", "edit": "Tools/cad/adapters.json", "marks": []},
+  {"why": "which header pins take a shunt: nothing to make until forge apply shunts edits a PCB", "repo": "ACE", "edit": "Tools/cad/shunts.json", "marks": []},
   {"why": "a firmware's README: no keycap sheet", "repo": "COB", "edit": "Firmware/KEH Controller/README.md", "marks": []},
   {"why": "the keyboard firmware's shift table: the keycap sheets, and the keycaps' legends", "repo": "COB", "edit": "Firmware/KEH Controller/src/main.cpp", "marks": ["keycap-models", "keycaps"]},
   {"why": "how a printed part is drawn: the printed parts' drawings", "repo": "ACE", "edit": "Tools/printed/drawing.py",
