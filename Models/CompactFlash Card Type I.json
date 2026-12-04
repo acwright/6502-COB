@@ -1,0 +1,46 @@
+{
+ "_about": "A CompactFlash card's 3D model, which forge makes from this file (Tools/cad/cards.py): Models/CompactFlash Card Type I.step beside it. cards.py puts it in each CompactFlash socket, fully inserted, by Tools/cad/cards.json.",
+ "kind": "card model",
+ "name": "CompactFlash Card Type I",
+ "what": "A Type I CompactFlash card, plain: a dark body with a light label, the 50 contact holes in its connector face and the keying grooves along its sides. No maker's name or artwork.",
+ "source": "The CompactFlash Association's Type I card drawing as a card maker publishes it: STEC SLCFxGM2U datasheet (61000-05001-109, April 2008), section 1.2, Table 1 and Figure 2: 42.80 wide, 36.40 long, 3.30 thick; the side grooves 1.60 (pin 1's side) and 1.00 (the other side) across, 1.02 deep, 25.78 long from the connector face; each widened to 2.16 for 3.00 from 12.00. Transcend's CF220I sheet (2020) gives the same 42.8 x 36.4 x 3.3. The contacts' 1.27 mm pitch in both directions is the sockets' own (both socket models' pins).",
+ "guesses": "Not in the drawing, so guessed: the grooves centred in the thickness (the drawing's side views draw them so, and both socket models' ribs are centred on their pins' rows); the contact holes 1.0 across and 5.5 deep (the socket models' pins go 5.0 and 5.08 into the card); the connector face's recess round the holes, 32.6 x 2.4, 0.3 deep; the label 37.0 x 32.4 with 1.5 corners, from 2.0 behind the connector face, 0.1 deep, read off the drawing's front view; the CF on it 12 tall. Left out: the 0.64 x 0.76 step at the back edge and the back face's shallow band.",
+ "frame": "x across the card, centred; y along it, the connector face at y 0 and the card running back to y -36.4; z 0 the underside, the label side up. Seen from above, the connector face is at the top and pin 1's side (the 1.60 groove) on the left. Millimetres.",
+ "body": {
+  "outline": [[-21.4, 0], [21.4, 0], [21.4, -36.4], [-21.4, -36.4]],
+  "thickness": 3.3,
+  "colour": "body"
+ },
+ "cuts": [
+  {"what": "the groove on pin 1's side, 1.60", "box": [-21.4, -25.78, 0.85, -20.38, 0, 2.45]},
+  {"what": "the groove on the other side, 1.00", "box": [20.38, -25.78, 1.15, 21.4, 0, 2.15]},
+  {"what": "the groove's wider part on pin 1's side, 2.16", "box": [-21.4, -15.0, 0.57, -20.38, -12.0, 2.73]},
+  {"what": "the groove's wider part on the other side, 2.16", "box": [20.38, -15.0, 0.57, 21.4, -12.0, 2.73]},
+  {"what": "the connector face's recess round the contact holes", "box": [-16.3, -0.3, 0.45, 16.3, 0, 2.85]}
+ ],
+ "holes": {
+  "what": "the 50 contact holes, two rows of 25",
+  "columns": 25,
+  "pitch": 1.27,
+  "rows": [1.015, 2.285],
+  "diameter": 1.0,
+  "depth": 5.5
+ },
+ "label": {
+  "box": [-18.5, -34.4, 18.5, -2.0],
+  "radius": 1.5,
+  "depth": 0.1,
+  "colour": "label"
+ },
+ "text": {
+  "text": "CF",
+  "height": 12,
+  "at": [0, -18.2],
+  "colour": "print"
+ },
+ "colours": {
+  "body": [0.13, 0.13, 0.14],
+  "label": [0.86, 0.86, 0.84],
+  "print": [0.13, 0.13, 0.14]
+ }
+}

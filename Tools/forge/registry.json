@@ -134,6 +134,24 @@
    ],
    "make": "cad/shunts.py:make"
   },
+  "card-model": {
+   "about": "A memory card's 3D model (the CompactFlash card, the SD card), from its data file beside it (cad/cards.py), which KiCad's library has no model for. cad/cards.py puts it in each card socket, by cad/cards.json.",
+   "each": "Models/{model}.json",
+   "data_kind": "card model",
+   "inputs": [
+    "Tools/logos/BebasNeue-Regular.woff2"
+   ],
+   "outputs": [
+    "Models/{model}.step"
+   ],
+   "code": [
+    "Tools/cad/cards.py",
+    "Tools/cad/modules.py",
+    "Tools/forge/same.py",
+    "Tools/forge/kicad.py"
+   ],
+   "make": "cad/cards.py:make"
+  },
   "step": {
    "about": "A board revision's 3D model, with every part's model in it (production/revision.py:step).",
    "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
@@ -1178,6 +1196,28 @@
     "{repo}"
    ]
   },
+  "card-fit": {
+   "about": "The memory cards in their sockets (cad/cards.py, placed by cad/cards.json), as solids, for each card socket the repository's boards use: the card meets nothing of its socket, touches the face it stops on, is held from above, below and the sides, and stands no lower into the board than cards.json's misfits allow.",
+   "when": "Models/SD Card.json",
+   "inputs": [
+    "Tools/cad/cards.json",
+    "Models/*Card*.json",
+    "Models/*Socket*.step"
+   ],
+   "code": [
+    "Tools/cad/cards.py",
+    "Tools/cad/chips.py",
+    "Tools/cad/modules.py",
+    "Tools/forge/kicad.py",
+    "Tools/common.py"
+   ],
+   "check": [
+    "Tools/work/venv/bin/python",
+    "Tools/cad/cards.py",
+    "--fit",
+    "{repo}"
+   ]
+  },
   "plate-check": {
    "about": "A plate's data against its boards: every board hole on a plate hole or a listed position, the margin and gaps kept (cad/assembly.py).",
    "each": "CAD/Parts/{plate}/{plate}.json",
@@ -1444,6 +1484,13 @@
    "run": [
     "python3",
     "Tools/cad/shunts.py"
+   ]
+  },
+  "cards": {
+   "about": "Put the memory card in each CompactFlash and SD card socket, fully inserted, in a board's 3D models, by cad/cards.json: cards REPO \"Board\" REV [--dry|--remove]; cards --check lists every card socket. Models only; then forge measure the board.",
+   "run": [
+    "python3",
+    "Tools/cad/cards.py"
    ]
   },
   "jumper": {

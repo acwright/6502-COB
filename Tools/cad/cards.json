@@ -1,0 +1,51 @@
+{
+ "_about": "The memory cards in their sockets, for the 3D models only: what Tools/cad/cards.py adds to a board's PCB, so its images, STEP and measured data show the board as used. One entry a socket footprint, and every footprint of that name on every board gets its card: the card's model, made from its data in Models/, fully inserted. Where it sits comes from the socket's own 3D model, as the footprint places it (its model block, \"socket\", which every footprint must still have): the face the card's front stops on, and the line the card's contacts or slot are centred on, measured by cutting the socket model in sections (the _seat note says which faces). cards.py --fit proves each seat with solids. Nothing here reaches the production files, the BOM, a plate or a drawing.",
+ "sockets": {
+  "6502 Parts:CompactFlash Socket": {
+   "card": "${KIPRJMOD}/../../../Models/CompactFlash Card Type I.step",
+   "socket": {
+    "model": "${KIPRJMOD}/../../../Models/CompactFlash Socket.step",
+    "offset": [-12, -29.5, 1.5],
+    "scale": [1, 1, 1],
+    "rotate": [-90, 0, 0]
+   },
+   "stop": -5.332,
+   "runs": "+y",
+   "centre": [0.026, 1.386],
+   "rest": "middle",
+   "_seat": "Measured from CompactFlash Socket.step as the footprint places it (y up): the header's face, which the card's connector face stops on, at y -5.332; the 50 pins run from it 5.0 mm towards +y, the way the card comes in, in two rows 1.27 apart at z 0.751 and 2.021, the 25 columns from x -15.214 to 15.266, so the card's contacts centre on x 0.026, z 1.386. The rails' ribs, which run in the card's grooves, are centred on the same height: the +x rib z 0.686 to 2.086 (1.40, in the 1.60 groove, pin 1's side), the -x rib z 0.986 to 1.786 (0.80, in the 1.00 groove), each 0.89 deep. So the card is turned 180 (it runs out towards +y, pin 1's side at +x) and its underside is at 1.386 - 3.3/2 = -0.264.",
+   "misfits": {
+    "below_board": 0.264,
+    "_below_board": "The socket model stands 0.614 mm into the board (its rails' feet at z -0.614 in the footprint), so the card, centred on its pins and ribs, has its underside 0.264 mm below the board's top where the board is under it: 148 mm³ of the card in the board on both ACE CF Adapters (from their STEPs), hidden by the board's face. The socket model's offset is the footprint's, not changed here."
+   }
+  },
+  "6502 Parts:CompactFlash Socket Plated Pegs": {
+   "card": "${KIPRJMOD}/../../../Models/CompactFlash Card Type I.step",
+   "socket": {
+    "model": "${KIPRJMOD}/../../../Models/CompactFlash Socket Plated Pegs.step",
+    "offset": [0, -8, 3.5],
+    "scale": [0.04, 0.04, 0.04],
+    "rotate": [0, -180, 0]
+   },
+   "stop": -2.158,
+   "runs": "-y",
+   "centre": [0, 4.343],
+   "rest": "middle",
+   "_seat": "Measured from CompactFlash Socket Plated Pegs.step as the footprint places it (y up, its 0.04 scale applied): the header's face at y -2.158; the 50 pins, 0.406 round, run from it 5.08 towards -y in two rows at z 3.698 and 4.988, the columns from x -15.484 to 15.484, so the card's contacts centre on x 0, z 4.343. The rails' ribs: the -x rib z 3.627 to 5.049 (1.42, in the 1.60 groove, pin 1's side), the +x rib z 3.937 to 4.740 (0.80, in the 1.00 groove), each 0.915 deep; the rails' channels run z 2.560 to 6.116. So the card is not turned (it runs out towards -y, pin 1's side at -x) and its underside is at 4.343 - 3.3/2 = 2.693. The model's 0.04 scale is 1.6% over a true 1/25.4 (its pins are 1.290 apart, not 1.27), so its outer pins stand 0.24 off the card's holes' centres, inside the 1.0 holes."
+  },
+  "6502 Parts:SD Card Socket Push-Push": {
+   "card": "${KIPRJMOD}/../../../Models/SD Card.step",
+   "socket": {
+    "model": "${KIPRJMOD}/../../../Models/SD Card Socket Push-Push.step",
+    "offset": [0, 0, 0],
+    "scale": [1, 1, 1],
+    "rotate": [0, 0, 0]
+   },
+   "stop": 12.5,
+   "runs": "-y",
+   "centre": [0, 0.5],
+   "rest": "floor",
+   "_seat": "Measured from SD Card Socket Push-Push.step (y up): its body is a box with the card's slot through it from the open face at y -14.5 to the back wall at y 12.5, x -12.1 to 12.1, z 0.5 (the floor) to 2.6 (the ceiling): 24.2 wide and 2.1 tall for the 24 x 2.1 card. The card's front edge stops on the back wall, so it runs out towards -y 5.0 mm past the socket's face, centred on x 0, its underside on the floor at z 0.5. Its pin 9 and cut corner are at +x, as the footprint's pad 9 (x 9.38). The model's only stop is the back wall: a push-push socket holds the card latched a little short of it, which the model doesn't show."
+  }
+ }
+}

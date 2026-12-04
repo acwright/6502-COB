@@ -5200,6 +5200,17 @@
 				(xyz -0 -180 -0)
 			)
 		)
+		(model "${KIPRJMOD}/../../../Models/CompactFlash Card Type I.step"
+			(offset
+				(xyz 0 -2.158 2.693)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Symbol:OSHW-Logo2_7.3x6mm_SilkScreen"
 		(layer "F.Cu")
