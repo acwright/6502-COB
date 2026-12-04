@@ -73,8 +73,40 @@ def _entities(b):
     return out
 
 
+def _styles(b):
+    """Which colour each styled item ends up with, counted by colour and the kind of item it styles. _entities drops
+    every reference, so a recolour that only moves faces between colours the file already has would count as the same
+    (it did, 2026-12-04: the power switch's second colour pass kept the boards' old STEPs). Following each STYLED_ITEM
+    down to its colour catches that, still without the entity numbers that differ from run to run."""
+    t = b.decode('latin-1')
+    t = t[t.index('DATA;'):]
+    ents = {m.group(1): re.sub(r'\s+', '', m.group(2))
+            for m in re.finditer(r'#(\d+)\s*=\s*(.*?);\s*\n(?=#|ENDSEC)', t, re.S)}
+
+    def colour(i, depth=0):
+        e = ents.get(i, '')
+        if e.startswith(('COLOUR_RGB', 'DRAUGHTING_PRE_DEFINED_COLOUR')):
+            return re.sub(r"^(COLOUR_RGB)\('[^']*'", r"\1(''", e)
+        if depth > 8:
+            return None
+        for r in re.findall(r'#(\d+)', e):
+            c = colour(r, depth + 1)
+            if c:
+                return c
+        return None
+
+    out = collections.Counter()
+    for i, e in ents.items():
+        m = re.match(r"(?:OVER_RIDING_)?STYLED_ITEM\('[^']*',\(([^)]*)\),#(\d+)", e)
+        if m:   # STYLED_ITEM('name', (styles), item), and OVER_RIDING_ adds the item it overrides after
+            item = ents.get(m.group(2), '').split('(', 1)[0]
+            c = next(filter(None, (colour(r) for r in re.findall(r'#(\d+)', m.group(1)))), None)
+            out[(item, c)] += 1
+    return out
+
+
 def step_same(a, b):
-    return _entities(a) == _entities(b)
+    return _entities(a) == _entities(b) and _styles(a) == _styles(b)
 
 
 def png_same(a, b, levels=32):
