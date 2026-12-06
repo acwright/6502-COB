@@ -6,6 +6,10 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','
 from apply import footprints,props,fp_ref,block,status,K,O,FIT,C
 from common import files,load,SCOPE
 H=os.path.dirname(os.path.abspath(__file__));A=load('assignment.json');AUD={(r['repo'],r['board'],r['rev']):r for r in load('audit.json')}
+def fitted(bom):
+    """True when a production bom.csv lists a part JLCPCB fits (a row with an LCSC Part #): the revision has SMD images."""
+    import csv
+    return os.path.exists(bom) and any((r.get('LCSC Part #') or '').strip() for r in csv.DictReader(open(bom,encoding='utf-8-sig',newline='')))
 PHASE={('KIM','KIM Board'),('ACE','ACE Board'),('COB','VGA Card'),('COB','Backplane Pro'),('COB','Clock Card'),('COB','RAM Card'),('VCS','Main Board'),('VCS','VCS Board')}
 CPU={'ACE Board','KIM Board','VCS Board','Main Board','CPU Card','CPU Card Pro','DEV Board'}
 SHARED={'RESB','IRQB','NMIB','RDY','BE','SOB'};BUS=('RESB','IRQB','NMIB','RDY','BE')  # SOB isn't on the bus: tied to VCC or pulled up, either is fine
@@ -62,7 +66,8 @@ for (repo,b),L in sorted(revs.items()):
     d=f'{K}6502-{repo}';rv=f'Rev {r}'
     if not glob.glob(f'{d}/Production/{b}/{rv}/*.zip'): fl.append('zip')
     if not os.path.exists(f'{d}/Schematics/{b}/{rv}/{b}.pdf'): fl.append('schematic PDF')
-    if not os.path.exists(f'{d}/CAD/Images/{b}/{rv}/Front.png'): fl.append('images')
+    smd=('Front SMD','Back SMD') if fitted(f'{d}/Production/{b}/{rv}/bom.csv') else ()
+    if not all(os.path.exists(f'{d}/CAD/Images/{b}/{rv}/{n}.png') for n in ('Front','Back','Front PCB','Back PCB')+smd): fl.append('images')
     if not os.path.exists(f'{d}/BOM/{b}/{rv}/digikey.csv'): fl.append('carts')
     au=AUD.get((repo,b,r),{});names='✓' if 'A.C. Wright Design' in (au.get('silk_label') or '') else (au.get('silk_label') or 'no silk label')
     if st=='drawn' and JLC in t: names=('' if names=='✓' else names+'; ')+'JLCPCB order-number marker'

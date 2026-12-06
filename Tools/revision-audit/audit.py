@@ -24,6 +24,10 @@ KNOWN_UNCONNECTED={}
 KNOWN_COPPER={('Keypad Helper','1.0'):{'gtl':62,'gbl':35},('Storage Card','1.0'):{'gtl':42}}
 KNOWN_NET={('DEV Output Board','1.0'):'Teensy back-side pads',('DEV Output Board','1.1'):'Teensy back-side pads',('Mega Helper','1.0'):'Arduino header pins',('Mega Helper','1.1'):'Arduino header pins',('Flash Helper','1.0'):'Arduino Mega pads with no symbol pin',('Flash Helper','1.1'):'Arduino Mega pads with no symbol pin',('Backplane Pro','1.0'):'J2 shield pin',('DEV Board','1.0'):'J6 shield pads',('DEV Board','1.1'):'J6 shield pads',('Main Board','1.0'):'J3 shield pads'}
 def run(*a): return subprocess.run(a,capture_output=True)
+def fitted(bom):
+    """True when a production bom.csv lists a part JLCPCB fits (a row with an LCSC Part #): the revision has SMD images."""
+    import csv
+    return os.path.exists(bom) and any((r.get('LCSC Part #') or '').strip() for r in csv.DictReader(open(bom,encoding='utf-8-sig',newline='')))
 MODULES={'LCD-16X2','Teensy4.1','Teensy4.0','Waveshare 2.4in LCD Header','Waveshare 2.4in LCD'}   # their outline names them
 def ic_values(t):
     """(reference, surface mount, value shown on silk) for every U footprint that isn't a module."""
@@ -187,7 +191,7 @@ for repo in REPOS:
             v=rev[4:];I=[];t=open(f,errors='replace').read();sf=f[:-4]+'_sch'
             s=open(sf,errors='replace').read() if os.path.exists(sf) else ''
             r=dict(repo=repo[5:],board=board,rev=v,newest=rev==newest)
-            for lab,p in (('schematic',sf),('schematic PDF',f'Schematics/{board}/{rev}/{board}.pdf'),('front image',f'CAD/Images/{board}/{rev}/Front.png'),('back image',f'CAD/Images/{board}/{rev}/Back.png'),('STEP',f'CAD/Models/{board}/{rev}/{board}.step')):
+            for lab,p in (('schematic',sf),('schematic PDF',f'Schematics/{board}/{rev}/{board}.pdf'),('front image',f'CAD/Images/{board}/{rev}/Front.png'),('back image',f'CAD/Images/{board}/{rev}/Back.png'),('front PCB image',f'CAD/Images/{board}/{rev}/Front PCB.png'),('back PCB image',f'CAD/Images/{board}/{rev}/Back PCB.png'),*((('front SMD image',f'CAD/Images/{board}/{rev}/Front SMD.png'),('back SMD image',f'CAD/Images/{board}/{rev}/Back SMD.png')) if fitted(f'Production/{board}/{rev}/bom.csv') else ()),('STEP',f'CAD/Models/{board}/{rev}/{board}.step')):
                 if not os.path.exists(p): I.append('no '+lab)
             zs=[x for x in glob.glob(f'Production/{board}/{rev}/*.zip')]
             if not zs: I.append('no production zip')

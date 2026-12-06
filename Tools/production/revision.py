@@ -8,7 +8,9 @@
                     and never changes.
   schematic_pdf(ctx)  Schematics/<Board>/Rev X/<Board>.pdf
   step(ctx)           CAD/Models/<Board>/Rev X/<Board>.step
-  images(ctx)         CAD/Images/<Board>/Rev X/: Front, Back, and each Transparent (board-images/render.py)
+  images(ctx)         CAD/Images/<Board>/Rev X/: Front and Back, fully populated; Front SMD and Back SMD, as it comes
+                      from the factory, for a revision whose bom.csv has an LCSC Part #; Front PCB and Back PCB, the
+                      bare board (board-images/render.py). An SMD pair a revision no longer has goes.
 
 KiCad stamps the time into the zip's files and the PDF, OpenCASCADE orders a STEP model as it pleases, and an image
 saved by another Pillow compresses differently, so the file that's there is kept when the new one is the same in all
@@ -94,7 +96,8 @@ def images(ctx):
     with tempfile.TemporaryDirectory() as tmp:
         render.one(ctx.repo, b, r, tmp)
         out = {}
-        for n in ('Front', 'Back', 'Front Transparent', 'Back Transparent'):
+        for n in render.NAMES:
             rel = f'CAD/Images/{b}/Rev {r}/{n}.png'
-            out[rel] = same.keep(ctx, rel, open(f'{tmp}/{n}.png', 'rb').read(), same.png_same)
+            f = f'{tmp}/{n}.png'
+            out[rel] = same.keep(ctx, rel, open(f, 'rb').read(), same.png_same) if os.path.exists(f) else None
         return out

@@ -185,18 +185,16 @@
    ]
   },
   "board-images": {
-   "about": "A board revision's images, front and back, on white and transparent (production/revision.py:images, board-images/render.py).",
+   "about": "A board revision's images on white, front and back, in three states: Front.png and Back.png fully populated; Front SMD.png and Back SMD.png as it comes from the factory, with only the parts its bom.csv gives an LCSC Part #, for a revision that has any; Front PCB.png and Back PCB.png the bare board (production/revision.py:images, board-images/render.py).",
    "each": "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
    "inputs": [
     "Hardware/{board}/Rev {rev}/{board}.kicad_pcb",
     "Hardware/{board}/Rev {rev}/{board}.kicad_pro",
+    "Production/{board}/Rev {rev}/bom.csv",
     "Models/"
    ],
    "outputs": [
-    "CAD/Images/{board}/Rev {rev}/Front.png",
-    "CAD/Images/{board}/Rev {rev}/Back.png",
-    "CAD/Images/{board}/Rev {rev}/Front Transparent.png",
-    "CAD/Images/{board}/Rev {rev}/Back Transparent.png"
+    "CAD/Images/{board}/Rev {rev}/*.png"
    ],
    "code": [
     "Tools/production/revision.py",
@@ -205,7 +203,8 @@
    ],
    "make": "production/revision.py:images",
    "needs": [
-    "module-model"
+    "module-model",
+    "production"
    ]
   },
   "audit": {
