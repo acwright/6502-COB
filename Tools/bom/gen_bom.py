@@ -26,7 +26,11 @@ def L_lc(p): return f"[{p}](https://www.lcsc.com/search?q={p})" if p else ''
 def L_ot(o):
     if not o: return ''
     if not o.startswith('http'): return o
-    h=urllib.parse.urlparse(o).netloc.replace('www.','');n=RULES['shops'].get(h,h)
+    u=urllib.parse.urlparse(o);h=u.netloc.replace('www.','');n=RULES['shops'].get(h,h)
+    # A through-hole part the builder buys from LCSC keeps its number here, not in the catalogue's lcsc: that one becomes
+    # the KiCad LCSC field, which puts the part in the JLCPCB bom.csv for the factory to fit. It reads as an lcsc one does.
+    q=urllib.parse.parse_qs(u.query).get('q')
+    if h=='lcsc.com' and q: return 'LCSC '+L_lc(q[0])
     return f'[{n}]({o})'
 def other_cell(e):
     c=[]

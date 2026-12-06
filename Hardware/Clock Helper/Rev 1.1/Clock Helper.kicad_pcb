@@ -478,7 +478,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318868"
+		(property "LCSC" ""
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -530,7 +530,7 @@
 				)
 			)
 		)
-		(property "Other" ""
+		(property "Other" "https://www.lcsc.com/search?q=C318868"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -738,7 +738,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318871"
+		(property "LCSC" ""
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -790,7 +790,7 @@
 				)
 			)
 		)
-		(property "Other" ""
+		(property "Other" "https://www.lcsc.com/search?q=C318871"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1992,7 +1992,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318868"
+		(property "LCSC" ""
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2044,7 +2044,7 @@
 				)
 			)
 		)
-		(property "Other" ""
+		(property "Other" "https://www.lcsc.com/search?q=C318868"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")

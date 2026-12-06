@@ -2973,8 +2973,8 @@
   "digikey_stock": null,
   "mouser": null,
   "mouser_stock": null,
-  "lcsc": "C318871",
-  "other": null,
+  "lcsc": null,
+  "other": "https://www.lcsc.com/search?q=C318871",
   "note": "Momentary, for STEP. LCSC only.",
   "review": null,
   "jameco": null
@@ -2989,8 +2989,8 @@
   "digikey_stock": null,
   "mouser": null,
   "mouser_stock": null,
-  "lcsc": "C318868",
-  "other": null,
+  "lcsc": null,
+  "other": "https://www.lcsc.com/search?q=C318868",
   "note": "Latching. LCSC only.",
   "review": null,
   "jameco": null
