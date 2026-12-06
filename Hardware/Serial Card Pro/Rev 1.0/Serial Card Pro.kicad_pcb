@@ -2205,7 +2205,7 @@
 		(path "/00000000-0000-0000-0000-00006070b7be")
 		(sheetname "Root")
 		(sheetfile "Serial Card Pro.kicad_sch")
-		(attr exclude_from_pos_files)
+		(attr through_hole exclude_from_pos_files)
 		(fp_line
 			(start -15.39748 2.79908)
 			(end 15.39748 2.79908)
