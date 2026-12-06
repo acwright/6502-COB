@@ -50,9 +50,10 @@ EXTRA=_per('extra',lambda rows:[(x['part'],x['digikey'],x['mouser'],x['qty'],x['
 SKIP=_per('skip',set);EXTRA_NOTE=_per('note');EXTRA_STRIP=_per('strip')
 REF_NOTE={(*k,ref):t for k,v in _per('notes').items() for ref,t in v.items()}
 REF_ISSUE={(*k,ref):t for k,v in _per('issues').items() for ref,t in v.items()}
-# Shunts, from Tools/data/jumpers.json: one row per revision, for every header a builder fits a shunt on
+# Shunts, from Tools/data/jumpers.json: one row per revision, for every header a builder fits a shunt on; the part is the
+# catalogue's "shunt-2.54"
 def _shunts():
-    import json as _j
+    S=C['shunt-2.54'];row=(f"Shunt, 2.54 mm, white: {part_name(S)}",S['digikey'],S['mouser'])
     acc=collections.OrderedDict()
     for e in load('jumpers.json'):
         if not e.get('shunts'): continue
@@ -60,7 +61,7 @@ def _shunts():
         for rev in e['revs']:
             n,refs=acc.get((e['repo'],e['board'],rev),(0,[]));acc[(e['repo'],e['board'],rev)]=(n+e['shunts'],refs+[ref])
     for k,(n,refs) in acc.items():
-        EXTRA[k]=[x for x in EXTRA.get(k,[]) if not x[0].startswith('Shunt')]+[('Shunt, 2.54 mm','S9337-ND','',n,', '.join(sorted(refs,key=nat)),'')]
+        EXTRA[k]=[x for x in EXTRA.get(k,[]) if not x[0].startswith('Shunt')]+[(*row,n,', '.join(sorted(refs,key=nat)),'')]
 _shunts()
 def rev_rows(repo,board,rev,path):
     t=open(path,encoding='utf-8',newline='').read();rows=collections.OrderedDict();socks=collections.defaultdict(list);dnp=[];pins=collections.Counter();MPINS[(repo,board,rev)]=0

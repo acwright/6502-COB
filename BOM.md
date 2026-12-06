@@ -337,6 +337,7 @@ Cart files: [digikey.csv](BOM/Backplane%20Pro/Rev%201.1/digikey.csv), [mouser.cs
 - **D1:** Green shown. The colour is the builder's choice.
 - **J1:** Replaces GCT DCJ200-10-A-K1-K, now obsolete, which older builds used. Its pads and body match this footprint on the datasheet. No board has been built with it yet.
 - **J9:** Male box header with a keying notch, for a 40-way ribbon cable.
+- **SW2:** 5 mm tall, from the board to the top of its button. 6 mm switches come in many heights, and a printed button over one is drawn for this height.
 
 ### Backplane Pro Rev 1.0
 
@@ -613,6 +614,7 @@ Cart files: [digikey.csv](BOM/Clock%20Card/Rev%201.1/digikey.csv), [mouser.csv](
 
 - **D1:** Green shown. The colour is the builder's choice.
 - **J2:** Replaces GCT DCJ200-10-A-K1-K, now obsolete, which older builds used. Its pads and body match this footprint on the datasheet. No board has been built with it yet.
+- **SW1:** 5 mm tall, from the board to the top of its button. 6 mm switches come in many heights, and a printed button over one is drawn for this height.
 
 ### Clock Card Rev 1.0
 
@@ -642,6 +644,7 @@ Cart files: [digikey.csv](BOM/Clock%20Card/Rev%201.0/digikey.csv), [mouser.csv](
 
 - **D1:** Green shown. The colour is the builder's choice.
 - **J2:** Replaces GCT DCJ200-10-A-K1-K, now obsolete, which older builds used. Its pads and body match this footprint on the datasheet. No board has been built with it yet.
+- **SW1:** 5 mm tall, from the board to the top of its button. 6 mm switches come in many heights, and a printed button over one is drawn for this height.
 
 
 ## Clock Helper
@@ -777,7 +780,7 @@ Cart files: [digikey.csv](BOM/GPIO%20Card/Rev%201.1/digikey.csv), [mouser.csv](B
 | U1 | 1 | 74HC138 | Nexperia USA Inc. 74HC138D,653 | [1727-2781-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2781-1-ND) | [771-74HC138D-T](https://www.mouser.com/ProductDetail/771-74HC138D-T) | LCSC [C5602](https://www.lcsc.com/search?q=C5602) | Yes |
 | U2 | 1 | W65C22N | Western Design Center (WDC) W65C22N6TPG-14 |  | [955-W65C22N6TPG-14](https://www.mouser.com/ProductDetail/955-W65C22N6TPG-14) |  | |
 | U2 | 1 | Socket | IC socket, 40-pin, 0.6 in | [3M5471-ND](https://www.digikey.com/en/products/filter?keywords=3M5471-ND) | [517-4840-6000-CP](https://www.mouser.com/ProductDetail/517-4840-6000-CP) | | |
-| J2 | 1 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J2 | 1 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -799,7 +802,7 @@ Cart files: [digikey.csv](BOM/GPIO%20Card/Rev%201.0/digikey.csv), [mouser.csv](B
 | U1 | 1 | 74HC138 | Nexperia USA Inc. 74HC138D,653 | [1727-2781-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2781-1-ND) | [771-74HC138D-T](https://www.mouser.com/ProductDetail/771-74HC138D-T) | LCSC [C5602](https://www.lcsc.com/search?q=C5602) | Yes |
 | U2 | 1 | 65C22 | Western Design Center (WDC) W65C22N6TPG-14 |  | [955-W65C22N6TPG-14](https://www.mouser.com/ProductDetail/955-W65C22N6TPG-14) |  | |
 | U2 | 1 | Socket | IC socket, 40-pin, 0.6 in | [3M5471-ND](https://www.digikey.com/en/products/filter?keywords=3M5471-ND) | [517-4840-6000-CP](https://www.mouser.com/ProductDetail/517-4840-6000-CP) | | |
-| J2 | 1 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J2 | 1 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -838,6 +841,7 @@ Cart files: [digikey.csv](BOM/GPIO%20Helper/Rev%201.1/digikey.csv), [mouser.csv]
 | SW8 | 1 | PA0 | Same Sky (Formerly CUI Devices) TS02-66-50-BK-160-LCR-D | [2223-TS02-66-50-BK-160-LCR-D-ND](https://www.digikey.com/en/products/filter?keywords=2223-TS02-66-50-BK-160-LCR-D-ND) | [179-TS026650BK160LCR](https://www.mouser.com/ProductDetail/179-TS026650BK160LCR) |  |
 
 - **D1–D8:** Green shown. The colour is the builder's choice.
+- **SW1–SW8:** 5 mm tall, from the board to the top of its button. 6 mm switches come in many heights, and a printed button over one is drawn for this height.
 
 ### GPIO Helper Rev 1.0
 
@@ -869,6 +873,7 @@ Cart files: [digikey.csv](BOM/GPIO%20Helper/Rev%201.0/digikey.csv), [mouser.csv]
 | SW8 | 1 | PA0 | Same Sky (Formerly CUI Devices) TS02-66-50-BK-160-LCR-D | [2223-TS02-66-50-BK-160-LCR-D-ND](https://www.digikey.com/en/products/filter?keywords=2223-TS02-66-50-BK-160-LCR-D-ND) | [179-TS026650BK160LCR](https://www.mouser.com/ProductDetail/179-TS026650BK160LCR) |  |
 
 - **D1–D8:** Green shown. The colour is the builder's choice.
+- **SW1–SW8:** 5 mm tall, from the board to the top of its button. 6 mm switches come in many heights, and a printed button over one is drawn for this height.
 
 
 ## Joystick Helper
@@ -1002,7 +1007,7 @@ Cart files: [digikey.csv](BOM/LCD%20Card/Rev%201.1/digikey.csv), [mouser.csv](BO
 | U3 | 1 | 74HC138 | Nexperia USA Inc. 74HC138D,653 | [1727-2781-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2781-1-ND) | [771-74HC138D-T](https://www.mouser.com/ProductDetail/771-74HC138D-T) | LCSC [C5602](https://www.lcsc.com/search?q=C5602) | Yes |
 | VR1 | 1 | 10k | Bourns Inc. 3386F-1-103LF | [3386F-103LF-ND](https://www.digikey.com/en/products/filter?keywords=3386F-103LF-ND) | [652-3386F-1-103LF](https://www.mouser.com/ProductDetail/652-3386F-1-103LF) |  | |
 | U1 | 1 | Socket | IC socket, 40-pin, 0.6 in | [3M5471-ND](https://www.digikey.com/en/products/filter?keywords=3M5471-ND) | [517-4840-6000-CP](https://www.mouser.com/ProductDetail/517-4840-6000-CP) | | |
-| J3 | 1 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J3 | 1 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1028,7 +1033,7 @@ Cart files: [digikey.csv](BOM/LCD%20Card/Rev%201.0/digikey.csv), [mouser.csv](BO
 | U3 | 1 | 74HC138 | Nexperia USA Inc. 74HC138D,653 | [1727-2781-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2781-1-ND) | [771-74HC138D-T](https://www.mouser.com/ProductDetail/771-74HC138D-T) | LCSC [C5602](https://www.lcsc.com/search?q=C5602) | Yes |
 | VR1 | 1 | 10k | Bourns Inc. 3386F-1-103LF | [3386F-103LF-ND](https://www.digikey.com/en/products/filter?keywords=3386F-103LF-ND) | [652-3386F-1-103LF](https://www.mouser.com/ProductDetail/652-3386F-1-103LF) |  | |
 | U1 | 1 | Socket | IC socket, 40-pin, 0.6 in | [3M5471-ND](https://www.digikey.com/en/products/filter?keywords=3M5471-ND) | [517-4840-6000-CP](https://www.mouser.com/ProductDetail/517-4840-6000-CP) | | |
-| J3 | 1 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J3 | 1 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1221,7 +1226,7 @@ Cart files: [digikey.csv](BOM/RAM%20Card/Rev%201.1/digikey.csv), [mouser.csv](BO
 | U7 | 1 | 74HC138 | Nexperia USA Inc. 74HC138D,653 | [1727-2781-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2781-1-ND) | [771-74HC138D-T](https://www.mouser.com/ProductDetail/771-74HC138D-T) | LCSC [C5602](https://www.lcsc.com/search?q=C5602) | Yes |
 | U8 | 1 | 74HC02 | Nexperia USA Inc. 74HC02D,653 | [1727-2774-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2774-1-ND) | [771-74HC02D-T](https://www.mouser.com/ProductDetail/771-74HC02D-T) | LCSC [C5588](https://www.lcsc.com/search?q=C5588) | Yes |
 | U1 | 1 | Socket | IC socket, 32-pin, 0.6 in | [3M5470-ND](https://www.digikey.com/en/products/filter?keywords=3M5470-ND) | [517-4832-6000-CP](https://www.mouser.com/ProductDetail/517-4832-6000-CP) | | |
-| J3 | 2 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J3 | 2 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1247,7 +1252,7 @@ Cart files: [digikey.csv](BOM/RAM%20Card/Rev%201.0/digikey.csv), [mouser.csv](BO
 | U5 | 1 | 74HC30 | Nexperia USA Inc. 74HC30D,653 | [1727-3066-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-3066-1-ND) | [771-74HC30D-T](https://www.mouser.com/ProductDetail/771-74HC30D-T) | LCSC [C19818870](https://www.lcsc.com/search?q=C19818870) | Yes |
 | U7 | 1 | 74HC138 | Nexperia USA Inc. 74HC138D,653 | [1727-2781-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2781-1-ND) | [771-74HC138D-T](https://www.mouser.com/ProductDetail/771-74HC138D-T) | LCSC [C5602](https://www.lcsc.com/search?q=C5602) | Yes |
 | U1 | 1 | Socket | IC socket, 32-pin, 0.6 in | [3M5470-ND](https://www.digikey.com/en/products/filter?keywords=3M5470-ND) | [517-4832-6000-CP](https://www.mouser.com/ProductDetail/517-4832-6000-CP) | | |
-| J3 | 2 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J3 | 2 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1295,7 +1300,7 @@ Cart files: [digikey.csv](BOM/RTC%20Card/Rev%201.1/digikey.csv), [mouser.csv](BO
 | U2, U3 | 2 | 74HC138 | Nexperia USA Inc. 74HC138D,653 | [1727-2781-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2781-1-ND) | [771-74HC138D-T](https://www.mouser.com/ProductDetail/771-74HC138D-T) | LCSC [C5602](https://www.lcsc.com/search?q=C5602) | Yes |
 | Y1 | 1 | 32.768 kHz | Abracon LLC AB26T-32.768KHZ-6 | [535-AB26T-32.768KHZ-6CT-ND](https://www.digikey.com/en/products/filter?keywords=535-AB26T-32.768KHZ-6CT-ND) | [815-AB26T-32.768K-6](https://www.mouser.com/ProductDetail/815-AB26T-32.768K-6) |  | |
 | U1 | 1 | Socket | IC socket, 28-pin, 0.6 in | [3M5481-ND](https://www.digikey.com/en/products/filter?keywords=3M5481-ND) | [517-4828-6004-CP](https://www.mouser.com/ProductDetail/517-4828-6004-CP) | | |
-| J3, J4 | 2 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J3, J4 | 2 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1324,7 +1329,7 @@ Cart files: [digikey.csv](BOM/RTC%20Card/Rev%201.0/digikey.csv), [mouser.csv](BO
 | U1 | 1 | DS1511Y | Maxim DS1511Y+ | [DS1511Y+-ND](https://www.digikey.com/en/products/filter?keywords=DS1511Y%2B-ND) | [700-DS1511Y](https://www.mouser.com/ProductDetail/700-DS1511Y) |  | |
 | U2, U3 | 2 | 74HC138 | Nexperia USA Inc. 74HC138D,653 | [1727-2781-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2781-1-ND) | [771-74HC138D-T](https://www.mouser.com/ProductDetail/771-74HC138D-T) | LCSC [C5602](https://www.lcsc.com/search?q=C5602) | Yes |
 | U1 | 1 | Socket | IC socket, 28-pin, 0.6 in | [3M5481-ND](https://www.digikey.com/en/products/filter?keywords=3M5481-ND) | [517-4828-6004-CP](https://www.mouser.com/ProductDetail/517-4828-6004-CP) | | |
-| J3, J4 | 2 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J3, J4 | 2 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1356,7 +1361,7 @@ Cart files: [digikey.csv](BOM/Serial%20Card%20Pro/Rev%201.1/digikey.csv), [mouse
 | U4 | 1 | R6551AP | Rockwell R6551AP |  |  | [Jameco 43318](https://www.jameco.com/z/R6551AP-Rockwell-IC-6551-Asynchronous-Communication-Interface-Adapter-DIP-28-pin_43318.html) | |
 | Y1 | 1 | 1.8432 MHz | Abracon LLC AB-1.8432MHZ-B2 | [535-9009-ND](https://www.digikey.com/en/products/filter?keywords=535-9009-ND) | [815-AB-1.8432-B2](https://www.mouser.com/ProductDetail/815-AB-1.8432-B2) |  | |
 | U4 | 1 | Socket | IC socket, 28-pin, 0.6 in | [3M5481-ND](https://www.digikey.com/en/products/filter?keywords=3M5481-ND) | [517-4828-6004-CP](https://www.mouser.com/ProductDetail/517-4828-6004-CP) | | |
-| J3, J4 | 2 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J3, J4 | 2 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1384,7 +1389,7 @@ Cart files: [digikey.csv](BOM/Serial%20Card%20Pro/Rev%201.0/digikey.csv), [mouse
 | U4 | 1 | 6551 | Rockwell R6551AP |  |  | [Jameco 43318](https://www.jameco.com/z/R6551AP-Rockwell-IC-6551-Asynchronous-Communication-Interface-Adapter-DIP-28-pin_43318.html) | |
 | Y1 | 1 | 1.8432 MHz | Abracon LLC AB-1.8432MHZ-B2 | [535-9009-ND](https://www.digikey.com/en/products/filter?keywords=535-9009-ND) | [815-AB-1.8432-B2](https://www.mouser.com/ProductDetail/815-AB-1.8432-B2) |  | |
 | U4 | 1 | Socket | IC socket, 28-pin, 0.6 in | [3M5481-ND](https://www.digikey.com/en/products/filter?keywords=3M5481-ND) | [517-4828-6004-CP](https://www.mouser.com/ProductDetail/517-4828-6004-CP) | | |
-| J3, J4 | 2 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J3, J4 | 2 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1415,7 +1420,7 @@ Cart files: [digikey.csv](BOM/Serial%20Card/Rev%201.1/digikey.csv), [mouser.csv]
 | U3 | 1 | R6551AP | Rockwell R6551AP |  |  | [Jameco 43318](https://www.jameco.com/z/R6551AP-Rockwell-IC-6551-Asynchronous-Communication-Interface-Adapter-DIP-28-pin_43318.html) | |
 | Y1 | 1 | 1.8432 MHz | Abracon LLC AB-1.8432MHZ-B2 | [535-9009-ND](https://www.digikey.com/en/products/filter?keywords=535-9009-ND) | [815-AB-1.8432-B2](https://www.mouser.com/ProductDetail/815-AB-1.8432-B2) |  | |
 | U3 | 1 | Socket | IC socket, 28-pin, 0.6 in | [3M5481-ND](https://www.digikey.com/en/products/filter?keywords=3M5481-ND) | [517-4828-6004-CP](https://www.mouser.com/ProductDetail/517-4828-6004-CP) | | |
-| J3, J4 | 2 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J3, J4 | 2 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1443,7 +1448,7 @@ Cart files: [digikey.csv](BOM/Serial%20Card/Rev%201.0/digikey.csv), [mouser.csv]
 | U3 | 1 | 6551 | Rockwell R6551AP |  |  | [Jameco 43318](https://www.jameco.com/z/R6551AP-Rockwell-IC-6551-Asynchronous-Communication-Interface-Adapter-DIP-28-pin_43318.html) | |
 | Y1 | 1 | 1.8432 MHz | Abracon LLC AB-1.8432MHZ-B2 | [535-9009-ND](https://www.digikey.com/en/products/filter?keywords=535-9009-ND) | [815-AB-1.8432-B2](https://www.mouser.com/ProductDetail/815-AB-1.8432-B2) |  | |
 | U3 | 1 | Socket | IC socket, 28-pin, 0.6 in | [3M5481-ND](https://www.digikey.com/en/products/filter?keywords=3M5481-ND) | [517-4828-6004-CP](https://www.mouser.com/ProductDetail/517-4828-6004-CP) | | |
-| J3, J4 | 2 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J3, J4 | 2 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1472,7 +1477,7 @@ Cart files: [digikey.csv](BOM/Sound%20Card/Rev%201.1/digikey.csv), [mouser.csv](
 | U1 | 1 | ARMSID | Retrocomp ARMSID |  |  | [Retrocomp](https://retrocomp.cz/produkt?id=2) | |
 | U2 | 1 | 74HC138 | Nexperia USA Inc. 74HC138D,653 | [1727-2781-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2781-1-ND) | [771-74HC138D-T](https://www.mouser.com/ProductDetail/771-74HC138D-T) | LCSC [C5602](https://www.lcsc.com/search?q=C5602) | Yes |
 | U1 | 1 | Socket | IC socket, 28-pin, 0.6 in | [3M5481-ND](https://www.digikey.com/en/products/filter?keywords=3M5481-ND) | [517-4828-6004-CP](https://www.mouser.com/ProductDetail/517-4828-6004-CP) | | |
-| J5 | 1 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J5 | 1 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1496,7 +1501,7 @@ Cart files: [digikey.csv](BOM/Sound%20Card/Rev%201.0/digikey.csv), [mouser.csv](
 | U1 | 1 | 6581 | Retrocomp ARMSID |  |  | [Retrocomp](https://retrocomp.cz/produkt?id=2) | |
 | U2 | 1 | 74HC138 | Nexperia USA Inc. 74HC138D,653 | [1727-2781-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2781-1-ND) | [771-74HC138D-T](https://www.mouser.com/ProductDetail/771-74HC138D-T) | LCSC [C5602](https://www.lcsc.com/search?q=C5602) | Yes |
 | U1 | 1 | Socket | IC socket, 28-pin, 0.6 in | [3M5481-ND](https://www.digikey.com/en/products/filter?keywords=3M5481-ND) | [517-4828-6004-CP](https://www.mouser.com/ProductDetail/517-4828-6004-CP) | | |
-| J5 | 1 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J5 | 1 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1531,7 +1536,7 @@ Cart files: [digikey.csv](BOM/Storage%20Card%20Pro/Rev%201.1/digikey.csv), [mous
 | U5 | 1 | AP2112K-3.3 | Diodes Incorporated AP2112K-3.3TRG1 | [AP2112K-3.3TRG1DICT-ND](https://www.digikey.com/en/products/filter?keywords=AP2112K-3.3TRG1DICT-ND) | [621-AP2112K-3.3TRG1](https://www.mouser.com/ProductDetail/621-AP2112K-3.3TRG1) | LCSC [C51118](https://www.lcsc.com/search?q=C51118) | Yes |
 | U6 | 1 | 74LVC541 | Nexperia USA Inc. 74LVC541APW,118 | [1727-6370-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-6370-1-ND) | [771-74LVC541APW-T](https://www.mouser.com/ProductDetail/771-74LVC541APW-T) | LCSC [C113281](https://www.lcsc.com/search?q=C113281) | Yes |
 | U8 | 1 | 74HCT00 | Texas Instruments SN74HCT00DR | [296-14860-1-ND](https://www.digikey.com/en/products/filter?keywords=296-14860-1-ND) | [595-SN74HCT00DR](https://www.mouser.com/ProductDetail/595-SN74HCT00DR) | LCSC [C6764](https://www.lcsc.com/search?q=C6764) | Yes |
-| J5 | 1 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J5 | 1 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1562,7 +1567,7 @@ Cart files: [digikey.csv](BOM/Storage%20Card/Rev%201.1/digikey.csv), [mouser.csv
 | R5, R6 | 2 | 330 | YAGEO RC0805FR-07330RL | [311-330CRCT-ND](https://www.digikey.com/en/products/filter?keywords=311-330CRCT-ND) | [603-RC0805FR-07330RL](https://www.mouser.com/ProductDetail/603-RC0805FR-07330RL) | LCSC [C17630](https://www.lcsc.com/search?q=C17630) | Yes |
 | U1 | 1 | 74HC00 | Nexperia USA Inc. 74HC00D,653 | [1727-2773-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2773-1-ND) | [771-74HC00D-T](https://www.mouser.com/ProductDetail/771-74HC00D-T) | LCSC [C5586](https://www.lcsc.com/search?q=C5586) | Yes |
 | U2 | 1 | 74HC138 | Nexperia USA Inc. 74HC138D,653 | [1727-2781-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2781-1-ND) | [771-74HC138D-T](https://www.mouser.com/ProductDetail/771-74HC138D-T) | LCSC [C5602](https://www.lcsc.com/search?q=C5602) | Yes |
-| J2 | 1 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J2 | 1 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1583,7 +1588,7 @@ Cart files: [digikey.csv](BOM/Storage%20Card/Rev%201.0/digikey.csv), [mouser.csv
 | R5, R6 | 2 | 330 | YAGEO RC0805FR-07330RL | [311-330CRCT-ND](https://www.digikey.com/en/products/filter?keywords=311-330CRCT-ND) | [603-RC0805FR-07330RL](https://www.mouser.com/ProductDetail/603-RC0805FR-07330RL) | LCSC [C17630](https://www.lcsc.com/search?q=C17630) | Yes |
 | U1 | 1 | 74HC00 | Nexperia USA Inc. 74HC00D,653 | [1727-2773-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2773-1-ND) | [771-74HC00D-T](https://www.mouser.com/ProductDetail/771-74HC00D-T) | LCSC [C5586](https://www.lcsc.com/search?q=C5586) | Yes |
 | U2 | 1 | 74HC138 | Nexperia USA Inc. 74HC138D,653 | [1727-2781-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2781-1-ND) | [771-74HC138D-T](https://www.mouser.com/ProductDetail/771-74HC138D-T) | LCSC [C5602](https://www.lcsc.com/search?q=C5602) | Yes |
-| J2 | 1 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J2 | 1 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1608,7 +1613,7 @@ Cart files: [digikey.csv](BOM/VERA%20Helper/Rev%201.1/digikey.csv), [mouser.csv]
 | J6 | 1 | Conn_02x08_Odd_Even | Pin header 2×8, 2.54 mm, cut from a strip | [S2011EC-40-ND](https://www.digikey.com/en/products/filter?keywords=S2011EC-40-ND) | [649-67996-140HLF](https://www.mouser.com/ProductDetail/649-67996-140HLF) |  |
 | U1, U2 | 2 | 74HC138 | Texas Instruments SN74HC138N | [296-1575-5-ND](https://www.digikey.com/en/products/filter?keywords=296-1575-5-ND) | [595-SN74HC138N](https://www.mouser.com/ProductDetail/595-SN74HC138N) |  |
 | U1, U2 | 2 | Socket | IC socket, 16-pin, 0.3 in | [3M5475-ND](https://www.digikey.com/en/products/filter?keywords=3M5475-ND) | [517-4816-3004-CP](https://www.mouser.com/ProductDetail/517-4816-3004-CP) | |
-| J5, J6 | 2 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  |
+| J5, J6 | 2 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1633,7 +1638,7 @@ Cart files: [digikey.csv](BOM/VERA%20Helper/Rev%201.0/digikey.csv), [mouser.csv]
 | J6 | 1 | Conn_02x08_Odd_Even | Pin header 2×8, 2.54 mm, cut from a strip | [S2011EC-40-ND](https://www.digikey.com/en/products/filter?keywords=S2011EC-40-ND) | [649-67996-140HLF](https://www.mouser.com/ProductDetail/649-67996-140HLF) |  |
 | U1, U2 | 2 | 74HC138 | Texas Instruments SN74HC138N | [296-1575-5-ND](https://www.digikey.com/en/products/filter?keywords=296-1575-5-ND) | [595-SN74HC138N](https://www.mouser.com/ProductDetail/595-SN74HC138N) |  |
 | U1, U2 | 2 | Socket | IC socket, 16-pin, 0.3 in | [3M5475-ND](https://www.digikey.com/en/products/filter?keywords=3M5475-ND) | [517-4816-3004-CP](https://www.mouser.com/ProductDetail/517-4816-3004-CP) | |
-| J5, J6 | 2 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  |
+| J5, J6 | 2 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1658,7 +1663,7 @@ Cart files: [digikey.csv](BOM/VGA%20Card/Rev%201.1/digikey.csv), [mouser.csv](BO
 | U1 | 1 | Pico9918A | Pico9918A, DIP-40_W15.24mm |  |  | [Tindie](https://www.tindie.com/products/visrealm/pico9918-pro/) | |
 | U2, U3 | 2 | 74HC138 | Nexperia USA Inc. 74HC138D,653 | [1727-2781-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2781-1-ND) | [771-74HC138D-T](https://www.mouser.com/ProductDetail/771-74HC138D-T) | LCSC [C5602](https://www.lcsc.com/search?q=C5602) | Yes |
 | U1 | 1 | Socket | IC socket, 40-pin, 0.6 in | [3M5471-ND](https://www.digikey.com/en/products/filter?keywords=3M5471-ND) | [517-4840-6000-CP](https://www.mouser.com/ProductDetail/517-4840-6000-CP) | | |
-| J2, J3 | 2 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J2, J3 | 2 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1676,7 +1681,7 @@ Cart files: [digikey.csv](BOM/VGA%20Card/Rev%201.0/digikey.csv), [mouser.csv](BO
 | J3 | 1 | Conn_02x08_Odd_Even | Pin header 2×8, 2.54 mm, cut from a strip | [S2011EC-40-ND](https://www.digikey.com/en/products/filter?keywords=S2011EC-40-ND) | [649-67996-140HLF](https://www.mouser.com/ProductDetail/649-67996-140HLF) |  | |
 | U1 | 1 | Pico9918A | Pico9918A, DIP-40_W15.24mm |  |  | [Tindie](https://www.tindie.com/products/visrealm/pico9918-pro/) | |
 | U2, U3 | 2 | 74HC138 | Nexperia USA Inc. 74HC138D,653 | [1727-2781-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2781-1-ND) | [771-74HC138D-T](https://www.mouser.com/ProductDetail/771-74HC138D-T) | LCSC [C5602](https://www.lcsc.com/search?q=C5602) | Yes |
-| J2, J3 | 2 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J2, J3 | 2 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1711,7 +1716,7 @@ Cart files: [digikey.csv](BOM/Video%20Card/Rev%201.1/digikey.csv), [mouser.csv](
 | Y1 | 1 | 10.738635 MHz | CTS MP107-E | [CTX1443-ND](https://www.digikey.com/en/products/filter?keywords=CTX1443-ND) | [774-MP107-E](https://www.mouser.com/ProductDetail/774-MP107-E) |  | |
 | U7 | 1 | Socket | IC socket, 28-pin, 0.6 in | [3M5481-ND](https://www.digikey.com/en/products/filter?keywords=3M5481-ND) | [517-4828-6004-CP](https://www.mouser.com/ProductDetail/517-4828-6004-CP) | | |
 | U1 | 1 | Socket | IC socket, 40-pin, 0.6 in | [3M5471-ND](https://www.digikey.com/en/products/filter?keywords=3M5471-ND) | [517-4840-6000-CP](https://www.mouser.com/ProductDetail/517-4840-6000-CP) | | |
-| J1, J3 | 2 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J1, J3 | 2 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
@@ -1744,7 +1749,7 @@ Cart files: [digikey.csv](BOM/Video%20Card/Rev%201.0/digikey.csv), [mouser.csv](
 | U7 | 1 | AS6C62256 | Alliance Memory AS6C62256-55PCN | [1450-1033-ND](https://www.digikey.com/en/products/filter?keywords=1450-1033-ND) | [913-AS6C62256-55PCN](https://www.mouser.com/ProductDetail/913-AS6C62256-55PCN) |  | |
 | U8 | 1 | 74HCT04 | Nexperia USA Inc. 74HCT04D,653 | [1727-2830-1-ND](https://www.digikey.com/en/products/filter?keywords=1727-2830-1-ND) | [771-74HCT04D-T](https://www.mouser.com/ProductDetail/771-74HCT04D-T) | LCSC [C672096](https://www.lcsc.com/search?q=C672096) | Yes |
 | Y1 | 1 | 10.738635 MHz | CTS MP107-E | [CTX1443-ND](https://www.digikey.com/en/products/filter?keywords=CTX1443-ND) | [774-MP107-E](https://www.mouser.com/ProductDetail/774-MP107-E) |  | |
-| J1, J3 | 2 | | Shunt, 2.54 mm | [S9337-ND](https://www.digikey.com/en/products/filter?keywords=S9337-ND) |  |  | |
+| J1, J3 | 2 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  | |
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
