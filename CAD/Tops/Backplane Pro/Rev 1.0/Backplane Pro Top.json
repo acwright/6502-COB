@@ -38,7 +38,7 @@
   {"at": [94.001, 6.004], "d": 3.2, "mount": true, "for": "the mounting holes, an M3 screw into each standoff"},
   {"at": [94.001, 94.004], "d": 3.2, "mount": true, "for": "the mounting holes, an M3 screw into each standoff"},
   {"at": [6.001, 6.004], "d": 3.2, "mount": true, "for": "the mounting holes, an M3 screw into each standoff"},
-  {"at": [65.026, 94.304], "d": 3.3, "mount": false, "for": "the reset button, under the printed Reset Button"}
+  {"at": [65.026, 94.304], "d": 3.3, "mount": false, "for": "the reset button, under the printed SMD Reset Button"}
  ],
  "covers": [],
  "derived": {

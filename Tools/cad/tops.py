@@ -254,9 +254,11 @@ class Top:
                 self.add([p['ref']], kind, body, f"{p['fpid'].split(':')[-1]}" + (', reaches into the top' if reaches else ''))
             elif ('SW_PUSH' in p['fpid'] or 'Tact Switch' in p['fpid']) and 'RESET' in p['value'].upper():
                 c = self.tb(p['pads'])
-                d = self.std['openings']['reset_button']['hole']
-                self.holes.append({'refs': [p['ref']], 'x': (c[0] + c[2]) / 2, 'y': (c[1] + c[3]) / 2, 'd': d,
-                                   'why': 'the reset button, under the printed Reset Button'})
+                rb = self.std['openings']['reset_button']
+                # the printed part that presses it: the Reset Button, or the one drawn for a lower switch's footprint
+                printed = rb.get('printed_part_by_footprint', {}).get(p['fpid'].split(':')[-1], rb['printed_part'])
+                self.holes.append({'refs': [p['ref']], 'x': (c[0] + c[2]) / 2, 'y': (c[1] + c[3]) / 2, 'd': rb['hole'],
+                                   'why': f"the reset button, under the printed {os.path.basename(printed)}"})
             elif reaches:
                 self.add([p['ref']], 'tall', self.through(p), f"{p['value']}: {p['height']:.1f} mm tall, reaches into the top")
         # every ZIF socket's lever, by rule
@@ -323,7 +325,7 @@ class Top:
         """A revision not placed here (a Rev 1.0 beside a placed 1.1) puts each hole over a part where the placed
         revision has it, when the part moved less than 1 mm between them, as assembly.top_mount does for the mounting
         holes: so both revisions' tops have the same holes. The DEV Board 1.0's buttons sit up to 0.23 mm off Rev 1.1's
-        lined-up row (owner, 2026-11-30), and the printed Reset Button's flange still presses a switch that far off."""
+        lined-up row (owner, 2026-11-30), and the printed SMD Reset Button's flat Ø6 underside still presses a switch that far off."""
         q, placed = self.q, assembly.placed_rev(self.a, self.q)
         if placed is None:
             return

@@ -16,7 +16,7 @@ kept beside the part, so it can be changed and checked without drawing it by han
 | an enclosure for several boards: its base | `CAD/Enclosures/<name>/Base.json` (kind `group enclosure base`) | `CAD/Drawings/<name>/<name> Enclosure Base Drawing.svg` and `.png`, and `CAD/Enclosures/<name>/Base.stl` once that drawing is approved |
 | an enclosure for several boards: its top | `CAD/Enclosures/<name>/Top.json` | `Top.svg` and `.stl`, `Top Mockup.png`, and `CAD/Drawings/<name>/<name> Enclosure Top Drawing.svg` and `.png` |
 | the cart shell | `CAD/Parts/<Shell>/<Shell>.json` (kind `cart shell`) | `CAD/Drawings/<Shell> Drawing.svg` and `.png`, `Cart Label Template.svg` and `.pdf`, and `<Shell> Back.stl` and `<Shell> Front.stl` once that drawing is approved |
-| a printed part: the Corner, the Reset Button, the Center Support, the Cable Bridge, the VGA Adapter | `CAD/Parts/<folder>/<Part>.json` (kind `printed part`) | `CAD/Drawings/<Part> Drawing.svg` and `.png`, and `<Part>.stl` beside the data once that drawing is approved |
+| a printed part: the Corner, the Reset Button, the SMD Reset Button, the Center Support, the Cable Bridge, the VGA Adapter | `CAD/Parts/<folder>/<Part>.json` (kind `printed part`) | `CAD/Drawings/<Part> Drawing.svg` and `.png`, and `<Part>.stl` beside the data once that drawing is approved |
 | a printed part that goes with an enclosure: a button, the D-pad | `CAD/Enclosures/<board>/<Part>.json` (kind `printed part`) | `CAD/Drawings/<board>/<board> <Part> Drawing.svg` and `.png`, and each revision's `Rev X/<Part>.stl` once that drawing is approved |
 | the cartridge label's symbols | `CAD/Parts/<Shell>/Symbols/Symbols.json` | an SVG for each symbol in each style, each BIOS release and each joined pair, beside it |
 | the keycap sheets | `CAD/Parts/Keycaps/Keycaps.json` | `<Machine> Keycaps.svg` and `.pdf` |
@@ -93,7 +93,7 @@ python3 Tools/cad/assembly.py -v                      # check each plate's data,
 Each machine's `CAD/` holds:
 
 - **`Parts/<Part>/`**: the parts of the whole computer, a folder each: its plates, the printed `Corner`, `Reset
-  Button`, `Center Support`, `Cable Bridge` and `VGA Adapter` (a retainer with the part it holds), the VCS's `Cart
+  Button`, `SMD Reset Button`, `Center Support`, `Cable Bridge` and `VGA Adapter` (a retainer with the part it holds), the VCS's `Cart
   Shell`, the `Keycaps` legend sheets, and the keyswitch jigs, the ACE's and the COB's `Keyboard Jig` and the KIM's
   `Keypad Jig`. Not versioned: they're the machine's, not a board's. A part kept in more than one repository is the
   same file in each (`shared.py`).
@@ -302,7 +302,7 @@ acrylic at the edge.
 
 | Hole | Over |
 |---|---|
-| Ø3.3 | a reset button, or any other push button, under the ACE's printed Reset Button: the family's one button standard (owner; the DEV Board's four buttons too, 2026-11-29). The COB's printed Button, over a Ø2.5 hole, had a stem too thin. The two exceptions are below |
+| Ø3.3 | a reset button, or any other push button, under the ACE's printed Reset Button: the family's one button standard (owner; the DEV Board's four buttons too, 2026-11-29). Over the low 5.1 mm surface-mount switch (the DEV Board, the VCS Main Board, the Backplane Pro 1.0), the printed SMD Reset Button instead (owner, 2026-12-06): the same stem and body where they show, taller under the top to reach the switch's plunger (`printed_part_by_footprint`). The COB's printed Button, over a Ø2.5 hole, had a stem too thin. The two exceptions are below |
 | Ø5.5 | an LCD's contrast trimmer |
 | Ø8 | the COB Clock Helper's 5.8 mm push switches, which stand through the top |
 | Ø11 | the COB GPIO Helper's 6 mm push switches, under printed Buttons; its other four sit under the printed D-pad, in a cross-shaped opening round its pivot, the board's centre hole |

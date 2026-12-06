@@ -115,7 +115,7 @@
 <text x="446" y="84.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">0.5</text>
 <text x="288" y="96.3" font-size="4.4" text-anchor="start" fill="#16202c" font-weight="bold">Holes</text>
 <text x="288" y="102.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">4 × Ø3.2 through: the mounting holes, an M3 screw into each standoff</text>
-<text x="288" y="107.85" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">1 × Ø3.3 through: the reset button, under the printed Reset Button</text>
+<text x="288" y="107.85" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">1 × Ø3.3 through: the reset button, under the printed SMD Reset Button</text>
 <rect x="288" y="229" width="178" height="37" fill="none" stroke="#16202c" stroke-width="0.4"/>
 <text x="290.5" y="234" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Part</text>
 <text x="314" y="234" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="bold">Backplane Pro Rev 1.0 top</text>
