@@ -3,6 +3,7 @@
  "kind": "printed part",
  "name": "Corner",
  "what": "Holds the three layers of the plate together at each corner. A rubber foot goes in the ring underneath, over the countersunk screw of the board's corner hole.",
+ "approved": "2026-12-05",
   "frame": "from the plate's corner; z 0 is the plate's underside",
  "sections": {"y": 5, "x": 16},
  "steps": [
