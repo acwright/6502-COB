@@ -3,6 +3,7 @@
  "kind": "printed part",
  "name": "SMD Reset Button",
  "what": "Sits in its hole in the top, over a low surface-mount push button, and presses it.",
+ "approved": "2026-12-06",
  "frame": "centred on the switch; z 0 rests on the switch's plunger",
  "sections": {"y": 0, "x": 0},
  "steps": [
