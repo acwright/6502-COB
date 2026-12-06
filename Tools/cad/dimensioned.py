@@ -658,6 +658,32 @@ def base_svg(a, board, rev, spec, g):
         t(RX, ry, f"{board} Rev " + ' and '.join(sorted(g['fits'], reverse=True))
           , 3)
         ry += 5.05 + 7
+    # the hardware that holds the enclosure together, counted from the bosses (bases.hardware)
+    import bases
+    hw = bases.hardware(g)
+    said = lambda ns: ', '.join(map(str, ns[:-1])) + ' and ' + str(ns[-1]) if len(ns) > 1 else str(ns[0])
+    t(RX, ry, 'Hardware', 4.4, weight='bold')
+    t(RX + 46, ry, f"at {'hole' if len(hw['counted']) == 1 else 'holes'} {said(hw['counted'])}" if hw['counted'] else 'none', 3, fill=GREY)
+    ry += 7
+    t(RX, ry, 'Part', 3.1, weight='bold')
+    t(RX + 92, ry, 'Count', 3.1, weight='bold')
+    line(RX, ry + 1.4, RX + 110, ry + 1.4)
+    ry += 6
+    for item, n in hw['rows']:
+        t(RX, ry, item, 3)
+        t(RX + 92, ry, str(n), 3)
+        ry += 5.05
+    ry += 1.6
+    stack = [hw['text']]
+    if hw['uncounted']:
+        ds = sorted({bosses[i - 1][3] for i in hw['uncounted']}, reverse=True)
+        stack.append(f"{'Hole' if len(hw['uncounted']) == 1 else 'Holes'} {said(hw['uncounted'])} "
+                     f"({', '.join(f'Ø{d:g}' for d in ds)}) aren't counted: the standards name no hardware for them.")
+    for s_ in stack:
+        for i_, ln in enumerate(_wrap(s_, 96)):
+            t(RX, ry + i_ * 3.9, ln, 3)
+        ry += len(_wrap(s_, 96)) * 3.9 + 1.6
+    ry += 7
     t(RX, ry, 'Notes', 4.4, weight='bold')
     ry += 6.5
     nM = collections.Counter(b[3] for b in bosses)

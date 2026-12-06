@@ -219,15 +219,30 @@
 <text x="503" y="94.35" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">H1</text>
 <text x="427" y="106.4" font-size="4.4" text-anchor="start" fill="#16202c" font-weight="bold">Fits</text>
 <text x="427" y="112.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Keyboard Helper Rev 1.1 and 1.0</text>
-<text x="427" y="124.95" font-size="4.4" text-anchor="start" fill="#16202c" font-weight="bold">Notes</text>
-<text x="427" y="131.45" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">3D-printed, flat, floor down: 339 × 129 × 5. A floor 2 thick, the board's outline grown by 2 on</text>
-<text x="427" y="135.35" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">every side, and a rim 2 thick round the board, 3 above the floor.</text>
-<text x="427" y="140.85" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The board drops into the rim and rests on the bosses, 1.5 above the floor: trim its leads to</text>
-<text x="427" y="144.75" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">clear the floor.</text>
-<text x="427" y="150.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">6 × Ø3.2 through, each on a Ø10 boss; 2 × Ø2.2 through, each on a Ø6 boss.</text>
-<text x="427" y="155.75" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Printed whole, as drawn, even where it is bigger than a printer's bed: a builder with a smaller</text>
-<text x="427" y="159.65" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">bed splits it.</text>
-<text x="427" y="165.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">All dimensions in mm.</text>
+<text x="427" y="124.95" font-size="4.4" text-anchor="start" fill="#16202c" font-weight="bold">Hardware</text>
+<text x="473" y="124.95" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">at holes 1, 2, 3, 6, 7 and 8</text>
+<text x="427" y="131.95" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Part</text>
+<text x="519" y="131.95" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Count</text>
+<line x1="427" y1="133.35" x2="537" y2="133.35" stroke="#16202c" stroke-width="0.25"/>
+<text x="427" y="137.95" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 10 nylon standoff, female-female</text>
+<text x="519" y="137.95" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">6</text>
+<text x="427" y="143" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 8 nylon pan head</text>
+<text x="519" y="143" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">6</text>
+<text x="427" y="148.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 6 nylon pan head</text>
+<text x="519" y="148.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">6</text>
+<text x="427" y="154.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">An enclosure's hole, from the bottom up: an M3 × 8 nylon pan head up through the base's floor</text>
+<text x="427" y="158.6" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">and boss and the board, a female-female nylon standoff, the enclosure top, and an M3 × 6 nylon</text>
+<text x="427" y="162.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">pan head. The base has no countersink and no feet: the heads stand proud under it.</text>
+<text x="427" y="168" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Holes 4 and 5 (Ø2.2) aren't counted: the standards name no hardware for them.</text>
+<text x="427" y="180.5" font-size="4.4" text-anchor="start" fill="#16202c" font-weight="bold">Notes</text>
+<text x="427" y="187" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">3D-printed, flat, floor down: 339 × 129 × 5. A floor 2 thick, the board's outline grown by 2 on</text>
+<text x="427" y="190.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">every side, and a rim 2 thick round the board, 3 above the floor.</text>
+<text x="427" y="196.4" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The board drops into the rim and rests on the bosses, 1.5 above the floor: trim its leads to</text>
+<text x="427" y="200.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">clear the floor.</text>
+<text x="427" y="205.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">6 × Ø3.2 through, each on a Ø10 boss; 2 × Ø2.2 through, each on a Ø6 boss.</text>
+<text x="427" y="211.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Printed whole, as drawn, even where it is bigger than a printer's bed: a builder with a smaller</text>
+<text x="427" y="215.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">bed splits it.</text>
+<text x="427" y="220.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">All dimensions in mm.</text>
 <rect x="427" y="241" width="178" height="37" fill="none" stroke="#16202c" stroke-width="0.4"/>
 <text x="429.5" y="246" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Part</text>
 <text x="453" y="246" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="bold">Keyboard Helper Rev 1.0 enclosure base</text>

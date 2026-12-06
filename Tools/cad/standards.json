@@ -69,7 +69,7 @@
   }
  },
  "stacks": {
-  "_about": "How each kind of hole goes together, and the hardware it takes, for the mounting drawing. 'below' is under the board, 'above' over it (the same for every board hole), 'part' each hole of a printed part.",
+  "_about": "How each kind of hole goes together, and the hardware it takes, for the mounting drawing and, for enclosure, the enclosure base's drawing. 'below' is under the board, 'above' over it (the same for every board hole), 'part' each hole of a printed part.",
   "screwed": {
    "text": "A normal hole, from the bottom up: an M3 × 12 nylon pan head through the back of the plate, a female-male nylon standoff, the board, a female-female nylon standoff, the top, and an M3 × 6 nylon pan head.",
    "below": [
@@ -144,6 +144,17 @@
     ]
    ]
   },
+  "enclosure": {
+   "text": "An enclosure's hole, from the bottom up: an M3 × 8 nylon pan head up through the base's floor and boss and the board, a female-female nylon standoff, the enclosure top, and an M3 × 6 nylon pan head. The base has no countersink and no feet: the heads stand proud under it.",
+   "drill": 3.2,
+   "_drill": "The holes it goes through: each of the board's M3 holes the base has a boss under (bases.py's hardware()). A boss under another drill, the Keyboard Helper's two Ø2.2, takes no hardware the standards name, and the drawing says it isn't counted.",
+   "below": [
+    [
+     "M3 × 8 nylon pan head",
+     1
+    ]
+   ]
+  },
   "above": [
    [
     "M3 × 10 nylon standoff, female-female",
@@ -181,6 +192,7 @@
   "M3 × 10 nylon standoff, female-female",
   "M3 × 11 nylon standoff, female-female",
   "M3 × 12 nylon pan head",
+  "M3 × 8 nylon pan head",
   "M3 × 6 nylon pan head",
   "M3 × 16 nylon countersunk",
   "M3 × 8 nylon countersunk",

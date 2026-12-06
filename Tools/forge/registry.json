@@ -676,6 +676,9 @@
    "about": "An enclosure base's drawing for each revision, SVG and PNG.",
    "each": "CAD/Enclosures/{board}/Base.json",
    "data_kind": "enclosure base",
+   "inputs": [
+    "Tools/cad/standards.json"
+   ],
    "boards": [
     "Outline.json",
     "Parts.json"

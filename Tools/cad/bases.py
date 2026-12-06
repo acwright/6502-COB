@@ -6,6 +6,8 @@ Generated from a data file and the board's measured data, so a base never disagr
                               every mounting hole, in the base's own frame; and its faults: a listed revision whose
                               outline or holes aren't the first's, or a part on the board's underside
   stl_bytes(repo, board, spec) the STL, with build123d (Tools/work/venv); forge make (parts.py:base) writes it
+  hardware(g)                 the hardware that holds the enclosure together, counted from the base's bosses, for its
+                              drawing (dimensioned.py) and the renders' model of it
 
 The base, from the bottom up: a floor, the board's outline grown by the wall on every side, its corners rounded by
 the board's own radius plus the wall; a rim round the board's outline, as thick as the wall, up to the base's height;
@@ -26,7 +28,7 @@ them all; each revision's folder gets its own copy, Rev X/Base.stl, once the own
 The model lies flat, as a slicer expects and as solid.py's do: z up from the base's underside, x to the right and y
 towards the back, seen from above as the board is drawn, the origin at the base's front-left corner.
 """
-import os, struct, sys
+import collections, json, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import boards  # noqa: E402
 
@@ -109,6 +111,31 @@ def place_bosses(board, holes, bw, bh, R, w, spec, faults, at):
             faults.append(f"{board}'s {ref}: its Ø{bd:g} boss comes so close to the rim that its foot's round runs into it")
         out.append((ref, round(x + at[0], 4), round(y + at[1], 4), d, bd, join))
     return out
+
+def standards():
+    return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'standards.json')))
+
+
+def hardware(g, std=None):
+    """The hardware that holds an enclosure together, from its base's geometry (bases.geometry() or groups.py's
+    base_geometry()): {rows: [(item, count)], text, below, above, counted, uncounted}. Each boss whose hole is the
+    standards' enclosure stack's drill takes that stack, from the bottom up: its 'below' (the screw up through the base
+    and the board), then 'above' (the standards' own, if the stack names none: the standoff and the screw on the
+    enclosure top). Counted from the bosses, so the count is always the base's as drawn. below and above are the pieces of
+    one hole, [(item, count)], under the board and over it, from the bottom up; counted and uncounted are the boss numbers (from 1, as the drawing numbers
+    them) that take the stack and that don't, a boss under a hole of another drill."""
+    std = std or standards()
+    st = std['stacks']['enclosure']
+    below, above = st['below'], st.get('above', std['stacks']['above'])
+    counted = [i + 1 for i, b in enumerate(g['bosses']) if abs(b[3] - st['drill']) < TOL]
+    uncounted = [i + 1 for i, b in enumerate(g['bosses']) if abs(b[3] - st['drill']) >= TOL]
+    n = collections.Counter()
+    for item, k in below + above:
+        n[item] += k * len(counted)
+    order = std['hardware_order']
+    rows = sorted(n.items(), key=lambda r: order.index(r[0]) if r[0] in order else len(order))
+    return {'rows': rows, 'text': st['text'], 'below': below, 'above': above, 'counted': counted, 'uncounted': uncounted}
+
 
 def solid(g):
     """The base as a build123d part, in the STL's frame (y towards the back, origin at the front-left corner)."""

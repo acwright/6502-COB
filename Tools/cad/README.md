@@ -65,7 +65,7 @@ board, and nothing reads a cut file back in: the STL and the cut file come from 
 | `shells.py` | The cart shell: two printed halves round a cart, symmetrical about the card, and the cartridge label's template, from `CAD/Parts/<Shell>/<Shell>.json`, the card edge standard and the carts' measured data. Two screws from the back, through the card's M3 holes, cut their own thread in the front half; two printed pins take its M2 holes; a lip and two snap tabs close the rest; a sleeve goes over the card connector. The label's place is a shallow groove in the front. The drawing's views and sections are cut from the solids themselves. It fails when a listed revision's outline or holes don't fit, a part or a lead is where a post is, the screw doesn't suit its holes or its post, the sleeve doesn't go over the connector or through a top's slot opening, or the label runs off the front. |
 | `symbols.py` | The cartridge label's symbols, from `CAD/Parts/<Shell>/Symbols/Symbols.json`: tiles that say what hardware a program on a cartridge expects. Solid is needed, outline is used if fitted, joined is either one (owner, 2026-12-02). The words are Bebas Neue's outlines. The label's template draws the strip they go in from the same data, and fails if they run past its safe area. |
 | `plate.py` | A plate from its data: its outline, its holes and what uses each one in each build, and its cut file. |
-| `drawing.py` | The mounting drawing: the build, the numbered holes, the boards, the hardware each build needs, counted from each hole's kind, and how a hole goes together. |
+| `drawing.py` | The mounting drawing: the build, the numbered holes, the boards, the hardware each build needs, counted from each hole's kind, and how a hole goes together. An enclosure base's drawing (`dimensioned.py`) counts its own, from its bosses. |
 | `assembly.py` | Reads each plate's data, places each board as measured, and checks it: every board hole on a plate hole or a listed position, the margin and gaps kept. `-v` lists every plate hole and what uses it. |
 | `shared.py` | Checks that a part kept in more than one repository (a file under `CAD/Parts/`, but the Keycaps) is the same bytes in each. |
 | `standards.json` | The family's standards, below, as numbers. A plate's data can override one for its own plate, and says why. |
@@ -196,6 +196,10 @@ model, and confirmed by the owner the same day. The owner's rulings on the diffe
 - **A normal mounting hole**, from the bottom up: an M3 × 12 nylon pan head through the back of the plate, a female-male
   nylon standoff, the board, a female-female nylon standoff, the top, and an M3 × 6 nylon pan head. The plate is never
   countersunk.
+- **An enclosure's hole** (owner, 2026-12-05), at each of the board's M3 holes its base has a boss under, from the bottom
+  up: an M3 × 8 nylon pan head up through the base's floor and boss and the board, a female-female nylon standoff, the
+  enclosure top, and an M3 × 6 nylon pan head (`stacks.enclosure`). The base has no countersink and no feet: the heads
+  stand proud under it. A boss under another drill (the Keyboard Helper's two Ø2.2) takes nothing, and isn't counted.
 - **A board's corner hole, under a Corner** (owner, 2026-12-03): 16 mm from the plate's corner (`corner_board_hole`), on the
   Corner's rubber foot. An M3 × 16 nylon countersunk comes up through the countersink in the Corner's floor, under the foot,
   and the plate, into the female-male standoff; the rest of the stack is the normal one (`stacks.under_corner`). The plate
@@ -316,7 +320,9 @@ the board's outline grown by 2 mm, corner radius 7 mm**, as the enclosure top; *
 tall in all**, its inside the board's outline; **a boss under each mounting hole, Ø10 for an M3 hole (Ø3.2) and Ø6
 for an M2 (Ø2.2), 1.5 mm high**, so the board rests 3.5 mm above the base's underside, with **a 1 mm round at each
 boss's foot**. A boss that touches the rim joins it by its own width; one on a corner follows the corner. Every
-mounting hole goes through, at the board's drill.
+mounting hole goes through, at the board's drill. The base's drawing counts the hardware that holds the enclosure
+together (`bases.py`'s `hardware()`): the enclosure stack at every boss under an M3 hole, so the count is the bosses'
+as drawn, one base's for each drawing.
 
 ### The generated files
 
