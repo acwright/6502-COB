@@ -50,9 +50,14 @@ export function queryLine(statements, mirror = false) {
 
 export class AceError extends Error {}
 
-/** ACE_PORT, or the first /dev/cu.usbserial-*. */
+/**
+ * ACE_PORT; or with DEV_PORTS, the console of the devsim it names; or the first
+ * /dev/cu.usbserial-*. On the DEV Board itself, set ACE_PORT to its console
+ * (lib/dev.mjs's devPorts() finds it).
+ */
 export function findAcePort() {
   if (process.env.ACE_PORT) return process.env.ACE_PORT
+  if (process.env.DEV_PORTS) return `${process.env.DEV_PORTS}/console`
   const ports = readdirSync('/dev').filter((name) => name.startsWith('cu.usbserial')).sort()
   return ports.length ? `/dev/${ports[0]}` : null
 }

@@ -48,13 +48,17 @@ board the session used gets a one-line pointer in its own `Bench/LOG.md`, under 
 | `dumpdecode.mjs` | Decodes the memory a card build saved to the CF card into the serial build's lines, and logs it. |
 | `summarise.mjs` | Turns a run's raw text into its summary; on its own, `node summarise.mjs PROGRAM LOG.txt` summarises a saved log. |
 | `build.mjs` | Builds every program, the loader cart's images and, with `--card`, the card builds. |
+| `devctl.mjs COMMAND` | The DEV Board's agent port: one command as typed, its answer printed as JSON; `devctl.mjs upload FILE /PATH` puts a file on its SD card. The commands are in 6502-DEV's `Firmware/DB Controller/README.md`. |
 | `index.py --board NAME` | One board's bench history from all five logs: its sessions and the pointers to them. |
 | `lib/bench.mjs`, `lib/benchlog.mjs` | Where things are and how a program is built; the session, its log entry and its pointers. |
+| `lib/dev.mjs` | The DEV Board's three ports (the menu, the console, the agent port) and its agent port's client. |
 | `lib/ace.mjs` | The serial driver: raw tty, no npm packages, BASIC typed at the prompt, XMODEM. Copied from 6502-PICOVDP `tools/lib/ace.mjs` at `d43b9c2`. |
 | `lib/machine.inc`, `lib/prg.cfg` | The machine's ports and the BASIC stub of a `.prg`, and its linker file. From 6502-PICOVDP `tests/machine/` at `d43b9c2`. |
 | `lib/6502-VDP.inc`, `lib/6502-1M.cfg`, `lib/6502-512K.cfg` | The BIOS entry points and the Flash Cart's linker files, for the loader cart. From 6502-ASM at `9177db5`. |
 
-`ACE_PORT` names the serial port; without it the first `/dev/cu.usbserial-*` is used. Every runner reads 19200 8-N-1,
+`ACE_PORT` names the serial port; without it the first `/dev/cu.usbserial-*` is used. **The DEV Board** has three
+USB serial ports; the runners use its console, the second. `DEV_PORTS` names a folder that `devsim --serve FOLDER`
+made, and then the runners and `devctl` reach devsim's ports as they would the board's. Every runner reads 19200 8-N-1,
 as every AC6502 machine's console is set.
 
 ## The programs
