@@ -11,11 +11,16 @@
 // The console is the AC6502's own, as an ACE's serial port: lib/ace.mjs takes it
 // as ACE_PORT, or from DEV_PORTS when that is set.
 //
+// The network takes the same commands, a POST each (DevNet). Its address, in
+// this order of looking: the one given; DEV_NET (192.168.1.5, 6502.local:80);
+// the file `net` in DEV_PORTS, which devsim writes when it listens.
+//
 // Like lib/ace.mjs, no serialport dependency: the tty is opened non-blocking,
 // set raw with stty, and read through Node's tty stream on its descriptor.
 
 import { execFileSync } from 'node:child_process'
-import { constants, existsSync, openSync, readdirSync, writeSync } from 'node:fs'
+import { constants, existsSync, openSync, readdirSync, readFileSync, writeSync } from 'node:fs'
+import { request } from 'node:http'
 import { join } from 'node:path'
 import { ReadStream } from 'node:tty'
 
@@ -152,18 +157,99 @@ export class DevAgent {
     return answer
   }
 
-  /** A file to the SD card, in pieces of 256 bytes, checked whole before it replaces anything. */
+  /** A file to the SD card. */
   async upload(data, path, onPiece) {
-    await this.must(`upload ${data.length} ${crc32(data).toString(16).padStart(8, '0')} ${path}`)
-    try {
-      for (let at = 0; at < data.length; at += 256) {
-        await this.must(`data ${at} ${data.subarray(at, at + 256).toString('hex').toUpperCase()}`)
-        onPiece?.(Math.min(at + 256, data.length), data.length)
+    return uploadThrough(this, data, path, onPiece)
+  }
+}
+
+/**
+ * A file to the SD card, in pieces of 256 bytes, each with its own CRC-32 and
+ * sent again (up to three times) if it came wrong; the whole checked before it
+ * replaces anything.
+ */
+async function uploadThrough(agent, data, path, onPiece) {
+  await agent.must(`upload ${data.length} ${hex32(crc32(data))} ${path}`)
+  try {
+    for (let at = 0; at < data.length; at += 256) {
+      const piece = data.subarray(at, at + 256)
+      const line = `data ${at} ${piece.toString('hex').toUpperCase()} ${hex32(crc32(piece))}`
+      for (let tries = 1; ; tries++) {
+        const answer = await agent.command(line)
+        if (answer.ok) break
+        if (answer.error !== 'piece' || tries === 3) throw new DevError(`data: ${answer.message}`)
       }
-      return await this.must('end')
-    } catch (error) {
-      await this.command('cancel').catch(() => {})
-      throw error
+      onPiece?.(Math.min(at + 256, data.length), data.length)
     }
+    return await agent.must('end')
+  } catch (error) {
+    await agent.command('cancel').catch(() => {})
+    throw error
+  }
+}
+
+const hex32 = (n) => n.toString(16).padStart(8, '0')
+
+/** The DEV's network address, "host:port", or null. */
+export function devNet(given) {
+  if (given) return given
+  if (process.env.DEV_NET) return process.env.DEV_NET
+  const file = process.env.DEV_PORTS && join(process.env.DEV_PORTS, 'net')
+  return file && existsSync(file) ? readFileSync(file, 'utf8').trim() : null
+}
+
+/** The commands over the network: the agent port's, a POST to "/" each. */
+export class DevNet {
+  static open(address = devNet()) {
+    if (!address) throw new DevError('no DEV on the network: give its address, set DEV_NET, or set DEV_PORTS to a devsim --serve folder')
+    return new DevNet(address)
+  }
+
+  constructor(address) {
+    const [host, port] = address.includes(':') ? address.split(':') : [address, '80']
+    this.host = host
+    this.port = Number(port)
+  }
+
+  close() {}
+
+  /**
+   * One command: its answer, parsed. An HTTP refusal comes back in the same
+   * shape, {"ok":false,"error":"http","status":...}.
+   */
+  command(line, timeoutMs = 30000) {
+    return new Promise((resolve, reject) => {
+      const body = Buffer.from(line, 'latin1')
+      const req = request(
+        { host: this.host, port: this.port, method: 'POST', path: '/', agent: false, timeout: timeoutMs,
+          headers: { 'Content-Type': 'text/plain', 'Content-Length': body.length } },
+        (res) => {
+          const chunks = []
+          res.on('data', (c) => chunks.push(c))
+          res.on('end', () => {
+            const text = Buffer.concat(chunks).toString('latin1')
+            try {
+              resolve(JSON.parse(text))
+            } catch {
+              reject(new DevError(`not JSON from the network (${res.statusCode}): ${text}`))
+            }
+          })
+          res.on('error', reject)
+        },
+      )
+      req.on('timeout', () => req.destroy(new DevError(`nothing from ${this.host}:${this.port} for ${timeoutMs / 1000} s`)))
+      req.on('error', reject)
+      req.end(body)
+    })
+  }
+
+  async must(line, timeoutMs) {
+    const answer = await this.command(line, timeoutMs)
+    if (!answer.ok) throw new DevError(`${line.split(' ')[0]}: ${answer.message}`)
+    return answer
+  }
+
+  async upload(data, path, onPiece) {
+    return uploadThrough(this, data, path, onPiece)
   }
 }
