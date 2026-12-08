@@ -133,7 +133,7 @@ same, as the KIM's are.
   keyboard's strip and tab), each with its corners rounded; `skip_holes`, mounting holes the top has no hole for
   (`at`, from the board's back-left corner in its PCB file: the GPIO Helper's D-pad pivot). An opening can say `revs`,
   the revisions it is for. And round `holes` over a part, centred on the round feature at the top of its 3D model, or,
-  with `pads`, one over each of the part's pads drilled that size (the DEV LCD Board's TFT screws). The rules place
+  with `pads`, one over each of the part's pads drilled that size (a display's mounting screws, say). The rules place
   the board as this file does: a top is drawn as its board sits.
 - **A board's own keys**: `hide_refs` names its holes by the board alone, where their references mean nothing to a
   builder (`REF**`). `nested` marks a board that sits in another's cut-out (the ACE's storage adapter in the ACE
@@ -143,8 +143,8 @@ same, as the KIM's are.
 - **`alternatives`**: a board that fits in a placed board's place, on the same holes (`in_place_of`), such as the ACE
   CF Adapter for the ACE SD Adapter. It isn't drawn on the plate; the check makes sure its holes match, and its
   `note` goes in the drawing's notes.
-- **`off_plate`**: a board with a top of its own that isn't on the plate, such as the DEV LCD Board, on a bus cable,
-  and the COB's helpers in their enclosures: placed here only so their tops are derived as they're drawn in their PCB
+- **`off_plate`**: a board with a top of its own that isn't on the plate, such as one on a bus cable, or the COB's
+  helpers in their enclosures: placed here only so their tops are derived as they're drawn in their PCB
   files, turned by `rot`.
 - **`gap`, `gap_y`**: a build's own gaps between boards side by side and one behind the other, when it doesn't keep
   the family's 10 mm.
@@ -306,7 +306,6 @@ acrylic at the edge.
 | Ø5.5 | an LCD's contrast trimmer |
 | Ø8 | the COB Clock Helper's 5.8 mm push switches, which stand through the top |
 | Ø11 | the COB GPIO Helper's 6 mm push switches, under printed Buttons; its other four sit under the printed D-pad, in a cross-shaped opening round its pivot, the board's centre hole |
-| Ø3.0 | the DEV LCD Board's TFT mounting screws |
 
 ### Enclosure tops
 

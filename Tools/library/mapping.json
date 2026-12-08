@@ -96,11 +96,10 @@
  "_logos_why": "The board logos in \"6502 Logos\" are named \"6502 <Board> Logo <H>mm\" (owner, 2026-11-13). Eleven helpers and the Clock Card left out \"Logo\". rename.py --logos renames them in the libraries and in every revision's PCB; the footprints themselves are drawn by Tools/logos/generate.py.",
  "logos_by_repo": {
   "DEV": {
-   "6502 Dev Board Logo 4mm": "6502 DEV Board Logo 4mm",
-   "6502 Dev Output Board Logo 4mm": "6502 DEV Output Board Logo 4mm"
+   "6502 Dev Board Logo 4mm": "6502 DEV Board Logo 4mm"
   }
  },
- "_logos_by_repo_why": "The DEV Board and DEV Output Board PCBs named their logos \"Dev\"; the library has always said \"DEV\".",
+ "_logos_by_repo_why": "The DEV Board's PCB named its logo \"Dev\"; the library has always said \"DEV\".",
  "delete_logos": [
   "6502 Clock Card 10mm"
  ],

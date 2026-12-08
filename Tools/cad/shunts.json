@@ -352,22 +352,6 @@
     "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9C00`: IO 8, where the BIOS looks for the Video Card.\" Pins 15 and 16 are the pair beside `$9C00` (pin 15's net is /$9C00)."
    }
   },
-  "DEV|DEV LCD Board|1.0": {
-   "J2": {
-    "pairs": [
-     {"pins": [11, 12], "net": "/$9400"}
-    ],
-    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9400`: IO 6, the GPIO window, as the board's VIA is a 65C22, the GPIO Card's chip.\" Pins 11 and 12 are the pair beside `$9400` (pin 11's net is /$9400)."
-   }
-  },
-  "DEV|DEV LCD Board|1.1": {
-   "J2": {
-    "pairs": [
-     {"pins": [11, 12], "net": "/$9400"}
-    ],
-    "source": "Tools/data/jumpers.json: \"Fit the shunt beside `$9400`: IO 6, the GPIO window, as the board's VIA is a 65C22, the GPIO Card's chip.\" Pins 11 and 12 are the pair beside `$9400` (pin 11's net is /$9400)."
-   }
-  },
   "KIM|KIM Board|1.0": {
    "J1": {
     "pairs": [

@@ -22,7 +22,7 @@ KNOWN_UNCONNECTED={}
 # shows it. Keypad Helper: the zip has thermal spokes on the second row of pads, which KiCad 10 doesn't draw. Storage Card: 18
 # segments differ in every version, and 24 come from the 2025-09-29 footprint refresh that changed pad shapes, accepted in P10.
 KNOWN_COPPER={('Keypad Helper','1.0'):{'gtl':62,'gbl':35},('Storage Card','1.0'):{'gtl':42}}
-KNOWN_NET={('DEV Output Board','1.0'):'Teensy back-side pads',('DEV Output Board','1.1'):'Teensy back-side pads',('Mega Helper','1.0'):'Arduino header pins',('Mega Helper','1.1'):'Arduino header pins',('Flash Helper','1.0'):'Arduino Mega pads with no symbol pin',('Flash Helper','1.1'):'Arduino Mega pads with no symbol pin',('Backplane Pro','1.0'):'J2 shield pin',('DEV Board','1.0'):'J6 shield pads',('DEV Board','1.1'):'J6 shield pads',('Main Board','1.0'):'J3 shield pads'}
+KNOWN_NET={('Mega Helper','1.0'):'Arduino header pins',('Mega Helper','1.1'):'Arduino header pins',('Flash Helper','1.0'):'Arduino Mega pads with no symbol pin',('Flash Helper','1.1'):'Arduino Mega pads with no symbol pin',('Backplane Pro','1.0'):'J2 shield pin',('DEV Board','1.0'):'J6 shield pads',('DEV Board','1.1'):'J6 shield pads',('Main Board','1.0'):'J3 shield pads'}
 def run(*a): return subprocess.run(a,capture_output=True)
 def fitted(bom):
     """True when a production bom.csv lists a part JLCPCB fits (a row with an LCSC Part #): the revision has SMD images."""

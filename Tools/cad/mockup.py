@@ -127,7 +127,7 @@ def problems(t, acrylic):
     named = {r for o in t.spec.get('openings', []) for r in o.get('refs', [])}
     # a part the top gives a round hole on purpose (a reset button, a trimmer) is reached through that hole
     holed = {r for h in t.holes for r in h['refs']} | {h['ref'] for h in t.spec.get('holes', [])}
-    # a part screwed to the top through its own drilled pads (the DEV LCD Board's TFT) sits against its underside on
+    # a part screwed to the top through its own drilled pads (a display, say) sits against its underside on
     # purpose, with only its screen through the window
     fastened = {h['ref'] for h in t.spec.get('holes', []) if 'pads' in h}
     for p in t.q.data['parts']:

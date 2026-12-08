@@ -122,7 +122,7 @@ def arrange(repo, a):
         # at its own back-left corner where it gives one: a revision whose outline sits a little off its holes
         # (the Keypad LCD Helper 1.0's) has its corner elsewhere, its holes in the same place
         a['_alternatives'].append(Placed(repo, {**alt, 'at': alt.get('at', q.spec['at']), 'rot': q.spec.get('rot', 0)}))
-    # a board that isn't on the plate (the DEV LCD Board, on a bus cable; an enclosure's board): placed as drawn, for its top
+    # a board that isn't on the plate (one on a bus cable, or an enclosure's board): placed as drawn, for its top
     a['_off_plate'] = [Placed(repo, {**b, 'at': [0, 0], 'rot': b.get('rot', 0)}) for b in a.get('off_plate', [])]
     a['_alternatives'] += a['_off_plate']
     return a

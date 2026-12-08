@@ -174,7 +174,7 @@ that reason.
 
 **`Hardware/Mega Helper/`** — Arduino Mega 2560 interface adapter for the AC6502 bus. Arduino pins D6 and D5 are wired to `EXP1` and `EXP0`: with a cartridge on the bus, firmware must leave them as inputs, because the cartridge grounds them (see [Extra pins](#extra-pins-exp0exp3-and-hrdb)).
 
-**LCD Board** — moved to [6502-DEV](https://github.com/acwright/6502-DEV) as the DEV LCD Board on 2026-11-14: it is a DEV board.
+**LCD Board** — moved to [6502-DEV](https://github.com/acwright/6502-DEV) as the DEV LCD Board on 2026-11-14, and retired there on 2026-12-08. Its last files are in 6502-DEV's history, at commit `4e9a78b`.
 
 **`Hardware/VERA Helper/`** — VERA FPGA video module adapter for the AC6502 bus.
 
