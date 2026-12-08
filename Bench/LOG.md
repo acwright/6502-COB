@@ -56,6 +56,10 @@ repository has a one-line pointer under *Sessions on other machines*. How the fo
 
 Sessions logged in another machine's repository that used a board from this one, newest first.
 
+- **2026-12-07 · Backplane Rev 1.0:** used on the DEV for "DB Controller: the stall is the PSRAM remap's gap, not the chip (Q12)". See 6502-DEV [`Bench/LOG.md`](https://github.com/acwright/6502-DEV/blob/main/Bench/LOG.md#2026-12-07--db-controller-the-stall-is-the-psram-remaps-gap-not-the-chip-q12). <!-- pointer: 6502-DEV logs/2026-12-07-dbc-psram-code/ -->
+- **2026-12-07 · Backplane Rev 1.0:** used on the DEV for "DB Controller: the loose Teensy in the DEV Board (Q12)". See 6502-DEV [`Bench/LOG.md`](https://github.com/acwright/6502-DEV/blob/main/Bench/LOG.md#2026-12-07--db-controller-the-loose-teensy-in-the-dev-board-q12). <!-- pointer: 6502-DEV logs/2026-12-07-dbc-teensy-swap/ -->
+- **2026-12-07 · Backplane Rev 1.0:** used on the DEV for "DB Controller: the hang fixed, and the stall traced to the PSRAM chip (Q12)". See 6502-DEV [`Bench/LOG.md`](https://github.com/acwright/6502-DEV/blob/main/Bench/LOG.md#2026-12-07--db-controller-the-hang-fixed-and-the-stall-traced-to-the-psram-chip-q12). <!-- pointer: 6502-DEV logs/2026-12-07-dbc-stall-psram/ -->
+- **2026-12-07 · Backplane Rev 1.0, GPIO Card Rev 1.0, Memory Card Rev 1.0:** used on the DEV for "DB Controller sitting 1: the Teensy, then the bus with real cards". See 6502-DEV [`Bench/LOG.md`](https://github.com/acwright/6502-DEV/blob/main/Bench/LOG.md#2026-12-07--db-controller-sitting-1-the-teensy-then-the-bus-with-real-cards). <!-- pointer: 6502-DEV logs/2026-12-07-dbc-sitting1/ -->
 - **2026-11-19 · RTC Adapter (the part check for its design):** the DS1511Y from the ACE's U18 has no pin at 2, 3,
   21 or 25, so the adapter ties 21 and 25 to ground and always fits its crystal. See 6502-ACE
   [`Bench/LOG.md`](https://github.com/acwright/6502-ACE/blob/main/Bench/LOG.md#2026-11-19--the-ds1511ys-pins-2-3-21-and-25).
