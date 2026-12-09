@@ -44,7 +44,8 @@ def orders():
 
 def status(O, repo, board, rev):
     k = f'{repo}|{board}|{rev}'
-    return 'made' if k in O.get('made', {}) else 'ordered' if k in O.get('ordered', {}) else 'drawn'
+    made = k in O.get('made', {}) or k in O.get('made_unchecked', {})   # made_unchecked: made, not compared
+    return 'made' if made else 'ordered' if k in O.get('ordered', {}) else 'drawn'
 
 
 def outline(root):

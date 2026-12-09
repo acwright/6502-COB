@@ -49,7 +49,8 @@ def revisions():
 def status(repo, board, rev):
     o = json.load(open(f'{K}6502-{repo}/Tools/data/orders.json'))
     k = f'{repo}|{board}|{rev}'
-    return 'made' if k in o['made'] else 'ordered' if k in o['ordered'] else 'drawn'
+    # made_unchecked: made, but JLCPCB's copy of the order couldn't be compared; never regenerated either
+    return 'made' if k in o['made'] or k in o.get('made_unchecked', {}) else 'ordered' if k in o['ordered'] else 'drawn'
 
 
 def table():

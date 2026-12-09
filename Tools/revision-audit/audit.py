@@ -180,7 +180,7 @@ def zip_vs_pcb(zp,pcb):
 rows=[]
 for repo in REPOS:
     R=BASE+repo;os.chdir(R)
-    revs=collections.defaultdict(list);_o=json.load(open('Tools/data/orders.json'));ORD=set(_o['made'])|set(_o['ordered'])
+    revs=collections.defaultdict(list);_o=json.load(open('Tools/data/orders.json'));ORD=set(_o['made'])|set(_o['ordered'])|set(_o.get('made_unchecked',{}))
     for f in glob.glob('Hardware/*/Rev */*.kicad_pcb'):
         n=f.split('/');revs[n[1]].append((n[2],f))
     # every board's DRC at once, in parallel, so a cold run isn't one board after another

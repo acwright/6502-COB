@@ -51,7 +51,7 @@ def edit(b,ind,want,drop,new):
 def want_fields(e): return {'Digikey':e.get('digikey') or '','Mouser':e.get('mouser') or '','Jameco':e.get('jameco') or '','LCSC':e.get('lcsc') or '','Other':e.get('other') or ''}
 def status(repo,board,rev):
     k=f'{repo}|{board}|{rev}'
-    if k in O['made']: return 'made'
+    if k in O['made'] or k in O.get('made_unchecked', {}): return 'made'   # made, not compared with JLCPCB's copy
     if k in O['ordered']: return 'ordered'
     return 'drawn'
 def silk_value(fb):
