@@ -3,6 +3,8 @@
 
 ![6502-COB.png](./Images/6502-COB.png)
 
+*A render of the COB with Rev 1.1 cards on two Backplanes and a Clock Card, the recommended build. Photos of real builds are under [Photos](#photos).*
+
 An **AC6502** retro-style 8-bit computer based on the **65C02** microprocessor.
 
 > 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/) — the user's and programmer's guide for the whole family.
@@ -29,6 +31,7 @@ An **AC6502** retro-style 8-bit computer based on the **65C02** microprocessor.
   - [KEH Controller](#keh-controller)
   - [PS2 Keyboard Controller](#ps2-keyboard-controller)
   - [SCP Controller](#scp-controller)
+- [Photos](#photos)
 - [CAD](#cad)
 - [Production](#production)
 - [Schematics](#schematics)
@@ -337,6 +340,12 @@ Firmware for the Raspberry Pi Pico 2 on the Storage Card Pro 1.1, version 1.0.0.
 **Untested on a card.** It's tested on Pico 2 test rigs, on real SD cards and flash and through its bus, but it hasn't yet answered a real 6502: no Rev 1.1 card has been made. The ACE SD Adapter 1.1 in [6502-ACE](https://github.com/acwright/6502-ACE) has the same circuit, and its ASDA Controller is a copy of this firmware.
 
 See [Firmware/SCP Controller/README.md](./Firmware/SCP%20Controller/README.md) for what it does, flashing it safely, its USB diagnostic port and building it.
+
+## Photos
+
+Photos of the COB as it was built. They're in `Images/Photos/`, a folder for each revision, and each is named for the build it shows, since some are of builds that have changed since. The picture at the top of this README is a render.
+
+- **[COB with Backplane Pro](Images/Photos/Rev%201.0/COB%20with%20Backplane%20Pro.png)** (Rev 1.0): The COB Rev 1.0 as built: its cards on a Backplane Pro and a Backplane, and the GPIO Card on a Backplane Helper, wired to the Keyboard Encoder Helper. The recommended build now uses a Clock Card and Backplanes in place of the Backplane Pro.
 
 ## CAD
 `CAD/`
