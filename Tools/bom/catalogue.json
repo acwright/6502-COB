@@ -3663,7 +3663,7 @@
   "mouser_stock": 2729,
   "lcsc": null,
   "other": null,
-  "note": "Soldered to the board on two 1×20 pin headers, cut from the header strip, not by its castellations. JLCPCB doesn't fit it: solder it yourself.",
+  "note": "Soldered to the board on two 1×20 pin headers, cut from the header strip, not by its castellations. JLCPCB doesn't fit it: solder it yourself, and check every header joint on both sides: on the first ACE SD Adapter one open joint (pin 10, GP7, the data bus's D7) kept the BIOS from finding it.",
   "review": null,
   "jameco": null
  },

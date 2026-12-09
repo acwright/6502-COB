@@ -166,8 +166,9 @@ def known(repo):
 INTRO=RULES['intro'];M=RULES['messages']
 def stat_text(repo,board,rev):
     k=f'{repo}|{board}|{rev}';st=status(repo,board,rev);t=TEST.get(k)
-    if st=='made': return 'Made, tested' if t=='Yes' else ('Made, not tested yet' if t=='Not yet' else (f'Made. {t}' if t else 'Made'))
-    if st=='ordered': return 'Ordered, built and tested' if t=='Yes' else 'Ordered, not tested yet'
+    yes=(t or '').startswith('Yes')   # "Yes" or "Yes, <date>": Tested, as revision-audit/labels.py reads it
+    if st=='made': return 'Made, tested' if yes else ('Made, not tested yet' if t=='Not yet' else (f'Made. {t}' if t else 'Made'))
+    if st=='ordered': return 'Ordered, built and tested' if yes else 'Ordered, not tested yet'
     if k in O.get('never',{}): return 'Never made'
     return 'Drawn, not made yet'
 def gen(repo):
