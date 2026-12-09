@@ -321,8 +321,8 @@
    "1.1"
   ],
   "category": "compatible",
-  "reason": "Designed for it: the card answers in IO 4 (`$8C00`) as the Storage Card's CompactFlash card does, so the BIOS uses its SD card, or its built-in drive, with no change. Not yet built: its label is in [Which revision to make](#which-revision-to-make).",
-  "source": "Its design (owner, 2026-11-15)"
+  "reason": "Designed for it: the card answers in IO 4 (`$8C00`) as the Storage Card's CompactFlash card does, so the BIOS uses its SD card, or its built-in drive, with no change. Not yet built: its label is in [Which revision to make](#which-revision-to-make). The ACE SD Adapter 1.1, the same circuit and firmware on the ACE, does this with the stock BIOS 2.2.0 at 1 and 2 MHz.",
+  "source": "Its design (owner, 2026-11-15); the ACE SD Adapter's bench, 2026-12-09 (6502-ACE)"
  },
  {
   "repo": "COB",
