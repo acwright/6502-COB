@@ -172,7 +172,7 @@ static void pattern(uint8_t *buf, uint32_t sector, uint32_t seed)
 }
 
 // FNV-1a, a word at a time. Not a linear sum: with rotate-and-XOR the seed in
-// every sector cancelled out over an even number of sectors, and every run gave
+// every sector canceled out over an even number of sectors, and every run gave
 // the same checksum whatever its data.
 #define CHECKSUM_START 2166136261u
 static uint32_t checksum(uint32_t sum, const uint8_t *buf)

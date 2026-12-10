@@ -146,7 +146,7 @@ TEST(a_write_that_changes_nothing_writes_nothing)
     fnor_free(&chip);
 }
 
-TEST(an_overwrite_erases_and_keeps_its_neighbours)
+TEST(an_overwrite_erases_and_keeps_its_neighbors)
 {
     fresh(1u << 20);
     medium_t *m = &disk.medium;
@@ -213,7 +213,7 @@ int main(void)
     RUN(a_blank_chip_reads_as_zeros);
     RUN(stored_inverted_and_written_in_place_on_blank_space);
     RUN(a_write_that_changes_nothing_writes_nothing);
-    RUN(an_overwrite_erases_and_keeps_its_neighbours);
+    RUN(an_overwrite_erases_and_keeps_its_neighbors);
     RUN(after_an_erase_blank_pages_are_left_alone);
     RUN(a_write_the_chip_doesnt_keep_fails);
     RUN(no_chip_no_drive);
