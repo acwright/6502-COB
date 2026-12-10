@@ -133,7 +133,7 @@
 ;   left disabled so the cart can set up its own handlers first.  BRK_PTR
 ;   points at the Kernal's BRK report, which warm-starts BASIC at $C000; a
 ;   cartridge must point it at its own handler.  See usage patterns in the
-;   BIOS README.
+;   BIOS's docs/KERNAL.md.
 ;
 ;   IO_MODE
 ;   -------
