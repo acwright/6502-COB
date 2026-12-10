@@ -41,7 +41,7 @@ def main():
     want = re.compile(re.escape(name), re.I)
     found = []
     for r in ALL:
-        p = f'{K}6502-{r}/Bench/LOG.md'
+        p = f'{K}AC6502-{r}/Bench/LOG.md'
         if not os.path.exists(p):
             continue
         es, ps = entries(open(p).read())

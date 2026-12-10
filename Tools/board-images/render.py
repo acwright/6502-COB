@@ -95,7 +95,7 @@ def fit(img,box=None):
 def on_white(im,path):
     w=Image.new('RGBA',CANVAS,'white');w.alpha_composite(im);w.convert('RGB').save(path,optimize=True)
 def one(repo,board,rev,out):
-    root=BASE+'6502-'+repo;src=f'{root}/Hardware/{board}/Rev {rev}';d=tempfile.mkdtemp(prefix='render-')
+    root=BASE+'AC6502-'+repo;src=f'{root}/Hardware/{board}/Rev {rev}';d=tempfile.mkdtemp(prefix='render-')
     try:
         h=f'{d}/Hardware/x/y';os.makedirs(d+'/Hardware/x');shutil.copytree(src,h,ignore=shutil.ignore_patterns('*-backups','production','*.step'))
         for l in('Libraries','Models'):

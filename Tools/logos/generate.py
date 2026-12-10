@@ -149,7 +149,7 @@ def kicad(job):
     return json.loads(out[-1])
 
 def write(repo, name, height, png=False):
-    root = f'{K}6502-{repo}'
+    root = f'{K}AC6502-{repo}'
     path = f'{root}/{LIB}/{fp_name(name, height)}.kicad_mod'
     letters = layout(name, height)
     kicad({'do': 'write', 'path': path, 'name': fp_name(name, height), 'letters': letters})
@@ -182,12 +182,12 @@ def picture(letters, height, path):
     return path
 
 def library(repo):
-    return sorted(glob.glob(f'{K}6502-{repo}/{LIB}/*.kicad_mod'))
+    return sorted(glob.glob(f'{K}AC6502-{repo}/{LIB}/*.kicad_mod'))
 
 def check(report=False):
     rulings = {}
     for repo in common.present():
-        try: rulings.update(json.load(open(f'{K}6502-{repo}/Tools/data/logos.json')).get('differences', {}))
+        try: rulings.update(json.load(open(f'{K}AC6502-{repo}/Tools/data/logos.json')).get('differences', {}))
         except FileNotFoundError: pass
     jobs = []
     for repo in SCOPE:
@@ -230,7 +230,7 @@ def check(report=False):
 
 def rewrite():
     for repo in SCOPE:
-        root = f'{K}6502-{repo}'
+        root = f'{K}AC6502-{repo}'
         for path in library(repo):
             fp = os.path.basename(path)[:-10]
             m = NAME_RE.match(fp)

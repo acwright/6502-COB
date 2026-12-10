@@ -296,8 +296,8 @@ def partners(lib, pin, mine):
         return [mine['2']] if pin in ('1', '3') else [mine['1'], mine['3']]
     return list({n for p, n in mine.items() if p != pin})
 def pre_shapes(sch, repo):
-    rel = os.path.relpath(sch, K + f'6502-{repo}')
-    g = subprocess.run(['git', '-C', K + f'6502-{repo}', 'show', f'{REDRAW[repo]}^:{rel}'], capture_output=True, text=True)
+    rel = os.path.relpath(sch, K + f'AC6502-{repo}')
+    g = subprocess.run(['git', '-C', K + f'AC6502-{repo}', 'show', f'{REDRAW[repo]}^:{rel}'], capture_output=True, text=True)
     if g.returncode: return {}
     f = tempfile.mktemp(suffix='.kicad_sch'); open(f, 'w').write(g.stdout)
     try: return {(l['name'], tuple(sorted((q['ref'], q['pin']) for q in l['pins']))): l['shape'] for l in analyse(f)}
@@ -341,7 +341,7 @@ def check():
     of these tools."""
     sys.path.insert(0, os.path.dirname(H)); from cache import Cache, digest
     C = Cache('label-shapes', os.path.abspath(__file__))
-    tools = [os.path.join(H, f) for f in ('flow.py', 'labelpins.py', 'sch.py')] + [f'{K}6502-{r}/Tools/data/jumpers.json' for r in common.present()]
+    tools = [os.path.join(H, f) for f in ('flow.py', 'labelpins.py', 'sch.py')] + [f'{K}AC6502-{r}/Tools/data/jumpers.json' for r in common.present()]
     bad = 0
     schs = files('Hardware/*/Rev */*.kicad_sch'); kicad.netlists(schs)   # every netlist at once, in parallel
     for sch in schs:

@@ -36,9 +36,9 @@ def same(kind,get):
     for name,v in have.items():
         n[kind]+=1
         if len(set(v.values()))>1: E.append(f'{kind} "{name}" differs between repos: {sorted(v)}')
-fp=lambda r:{os.path.basename(f)[:-10]:open(f,'rb').read() for f in glob.glob(K+f'6502-{r}/Libraries/6502 Parts.pretty/*.kicad_mod')}
-mo=lambda r:{os.path.basename(f):open(f,'rb').read() for f in glob.glob(K+f'6502-{r}/Models/*')}
-sy=lambda r:symbols(open(K+f'6502-{r}/Libraries/6502 Parts.kicad_sym',encoding='utf-8').read())
+fp=lambda r:{os.path.basename(f)[:-10]:open(f,'rb').read() for f in glob.glob(K+f'AC6502-{r}/Libraries/6502 Parts.pretty/*.kicad_mod')}
+mo=lambda r:{os.path.basename(f):open(f,'rb').read() for f in glob.glob(K+f'AC6502-{r}/Models/*')}
+sy=lambda r:symbols(open(K+f'AC6502-{r}/Libraries/6502 Parts.kicad_sym',encoding='utf-8').read())
 same('footprint',fp);same('model',mo);same('symbol',sy)
 old_fp=set(M['footprints'])|{k for v in M.get('footprints_by_repo',{}).values() for k in v}|set(M['delete_footprints']);old_sym=set(M['symbols'])|{k for v in M.get('symbols_by_repo',{}).values() for k in v}
 old_mo={x.lower() for x in M['models']}|{x.lower() for x in M['delete_models']}
@@ -47,14 +47,14 @@ for r in SCOPE:
     for x in F&old_fp: E.append(f'{r}: library still has footprint "{x}"')
     for x in Mo&old_mo: E.append(f'{r}: Models/ still has "{x}"')
     for x in S&old_sym: E.append(f'{r}: library still has symbol "{x}"')
-    for f in glob.glob(K+f'6502-{r}/Hardware/*/Rev */*.kicad_pcb'):
+    for f in glob.glob(K+f'AC6502-{r}/Hardware/*/Rev */*.kicad_pcb'):
         t=open(f,encoding='utf-8').read();tag=f'{r} '+f.split('Hardware/')[1].rsplit('/',1)[0]
         for x in set(re.findall(r'\(footprint "6502 Parts:([^"]+)"',t)):
             n['footprints used']+=1
             if x not in F: E.append(f'{tag}: footprint "{x}" is not in the library')
         for x in set(re.findall(r'\(model "\$\{KIPRJMOD\}/\.\./\.\./\.\./Models/([^"]+)"',t)):
             if x.lower() not in Mo: E.append(f'{tag}: model "{x}" is not in Models/')
-    for f in glob.glob(K+f'6502-{r}/Hardware/*/Rev */*.kicad_sch'):
+    for f in glob.glob(K+f'AC6502-{r}/Hardware/*/Rev */*.kicad_sch'):
         t=open(f,encoding='utf-8').read();tag=f'{r} '+f.split('Hardware/')[1].rsplit('/',1)[0]
         for x in set(re.findall(r'\(lib_id "6502 Parts:([^"]+)"',t)):
             n['symbols used']+=1
@@ -63,9 +63,9 @@ for r in SCOPE:
 # the board logos
 old_logo=set(M.get('logos',{}))|{k for v in M.get('logos_by_repo',{}).values() for k in v}|set(M.get('delete_logos',[]))
 for r in SCOPE:
-    L={os.path.basename(f)[:-10] for f in glob.glob(K+f'6502-{r}/Libraries/6502 Logos.pretty/*.kicad_mod')}
+    L={os.path.basename(f)[:-10] for f in glob.glob(K+f'AC6502-{r}/Libraries/6502 Logos.pretty/*.kicad_mod')}
     for x in L&old_logo: E.append(f'{r}: 6502 Logos still has "{x}"')
-    for f in glob.glob(K+f'6502-{r}/Hardware/*/Rev */*.kicad_pcb'):
+    for f in glob.glob(K+f'AC6502-{r}/Hardware/*/Rev */*.kicad_pcb'):
         t=open(f,encoding='utf-8').read();tag=f'{r} '+f.split('Hardware/')[1].rsplit('/',1)[0]
         for x in set(re.findall(r'\(footprint "6502 Logos:([^"]+)"',t)):
             n['logos used']+=1

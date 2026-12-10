@@ -31,7 +31,7 @@ WORK=os.path.join(TOOLS,'work')
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'forge'));import kicad;from kicad import KC,KPY,SHARED,MODELS
 def present():
     """The five that are checked out beside this one, in the usual order."""
-    return tuple(r for r in ALL if os.path.isdir(f'{K}6502-{r}/Hardware'))
+    return tuple(r for r in ALL if os.path.isdir(f'{K}AC6502-{r}/Hardware'))
 def scope(argv=None):
     argv=sys.argv if argv is None else argv
     if '--all' in argv:
@@ -41,17 +41,17 @@ def scope(argv=None):
     return (THIS,)
 SCOPE=scope()
 ALLFLAG=['--all'] if SCOPE==ALL else []   # pass on to a tool run as a subprocess
-def repo_dir(r): return f'{K}6502-{r}'
+def repo_dir(r): return f'{K}AC6502-{r}'
 def files(pattern,repos=None):
     """glob(pattern) inside each repository of the scope, sorted: files('Hardware/*/Rev */*.kicad_pcb')."""
     out=[]
-    for r in (repos or SCOPE): out+=glob.glob(f'{K}6502-{r}/{pattern}')
+    for r in (repos or SCOPE): out+=glob.glob(f'{K}AC6502-{r}/{pattern}')
     return sorted(out)
 def repo_of(path):
     """'COB' for any path inside 6502-COB."""
     p=os.path.abspath(path)
     for r in ALL:
-        if p.startswith(f'{K}6502-{r}/'): return r
+        if p.startswith(f'{K}AC6502-{r}/'): return r
     return None
 
 # --- data -----------------------------------------------------------------------------------------------------------
@@ -61,7 +61,7 @@ def repo_of(path):
 DATA={'orders.json':'sections','offboard.json':'sections','assignment.json':'flat','bom.json':'flat',
       'tindie.json':'flat','jumpers.json':'list','bios.json':'list','audit.json':'list','cardedge.json':'sections','logos.json':'sections'}
 GENERATED={'audit.json'}   # written by a tool into Tools/work/, never committed
-def _path(r,name): return f'{K}6502-{r}/Tools/{"work" if name in GENERATED else "data"}/{name}'
+def _path(r,name): return f'{K}AC6502-{r}/Tools/{"work" if name in GENERATED else "data"}/{name}'
 def _key_repo(k): return k.split('|',1)[0]
 def _share(obj,r,kind):
     if kind=='list': return [e for e in obj if e.get('repo')==r]

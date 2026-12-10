@@ -63,7 +63,7 @@ for (repo,b),L in sorted(revs.items()):
     clock=[v for i,v in ((i,None) for i in ())]
     osc=sorted({C[i]['mpn'] for i in ids if 'Oscillator' in i and i in C});oscv=sorted(v for v in vals if re.search(r'MHz',v))
     fl=[]
-    d=f'{K}6502-{repo}';rv=f'Rev {r}'
+    d=f'{K}AC6502-{repo}';rv=f'Rev {r}'
     if not glob.glob(f'{d}/Production/{b}/{rv}/*.zip'): fl.append('zip')
     if not os.path.exists(f'{d}/Schematics/{b}/{rv}/{b}.pdf'): fl.append('schematic PDF')
     smd=('Front SMD','Back SMD') if fitted(f'{d}/Production/{b}/{rv}/bom.csv') else ()

@@ -16,7 +16,7 @@ SKIP_DIRS={'data','work','__pycache__'}
 SKIP_FILES={'.env','.DS_Store'}
 def shared(r):
     """{path inside Tools/: sha1} for one repository."""
-    top=f'{K}6502-{r}/Tools';out={}
+    top=f'{K}AC6502-{r}/Tools';out={}
     for d,dirs,fs in os.walk(top):
         rel=os.path.relpath(d,top)
         if rel=='.': dirs[:]=[x for x in dirs if x not in SKIP_DIRS and x not in ONE_REPO]
@@ -42,10 +42,10 @@ def copy():
         theirs=shared(r)
         for p,h in mine.items():
             if theirs.get(p)!=h:
-                dst=f'{K}6502-{r}/Tools/{p}';os.makedirs(os.path.dirname(dst),exist_ok=True)
-                shutil.copy2(f'{K}6502-{THIS}/Tools/{p}',dst);print(r,'copied',p);n+=1
+                dst=f'{K}AC6502-{r}/Tools/{p}';os.makedirs(os.path.dirname(dst),exist_ok=True)
+                shutil.copy2(f'{K}AC6502-{THIS}/Tools/{p}',dst);print(r,'copied',p);n+=1
         for p in set(theirs)-set(mine):
-            os.remove(f'{K}6502-{r}/Tools/{p}');print(r,'removed',p);n+=1
+            os.remove(f'{K}AC6502-{r}/Tools/{p}');print(r,'removed',p);n+=1
     print(n,'changes');return True
 if __name__=='__main__':
     sys.exit(0 if (check() if '--check' in sys.argv else copy()) else 1)

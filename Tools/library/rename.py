@@ -21,7 +21,7 @@ M=json.load(open(H+'/mapping.json'))
 REPOS=common.scope(['--all'])   # renames reach every repository at once
 def fpmap(repo):
     m=dict(M['footprints']);m.update(M.get('footprints_by_repo',{}).get(repo,{}));return m
-def git(repo,*a): subprocess.run(['git','-C',K+'6502-'+repo,*a],check=True,capture_output=True)
+def git(repo,*a): subprocess.run(['git','-C',K+'AC6502-'+repo,*a],check=True,capture_output=True)
 def logomap(repo):
     m=dict(M.get('logos',{}));m.update(M.get('logos_by_repo',{}).get(repo,{}));return m
 if '--logos' in sys.argv:
@@ -29,12 +29,12 @@ if '--logos' in sys.argv:
     # them. The footprints are drawn by Tools/logos/generate.py; this changes no shape, so no Gerber changes.
     for repo in REPOS:
         lib=f'Libraries/6502 Logos.pretty';lm=logomap(repo)
-        have=set(os.listdir(K+f'6502-{repo}/{lib}'))   # exact names: macOS's file system ignores case
+        have=set(os.listdir(K+f'AC6502-{repo}/{lib}'))   # exact names: macOS's file system ignores case
         for n in M.get('delete_logos',[]):
             if f'{n}.kicad_mod' in have: git(repo,'rm','-q',f'{lib}/{n}.kicad_mod');print(repo,'logo deleted',n)
         for o,n in lm.items():
             if f'{o}.kicad_mod' in have: git(repo,'mv',f'{lib}/{o}.kicad_mod',f'{lib}/{n}.kicad_mod');print(repo,'logo',o,'->',n)
-        for f in glob.glob(K+f'6502-{repo}/Hardware/*/Rev */*.kicad_pcb'):
+        for f in glob.glob(K+f'AC6502-{repo}/Hardware/*/Rev */*.kicad_pcb'):
             t=open(f,encoding='utf-8',newline='').read();u=t
             for o,n in lm.items(): u=u.replace(f'"6502 Logos:{o}"',f'"6502 Logos:{n}"')
             if u!=t: open(f,'w',encoding='utf-8',newline='').write(u);print(repo,'pcb',f.split('Hardware/')[1])
@@ -45,7 +45,7 @@ def model_sub(t):
     return t
 # ---- 1. models
 for repo in REPOS:
-    d=K+f'6502-{repo}/Models'
+    d=K+f'AC6502-{repo}/Models'
     for f in sorted(os.listdir(d)):
         for o,n in M['models'].items():
             if f.lower()==o.lower():
@@ -57,7 +57,7 @@ for repo in REPOS:
         if f in M['delete_models'] and os.path.exists(f'{d}/{f}'): git(repo,'rm','-q',f'Models/{f}');print(repo,'model deleted',f)
 # ---- 2. footprint libraries: KiCad re-saves every footprint under its new name
 for repo in REPOS:
-    lib=K+f'6502-{repo}/Libraries/6502 Parts.pretty';fm=fpmap(repo)
+    lib=K+f'AC6502-{repo}/Libraries/6502 Parts.pretty';fm=fpmap(repo)
     for n in M['delete_footprints']:
         if os.path.exists(f'{lib}/{n}.kicad_mod'): git(repo,'rm','-q',f'Libraries/6502 Parts.pretty/{n}.kicad_mod');print(repo,'footprint deleted',n)
     x=subprocess.run([KPY,H+'/resave.py',lib,json.dumps(fm)],capture_output=True,text=True)
@@ -67,7 +67,7 @@ for repo in REPOS:
     for f in glob.glob(lib+'/*.kicad_mod'):
         t=open(f,encoding='utf-8').read();u=model_sub(t)
         if u!=t: open(f,'w',encoding='utf-8').write(u)
-    subprocess.run(['git','-C',K+'6502-'+repo,'add','-A','Libraries'],check=True)
+    subprocess.run(['git','-C',K+'AC6502-'+repo,'add','-A','Libraries'],check=True)
 def pads(t): return sorted(re.findall(r'\(pad "([^"]*)" (\w+) (\w+)\s*\(at ([-\d. ]+)\)\s*\(size ([-\d. ]+)\)',t))
 def dedupe_symbols(t):
     """A merge can leave two top-level symbols with one name in a library; keep the first."""
@@ -90,7 +90,7 @@ def dedupe_symbols(t):
 # ---- 3. one copy of each part: the first repo's file, word for word, in every repo that has the part
 seen={}
 for repo in REPOS:
-    for f in sorted(glob.glob(K+f'6502-{repo}/Libraries/6502 Parts.pretty/*.kicad_mod')):
+    for f in sorted(glob.glob(K+f'AC6502-{repo}/Libraries/6502 Parts.pretty/*.kicad_mod')):
         n=os.path.basename(f)
         if n in seen:
             if pads(open(seen[n]).read())!=pads(open(f).read()): raise SystemExit(f'{n}: pads differ between {seen[n]} and {f}')
@@ -108,17 +108,17 @@ def symsub(t,sm,fm):
     return t
 for repo in REPOS:
     fm=fpmap(repo);sm=dict(M['symbols']);sm.update(M.get('symbols_by_repo',{}).get(repo,{}))
-    p=K+f'6502-{repo}/Libraries/6502 Parts.kicad_sym';t=open(p,encoding='utf-8').read();u=symsub(t,sm,fm)
+    p=K+f'AC6502-{repo}/Libraries/6502 Parts.kicad_sym';t=open(p,encoding='utf-8').read();u=symsub(t,sm,fm)
     u=dedupe_symbols(u)
     if u!=t: open(p,'w',encoding='utf-8').write(u);print(repo,'symbol library')
-    for f in glob.glob(K+f'6502-{repo}/Hardware/*/Rev */*.kicad_sch'):
+    for f in glob.glob(K+f'AC6502-{repo}/Hardware/*/Rev */*.kicad_sch'):
         t=open(f,encoding='utf-8',newline='').read();u=symsub(t,sm,fm)
         if u!=t: open(f,'w',encoding='utf-8',newline='').write(u);print(repo,'schematic',f.split('Hardware/')[1])
-    for f in glob.glob(K+f'6502-{repo}/Hardware/*/Rev */*.kicad_pcb'):
+    for f in glob.glob(K+f'AC6502-{repo}/Hardware/*/Rev */*.kicad_pcb'):
         t=open(f,encoding='utf-8',newline='').read();u=model_sub(t)
         for o,n in fm.items(): u=u.replace(f'"6502 Parts:{o}"',f'"6502 Parts:{n}"')
         if u!=t: open(f,'w',encoding='utf-8',newline='').write(u);print(repo,'pcb',f.split('Hardware/')[1])
-    for f in glob.glob(K+f'6502-{repo}/Hardware/*/Rev */*.csv'):
+    for f in glob.glob(K+f'AC6502-{repo}/Hardware/*/Rev */*.csv'):
         t=open(f,encoding='utf-8',newline='').read();u=t
         for o,n in fm.items(): u=re.sub(r'(?<![\w-])'+re.escape(o)+r'(?![\w-])',n,u)
         if u!=t: open(f,'w',encoding='utf-8',newline='').write(u);print(repo,'csv',f.split('Hardware/')[1])

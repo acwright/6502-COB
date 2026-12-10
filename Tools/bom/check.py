@@ -35,12 +35,12 @@ for f in files('Hardware/*/Rev */*.kicad_pcb'):
         if ref not in PCB: continue
         for k in FIELDS+['Value']:
             if (P.get(k,'')!=PCB[ref].get(k,'')) and (k=='Value' or f'{repo}|{b}|{r}|{ref}' in A): E.append(f'{tag} {ref}: {k} schematic {P.get(k)!r}, PCB {PCB[ref].get(k)!r}')
-    pd=f'{K}6502-{repo}/Production/{b}/Rev {r}/bom.csv'
+    pd=f'{K}AC6502-{repo}/Production/{b}/Rev {r}/bom.csv'
     if os.path.exists(pd):
         if open(pd,encoding='utf-8',newline='').read()!=gen_bom(t): E.append(f'{tag}: bom.csv is out of date')
         n['bom.csv']+=1
     else: E.append(f'{tag}: no bom.csv') if status(repo,b,r)!='drawn' else None
-    md=open(f'{K}6502-{repo}/BOM.md',encoding='utf-8').read();m=re.search(r'\n### '+re.escape(f'{b} Rev {r}')+r'\n(.*?)(?=\n### |\n## |\Z)',md,re.S)
+    md=open(f'{K}AC6502-{repo}/BOM.md',encoding='utf-8').read();m=re.search(r'\n### '+re.escape(f'{b} Rev {r}')+r'\n(.*?)(?=\n### |\n## |\Z)',md,re.S)
     if not m: E.append(f'{tag}: not in BOM.md');continue
     n['revisions']+=1;sec=m.group(1)
     R,socks,dnp,pins=G.rev_rows(repo,b,r,f);DNP={x[0] for x in dnp}   # once per revision, not once per part
@@ -51,7 +51,7 @@ for f in files('Hardware/*/Rev */*.kicad_pcb'):
             if P.get(k) and P[k] not in sec and not i.startswith('BREADBOARD'): E.append(f'{tag} {ref}: {P[k]} not in BOM.md')
     if sum(len(x['refs']) for x in R)+len(dnp)!=sum(1 for ref in PCB if f'{repo}|{b}|{r}|{ref}' in A): E.append(f'{tag}: parts lost in BOM rows')
     for sup in('digikey','mouser'):
-        c=f'{K}6502-{repo}/BOM/{b}/Rev {r}/{sup}.csv'
+        c=f'{K}AC6502-{repo}/BOM/{b}/Rev {r}/{sup}.csv'
         if not os.path.exists(c): E.append(f'{tag}: no {sup}.csv');continue
         have={x[0]:int(x[2]) for x in list(csv.reader(open(c,encoding='utf-8')))[1:]};want=G.cart_lines(repo,b,r,R,socks,pins,sup,False)
         if have!={k:v[1] for k,v in want.items()}: E.append(f'{tag}: {sup}.csv out of date')
@@ -65,6 +65,6 @@ for i,e in C.items():
 for mp,v in seen.items():
     if mp[0] and len(v)>1 and not re.match(r'(PRPC|2PH|MX)',mp[0]): E.append(f'{mp[0]}: more than one set of numbers: {sorted(map(str,v))}')
 for r in 'ACE COB DEV KIM VCS'.split():
-    if 'BOM.md' not in open(f'{K}6502-{r}/README.md',encoding='utf-8').read(): E.append(f'{r}: README has no link to BOM.md')
+    if 'BOM.md' not in open(f'{K}AC6502-{r}/README.md',encoding='utf-8').read(): E.append(f'{r}: README has no link to BOM.md')
 print(dict(n));print('faults',len(E));[print(' ',x) for x in E[:40]]
 sys.exit(1 if E else 0)

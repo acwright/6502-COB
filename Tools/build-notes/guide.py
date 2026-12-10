@@ -116,14 +116,14 @@ def table(head, rows, widths=None, style=''):
 
 def render(repo, board, rev, side='Front', width='100%', style=''):
     """A board's render, from CAD/Images/, which forge makes from the PCB (board-images/render.py)."""
-    p = f'{K}6502-{repo}/CAD/Images/{board}/Rev {rev}/{side}.png'
+    p = f'{K}AC6502-{repo}/CAD/Images/{board}/Rev {rev}/{side}.png'
     if not os.path.exists(p):
         raise SystemExit(f'build guide: no render at {p}')
     return f'<img class="render" src="file://{p}" style="width:{width};{style}">'
 
 
 def _data(repo, name):
-    return json.load(open(f'{K}6502-{repo}/Tools/data/{name}'))
+    return json.load(open(f'{K}AC6502-{repo}/Tools/data/{name}'))
 
 
 def jumpers(boards):
@@ -156,7 +156,7 @@ def labels(boards):
     from Tools/data/orders.json."""
     out, want = {}, {tuple(b) for b in boards}
     for repo in sorted({b[0] for b in boards}):
-        p = f'{K}6502-{repo}/BOM.md'
+        p = f'{K}AC6502-{repo}/BOM.md'
         for m in re.finditer(r'^\| \[([^\]]+)\]\([^)]*\) \| ([\w.]+) \| [^|]*\| ([^|]*) \| \*\*([^*]+)\*\*', open(p).read(), re.M):
             if (repo, m.group(1), m.group(2)) in want:
                 out[(repo, m.group(1), m.group(2))] = (m.group(3).strip(), m.group(4).strip())

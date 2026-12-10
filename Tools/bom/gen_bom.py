@@ -132,14 +132,14 @@ BS_OLD=BS.replace('Tools/','tools/')   # the marker before the tools moved into 
 BE='<!-- End of build notes. -->'
 def build_notes(repo):
     """The build notes are hand-written in BOM.md, between BS and BE. They moved there from the README on 2026-11-05."""
-    f=f'{K}6502-{repo}/BOM.md'
+    f=f'{K}AC6502-{repo}/BOM.md'
     t=open(f,encoding='utf-8').read() if os.path.exists(f) else ''
     t=t.replace(BS_OLD,BS)
     if BS not in t: return ''
     return t[t.index(BS)+len(BS):t.index(BE)].strip('\n')
 def known(repo):
     Iss=[];S=collections.OrderedDict()
-    for f in sorted(glob.glob(f'{K}6502-{repo}/Hardware/*/Rev */*.kicad_pcb')):
+    for f in sorted(glob.glob(f'{K}AC6502-{repo}/Hardware/*/Rev */*.kicad_pcb')):
         p=f.split('/');board,rev=p[-3],p[-2][4:];t=open(f,encoding='utf-8',newline='').read();bad=collections.defaultdict(list)
         for s,e in footprints(t):
             b=t[s:e];ref=fp_ref(b);i=A.get(f'{repo}|{board}|{rev}|{ref}')
@@ -173,7 +173,7 @@ def stat_text(repo,board,rev):
     return 'Drawn, not made yet'
 def gen(repo):
     """{path in the repository: text}: BOM.md and every cart file."""
-    d=f'{K}6502-{repo}';F=sorted(glob.glob(d+'/Hardware/*/Rev */*.kicad_pcb'));B=collections.OrderedDict();files={}
+    d=f'{K}AC6502-{repo}';F=sorted(glob.glob(d+'/Hardware/*/Rev */*.kicad_pcb'));B=collections.OrderedDict();files={}
     for f in F:
         p=f.split('/');B.setdefault(p[-3],[]).append((p[-2][4:],f))
     Notes=build_notes(repo);Iss=known(repo)
@@ -250,6 +250,6 @@ if __name__=='__main__':
     for r in SCOPE:
         files=gen(r)
         for rel,text in files.items():
-            f=f'{K}6502-{r}/{rel}';os.makedirs(os.path.dirname(f),exist_ok=True)
+            f=f'{K}AC6502-{r}/{rel}';os.makedirs(os.path.dirname(f),exist_ok=True)
             if not os.path.exists(f) or open(f,encoding='utf-8',newline='').read()!=text: open(f,'w',encoding='utf-8',newline='').write(text)
         print(r,len(files),'files')

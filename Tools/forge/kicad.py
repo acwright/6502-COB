@@ -31,8 +31,8 @@ MODELS = f'{SHARED}/3dmodels'
 TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = os.path.join(TOOLS, 'work', 'extract')
 K = os.path.dirname(os.path.dirname(TOOLS))
-STORES = [STORE] + [f'{K}/6502-{r}/Tools/work/extract' for r in ('ACE', 'COB', 'DEV', 'KIM', 'VCS')
-                    if os.path.realpath(f'{K}/6502-{r}/Tools') != os.path.realpath(TOOLS)]
+STORES = [STORE] + [f'{K}/AC6502-{r}/Tools/work/extract' for r in ('ACE', 'COB', 'DEV', 'KIM', 'VCS')
+                    if os.path.realpath(f'{K}/AC6502-{r}/Tools') != os.path.realpath(TOOLS)]
 WORKERS = 8
 _version = None
 
@@ -167,7 +167,7 @@ def parallel(fn, items):
 
 
 def _schematics(repos):
-    return sorted(p for r in repos for p in glob.glob(f'{K}/6502-{r}/Hardware/*/Rev */*.kicad_sch'))
+    return sorted(p for r in repos for p in glob.glob(f'{K}/AC6502-{r}/Hardware/*/Rev */*.kicad_sch'))
 
 
 if __name__ == '__main__':

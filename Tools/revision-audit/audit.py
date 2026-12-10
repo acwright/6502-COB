@@ -4,7 +4,7 @@ Usage: audit.py [--all] [out.json]. Writes Tools/work/audit.json in each reposit
 Exports go to a temp folder; the KiCad files are never written."""
 import re,os,sys,json,glob,math,subprocess,tempfile,zipfile,io,shutil,collections
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));import common;from common import K,SCOPE,files,load,save,KC,kicad
-BASE=K;REPOS=['6502-'+r for r in SCOPE]
+BASE=K;REPOS=['AC6502-'+r for r in SCOPE]
 HOLD5={'ACE Board','ACE CF Adapter','ACE SD Adapter Bottom','ACE SD Adapter Top','Keyboard Helper'}
 # Cards and carts have no corner holes: what's near a corner is a connector's lug or a cart standoff.
 NO_CORNERS={'Flash Cart','ROM Cart'}

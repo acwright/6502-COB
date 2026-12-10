@@ -12,8 +12,8 @@ into its own repository's file."""
 import os,json,hashlib,subprocess,sys
 H=os.path.dirname(os.path.abspath(__file__));FILE=os.path.join(H,'work','cache.json')
 _K=os.path.dirname(os.path.dirname(H))   # the folder that holds the five repositories
-SIBLINGS=[f'{_K}/6502-{r}/Tools/work/cache.json' for r in ('ACE','COB','DEV','KIM','VCS')
-          if os.path.realpath(f'{_K}/6502-{r}/Tools/work/cache.json')!=os.path.realpath(FILE)]
+SIBLINGS=[f'{_K}/AC6502-{r}/Tools/work/cache.json' for r in ('ACE','COB','DEV','KIM','VCS')
+          if os.path.realpath(f'{_K}/AC6502-{r}/Tools/work/cache.json')!=os.path.realpath(FILE)]
 sys.path.insert(0,os.path.join(H,'forge'));import kicad;from kicad import KC
 def kicad_version():
     """KiCad's version, read from its Info.plist (forge/kicad.py): the same string kicad-cli version prints, without

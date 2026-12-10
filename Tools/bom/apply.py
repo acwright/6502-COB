@@ -166,7 +166,7 @@ def run(dry):
         if t!=pt and not dry: open(f,'w',encoding='utf-8',newline='').write(t);rep['files']+=1
         for ref,v in newval.items(): rep['value_changed'].append([repo,board,rev,ref,v])
         # bom.csv
-        pd=f"{K}6502-{repo}/Production/{board}/Rev {rev}"
+        pd=f"{K}AC6502-{repo}/Production/{board}/Rev {rev}"
         if os.path.isdir(pd) and not dry:
             open(pd+'/bom.csv','w',encoding='utf-8',newline='').write(gen_bom(t))
     for lf in files('Libraries/*.kicad_sym'):
@@ -179,7 +179,7 @@ def run(dry):
 if __name__=='__main__':
     if '--bom-test' in sys.argv:
         for repo,board,rev in [('KIM','KIM Board','1.0'),('COB','Clock Card','1.0')]:
-            d=f'{K}6502-{repo}';pcb=open(f'{d}/Hardware/{board}/Rev {rev}/{board}.kicad_pcb',encoding='utf-8',newline='').read();ex=open(f'{d}/Production/{board}/Rev {rev}/bom.csv',encoding='utf-8',newline='').read()
+            d=f'{K}AC6502-{repo}';pcb=open(f'{d}/Hardware/{board}/Rev {rev}/{board}.kicad_pcb',encoding='utf-8',newline='').read();ex=open(f'{d}/Production/{board}/Rev {rev}/bom.csv',encoding='utf-8',newline='').read()
             print(board,'identical' if gen_bom(pcb)==ex else 'DIFFERS')
             if gen_bom(pcb)!=ex:
                 import difflib

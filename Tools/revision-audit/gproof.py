@@ -9,7 +9,7 @@ NOFILL='--no-fill' in sys.argv;sys.argv=[x for x in sys.argv if x!='--no-fill']
 repo,board,a,b=sys.argv[1:5]
 def at_commit(f,ref):
     """The PCB and its project as they were at a git commit, in a scratch folder."""
-    d=tempfile.mkdtemp();out=f'{d}/{board}.kicad_pcb';top=f'{K}6502-{repo}'
+    d=tempfile.mkdtemp();out=f'{d}/{board}.kicad_pcb';top=f'{K}AC6502-{repo}'
     for src,dst in ((f,out),(f[:-len('.kicad_pcb')]+'.kicad_pro',out[:-len('.kicad_pcb')]+'.kicad_pro')):
         x=subprocess.run(['git','show',f'{ref}:{os.path.relpath(src,top)}'],cwd=top,capture_output=True)
         if x.returncode: raise SystemExit(f'git show {ref}:{os.path.relpath(src,top)} failed')
@@ -30,7 +30,7 @@ def unfilled(f):
     return out
 def ex(rev):
     rev,_,ref=rev.partition('@')
-    d=tempfile.mkdtemp();f=f'{K}6502-{repo}/Hardware/{board}/Rev {rev}/{board}.kicad_pcb'
+    d=tempfile.mkdtemp();f=f'{K}AC6502-{repo}/Hardware/{board}/Rev {rev}/{board}.kicad_pcb'
     if ref: f=at_commit(f,ref)
     if NOFILL: f=unfilled(f)
     subprocess.run([KC,'pcb','export','gerbers','-o',d+'/',f],capture_output=True);subprocess.run([KC,'pcb','export','drill','-o',d+'/',f],capture_output=True)

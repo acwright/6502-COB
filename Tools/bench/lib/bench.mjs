@@ -15,7 +15,7 @@ export const BUILD = join(REPO, 'Tools', 'work', 'bench')   // builds: Tools/wor
 export const KICAD = dirname(REPO)               // the folder the five repositories sit in
 
 /** The folder of one of the five repositories, beside this one: repoDir('ACE'). */
-export const repoDir = (r) => join(KICAD, `6502-${r}`)
+export const repoDir = (r) => join(KICAD, `AC6502-${r}`)
 
 /** This copy's repository: ACE, COB, DEV, KIM or VCS. */
 export const THIS_REPO = /6502-([A-Z]+)$/.exec(REPO)?.[1] ?? null

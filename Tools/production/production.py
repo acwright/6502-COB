@@ -41,13 +41,13 @@ OTHER_FIELDS = ('FT Position Offset', 'Position Offset', 'PosOffset', 'FT Layer 
 
 def revisions():
     for r in SCOPE:
-        for d in sorted(glob.glob(f'{K}6502-{r}/Hardware/*/Rev *')):
+        for d in sorted(glob.glob(f'{K}AC6502-{r}/Hardware/*/Rev *')):
             if os.path.isdir(d):
                 yield r, d.split('/')[-2], d.split('/')[-1][4:], d
 
 
 def status(repo, board, rev):
-    o = json.load(open(f'{K}6502-{repo}/Tools/data/orders.json'))
+    o = json.load(open(f'{K}AC6502-{repo}/Tools/data/orders.json'))
     k = f'{repo}|{board}|{rev}'
     # made_unchecked: made, but JLCPCB's copy of the order couldn't be compared; never regenerated either
     return 'made' if k in o['made'] or k in o.get('made_unchecked', {}) else 'ordered' if k in o['ordered'] else 'drawn'
@@ -217,7 +217,7 @@ def check():
                 bad += [f'{repo} {board} {rev}: {x}' for x in field_faults(ref, name, P, 'schematic')]
         exp, probs = expected(open(os.path.join(d, f'{board}.kicad_pcb'), encoding='utf-8').read(), tab)
         bad += [f'{repo} {board} {rev}: {x}' for x in probs]
-        pos = f'{K}6502-{repo}/Production/{board}/Rev {rev}/positions.csv'
+        pos = f'{K}AC6502-{repo}/Production/{board}/Rev {rev}/positions.csv'
         if not os.path.exists(pos): continue
         got = {row[0].upper(): (float(row[3]) % 360.0, row[4]) for row in list(csv.reader(open(pos, encoding='utf-8-sig')))[1:] if row}
         for ref in sorted(set(exp) | set(got)):

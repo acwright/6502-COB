@@ -29,12 +29,12 @@ CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
 
 def pcb_path(repo, board, rev):
-    return f'{K}6502-{repo}/Hardware/{board}/Rev {rev}/{board}.kicad_pcb'
+    return f'{K}AC6502-{repo}/Hardware/{board}/Rev {rev}/{board}.kicad_pcb'
 
 def load(repo, name):
     """A guide's module, under a name of its own, so two repositories' rev10.py never meet. Its helpers are imported
     by their own names, which carry the computer's (_ace_figs.py)."""
-    d = f'{K}6502-{repo}/Tools/data/build-notes'
+    d = f'{K}AC6502-{repo}/Tools/data/build-notes'
     if d not in sys.path:
         sys.path.insert(0, d)
     spec = importlib.util.spec_from_file_location(f'guide_{repo}_{name}', f'{d}/{name}.py')
@@ -44,7 +44,7 @@ def load(repo, name):
 
 
 def out_path(repo, G):
-    return f"{K}6502-{repo}/Docs/Build Guide/Rev {G['rev']}/{G['computer']} Build Guide.pdf"
+    return f"{K}AC6502-{repo}/Docs/Build Guide/Rev {G['rev']}/{G['computer']} Build Guide.pdf"
 
 
 def pcb_data(pcb):
@@ -92,7 +92,7 @@ def guide(ctx):
     repo, name = ctx.repo, f"rev{ctx.values['line']}"
     mod = load(repo, name)
     G = {**mod.GUIDE, 'repo': repo}
-    work = f'{K}6502-{repo}/Tools/work/build-notes'
+    work = f'{K}AC6502-{repo}/Tools/work/build-notes'
     export(repo, G, work)
     pages = mod.pages(G)
     page = f'{work}/{name}.html'
