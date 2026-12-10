@@ -190,7 +190,7 @@ for repo in REPOS:
         for rev,f in sorted(lst):
             v=rev[4:];I=[];t=open(f,errors='replace').read();sf=f[:-4]+'_sch'
             s=open(sf,errors='replace').read() if os.path.exists(sf) else ''
-            r=dict(repo=repo[5:],board=board,rev=v,newest=rev==newest)
+            r=dict(repo=repo.removeprefix('AC6502-'),board=board,rev=v,newest=rev==newest)
             for lab,p in (('schematic',sf),('schematic PDF',f'Schematics/{board}/{rev}/{board}.pdf'),('front image',f'CAD/Images/{board}/{rev}/Front.png'),('back image',f'CAD/Images/{board}/{rev}/Back.png'),('front PCB image',f'CAD/Images/{board}/{rev}/Front PCB.png'),('back PCB image',f'CAD/Images/{board}/{rev}/Back PCB.png'),*((('front SMD image',f'CAD/Images/{board}/{rev}/Front SMD.png'),('back SMD image',f'CAD/Images/{board}/{rev}/Back SMD.png')) if fitted(f'Production/{board}/{rev}/bom.csv') else ()),('STEP',f'CAD/Models/{board}/{rev}/{board}.step')):
                 if not os.path.exists(p): I.append('no '+lab)
             zs=[x for x in glob.glob(f'Production/{board}/{rev}/*.zip')]
@@ -216,10 +216,10 @@ for repo in REPOS:
             elif not re.search(r'Rev ?'+re.escape(KNOWN_SILK.get((board,v),v))+r'\b',lab[0]): I.append('silk says '+re.search(r'Rev ?[\d.a-z]+',lab[0]).group(0))
             if lab and 'A.C. Wright Design' not in lab[0]: I.append('silk copyright: '+lab[0][:40])
             # JLCPCB stopped printing order numbers in May 2026 and asks for no JLCJLCJLCJLC on the silk. Made boards keep theirs.
-            if 'JLCJLCJLCJLC' in t and f'{repo[5:]}|{board}|{v}' not in ORD: I.append('JLCPCB order-number marker on the silk')
+            if 'JLCJLCJLCJLC' in t and f'{repo.removeprefix('AC6502-')}|{board}|{v}' not in ORD: I.append('JLCPCB order-number marker on the silk')
             # (owner, 2026-11-13): a through-hole IC shows its value on the silk; a surface-mount IC doesn't,
             # because a small package leaves no room. Modules whose outline names them are the exception. Made boards stay.
-            if f'{repo[5:]}|{board}|{v}' not in ORD:
+            if f'{repo.removeprefix('AC6502-')}|{board}|{v}' not in ORD:
                 for k,smd,shown in ic_values(t):
                     if smd and shown: I.append(f'{k}: SMD IC value on the silk')
                     if not smd and not shown: I.append(f'{k}: IC value not on the silk')
@@ -253,7 +253,7 @@ for repo in REPOS:
                 if kc and b=={k:n for k,n in kc.items()}: r['note']=((r.get('note')+'; ') if r.get('note') else '')+'copper drawn differently by today\'s KiCad, as recorded in audit.py';b={}
                 if b: I.append('zip differs from PCB: '+', '.join(f'{k} {n}' for k,n in b.items()))
                 if not re.search(r'_'+re.escape(v)+r'\.zip$',zs[0]): I.append('zip name '+os.path.basename(zs[0]))
-            r['issues']=I;rows.append(r);print(repo[5:],board,v,len(I),flush=True,file=sys.stderr)
+            r['issues']=I;rows.append(r);print(repo.removeprefix('AC6502-'),board,v,len(I),flush=True,file=sys.stderr)
 if OUT: json.dump(rows,open(OUT,'w'),indent=1)
 else: save('audit.json',rows,repos=SCOPE)
 CACHE.save();print(f'cache: {CACHE.hits} reused, {CACHE.misses} computed',file=sys.stderr)

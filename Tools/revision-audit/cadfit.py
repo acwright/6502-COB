@@ -58,5 +58,5 @@ if __name__=='__main__':
             for B,rev,p in sorted(revs.get(name.lower(),[])):
                 c=pcb_holes(p);rows.append((rev,fits(h,c),len(c) if c else 0))
             R[f'{repo}:{kind}:{name}']=dict(holes=len(h),revs=rows)
-            print(f'{repo[5:]} {kind:10} {name:26} {len(h)} M3 holes | '+'; '.join(f"{r}: {'fits' if v else ('no corner holes' if v is None else 'NO')} ({n})" for r,v,n in rows) if rows else f'{repo[5:]} {kind:10} {name:26} {len(h)} M3 holes | NO BOARD IN THIS REPO')
+            print(f'{repo.removeprefix('AC6502-')} {kind:10} {name:26} {len(h)} M3 holes | '+'; '.join(f"{r}: {'fits' if v else ('no corner holes' if v is None else 'NO')} ({n})" for r,v,n in rows) if rows else f'{repo.removeprefix('AC6502-')} {kind:10} {name:26} {len(h)} M3 holes | NO BOARD IN THIS REPO')
     if '--json' in sys.argv: json.dump(R,open('/tmp/x','w'))
