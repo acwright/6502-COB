@@ -11,7 +11,7 @@
 // It exits 1 when the DEV answers {"ok":false,...}. The port is the board's, or
 // devsim's with DEV_PORTS set to the folder `devsim --serve` made. With --net
 // and no address, DEV_NET or devsim's own is used (lib/dev.mjs).
-// The commands are in Firmware/DB Controller/README.md in 6502-DEV.
+// The commands are in Firmware/DB Controller/README.md in AC6502-DEV.
 
 import { readFileSync } from 'node:fs'
 import { DevAgent, DevNet } from './lib/dev.mjs'

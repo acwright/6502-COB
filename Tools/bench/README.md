@@ -11,7 +11,7 @@ include and linker files are in `lib/`. The AC6502-EMULATOR command, `6502`, is 
 ## A session
 
 A session is one sitting at the bench on one machine. It is logged in the repository of that machine: an ACE in
-AC6502-ACE, a KIM in AC6502-KIM whatever boards it's built from, a COB in AC6502-COB, a VCS in 6502-VCS. A board tested on
+AC6502-ACE, a KIM in AC6502-KIM whatever boards it's built from, a COB in AC6502-COB, a VCS in AC6502-VCS. A board tested on
 its own, such as a Flash Cart on the Flash Helper, is logged in that board's repository. Every other repository whose
 board the session used gets a one-line pointer in its own `Bench/LOG.md`, under *Sessions on other machines*.
 
@@ -52,8 +52,8 @@ board the session used gets a one-line pointer in its own `Bench/LOG.md`, under 
 | `index.py --board NAME` | One board's bench history from all five logs: its sessions and the pointers to them. |
 | `lib/bench.mjs`, `lib/benchlog.mjs` | Where things are and how a program is built; the session, its log entry and its pointers. |
 | `lib/dev.mjs` | The DEV Board's three ports (the menu, the console, the agent port), its agent port's client, and the same client over the network. |
-| `lib/ace.mjs` | The serial driver: raw tty, no npm packages, BASIC typed at the prompt, XMODEM. Copied from 6502-PICOVDP `tools/lib/ace.mjs` at `d43b9c2`. |
-| `lib/machine.inc`, `lib/prg.cfg` | The machine's ports and the BASIC stub of a `.prg`, and its linker file. From 6502-PICOVDP `tests/machine/` at `d43b9c2`. |
+| `lib/ace.mjs` | The serial driver: raw tty, no npm packages, BASIC typed at the prompt, XMODEM. Copied from AC6502-PICOVDP `tools/lib/ace.mjs` at `d43b9c2`. |
+| `lib/machine.inc`, `lib/prg.cfg` | The machine's ports and the BASIC stub of a `.prg`, and its linker file. From AC6502-PICOVDP `tests/machine/` at `d43b9c2`. |
 | `lib/6502-VDP.inc`, `lib/6502-1M.cfg`, `lib/6502-512K.cfg` | The BIOS entry points and the Flash Cart's linker files, for the loader cart. From AC6502-ASM at `9177db5`. |
 
 `ACE_PORT` names the serial port; without it the first `/dev/cu.usbserial-*` is used. **The DEV Board** has three

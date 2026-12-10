@@ -1,14 +1,14 @@
 ; =============================================================================
-;   6502-VDP.inc — the AC6502 ACE with a 6502-PICOVDP
+;   6502-VDP.inc — the AC6502 ACE with an AC6502-PICOVDP
 ; =============================================================================
 ;
 ;   CPU:       WDC 65C02S
-;   Video:     6502-PICOVDP (SPEC draft 0.5)
+;   Video:     AC6502-PICOVDP (SPEC draft 0.5)
 ;   BIOS:      v2.2.0
 ;   Assembler: ca65 (cc65 toolchain) — uses := for absolute symbols
 ;
 ;   Include this file in programs for an ACE whose video card is a
-;   6502-PICOVDP, running BIOS 2.x, to access Kernal routines, IO hardware
+;   AC6502-PICOVDP, running BIOS 2.x, to access Kernal routines, IO hardware
 ;   registers, system variables, and useful constants.  It names the
 ;   PICOVDP's second port pair, its registers, status registers and bit
 ;   fields as VC_* equates.
@@ -28,7 +28,7 @@
 ;
 ;   NAMES
 ;   -----
-;   A name for something the 6502-PICOVDP SPEC defines (a register, a bit
+;   A name for something the AC6502-PICOVDP SPEC defines (a register, a bit
 ;   field, a capability bit, a font ID, a status value) is VC_*, as in
 ;   VC_REG_FONT and VC_CAP_FONT.  A name for something the BIOS defines (a
 ;   Kernal entry, a RAM variable, an HW_* flag) is BIOS.inc's own, as in
@@ -59,7 +59,7 @@
 ;   $9000-$9003   IO 5: Serial (R6551AP ACIA)
 ;   $9400-$940F   IO 6: GPIO (65C22 VIA — keyboard & joysticks)
 ;   $9800-$981C   IO 7: Sound (SID / ARMSID)
-;   $9C00-$9C03   IO 8: Video (6502-PICOVDP, two port pairs)
+;   $9C00-$9C03   IO 8: Video (AC6502-PICOVDP, two port pairs)
 ;   $A000-$A0FF   Kernal Jump Table (stable entry points)
 ;   $A100-$BFFF   Kernal Implementation
 ;   $C000-$FEFF   BASIC Interpreter
@@ -86,7 +86,7 @@
 ;
 ;   VIDEO CONSOLE
 ;   -------------
-;   The probe sets HW_VID only for a 6502-PICOVDP (STAT4 = VC_ID) whose STAT6
+;   The probe sets HW_VID only for an AC6502-PICOVDP (STAT4 = VC_ID) whose STAT6
 ;   has VC_CAP_FONT set; it records STAT5 in VDP_FW and STAT6 in VDP_CAPS.
 ;   STAT5 gates nothing.  KernalInit leaves the card as its own reset does:
 ;   the legacy submode (VMODE $0), unscrolled.  The first Chrout,
@@ -138,7 +138,7 @@
 ;   IO_MODE
 ;   -------
 ;   Bit 0 of IO_MODE selects the console output device:
-;     0 = Video (6502-PICOVDP)    1 = Serial (R6551AP)
+;     0 = Video (AC6502-PICOVDP)    1 = Serial (R6551AP)
 ;   Chrout ($A000) dispatches automatically based on IO_MODE.
 ;   Use SetIOMode / GetIOMode to change or query the active console.
 ;
@@ -214,7 +214,7 @@ HW_CF               = %00001000          ; Bit 3: Storage card   (IO 4, CompactF
 HW_SC               = %00010000          ; Bit 4: Serial card    (IO 5, R6551AP)
 HW_GPIO             = %00100000          ; Bit 5: GPIO card      (IO 6, 65C22 VIA — keyboard/joysticks)
 HW_SID              = %01000000          ; Bit 6: Sound card     (IO 7, SID/ARMSID)
-HW_VID              = %10000000          ; Bit 7: Video card     (IO 8, a 6502-PICOVDP with the built-in font)
+HW_VID              = %10000000          ; Bit 7: Video card     (IO 8, an AC6502-PICOVDP with the built-in font)
 
 ; BRK register save area.  The BRK handler fills it and prints a report:
 ;     BREAK $nn AT $xxxx
@@ -346,7 +346,7 @@ SetIOMode           := $A00F             ; Set IO_MODE
 GetIOMode           := $A012             ; Get IO_MODE
                                          ;   Out: A = current IO_MODE
 
-; --- Video console (6502-PICOVDP) ---
+; --- Video console (AC6502-PICOVDP) ---
 ;   The console entries marked "brings the console up" call InitVideo and
 ;   clear the screen first if nothing has since KernalInit (VID_MODE = $00).
 InitVideo           := $A015             ; Put the PICOVDP in the Kernal's Text-mode console
@@ -1172,7 +1172,7 @@ SID_NOTE_AS7        = $F467              ; ~3729 Hz
 SID_NOTE_Bb7        = SID_NOTE_AS7
 ; Note: B7 (~3951 Hz = $102F0) exceeds the 16-bit SID register — not defined
 
-; --- Video Card (6502-PICOVDP) (IO 8: $9C00-$9C03) ---
+; --- Video Card (AC6502-PICOVDP) (IO 8: $9C00-$9C03) ---
 ;   Two complete, independent port pairs.  Each has its own VRAM pointer,
 ;   read-ahead byte, command flip-flop and status selector; both reach the
 ;   same 64 KB of VRAM and the same registers (VBANK and VINC included).
@@ -1278,7 +1278,7 @@ VID_NAME_TABLE      = $0000              ; VRAM address of name table (40×24 = 
 VID_ATTR_TABLE      = $0400              ; VRAM address of attribute table (960 bytes, fg<<4 | bg; L0ATTR = $01)
 VID_PATTERN_TABLE   = $0800              ; VRAM address of pattern/character table (2048 bytes; L0PAT = $01)
 
-; --- 6502-PICOVDP: MODE0 / MODE1 bits ---
+; --- AC6502-PICOVDP: MODE0 / MODE1 bits ---
 ;   M1, M2 and M3 select the display mode only while VMODE is VC_VMODE_LEGACY.
 VC_MODE0_M3         = %00000010          ; M3 legacy mode select
 VC_MODE1_DISP       = %01000000          ; Display enable (clear: backdrop only)
@@ -1288,14 +1288,14 @@ VC_MODE1_M2         = %00001000          ; M2 legacy mode select
 VC_MODE1_SPRSIZE    = %00000010          ; Sprite size: 0 = 8×8, 1 = 16×16
 VC_MODE1_SPRMAG     = %00000001          ; Magnify sprites ×2
 
-; --- 6502-PICOVDP: VMODE values ---
+; --- AC6502-PICOVDP: VMODE values ---
 VC_VMODE_LEGACY     = $0                 ; M1/M2/M3 select the mode (reset); $5-$F behave as $0
 VC_VMODE_TEXT       = $1                 ; 40×24 cells of 6×8, 240×192
 VC_VMODE_COMPACT    = $2                 ; 32×24 cells of 8×8, 256×192
 VC_VMODE_GRAPHICS   = $3                 ; 32×30 cells of 8×8, 256×240
 VC_VMODE_FULL       = $4                 ; 40×30 cells of 8×8, 320×240, no border
 
-; --- 6502-PICOVDP: L0CTRL / L1CTRL bits ---
+; --- AC6502-PICOVDP: L0CTRL / L1CTRL bits ---
 ;   Pick one depth and one attribute source, then OR in the flags.
 VC_LCTRL_1BPP       = $00                ; b1:0 bit depth — 8 bytes per tile
 VC_LCTRL_2BPP       = $01                ;   16 bytes per tile
@@ -1309,7 +1309,7 @@ VC_LCTRL_ENABLE     = $10                ; b4 layer enable
 VC_LCTRL_OPAQUE     = $20                ; b5 index 0 opaque
 VC_LCTRL_SCRX8      = $40                ; b6 horizontal scroll bit 8 (Full mode's 320 pixels)
 
-; --- 6502-PICOVDP: attribute byte (layers at 2/4/8bpp, and sprites) ---
+; --- AC6502-PICOVDP: attribute byte (layers at 2/4/8bpp, and sprites) ---
 ;   At 1bpp a layer's colour byte is foreground (b7:4) and background (b3:0).
 VC_ATTR_SUBPAL      = $0F                ; b3:0 sub-palette (ignored by an 8bpp layer)
 VC_ATTR_FLIPH       = $10                ; b4 flip horizontally
@@ -1317,7 +1317,7 @@ VC_ATTR_FLIPV       = $20                ; b5 flip vertically
 VC_ATTR_PRIORITY    = $40                ; b6 priority (layer tile in front of sprites; sprite in front of layer 1)
 VC_ATTR_BIT8        = $80                ; b7 layer: pattern index bit 8 (2/4bpp); sprite: X bit 8
 
-; --- 6502-PICOVDP: SPRCTRL bits ---
+; --- AC6502-PICOVDP: SPRCTRL bits ---
 VC_SPRCTRL_ENABLE   = $01                ; b0 sprites enable
 VC_SPRCTRL_COLLIDE  = $02                ; b1 collision detection enable
 VC_SPRCTRL_TERM     = $04                ; b2 a Y of VC_SPRITE_END ends the sprite list
@@ -1327,13 +1327,13 @@ VC_SPRCTRL_2BPP     = $10
 VC_SPRCTRL_4BPP     = $20
 VC_SPRCTRL_8BPP     = $30
 
-; --- 6502-PICOVDP: interrupt sources (IRQEN bits, latched in STAT1) ---
+; --- AC6502-PICOVDP: interrupt sources (IRQEN bits, latched in STAT1) ---
 VC_IRQ_VBLANK       = $01                ; b0 end of the active picture, once a frame
 VC_IRQ_SCANLINE     = $02                ; b1 display line matches IRQLINE
 VC_IRQ_OVERFLOW     = $04                ; b2 a sprite was dropped, at most once a frame
 VC_IRQ_COLLISION    = $08                ; b3 two sprites collided, at most once a frame
 
-; --- 6502-PICOVDP: status registers (values for STATSEL_A / STATSEL_B) ---
+; --- AC6502-PICOVDP: status registers (values for STATSEL_A / STATSEL_B) ---
 ;   Reading STAT0 clears its flags, STAT7, the collision map and the vblank,
 ;   overflow and collision latches in STAT1.  Reading STAT1 clears only the
 ;   STAT1 latches — so a handler on port B reads STAT1 and foreground code
@@ -1357,7 +1357,7 @@ VC_STAT0_SPRITE     = $1F                ; Low five bits of the first sprite dro
 VC_STAT3_VBLANK     = $01                ; Vertical blanking (borders included)
 VC_STAT3_HBLANK     = $02                ; Horizontal blanking (advisory)
 
-VC_ID               = $AC                ; STAT4 on a 6502-PICOVDP
+VC_ID               = $AC                ; STAT4 on an AC6502-PICOVDP
 
 VC_CAP_LAYER2       = $01                ; STAT6 b0 two layers
 VC_CAP_8BPP         = $02                ; STAT6 b1 8bpp layer
@@ -1368,7 +1368,7 @@ VC_CAP_VRAM64K      = $20                ; STAT6 b5 64 KB VRAM
                                          ; STAT6 b6 reserved (a blitter)
 VC_CAP_FONT         = $80                ; STAT6 b7 built-in font: VC_REG_FONT and font $00, loaded at reset
 
-; --- 6502-PICOVDP: FONT values ---
+; --- AC6502-PICOVDP: FONT values ---
 ;   Reset writes font VC_FONT_CP437 to $0800-$0FFF (VID_PATTERN_TABLE), so a
 ;   program that selects Text and sets L0PAT = $01 finds it already there.
 ;   InitVideo loads it again, and VdpLoadFont loads it for layer 0 and waits.
@@ -1389,7 +1389,7 @@ VC_FONT_LAYER0      = $00                ; b7 clear: layer 0's pattern table (L0
 VC_FONT_LAYER1      = $80                ; b7 set: layer 1's pattern table (L1PAT × $800)
 VC_FONT_CP437       = $00                ; Font $00: CP437, 6×8, 2,048 bytes (glyph n at n × 8)
 
-; --- 6502-PICOVDP: VRAM ---
+; --- AC6502-PICOVDP: VRAM ---
 VC_PALETTE          = $FC00              ; Palette at reset PALBASE: 256 entries of %0000RRRR, %GGGGBBBB
 VC_SPRITE_END       = $D0                ; Sprite Y that ends the list while VC_SPRCTRL_TERM is set
 

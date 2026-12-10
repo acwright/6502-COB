@@ -48,7 +48,7 @@ def files(pattern,repos=None):
     for r in (repos or SCOPE): out+=glob.glob(f'{K}AC6502-{r}/{pattern}')
     return sorted(out)
 def repo_of(path):
-    """'COB' for any path inside 6502-COB."""
+    """'COB' for any path inside AC6502-COB."""
     p=os.path.abspath(path)
     for r in ALL:
         if p.startswith(f'{K}AC6502-{r}/'): return r

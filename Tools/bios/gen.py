@@ -20,7 +20,7 @@ BALL=load('bios.json')   # every repository's, for any one's section (forge make
 B=[e for e in BALL if e['repo'] in SCOPE]
 BIOS={'ACE':'2.x'};BIOS.update({r:'1.x' for r in ALL if r!='ACE'})
 MACHINE={'ACE':'the ACE','COB':'the COB','DEV':'the DEV','KIM':'the KIM','VCS':'the VCS'}
-PRO='a PICO9918 PRO running 6502-PICOVDP, set up as the [ACE\'s video card](https://github.com/AC6502/AC6502-ACE#video-card) is'
+PRO='a PICO9918 PRO running AC6502-PICOVDP, set up as the [ACE\'s video card](https://github.com/AC6502/AC6502-ACE#video-card) is'
 TWO={'ACE':'',
      'COB':f'A COB can also run BIOS 2.x with a VGA Card 1.1, or a VGA Card 1.0 with the optional wire in its build note, carrying {PRO}. Today\'s COBs, built with a VGA Card 1.0 or a Video Card, stay on BIOS 1.x. ',
      'VCS':f'A VCS can also run BIOS 2.x with an Output Board 1.1, or an Output Board 1.0 with the optional wire in its build note, carrying {PRO}. Today\'s VCSs, built with an Output Board 1.0, stay on BIOS 1.x. ',
@@ -39,7 +39,7 @@ def nat(s): return [int(x) if x.isdigit() else x for x in re.split(r'(\d+)',s)]
 def intro(repo):
     v=BIOS[repo]
     where='the `main` branch of [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS)' if v=='2.x' else 'the `v1.x` branch of [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS)'
-    other='The other machines run BIOS 1.x, for a TMS9918A.' if v=='2.x' else 'The ACE runs BIOS 2.x, for a 6502-PICOVDP.'
+    other='The other machines run BIOS 1.x, for a TMS9918A.' if v=='2.x' else 'The ACE runs BIOS 2.x, for an AC6502-PICOVDP.'
     return (f"## Works with the stock BIOS\n\nWhether each board works with the stock BIOS, and what it takes if not. "
             f"The stock BIOS for {MACHINE[repo]} is **BIOS {v}**, from {where}. {other} {TWO[repo]}"
             f"The BIOS looks for each card in its own 1 KB window at boot, and uses only what it finds.\n\n{DEFINE}\n\n"

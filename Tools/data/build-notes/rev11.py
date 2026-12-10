@@ -20,7 +20,7 @@ PARTS = [
     ['Memory Card U3, the RAM', 'Hitachi HM62256LP-70, from Jameco (82472)', 'The parts list orders it. The Alliance AS6C62256 has misread on the family\'s machines. The Video Card\'s video RAM keeps its AS6C62256.'],
     ['Serial Card U3, Serial Card Pro U4', 'Rockwell R6551AP, from Jameco', 'Out of production. Leave each card\'s JP2 and JP3 open for it; close both only for a Rockwell R65C51P1 or R65C51P2.'],
     ['Sound Card U1, J3, J4', 'ARMSID; two RCA jacks', 'J3 and J4 carry the SID\'s one output, so either alone gives all of it.'],
-    ['VGA Card U1', 'A pico9918', 'Its own firmware runs BIOS 1.x. Rev 1.1 wires <code>A1</code> to its <code>MODE1</code>, so a PICO9918 PRO running 6502-PICOVDP, with a pin in its <code>MDE1</code> pad, runs BIOS 2.x. Its VGA adapter fits the card\'s notch.'],
+    ['VGA Card U1', 'A pico9918', 'Its own firmware runs BIOS 1.x. Rev 1.1 wires <code>A1</code> to its <code>MODE1</code>, so a PICO9918 PRO running AC6502-PICOVDP, with a pin in its <code>MDE1</code> pad, runs BIOS 2.x. Its VGA adapter fits the card\'s notch.'],
     ['Video Card U1, C1, C2', 'TMS9918A, from eBay; 33 pF', 'Out of production; the VGA Card is the recommended alternative.'],
     ['RTC Card U1, Y1', 'DS1511Y+, a DS1501YN+, or the RTC Adapter', 'Y1, the DS1501\'s 6 pF crystal, is fitted with any of them: lay its can flat on its pad. With a DS1501 or the adapter, keep the CR2032 in, and use BIOS 1.8 or later.'],
     ['Storage Card Pro', 'Its Pico 2 and flash, assembled', 'An SD card the stock BIOS takes for the Storage Card\'s CompactFlash card, with a built-in drive. Untested.'],

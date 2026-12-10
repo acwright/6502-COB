@@ -89,7 +89,7 @@ def pages(G):
 '''
     c4 = f'''
 {h2(10, "Optional, for BIOS 2.x: VGA Card A1 to the pico9918's MODE1")}
-<p>On Rev 1.1, <code>A1</code> reaches U1 pin 11 (<code>MODE1</code>), as on the ACE, which opens the pico9918's second port pair; with a PICO9918 PRO running 6502-PICOVDP, a COB can then run BIOS 2.x. A Rev 1.0's U1 pin 11 connects to nothing, and no track on the card carries <code>A1</code>, so take it from its finger. Without the wire a COB with a Rev 1.0 runs BIOS 1.x. <b>This wire hasn't been tried on a card yet.</b></p>
+<p>On Rev 1.1, <code>A1</code> reaches U1 pin 11 (<code>MODE1</code>), as on the ACE, which opens the pico9918's second port pair; with a PICO9918 PRO running AC6502-PICOVDP, a COB can then run BIOS 2.x. A Rev 1.0's U1 pin 11 connects to nothing, and no track on the card carries <code>A1</code>, so take it from its finger. Without the wire a COB with a Rev 1.0 runs BIOS 1.x. <b>This wire hasn't been tried on a card yet.</b></p>
 {side(marked('vga', [{'pad': 'J1:A1', 'label': 'the A1 finger', 'at': 'above'}, {'pad': 'U1:11', 'label': 'U1 pin 11', 'at': 'above'}, {'wire': ('J1:A1', 'U1:11')}], side='B', margin=4, size=1.8), "<b>Figure 8.</b> The back of the card, mirrored: the <code>A1</code> finger, the fourth from the <code>VCC</code> end, and the wire to U1 pin 11.",
       "On the back, count the fingers from the <code>VCC</code> end: <code>VCC</code>, <code>GND</code>, <code>A0</code> (the one with a track), then <code>A1</code>.",
       "Solder a thin insulated wire to the top end of the <code>A1</code> finger, the end the slot doesn't reach. Keep the joint small and flat.",

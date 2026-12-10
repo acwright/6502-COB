@@ -98,5 +98,5 @@ To take a new BIOS, copy its `BIOS.bin` here under its version and add it to the
 ## vrEmu6502
 
 `vrEmu6502/` is Troy Schrapel's [vrEmu6502](https://github.com/visrealm/vrEmu6502), under its MIT licence
-(`vrEmu6502/LICENSE`), copied unchanged from [6502-PICOCALC](https://github.com/AC6502/AC6502-PICOCALC)'s
+(`vrEmu6502/LICENSE`), copied unchanged from [AC6502-PICOCALC](https://github.com/AC6502/AC6502-PICOCALC)'s
 `src/cpu/vrEmu6502/`. It is built as it comes, without this firmware's warning flags.
