@@ -1,5 +1,5 @@
 // A run's raw text turned into its summary. The runners use these; on its own, for a saved log:
-//   node summarise.mjs PROGRAM LOG.txt [--bios FILE] [--image FILE]
+//   node summarize.mjs PROGRAM LOG.txt [--bios FILE] [--image FILE]
 // A summary that decodes ROM pages reads the machine's BIOS image (--bios, BIOS_IMAGE or
 // Tools/work/bench/BIOS.bin), and one of the loader cart's tests reads the cart's image (--image, or
 // Tools/work/bench/CartReads-1M.crt).
@@ -11,23 +11,23 @@ import { biosImage, cartImage } from './lib/bench.mjs'
 const BIOS = () => biosImage()
 
 /** The summary of one program's run: image is the cart's image, bios the BIOS image's path or a function giving it. */
-export function summarise(name, raw, { image = cartImage(), bios = BIOS } = {}) {
+export function summarize(name, raw, { image = cartImage(), bios = BIOS } = {}) {
   const b = () => (typeof bios === 'function' ? bios() : bios)
-  if (name === 'romreads') return summariseRom(raw, b())
-  if (name === 'openbus') return summariseOpenBus(raw)
-  if (name === 'cartreads') return summariseCart(raw, image)
-  if (name === 'step4') return summariseStep4(raw, image, undefined, b())
-  if (name === 'step4b') return summariseStep4(raw, image, STEP4B, b())
-  if (name === 'step4d') return summariseStep4(raw, image, STEP4D, b())
-  if (name === 'bankreads') return summariseStep4(raw, image, BANKREADS, b())
-  if (name === 'sweep') return summariseSweep(raw)
-  if (name === 'aciareads') return summariseAcia(raw)
-  if (name === 'busmargin') return summariseBusmargin(raw, b())
-  if (name === 'ramwrites') return summariseRam(raw)
+  if (name === 'romreads') return summarizeRom(raw, b())
+  if (name === 'openbus') return summarizeOpenBus(raw)
+  if (name === 'cartreads') return summarizeCart(raw, image)
+  if (name === 'step4') return summarizeStep4(raw, image, undefined, b())
+  if (name === 'step4b') return summarizeStep4(raw, image, STEP4B, b())
+  if (name === 'step4d') return summarizeStep4(raw, image, STEP4D, b())
+  if (name === 'bankreads') return summarizeStep4(raw, image, BANKREADS, b())
+  if (name === 'sweep') return summarizeSweep(raw)
+  if (name === 'aciareads') return summarizeAcia(raw)
+  if (name === 'busmargin') return summarizeBusmargin(raw, b())
+  if (name === 'ramwrites') return summarizeRam(raw)
   return {}
 }
 
-export function summariseRom(raw, bios = BIOS()) {
+export function summarizeRom(raw, bios = BIOS()) {
   const rom = readFileSync(bios)
   const romAt = (a) => rom[a - 0x8000]
   const hex = (n) => n.toString(16).toUpperCase().padStart(2, '0')
@@ -60,7 +60,7 @@ export function summariseRom(raw, bios = BIOS()) {
   }
 }
 
-export function summariseOpenBus(raw) {
+export function summarizeOpenBus(raw) {
   const rows = [...raw.matchAll(/^M ([0-9A-F]{2}) ([0-9A-F]{2}) ([0-9A-F]{4}) ([0-9A-F]{4}) ([0-9A-F]{4})/gm)]
     .map((m) => ({ mode: m[1] === '00' ? 'lda abs,y' : 'lda (zp),y', page: m[2],
       equalsPage: parseInt(m[3], 16), ff: parseInt(m[4], 16), other: parseInt(m[5], 16) }))
@@ -69,7 +69,7 @@ export function summariseOpenBus(raw) {
 }
 
 // Step 3. `image` is the fingerprinted .crt, so each record's true byte can be checked.
-export function summariseCart(raw, image) {
+export function summarizeCart(raw, image) {
   const d = image ? readFileSync(image) : null
   const hex = (n) => n.toString(16).toUpperCase().padStart(2, '0')
   const at = (bank, addr) => d[((bank >> 6) * 0x80000) + (bank & 0x3f) * 0x2000 + (addr - 0xc000)]
@@ -121,7 +121,7 @@ export const STEP4B = ['zp ptr 3B CF', 'abs opnd 003B CF', 'zp ptr C3 CF', 'abs 
 // Step 4. For each bad first read, the pages that could have answered it, if only 0 -> 1
 // flips of the intended page's high byte are allowed: cart pages from the image (with the
 // record's bank), ROM pages from BIOS.bin, and the RAM pages step4.asm fills.
-export function summariseStep4(raw, image, names, bios = BIOS()) {
+export function summarizeStep4(raw, image, names, bios = BIOS()) {
   const d = readFileSync(image)
   const rom = readFileSync(bios)
   const hex = (n) => n.toString(16).toUpperCase().padStart(2, '0')
@@ -160,7 +160,7 @@ export function summariseStep4(raw, image, names, bios = BIOS()) {
 }
 
 // Step 4c: failures per zero-page pointer address P.
-export function summariseSweep(raw) {
+export function summarizeSweep(raw) {
   const hex = (n) => n.toString(16).toUpperCase().padStart(2, '0')
   const rows = [...raw.matchAll(/^L ([0-9A-F]{2}) ([0-9A-F]{4}) ([0-9A-F]{4}) ([0-9A-F]{4})/gm)]
     .map((m) => ({ p: parseInt(m[1], 16), total: parseInt(m[2], 16), ef: parseInt(m[3], 16), fe: parseInt(m[4], 16) }))
@@ -178,14 +178,14 @@ export function summariseSweep(raw) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [kind, file] = process.argv.slice(2)
-  console.log(JSON.stringify(summarise(kind, readFileSync(file, 'latin1')), null, 2))
+  console.log(JSON.stringify(summarize(kind, readFileSync(file, 'latin1')), null, 2))
 }
 
 // The bisection's ACIA check (aciareads.asm): failures per condition, and which bits
 // went wrong which way. A slow rise on the R6551's data lines shows as 1 read as 0.
 export const ACIA_CONDS = ['SC_CTRL as set', 'SC_CMD as set', 'SC_CTRL = $FF', 'SC_CTRL = $6F',
   'SC_CMD = $E3 + TIC', 'RAM $FF (reference)']
-export function summariseAcia(raw) {
+export function summarizeAcia(raw) {
   const progress = [...raw.matchAll(/^P ([0-9A-F]{2})((?: [0-9A-F]{6})+)/gm)]
   const counts = Object.fromEntries([...raw.matchAll(/^C ([0-9A-F]{2}) ([0-9A-F]{6})/gm)]
     .map((m) => [ACIA_CONDS[parseInt(m[1], 16)] ?? m[1], parseInt(m[2], 16)]))
@@ -215,7 +215,7 @@ export function summariseAcia(raw) {
 // decoded from the BIOS image (`bios`, default the 2.x BIOS.bin). For each decoded bad
 // read: which bits of the pointer's high byte H flipped, which way, and whether the
 // flipped bit was low in both P (the byte before) and H, with how many lines rose.
-export function summariseBusmargin(raw, bios = BIOS()) {
+export function summarizeBusmargin(raw, bios = BIOS()) {
   const rom = readFileSync(bios)
   const mem = (page, off) => (page >= 0x40 && page <= 0x7f ? page : page >= 0x80 ? rom[page * 256 + off - 0x8000] : undefined)
   const hex = (n) => n.toString(16).toUpperCase().padStart(2, '0')
@@ -260,7 +260,7 @@ export function summariseBusmargin(raw, bios = BIOS()) {
 // ramwrites.asm: write-and-verify over RAM $1000-$7FFF. A record whose
 // second read is right was a read fault; one whose second read is wrong too was stored wrong.
 export const RAM_PATTERNS = ['$00', '$FF', '$55', '$AA', 'page^offset', '~(page^offset)']
-export function summariseRam(raw) {
+export function summarizeRam(raw) {
   const hex = (n) => n.toString(16).toUpperCase().padStart(2, '0')
   const progress = [...raw.matchAll(/^P ([0-9A-F]{4}) ([0-9A-F]{4}) ([0-9A-F]{4})/gm)]
     .map((m) => [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)])

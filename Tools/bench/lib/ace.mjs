@@ -257,7 +257,7 @@ export class Ace {
    * BIOS 1.6 the input ring's read pointer sometimes jumps back after a
    * transfer, and BASIC runs old input again (docs/results/phase-14.md, "The
    * replay"). Anything heard here is that: it is recorded in `replays`, and a
-   * LOAD it started is cancelled so that the machine comes back to BASIC.
+   * LOAD it started is canceled so that the machine comes back to BASIC.
    */
   async watchForReplay(ms = 1500) {
     this.drain()
@@ -292,7 +292,7 @@ export class Ace {
         this.write(block)
         const reply = await this.waitFor((buf) => buf.find((b) => b === ACK || b === NAK || b === CAN), 5000)
         if (reply === ACK) break
-        if (reply === CAN) throw new AceError(`XMODEM cancelled by the ACE at block ${n + 1}`)
+        if (reply === CAN) throw new AceError(`XMODEM canceled by the ACE at block ${n + 1}`)
       }
       onBlock?.(n + 1, blocks)
     }

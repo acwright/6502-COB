@@ -17,8 +17,8 @@ built has no pairs; one no document gives a setting for is null and gets no shun
 aren't listed. Each pair names a net one of its pins carries, and the PCB must agree, so a pin number can't put a
 shunt on the wrong pair unnoticed.
 
-The model is centred between its two contacts, its long side along x and its underside at z 0, and it is the same
-turned half round, so a pair is drawn with the model's centre on the pins' midpoint, turned 0 or 90 degrees by the
+The model is centered between its two contacts, its long side along x and its underside at z 0, and it is the same
+turned half round, so a pair is drawn with the model's center on the pins' midpoint, turned 0 or 90 degrees by the
 way the pair runs: KiCad's sign for a model's turn doesn't matter. Its underside sits on the header's plastic
 (shunts.json "seat").
 
@@ -27,7 +27,7 @@ run on a made revision too. Running it twice changes nothing, and --remove gives
 forge measure "Board/Rev", forge make and forge check for that board.
 
 The model is made by build123d (Tools/work/venv; forge runs it there), from its data file in Models/: the body a box
-with two openings on top, coloured. Its bytes are kept by what they're made from (Tools/forge/kicad.py), and a model
+with two openings on top, colored. Its bytes are kept by what they're made from (Tools/forge/kicad.py), and a model
 made again that is the same STEP in all but OpenCASCADE's order is kept as it was (Tools/forge/same.py), so its bytes
 stay the same in every repository that carries it.
 """
@@ -41,7 +41,7 @@ DATA = os.path.join(HERE, 'shunts.json')
 # the model
 
 def _solids(d):
-    """[(colour name, label, solid)] of the shunt."""
+    """[(color name, label, solid)] of the shunt."""
     from build123d import Box, Pos
     B = d['body']
     w, t, h = B['size']
@@ -49,15 +49,15 @@ def _solids(d):
     ow, ot = d['openings']['size']
     for x in (-d['pitch'] / 2, d['pitch'] / 2):
         body = body - Pos(x, 0, h / 2) * Box(ow, ot, h + 1)
-    return [(B['colour'], 'body', body)]
+    return [(B['color'], 'body', body)]
 
 
 def _step(d):
     from build123d import Color, Compound, export_step
-    pal = d['colours']
+    pal = d['colors']
     kids = []
-    for colour, label, s in _solids(d):
-        s.color = Color(*pal[colour])
+    for color, label, s in _solids(d):
+        s.color = Color(*pal[color])
         s.label = label
         kids.append(s)
     whole = Compound(children=kids)

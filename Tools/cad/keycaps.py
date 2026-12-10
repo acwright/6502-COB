@@ -6,12 +6,12 @@ for clear keycaps that take one, generated from the board so it never disagrees 
   check(repo)        [fault]: a listed revision whose keys aren't the drawn one's, a value with no printed form
 
 Each key is read from its switch on the PCB: its value is its legend, its footprint its width (1u, 1.25u …), its
-courtyard's centre its place. The family's printed forms (BACKSPACE as ←) and sizes are in keycaps.json beside this
+courtyard's center its place. The family's printed forms (BACKSPACE as ←) and sizes are in keycaps.json beside this
 file. A character key's shifted legend comes from the keyboard firmware's shift table, where the sheet names one.
 
 The sheet is laid out like the keyboard, one set (owner, 2026-11-29). Every legend is its key's true size, so the
 keyboard's spacing is closed up just enough to fit the page: x and y are each mapped through one function shared by
-every key, so the keys of a column stay in line, and each legend keeps at least the standard gap from its neighbours.
+every key, so the keys of a column stay in line, and each legend keeps at least the standard gap from its neighbors.
 """
 import functools, json, os, re
 import boards
@@ -22,7 +22,7 @@ U = 19.05
 STD = json.load(open(os.path.join(CAD, 'keycaps.json')))
 FONT = os.path.join(os.path.dirname(CAD), 'logos', 'BebasNeue-Regular.woff2')
 FILE = 'CAD/Parts/Keycaps/Keycaps.json'
-INK, PAPER, LINE, GREY = '#000', '#fff', '#b8b8b8', '#6b6b6b'
+INK, PAPER, LINE, GRAY = '#000', '#fff', '#b8b8b8', '#6b6b6b'
 ARROWS = '▲▼◀▶←↵'
 
 
@@ -118,7 +118,7 @@ def layout(ks, width, height):
     fx, fy, w, h = fit(lo)
     pos = {}
     for k, (l, r), (t, b) in zip(ks, ex, ey):
-        # centred in its slot; the slot's ends carry half the gap each
+        # centered in its slot; the slot's ends carry half the gap each
         pos[k] = ((fx[l] + fx[r] - gap) / 2 - k.w / 2, (fy[t] + fy[b] - gap) / 2 - k.h / 2)
     x0 = min(p[0] for p in pos.values())
     y0 = min(p[1] for p in pos.values())
@@ -134,7 +134,7 @@ def _font():
 
 
 def _draw(s, cap, cx, base, pen, maxw=None):
-    """Draws s in Bebas Neue into a fontTools pen, its cap height cap, centred on cx with its baseline at base (y down,
+    """Draws s in Bebas Neue into a fontTools pen, its cap height cap, centered on cx with its baseline at base (y down,
     as on the sheet); shrunk to maxw."""
     from fontTools.pens.transformPen import TransformPen
     gs, cmap, ch = _font()
@@ -150,7 +150,7 @@ def _draw(s, cap, cx, base, pen, maxw=None):
 
 
 def text(s, cap, cx, base, fill, maxw=None):
-    """An SVG path of s in Bebas Neue, its cap height cap, centred on cx with its baseline at base; shrunk to maxw."""
+    """An SVG path of s in Bebas Neue, its cap height cap, centered on cx with its baseline at base; shrunk to maxw."""
     from fontTools.pens.svgPathPen import SVGPathPen
     gs, _, _ = _font()
     pen = SVGPathPen(gs)
@@ -202,7 +202,7 @@ def dark(k):
 
 
 def marks(k, cx, cy, shifted):
-    """What is printed on a key, centred on (cx, cy), y down: ('arrow', a, cx, cy, size, w) or ('text', s, cap, cx,
+    """What is printed on a key, centered on (cx, cy), y down: ('arrow', a, cx, cy, size, w) or ('text', s, cap, cx,
     base, maxw). The sheet draws them, and so does the keycap's 3D legend (cad/keycaps3d.py)."""
     cap = STD['cap']
     if k.legend in ARROWS:
@@ -246,25 +246,25 @@ def svg(repo, sheet):
           + s_.replace('&', '&amp;').replace('<', '&lt;') + '</text>')
     boards = ' and '.join(f"the {b['board']}" + (f" (Rev {' and '.join(b['revs'])})") for b in sheet['boards'])
     t(mx, my + 7, f"{sheet['name']} keycap legends", 6.4, weight='bold')
-    t(mx, my + 14, f'For {boards}: one set, laid out like the keyboard.', 3.4, fill=GREY)
-    t(mx, my + 19, 'Print on sticker paper for blank keycaps, or on paper to cut out as inserts for clear keycaps.', 3.4, fill=GREY)
+    t(mx, my + 14, f'For {boards}: one set, laid out like the keyboard.', 3.4, fill=GRAY)
+    t(mx, my + 19, 'Print on sticker paper for blank keycaps, or on paper to cut out as inserts for clear keycaps.', 3.4, fill=GRAY)
     if any(not k.legend for k in keys(repo, first['board'], first['revs'][0])):
-        t(mx, my + 24, 'The space bar has no legend.', 3.4, fill=GREY)
+        t(mx, my + 24, 'The space bar has no legend.', 3.4, fill=GRAY)
     # the print note and its check, at the top right
     rx = PW - mx
     t(rx, my + 7, f"Print at 100% (actual size), {STD['page']['name']}; A4 works too.", 3.8, 'end', weight='bold')
-    t(rx, my + 13, 'Check the print: the bar below is 50 mm.', 3.4, 'end', fill=GREY)
+    t(rx, my + 13, 'Check the print: the bar below is 50 mm.', 3.4, 'end', fill=GRAY)
     by = my + 18
     A(f'<rect x="{rx - 50:g}" y="{by:g}" width="50" height="2" fill="{INK}"/>')
     for i in range(6):
         A(f'<line x1="{rx - 50 + i * 10:g}" y1="{by:g}" x2="{rx - 50 + i * 10:g}" y2="{by + 3.4:g}" stroke="{INK}" stroke-width="0.3"/>')
-    t(rx - 25, by + 7.6, '50 mm', 3.2, 'middle', GREY)
+    t(rx - 25, by + 7.6, '50 mm', 3.2, 'middle', GRAY)
     for k in ks:
         x, y = pos[k]
         o += legend(k, ox + x, oy + y, shifted)
     src = f"the {first['board']}'s PCB" + (f" and {sheet['shift'].split('/src/')[0]}'s shift table" if sheet.get('shift') else '')
-    t(mx, PH - my - 2, f"AC6502-{repo} · CAD/Parts/Keycaps/{sheet['name']} Keycaps.svg", 3, fill=GREY)
-    t(PW - mx, PH - my - 2, '© 2026 A.C. Wright Design', 3, 'end', GREY)
+    t(mx, PH - my - 2, f"AC6502-{repo} · CAD/Parts/Keycaps/{sheet['name']} Keycaps.svg", 3, fill=GRAY)
+    t(PW - mx, PH - my - 2, '© 2026 A.C. Wright Design', 3, 'end', GRAY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW:g}mm" height="{PH:g}mm" viewBox="0 0 {PW:g} {PH:g}" '
             f'font-family="Helvetica, Arial, sans-serif">'
             f'<!-- Made by Tools/forge from {src} and CAD/Parts/Keycaps/Keycaps.json. Edit those, not this file. '
@@ -275,7 +275,7 @@ def svg(repo, sheet):
 
 def check(repo):
     """Every listed revision has the drawn one's keys, in the same places, with the same widths and (unless the
-    revision is listed unlabelled) the same values; every value has a printed form; the shift table reads."""
+    revision is listed unlabeled) the same values; every value has a printed form; the shift table reads."""
     bad = []
     for sh in sheets(repo):
         first = sh['boards'][0]
@@ -283,7 +283,7 @@ def check(repo):
         for b in sh['boards']:
             for rev in b['revs']:
                 ks = keys(repo, b['board'], rev)
-                vals = rev not in b.get('unlabelled', [])
+                vals = rev not in b.get('unlabeled', [])
                 # the same keys within 0.3 mm: a made revision can sit a little off (the Keypad Helper 1.0's do)
                 same = len(ks) == len(ref) and all(abs(k.x - r.x) <= 0.3 and abs(k.y - r.y) <= 0.3 and k.u == r.u
                                                    and (not vals or k.value == r.value) for k, r in zip(ks, ref))

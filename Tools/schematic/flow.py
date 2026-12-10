@@ -28,7 +28,7 @@ shape from before the connector redraw, or the present one if the label is newer
 """
 import sys, os, re, glob, json, subprocess, tempfile, collections
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from labelpins import analyse
+from labelpins import analyze
 sys.path.insert(0, os.path.dirname(H)); import common; from common import K, files, load, kicad
 REDRAW = {'ACE': '909629f', 'COB': 'f6838dff', 'DEV': '340cf97', 'KIM': '465d707', 'VCS': 'a12f5eb'}  # the connector redraw
 POWER = re.compile(r'(VCC|GND|5V|\+5V|3V3|\+3V3|VDD|VSS)(_SD|_TOP)?')   # _SD: a rail for one part; _TOP: a stacked board's own
@@ -164,7 +164,7 @@ OWNER = set()   # (schematic, (ref, pin)) whose role comes from the owner's draw
 THRU = {}       # schematic -> the references of parts a signal passes through
 def owner_roles(sch, repo):
     pre = pre_shapes(sch, repo); out = {}
-    for l in analyse(sch):
+    for l in analyze(sch):
         k = (l['name'], tuple(sorted((q['ref'], q['pin']) for q in l['pins'])))
         sh = pre.get(k, l['shape']); r = {'output': 'drv', 'input': 'rcv', 'bidirectional': 'bid'}.get(sh)
         if r and len(l['pins']) == 1:
@@ -300,13 +300,13 @@ def pre_shapes(sch, repo):
     g = subprocess.run(['git', '-C', K + f'AC6502-{repo}', 'show', f'{REDRAW[repo]}^:{rel}'], capture_output=True, text=True)
     if g.returncode: return {}
     f = tempfile.mktemp(suffix='.kicad_sch'); open(f, 'w').write(g.stdout)
-    try: return {(l['name'], tuple(sorted((q['ref'], q['pin']) for q in l['pins']))): l['shape'] for l in analyse(f)}
+    try: return {(l['name'], tuple(sorted((q['ref'], q['pin']) for q in l['pins']))): l['shape'] for l in analyze(f)}
     finally: os.remove(f)
 
 def shapes(sch):
     p = sch.split('/'); repo, board, rev = p[-5].split('-')[-1], p[-3], p[-2][4:]; key = (repo, board, rev)
     R, cfg, nets = roles(key, sch); pre = None; out = []
-    for l in analyse(sch):
+    for l in analyze(sch):
         if POWER.fullmatch(l['name']): out.append((l, 'passive', 'rule')); continue
         ks = [(re.sub(r'(?<=\d)[A-H]$', '', q['ref']), q['pin']) for q in l['pins']]
         rs = [R.get(k) for k in ks]

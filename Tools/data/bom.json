@@ -1,5 +1,5 @@
 {
- "_about": "Each board revision's parts-list data the KiCad files can't hold (bom/apply.py, bom/gen_bom.py): fit, a reference's catalogue part where the build notes fit something else; dnp, a reference's Value when it's not fitted; extra, rows not on the board (shunts come from jumpers.json); skip, references left out; note, a line under its table; strip, header pins cut from a strip a footprint doesn't count; notes, a line on one reference's row; issues, a known issue on one reference; board_issue, one on the whole revision; silk_says, what the parts list says the silk prints, where the silk alone doesn't tell.",
+ "_about": "Each board revision's parts-list data the KiCad files can't hold (bom/apply.py, bom/gen_bom.py): fit, a reference's catalog part where the build notes fit something else; dnp, a reference's Value when it's not fitted; extra, rows not on the board (shunts come from jumpers.json); skip, references left out; note, a line under its table; strip, header pins cut from a strip a footprint doesn't count; notes, a line on one reference's row; issues, a known issue on one reference; board_issue, one on the whole revision; silk_says, what the parts list says the silk prints, where the silk alone doesn't tell.",
  "COB|Backplane Pro|1.0": {
   "dnp": {
    "R3": "DNP"

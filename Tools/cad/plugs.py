@@ -67,7 +67,7 @@ def _pin(diameter, z0, z1, tip, end):
 
 
 def _solids(d):
-    """[(colour name, label, solid)] of the pins and their strips. With the strips below the board (side "below", a
+    """[(color name, label, solid)] of the pins and their strips. With the strips below the board (side "below", a
     plug): down from the board's underside each pin's shoulder, which the board stops, then the strip, then the head,
     which plugs into the socket; up from it the tail, through the board and out of its top. With the strips above it
     (side "above", a header under another board): the same, mirrored in the board's middle, so the heads point up."""
@@ -97,16 +97,16 @@ def _solids(d):
         strips, metal = flip(strips), flip(metal)
     elif side != 'below':
         raise SystemExit(f'{d["name"]}: side is "below" or "above", not {side!r}')
-    return [(S['colour'], 'strips', Compound(children=strips)),
-            (H['colour'], 'pins', Compound(children=metal))]
+    return [(S['color'], 'strips', Compound(children=strips)),
+            (H['color'], 'pins', Compound(children=metal))]
 
 
 def _step(d):
     from build123d import Color, Compound, export_step
-    pal = d['colours']
+    pal = d['colors']
     kids = []
-    for colour, label, s in _solids(d):
-        s.color = Color(*pal[colour])
+    for color, label, s in _solids(d):
+        s.color = Color(*pal[color])
         s.label = label
         kids.append(s)
     whole = Compound(children=kids)

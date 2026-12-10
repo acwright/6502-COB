@@ -25,7 +25,7 @@ import os, sys, re, csv, json, glob, hashlib, uuid
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(H)); sys.path.insert(0, os.path.join(os.path.dirname(H), 'bom'))
 from common import K, SCOPE
-from apply import block, props, edit, sch_new, footprints as spans   # the text edits apply.py writes catalogue fields with
+from apply import block, props, edit, sch_new, footprints as spans   # the text edits apply.py writes catalog fields with
 STD = open(os.path.join(H, 'options.json'), 'rb').read()
 PIN = json.load(open(os.path.join(H, 'plugin.json')))
 PLUGIN = os.path.expanduser(PIN['folder'])

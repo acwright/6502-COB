@@ -17,13 +17,13 @@ from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 MARGIN = 14           # mm of the render kept round the board, for parts that overhang its edge
 PX_PER_MM = 11        # the render's resolution, before the mock-up is scaled to WIDTH
-WIDTH = 2000          # px: the widest a mock-up is saved, in 256 colours, about 250 KB (owner, 2026-11-29)
+WIDTH = 2000          # px: the widest a mock-up is saved, in 256 colors, about 250 KB (owner, 2026-11-29)
 ACRYLIC = (255, 255, 255, 120)
 SWATCH = (215, 220, 228, 255)
 EDGE = (15, 20, 30, 255)
 RED = (225, 30, 30, 190)
 ORANGE = (245, 140, 0, 190)
-INK, GREY = (22, 32, 44, 255), (70, 80, 95, 255)
+INK, GRAY = (22, 32, 44, 255), (70, 80, 95, 255)
 FONT = '/System/Library/Fonts/Helvetica.ttc'
 
 
@@ -241,7 +241,7 @@ def from_data(ctx):
     dr = ImageDraw.Draw(im)
     dr.text((gap, title_h // 2 + int(fsz * 0.3)), name, fill=INK, font=big, anchor='lm')
     for i, tx in enumerate(lines):
-        dr.text((gap, title_h + int(fsz * 1.5) * i + int(fsz * 0.6)), tx, fill=GREY, font=font, anchor='lm')
+        dr.text((gap, title_h + int(fsz * 1.5) * i + int(fsz * 0.6)), tx, fill=GRAY, font=font, anchor='lm')
     im.paste(panel, (gap, title_h + sub_h))
     ly = title_h + sub_h + panel.height + line_h // 2
     for col, tx in legend:

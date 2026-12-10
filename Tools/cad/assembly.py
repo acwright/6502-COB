@@ -137,7 +137,7 @@ def top_mount(a, q):
     """A board's mounting holes that its top has a hole for, in the PCB's frame: all but those at a position that
     holds a part to the board (the ACE's VGA Adapter), where nothing comes up to the top. A revision not placed here (a
     Rev 1.0 beside a placed 1.1, whose top is derived as the placed one is) takes the placed revision's hole within 1 mm of each of its own, so a hole moved
-    a fraction of a millimetre between revisions is still known."""
+    a fraction of a millimeter between revisions is still known."""
     placed = next((r for b in a['builds'] for r in b['_placed'] if r.name == q.name), None)
     out = []
     for h in q.data['holes']:
@@ -192,7 +192,7 @@ def check(a):
                     faults.append(f"{repo} {build['name']}: {q.name} {ref} at ({x:.3f}, {y:.3f}) is on no plate hole and no listed position")
                 elif build['name'] not in listed[pos]['builds']:
                     faults.append(f"{repo} {build['name']}: {q.name} {ref} is on {pos}, which doesn't list this build")
-        # neighbours: the build's gap between boards side by side or one behind the other
+        # neighbors: the build's gap between boards side by side or one behind the other
         ps = build['_placed']
         for i, q in enumerate(ps):
             for r in ps[i + 1:]:

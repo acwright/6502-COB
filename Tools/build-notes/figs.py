@@ -3,10 +3,10 @@
 guides.py exports each board a guide names as SVG, through kicad-cli, into Tools/work/build-notes/<repo>/svg/: <key>-F
 and <key>-B (silkscreen, mask and outline, the back mirrored), and <key>-F-cu and <key>-B-cu (copper as well). It reads
 each board's parts and pads through pcb.py into BOARDS[key]. A figure is an SVG in the PCB file's own coordinates: the
-board's image is placed centred on the centre of its edges' box, so a part's position from the PCB lands on the part.
-On the back, x is mirrored about that centre (mx).
+board's image is placed centered on the center of its edges' box, so a part's position from the PCB lands on the part.
+On the back, x is mirrored about that center (mx).
 
-  part(key, ref), pad(key, 'U1:11')   a part's pad box, a pad's centre
+  part(key, ref), pad(key, 'U1:11')   a part's pad box, a pad's center
   marked(key, items, side='F')        the generic figure: the board cropped round the items, each outlined and named
 """
 import os, re

@@ -18,7 +18,7 @@ nearest edge. Every other board, and every other revision, is laid on the frame 
 fall on the frame board's within 0.01 mm, or within the tolerance its "near" gives a revision (the Keypad Helper
 1.0's are up to 0.19 mm off; owner, 2026-11-30: drawn for the aligned keys, it should still fit). Each board names the
 holes the jig screws to it by, and the jig has a hole wherever any board has one. Every key's switch hole is a square
-of the given size on the switch's centre: its 4 mm locating hole on the PCB.
+of the given size on the switch's center: its 4 mm locating hole on the PCB.
 
 The jig is the same part in every repository that keeps it (the ACE's and the COB's Keyboard Jig): it reads every
 board's measured data from its own repository, so all five repositories must be checked out beside each other.
@@ -32,15 +32,15 @@ TOL = 0.01
 
 def board(b, rev):
     """(keys, holes, box) of one board revision, in its own frame: keys [(x, y, u, value, ref)] at their switches'
-    centres, holes {ref: (x, y, drill)}, box (W, H)."""
+    centers, holes {ref: (x, y, drill)}, box (W, H)."""
     d = boards.board(b['repo'], b['board'], rev)
     x0, y0, x1, y1 = d['edge_box']
     keys = []
     for p in d['parts']:
         m = re.search(r'SW_Cherry_MX_([\d.]+)u', p['fpid'])
         if m:
-            # the switch's centre: its 4 mm locating hole, the one nearest its courtyard's centre (a wide key's
-            # stabiliser has 4 mm holes too)
+            # the switch's center: its 4 mm locating hole, the one nearest its courtyard's center (a wide key's
+            # stabilizer has 4 mm holes too)
             c = p['courtyard']
             cx, cy = (c[0] + c[2]) / 2, (c[1] + c[3]) / 2
             hx, hy, _ = min((h for h in p['drills'] if abs(h[2] - 4.0) < 0.05), key=lambda h: (h[0] - cx) ** 2 + (h[1] - cy) ** 2)

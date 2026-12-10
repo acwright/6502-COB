@@ -108,7 +108,7 @@ def compare(job):
                 have.append(one)
     want = [letter_set(c) for _, c in job['letters']]
     hb, wb = bbox(have), bbox(want)
-    # align the printed shapes' centres
+    # align the printed shapes' centers
     dx, dy = (wb[0] + wb[2]) / 2 - (hb[0] + hb[2]) / 2, (wb[1] + wb[3]) / 2 - (hb[1] + hb[3]) / 2
     have.sort(key=lambda s: s.BBox().GetLeft()); order = sorted(range(len(want)), key=lambda i: want[i].BBox().GetLeft())
     per = []

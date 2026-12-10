@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Writes the parts catalogue into every schematic and PCB. Only metadata: supplier fields, BOM flags, DNP, and Value where the silk doesn't print it.
-Usage: apply.py [--dry] [--bom-test]. assignment.json remembers which catalogue entry each reference is, so a second run gives the same result."""
+"""Writes the parts catalog into every schematic and PCB. Only metadata: supplier fields, BOM flags, DNP, and Value where the silk doesn't print it.
+Usage: apply.py [--dry] [--bom-test]. assignment.json remembers which catalog entry each reference is, so a second run gives the same result."""
 import re,os,sys,glob,json,uuid,csv,io,collections
 import draft
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));import common;from common import K,SCOPE,files,load,save
 H=os.path.dirname(os.path.abspath(__file__))
-C=json.load(open(H+'/catalogue.json'));O=load('orders.json')
+C=json.load(open(H+'/catalog.json'));O=load('orders.json')
 # the parts lists' rules (rules.json) and each revision's data the KiCad files can't hold (Tools/data/bom.json)
 RULES=json.load(open(H+'/rules.json'));VALUE=RULES['values'];COSMETIC=set(RULES['cosmetic']);SET_DNP=set(RULES['set_dnp'])
 BOMDATA={k:v for k,v in load('bom.json').items() if not k.startswith('_')}

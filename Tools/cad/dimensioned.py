@@ -11,7 +11,7 @@ import collections, json, math, os
 from assembly import plate_size, repo_dir
 from plate import holes, layers as plate_layers
 
-INK, DIM, GREY, FAINT = '#16202c', '#1f5fbf', '#7b8794', '#c9d1da'
+INK, DIM, GRAY, FAINT = '#16202c', '#1f5fbf', '#7b8794', '#c9d1da'
 WORDS = {1: 'one', 2: 'two', 3: 'three', 4: 'four'}
 
 
@@ -21,7 +21,7 @@ def esc(s):
 
 def _spread(vals, sep):
     """Label positions for sorted ordinates: each at its own value, pushed apart where two are closer than sep, each
-    crowded group centred on its values."""
+    crowded group centered on its values."""
     groups = []
     for v in vals:
         if groups and v - groups[-1][-1] < sep:
@@ -122,10 +122,10 @@ def plate_svg(a):
     A(f'<path d="{path}" fill="none" stroke="{INK}" stroke-width="0.5"/>')
     for h in hs:
         A(f'<circle cx="{h.x:g}" cy="{h.y:g}" r="{h.d / 2:g}" fill="#fff" stroke="{INK}" stroke-width="0.35"/>')
-        line(h.x - h.d / 2 - 1.2, h.y, h.x + h.d / 2 + 1.2, h.y, GREY, 0.12)   # centre marks
-        line(h.x, h.y - h.d / 2 - 1.2, h.x, h.y + h.d / 2 + 1.2, GREY, 0.12)
+        line(h.x - h.d / 2 - 1.2, h.y, h.x + h.d / 2 + 1.2, h.y, GRAY, 0.12)   # center marks
+        line(h.x, h.y - h.d / 2 - 1.2, h.x, h.y + h.d / 2 + 1.2, GRAY, 0.12)
         left = h.x > W - 30
-        t(h.x + (-2.6 if left else 2.6), h.y + (4.2 if h.y < 12 else -1.8), h.name, 2.6, 'end' if left else 'start', GREY)
+        t(h.x + (-2.6 if left else 2.6), h.y + (4.2 if h.y < 12 else -1.8), h.name, 2.6, 'end' if left else 'start', GRAY)
 
     # x ordinates, read from the left edge, above the plate
     t(0, -14.5, '0', 3.2, 'middle', DIM, rot=-90)
@@ -164,7 +164,7 @@ def plate_svg(a):
     line(cx + 6, cy + 6, cx, cy, INK, 0.2, ' marker-end="url(#k)"')
     line(cx + 6, cy + 6, cx - 18, cy + 6, INK, 0.2)
     t(cx - 18, cy + 5, f'R{R:g}, 4 corners', 3.2, weight='bold')
-    t(W / 2, H + 12, 'Plan, seen from above as the computer is used: front edge at the bottom. Scale 1:1.', 3.2, 'middle', GREY)
+    t(W / 2, H + 12, 'Plan, seen from above as the computer is used: front edge at the bottom. Scale 1:1.', 3.2, 'middle', GRAY)
 
     # the edge view: one layer, seen from the front
     ey = H + 26
@@ -172,14 +172,14 @@ def plate_svg(a):
     vdim(ey, ey + sheet, W + 8, W + 1, '', side=1)
     t(W + 11, ey + sheet / 2 + 1.1, f'{sheet:g}', 3.4, 'start', DIM)
     t(W / 2, ey + sheet + 7, f'Edge, from the front: one layer. A plate is {WORDS[layers]} layers, each cut from {a["_plate"]}.svg, '
-      f'{sheet * layers:g} mm in all.', 3.2, 'middle', GREY)
+      f'{sheet * layers:g} mm in all.', 3.2, 'middle', GRAY)
     A('</g>')
     plan_bottom = T + ey + sheet + 7
 
     # the right-hand column: the hole table, the notes, the title block
     ry = T - 20
     t(RX, ry, 'Holes', 4.4, weight='bold')
-    t(RX + 18, ry, "centres from the plate's back-left corner", 3, fill=GREY)
+    t(RX + 18, ry, "centers from the plate's back-left corner", 3, fill=GRAY)
     ry += 7
     cols = [(0, 'Hole'), (16, 'x'), (34, 'y'), (52, 'Ø')]
     for c, s in cols:
@@ -220,16 +220,16 @@ def plate_svg(a):
         yy = by + rh * i
         if i:
             line(bx, yy, bx + bw, yy, INK, 0.2)
-        t(bx + 2.5, yy + 5, k, 2.9, fill=GREY)
+        t(bx + 2.5, yy + 5, k, 2.9, fill=GRAY)
         t(bx + 26, yy + 5, v, 3.3, weight='bold' if i == 0 else 'normal', fill='#b4561e' if k == 'Status' and 'Draft' in v else INK)
     line(bx + 23.5, by, bx + 23.5, by + rh * len(rows), INK, 0.2)
     SH = max(by + rh * len(rows), plan_bottom) + 20
 
     t(L - 46, 17, f"{a['_plate']}: dimensioned drawing", 7.2, weight='bold')
-    t(L - 46, 25, 'The plate as it is cut. Where its holes are for, and how it goes together, is the mounting drawing.', 3.6, fill=GREY)
+    t(L - 46, 25, 'The plate as it is cut. Where its holes are for, and how it goes together, is the mounting drawing.', 3.6, fill=GRAY)
     line(12, SH - 11, SW - 12, SH - 11)
-    t(12, SH - 6, f"AC6502-{a['_repo']} · CAD/Drawings/{a['_plate']} Drawing.svg · {WORDS[layers]} layers of {sheet:g} mm {mat}", 3, fill=GREY)
-    t(SW - 12, SH - 6, '© ' + a.get('drawing', {}).get('year', '2026') + ' A.C. Wright Design', 3, 'end', GREY)
+    t(12, SH - 6, f"AC6502-{a['_repo']} · CAD/Drawings/{a['_plate']} Drawing.svg · {WORDS[layers]} layers of {sheet:g} mm {mat}", 3, fill=GRAY)
+    t(SW - 12, SH - 6, '© ' + a.get('drawing', {}).get('year', '2026') + ' A.C. Wright Design', 3, 'end', GRAY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
             f'font-family="Helvetica, Arial, sans-serif">'
             f'<!-- Made by Tools/forge from {a["_data"]}. Edit that, not this file. -->'
@@ -303,16 +303,16 @@ def jig_svg(a, name, spec, g):
     for x, y, d, _ in g['mounts']:
         A(f'<circle cx="{x:g}" cy="{y:g}" r="{d / 2:g}" fill="#fff" stroke="{INK}" stroke-width="{0.3 / k:g}"/>')
     A('</g>')
-    # each switch hole numbered at its centre
+    # each switch hole numbered at its center
     for i, (x, y, _, _) in enumerate(g['keys']):
         cx, cy = P(x, y)
         A(f'<circle cx="{cx:g}" cy="{cy:g}" r="2.6" fill="{DIM}"/>')
         t(cx, cy + 1.1, str(i + 1), 2.6 if i >= 99 else 3, 'middle', '#fff', 'bold')
-    # ordinates from the back-left corner: the mounting holes' centres and the outline's edges
+    # ordinates from the back-left corner: the mounting holes' centers and the outline's edges
     for x, y, d, _ in g['mounts']:
         cx, cy = P(x, y)
-        line(cx - d / 2 * k - 1, cy, cx + d / 2 * k + 1, cy, GREY, 0.12)
-        line(cx, cy - d / 2 * k - 1, cx, cy + d / 2 * k + 1, GREY, 0.12)
+        line(cx - d / 2 * k - 1, cy, cx + d / 2 * k + 1, cy, GRAY, 0.12)
+        line(cx, cy - d / 2 * k - 1, cx, cy + d / 2 * k + 1, GRAY, 0.12)
         line(cx, cy, cx, T, FAINT, 0.12, ' stroke-dasharray="1 0.8"')
         line(cx, cy, L, cy, FAINT, 0.12, ' stroke-dasharray="1 0.8"')
     cuts = g['boxes'] + [n['box'] for n in g['notches']]
@@ -341,13 +341,13 @@ def jig_svg(a, name, spec, g):
     x0, y0, _, _ = g['mounts'][-1][0], g['mounts'][-1][1], 0, 0
     cx, cy = P(x0, y0)
     t(cx + g['mounts'][-1][2] / 2 * k + 1.4, cy - 1.4, f"Ø{g['mounts'][-1][2]:g}", 2.8, fill=DIM, weight='bold')
-    t(L + PW / 2, T + PH + 10, f'Seen from above, as it sits on the board. Scale {k:g}:1.', 3.2, 'middle', GREY)
+    t(L + PW / 2, T + PH + 10, f'Seen from above, as it sits on the board. Scale {k:g}:1.', 3.2, 'middle', GRAY)
 
     # the right-hand column: the switch holes, the mounting holes, what it fits, the notes, the title block
     RX = L + PW + 30
     ry = T - 20
     t(RX, ry, 'Switch holes', 4.4, weight='bold')
-    t(RX + 34, ry, f"{len(g['keys'])} × {g['hole']:g} square, each on its switch's centre hole; centres from the back-left corner", 3, fill=GREY)
+    t(RX + 34, ry, f"{len(g['keys'])} × {g['hole']:g} square, each on its switch's center hole; centers from the back-left corner", 3, fill=GRAY)
     ry += 7
     per = -(-len(g['keys']) // 3) if len(g['keys']) > 24 else len(g['keys'])
     ncol = -(-len(g['keys']) // per)
@@ -411,15 +411,15 @@ def jig_svg(a, name, spec, g):
         yy = by + rh * i
         if i:
             line(bx, yy, bx + bw, yy, INK, 0.2)
-        t(bx + 2.5, yy + 5, kk, 2.9, fill=GREY)
+        t(bx + 2.5, yy + 5, kk, 2.9, fill=GRAY)
         t(bx + 26, yy + 5, v, 3.3, weight='bold' if i == 0 else 'normal', fill='#b4561e' if kk == 'Status' and 'Draft' in v else INK)
     line(bx + 23.5, by, bx + 23.5, by + rh * len(rows), INK, 0.2)
     SH = max(by + rh * len(rows), T + PH + 12) + 20
     t(L - 46, 17, f'{name}: dimensioned drawing', 7.2, weight='bold')
-    t(L - 46, 25, 'The jig as it is printed, each switch hole numbered, and the boards it fits.', 3.6, fill=GREY)
+    t(L - 46, 25, 'The jig as it is printed, each switch hole numbered, and the boards it fits.', 3.6, fill=GRAY)
     line(12, SH - 11, SW - 12, SH - 11)
-    t(12, SH - 6, f"AC6502-{a['_repo']} · CAD/Drawings/{name} Drawing.svg", 3, fill=GREY)
-    t(SW - 12, SH - 6, '© 2026 A.C. Wright Design', 3, 'end', GREY)
+    t(12, SH - 6, f"AC6502-{a['_repo']} · CAD/Drawings/{name} Drawing.svg", 3, fill=GRAY)
+    t(SW - 12, SH - 6, '© 2026 A.C. Wright Design', 3, 'end', GRAY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
             f'font-family="Helvetica, Arial, sans-serif">'
             f'<!-- Made by Tools/forge from CAD/Parts/{name}/{name}.json. Edit that, not this file. -->'
@@ -492,11 +492,11 @@ def base_svg(a, board, rev, spec, g):
         nx, ny = cx + bd / 2 * k * 0.72 + 1.4, cy - bd / 2 * k * 0.72 - 1.4
         A(f'<circle cx="{nx:g}" cy="{ny:g}" r="2.4" fill="{DIM}"/>')
         t(nx, ny + 1.05, str(i + 1), 2.8, 'middle', '#fff', 'bold')
-    # ordinates from the back-left corner: the holes' centres
+    # ordinates from the back-left corner: the holes' centers
     for _, x, y, d, _, _ in bosses:
         cx, cy = P(x, y)
-        line(cx - d / 2 * k - 1, cy, cx + d / 2 * k + 1, cy, GREY, 0.12)
-        line(cx, cy - d / 2 * k - 1, cx, cy + d / 2 * k + 1, GREY, 0.12)
+        line(cx - d / 2 * k - 1, cy, cx + d / 2 * k + 1, cy, GRAY, 0.12)
+        line(cx, cy - d / 2 * k - 1, cx, cy + d / 2 * k + 1, GRAY, 0.12)
         line(cx, cy, cx, T, FAINT, 0.12, ' stroke-dasharray="1 0.8"')
         line(cx, cy, L, cy, FAINT, 0.12, ' stroke-dasharray="1 0.8"')
     xs = sorted({round(b[1], 2) for b in bosses})
@@ -524,11 +524,11 @@ def base_svg(a, board, rev, spec, g):
         t(L + PW, T + PH + 6, f"R{R:g}, 4 corners. Rim {w:g} thick; inside it, a pocket for each board:", 3, 'end', DIM)
         for i, (px, py, pw, ph, pr) in enumerate(g['pockets']):
             t(L + PW, T + PH + 10 + 4 * i, f"{g['fits'][i].split(' Rev ')[0]}, {round(pw, 2):g} × {round(ph, 2):g}, R{pr:g}, at ({round(px, 2):g}, {round(py, 2):g})", 3, 'end', DIM)
-        t(L, T + PH + 6, f'Seen from above, as the boards sit in it. Scale {k:g}:1.', 3.2, 'start', GREY)
+        t(L, T + PH + 6, f'Seen from above, as the boards sit in it. Scale {k:g}:1.', 3.2, 'start', GRAY)
     else:
         t(L + PW, T + PH + 6, f"R{R:g}, 4 corners. Rim {w:g} thick; inside it, the board's outline: "
           f"{g['board_W']:g} × {g['board_H']:g}, R{g['board_R']:g}", 3, 'end', DIM)
-        t(L, T + PH + 6, f'Seen from above, as the board sits in it. Scale {k:g}:1.', 3.2, 'start', GREY)
+        t(L, T + PH + 6, f'Seen from above, as the board sits in it. Scale {k:g}:1.', 3.2, 'start', GRAY)
 
     # two sections, 4:1: through a pad that joins the rim (or a corner boss), and through a boss that stands free
     S = 4
@@ -547,9 +547,9 @@ def base_svg(a, board, rev, spec, g):
         nonlocal sx
         _, x, y, d, bd, join = b
         r = bd / 2
-        # along the cut: u from the base's outer edge (if from_edge) through the boss's centre
+        # along the cut: u from the base's outer edge (if from_edge) through the boss's center
         if from_edge:
-            c = round(min(x, y, W - x, H - y), 4)   # the hole's centre from the nearest edge
+            c = round(min(x, y, W - x, H - y), 4)   # the hole's center from the nearest edge
             u0, u1 = 0, c + r + f + 5
         else:
             c = r + f + 4
@@ -582,10 +582,10 @@ def base_svg(a, board, rev, spec, g):
         A('<path d="M' + ' L'.join(f'{U(u):g},{Z(z):g}' for u, z in pts) + f'z" fill="#c9d3de" stroke="{INK}" stroke-width="0.35" fill-rule="evenodd"/>')
         # the board, resting on the boss
         bx0 = U(w if from_edge else 0)
-        A(f'<rect x="{bx0:g}" y="{Z(fl + bh + 1.6):g}" width="{U(u1) - bx0:g}" height="{1.6 * S:g}" fill="none" stroke="{GREY}" '
+        A(f'<rect x="{bx0:g}" y="{Z(fl + bh + 1.6):g}" width="{U(u1) - bx0:g}" height="{1.6 * S:g}" fill="none" stroke="{GRAY}" '
           f'stroke-width="0.3" stroke-dasharray="2 1.2"/>')
-        t(U(u1) - 1, Z(fl + bh + 1.6) - 1.5, 'the board', 2.8, 'end', GREY)
-        line(U(c), Z(-0.8), U(c), Z(top + 2.6), GREY, 0.15, ' stroke-dasharray="3 1 0.6 1"')
+        t(U(u1) - 1, Z(fl + bh + 1.6) - 1.5, 'the board', 2.8, 'end', GRAY)
+        line(U(c), Z(-0.8), U(c), Z(top + 2.6), GRAY, 0.15, ' stroke-dasharray="3 1 0.6 1"')
         A('</g>')
         # dimensions: the floor, the boss's top, the height (from the edge), the hole, the boss
         lx = sx - 6
@@ -601,7 +601,7 @@ def base_svg(a, board, rev, spec, g):
         line(U(c + d / 2), Z(0) + 1, U(c + d / 2), yb + 1, DIM, 0.12)
         line(U(c - d / 2), yb, U(c + d / 2), yb, DIM, 0.2, ARW)
         t(U(c + d / 2) + 1.5, yb + 1.1, f'Ø{d:g}', 3, 'start', DIM)
-        if from_edge:   # the hole's centre from the base's edge
+        if from_edge:   # the hole's center from the base's edge
             yc = yb + 10
             line(U(0), Z(0) + 1, U(0), yc + 1, DIM, 0.12)
             line(U(c), yb + 1, U(c), yc + 1, DIM, 0.12)
@@ -637,7 +637,7 @@ def base_svg(a, board, rev, spec, g):
     RX = L + PW + 30
     ry = T - 20
     t(RX, ry, 'Holes and bosses', 4.4, weight='bold')
-    t(RX + 46, ry, 'centres from the back-left corner', 3, fill=GREY)
+    t(RX + 46, ry, 'centers from the back-left corner', 3, fill=GRAY)
     ry += 7
     for cc, s_ in ((0, 'No.'), (9, 'Hole'), (30, 'Boss'), (48, 'x'), (62, 'y'), (76, 'Board')):
         t(RX + cc, ry, s_, 3.1, weight='bold')
@@ -663,7 +663,7 @@ def base_svg(a, board, rev, spec, g):
     hw = bases.hardware(g)
     said = lambda ns: ', '.join(map(str, ns[:-1])) + ' and ' + str(ns[-1]) if len(ns) > 1 else str(ns[0])
     t(RX, ry, 'Hardware', 4.4, weight='bold')
-    t(RX + 46, ry, f"at {'hole' if len(hw['counted']) == 1 else 'holes'} {said(hw['counted'])}" if hw['counted'] else 'none', 3, fill=GREY)
+    t(RX + 46, ry, f"at {'hole' if len(hw['counted']) == 1 else 'holes'} {said(hw['counted'])}" if hw['counted'] else 'none', 3, fill=GRAY)
     ry += 7
     t(RX, ry, 'Part', 3.1, weight='bold')
     t(RX + 92, ry, 'Count', 3.1, weight='bold')
@@ -719,17 +719,17 @@ def base_svg(a, board, rev, spec, g):
         yy = by + rh * i
         if i:
             line(bx, yy, bx + bw, yy, INK, 0.2)
-        t(bx + 2.5, yy + 5, kk, 2.9, fill=GREY)
+        t(bx + 2.5, yy + 5, kk, 2.9, fill=GRAY)
         t(bx + 26, yy + 5, v, 3.3, weight='bold' if i == 0 else 'normal', fill='#b4561e' if kk == 'Status' and 'Draft' in v else INK)
     line(bx + 23.5, by, bx + 23.5, by + rh * len(rows), INK, 0.2)
     SH = max(by + rh * len(rows), sections_bottom) + 20
     t(L - 46, 17, f'{part}: dimensioned drawing', 7.2, weight='bold')
-    t(L - 46, 25, 'The base as it is printed, each hole numbered, and sections through its bosses.', 3.6, fill=GREY)
+    t(L - 46, 25, 'The base as it is printed, each hole numbered, and sections through its bosses.', 3.6, fill=GRAY)
     line(12, SH - 11, SW - 12, SH - 11)
     rel = f'CAD/Drawings/{board}/{board} Enclosure Base Drawing.svg' if group else \
         f'CAD/Drawings/{board}/Rev {rev}/{board} Enclosure Base Drawing.svg'
-    t(12, SH - 6, f"AC6502-{a['_repo']} · {rel}", 3, fill=GREY)
-    t(SW - 12, SH - 6, '© 2026 A.C. Wright Design', 3, 'end', GREY)
+    t(12, SH - 6, f"AC6502-{a['_repo']} · {rel}", 3, fill=GRAY)
+    t(SW - 12, SH - 6, '© 2026 A.C. Wright Design', 3, 'end', GRAY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
             f'font-family="Helvetica, Arial, sans-serif">'
             f'<!-- Made by Tools/forge from CAD/Enclosures/{board}/Base.json. Edit that, not this file. -->'
@@ -791,8 +791,8 @@ def top_drawing(ctx):
     rounds = [(h['at'][0], h['at'][1], h['d'], h) for h in d['holes']]
     for x, y, dd, _ in rounds:
         cx, cy = P(x, y)
-        line(cx - dd / 2 * k - 1, cy, cx + dd / 2 * k + 1, cy, GREY, 0.12)
-        line(cx, cy - dd / 2 * k - 1, cx, cy + dd / 2 * k + 1, GREY, 0.12)
+        line(cx - dd / 2 * k - 1, cy, cx + dd / 2 * k + 1, cy, GRAY, 0.12)
+        line(cx, cy - dd / 2 * k - 1, cx, cy + dd / 2 * k + 1, GRAY, 0.12)
         line(cx, cy, cx, T, FAINT, 0.12, ' stroke-dasharray="1 0.8"')
         line(cx, cy, L, cy, FAINT, 0.12, ' stroke-dasharray="1 0.8"')
     xs = sorted({round(x, 2) for x, _, _, _ in rounds})
@@ -828,12 +828,12 @@ def top_drawing(ctx):
         h = max((h for h in others if h['d'] == d_), key=lambda h: (h['at'][0], -h['at'][1]))
         cx, cy = P(*h['at'])
         t(cx + h['d'] / 2 * k + 1.4, cy - 1.4, f"Ø{h['d']:g}", 2.8, fill=DIM, weight='bold')
-    t(L + PW / 2, T + PH + 10, f"Seen from above, as the {'boards sit in the enclosure' if group else 'board sits in the computer'}. Scale {k:g}:1.", 3.2, 'middle', GREY)
+    t(L + PW / 2, T + PH + 10, f"Seen from above, as the {'boards sit in the enclosure' if group else 'board sits in the computer'}. Scale {k:g}:1.", 3.2, 'middle', GRAY)
 
     RX = L + PW + 30
     ry = T - 20
     t(RX, ry, 'Openings', 4.4, weight='bold')
-    t(RX + 26, ry, "from the top's back-left corner", 3, fill=GREY)
+    t(RX + 26, ry, "from the top's back-left corner", 3, fill=GRAY)
     ry += 7
     for c, s in ((0, 'No.'), (9, 'For'), (108, 'x'), (122, 'y'), (136, 'w × h'), (158, 'r')):
         t(RX + c, ry, s, 3.1, weight='bold')
@@ -876,17 +876,17 @@ def top_drawing(ctx):
         yy = by + rh * i
         if i:
             line(bx, yy, bx + bw, yy, INK, 0.2)
-        t(bx + 2.5, yy + 5, kk, 2.9, fill=GREY)
+        t(bx + 2.5, yy + 5, kk, 2.9, fill=GRAY)
         t(bx + 26, yy + 5, v, 3.3, weight='bold' if i == 0 else 'normal', fill='#b4561e' if kk == 'Status' and 'Draft' in v else INK)
     line(bx + 23.5, by, bx + 23.5, by + rh * len(rows), INK, 0.2)
     SH = max(by + rh * len(rows), T + PH + 12) + 20
     t(L - 46, 17, f'{part}: dimensioned drawing', 7.2, weight='bold')
-    t(L - 46, 25, 'The top as it is cut, each opening numbered with what it is for.', 3.6, fill=GREY)
+    t(L - 46, 25, 'The top as it is cut, each opening numbered with what it is for.', 3.6, fill=GRAY)
     line(12, SH - 11, SW - 12, SH - 11)
     rel = f"CAD/Drawings/{board}/{board} Enclosure Top Drawing.svg" if group else \
         f"CAD/Drawings/{board}/Rev {rev}/{board} {'Enclosure ' if enclosure else ''}Top Drawing.svg"
-    t(12, SH - 6, f"AC6502-{ctx.repo} · {rel}", 3, fill=GREY)
-    t(SW - 12, SH - 6, f"© {d.get('year', 2026)} A.C. Wright Design", 3, 'end', GREY)
+    t(12, SH - 6, f"AC6502-{ctx.repo} · {rel}", 3, fill=GRAY)
+    t(SW - 12, SH - 6, f"© {d.get('year', 2026)} A.C. Wright Design", 3, 'end', GRAY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
             f'font-family="Helvetica, Arial, sans-serif">'
             '<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'

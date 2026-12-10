@@ -14,7 +14,7 @@
   "ZIF Socket 40.step": {
    "chip": "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-40_W15.24mm.step",
    "seat": 11.938,
-   "_about": "The ZIF Socket 28's profile, longer: the same height and top plate (its model's cross-section is the 28's to the micrometre), so the same seat."
+   "_about": "The ZIF Socket 28's profile, longer: the same height and top plate (its model's cross-section is the 28's to the micrometer), so the same seat."
   }
  },
  "modules": {

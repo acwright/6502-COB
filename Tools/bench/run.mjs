@@ -32,7 +32,7 @@ import { join } from 'node:path'
 import { Ace } from './lib/ace.mjs'
 import { arg, biosImage, BUILD, buildPrg, cartImage, sleep } from './lib/bench.mjs'
 import { Session } from './lib/benchlog.mjs'
-import { summarise } from './summarise.mjs'
+import { summarize } from './summarize.mjs'
 
 export const PROGRAMS = ['romreads', 'openbus', 'cartreads', 'step4', 'step4b', 'sweep', 'step4d', 'aciareads',
   'busmargin', 'ramwrites', 'cfinit', 'hctwrites']
@@ -65,7 +65,7 @@ if (process.argv.includes('--emulator')) {
     session.addRun({ name, label, started, summary: { error: `the emulator stopped before the program finished (exit ${r.status})` }, files: [`${base}.txt`] })
     throw new Error(`the emulator stopped before the program finished (exit ${r.status}): ${r.stderr.slice(-300)}`)
   }
-  const summary = { ...summarise(name, raw, { image: cartImage(), bios: () => biosImage() }), label, emulator: true,
+  const summary = { ...summarize(name, raw, { image: cartImage(), bios: () => biosImage() }), label, emulator: true,
     started: started.toISOString(), finished: new Date().toISOString() }
   writeFileSync(`${base}.json`, JSON.stringify(summary, null, 2) + '\n')
   const run = session.addRun({ name, label, started, summary, files: [`${base}.txt`, `${base}.json`] })
@@ -116,7 +116,7 @@ try {
   }
   const raw = ace.rx.toString('latin1')
   writeFileSync(`${base}.txt`, raw)
-  const summary = summarise(name, raw, { image: cartImage(), bios: () => biosImage() })
+  const summary = summarize(name, raw, { image: cartImage(), bios: () => biosImage() })
   summary.label = label
   summary.started = started.toISOString()
   summary.finished = new Date().toISOString()

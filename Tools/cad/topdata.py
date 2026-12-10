@@ -27,7 +27,7 @@ ABOUT = ("A top, as it is cut. spec: what a person decides and no rule gives, as
          "from: size and outline (a rounded rectangle, or its points); each opening, what it is for, its box and "
          "corner radius, and how it is cut (a rounded rectangle, the polygons it was cut as, or none when it is a "
          "notch in the outline); each hole; the parts the top covers that it shouldn't (covers, none on an approved "
-         "top). derived: the files the shape came from and the rules' notes on it, for agents. Millimetres, from the "
+         "top). derived: the files the shape came from and the rules' notes on it, for agents. Millimeters, from the "
          "top's back-left corner, seen from above.")
 
 ABOUT_GROUP = ("The top of an enclosure that holds several boards (its Base.json, beside it, lists them), as it is cut. "

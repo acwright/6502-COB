@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks that the schematic, PCB, bom.csv, BOM.md and cart files agree with each other and with the catalogue. Read-only. Exit 1 on any fault."""
+"""Checks that the schematic, PCB, bom.csv, BOM.md and cart files agree with each other and with the catalog. Read-only. Exit 1 on any fault."""
 import re,os,sys,glob,csv,json,collections
 from apply import footprints,props,fp_ref,block,gen_bom,want_fields,JUNK,FIELDS,H,K,C,status
 import gen_bom as G
@@ -17,8 +17,8 @@ for f in files('Hardware/*/Rev */*.kicad_pcb'):
             if i in C:
                 W=want_fields(C[i])
                 for k,v in W.items():
-                    if P.get(k,'').replace('\\"','"')!=v: E.append(f'{tag} {ref}: PCB {k}={P.get(k)!r}, catalogue {v!r}')
-            else: E.append(f'{tag} {ref}: {i} not in catalogue')
+                    if P.get(k,'').replace('\\"','"')!=v: E.append(f'{tag} {ref}: PCB {k}={P.get(k)!r}, catalog {v!r}')
+            else: E.append(f'{tag} {ref}: {i} not in catalog')
             n['parts']+=1
         elif ref and not ref.startswith(('#','REF')):
             at=re.search(r'\n\t\t\(attr ([^)]*)\)',x);a=at.group(1).split() if at else []

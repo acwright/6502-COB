@@ -3,33 +3,33 @@
  "kind": "adapter model",
  "name": "VDP VGA Adapter",
  "what": "The pico9918's VGA adapter v1.3, the owner's: a black board with a blue VGA socket (DE-15, female) at one edge, as the made ACE's photo shows it, and the flat cable's socket at the other. The default adapter on every board that carries a pico9918.",
- "source": "v1.3 is not published. Its board's width (31.37), its far corners (R5.08), its square socket edge and its two mounting holes (Ø3.2, 25.00 apart, centred, 12.50 from the socket's edge) are taken from the drawing of the ACE's printed VGA Adapter, which fits it on the made ACE (owner, 2026-11-29). Its depth is 18.50, the depth that sits level in the ACE's notch, between the notch and the print's edge: the owner's two are fitted, so it isn't measured, and the owner took 18.5 (2026-12-04) over the 20.00 first drawn. The rest is the published v1.2's (github.com/visrealm/pico9918, pcb/vga), measured from its Gerbers: the socket's pins and board locks from the drill file; the socket's body (8.89 deep behind the edge, 30.73 wide), its D-shaped shell (5.90 past the flange, 16.43 wide) and its two jack posts (4.82 long) from the silkscreen; the flat cable's socket (3.30 deep, 7.88 wide, its front at the board's far edge) from the silkscreen, its front at the far edge of v1.3's longer board. The socket is centred 0.065 off the board's middle, as on v1.2. Not in any file, and so typical values: the flange 30.8 × 12.5 × 0.9 standing on the board's top face (the socket 12.5 tall, as the printed holders take it); the shell's trapezoid 8.3 tall with 10° sides and its 0.4 wall; the blue insert 1.0 behind the shell's front; the body 11.0 tall; the jack posts' 4.76 hex (#4-40); the pins' tails 2.5 and the board locks' 3.0 below the board; the flat cable socket 1.4 tall, its lever 1.5 (as the VDP Module's). Only the numbers: none of the pico9918's artwork, whose licence (CERN-OHL-S) differs from this repository's.",
- "frame": "As Tools/cad/adapters.py says: x across the board, 0 at the middle of its width; y 0 at the socket's edge, the socket pointing +y and the board running back to y -18.5; z 0 the board's underside. Millimetres.",
+ "source": "v1.3 is not published. Its board's width (31.37), its far corners (R5.08), its square socket edge and its two mounting holes (Ø3.2, 25.00 apart, centered, 12.50 from the socket's edge) are taken from the drawing of the ACE's printed VGA Adapter, which fits it on the made ACE (owner, 2026-11-29). Its depth is 18.50, the depth that sits level in the ACE's notch, between the notch and the print's edge: the owner's two are fitted, so it isn't measured, and the owner took 18.5 (2026-12-04) over the 20.00 first drawn. The rest is the published v1.2's (github.com/visrealm/pico9918, pcb/vga), measured from its Gerbers: the socket's pins and board locks from the drill file; the socket's body (8.89 deep behind the edge, 30.73 wide), its D-shaped shell (5.90 past the flange, 16.43 wide) and its two jack posts (4.82 long) from the silkscreen; the flat cable's socket (3.30 deep, 7.88 wide, its front at the board's far edge) from the silkscreen, its front at the far edge of v1.3's longer board. The socket is centered 0.065 off the board's middle, as on v1.2. Not in any file, and so typical values: the flange 30.8 × 12.5 × 0.9 standing on the board's top face (the socket 12.5 tall, as the printed holders take it); the shell's trapezoid 8.3 tall with 10° sides and its 0.4 wall; the blue insert 1.0 behind the shell's front; the body 11.0 tall; the jack posts' 4.76 hex (#4-40); the pins' tails 2.5 and the board locks' 3.0 below the board; the flat cable socket 1.4 tall, its lever 1.5 (as the VDP Module's). Only the numbers: none of the pico9918's artwork, whose license (CERN-OHL-S) differs from this repository's.",
+ "frame": "As Tools/cad/adapters.py says: x across the board, 0 at the middle of its width; y 0 at the socket's edge, the socket pointing +y and the board running back to y -18.5; z 0 the board's underside. Millimeters.",
  "board": {
   "width": 31.37,
   "depth": 18.5,
   "thickness": 1.6,
   "radius": {"socket_edge": 0, "far_edge": 5.08},
   "holes": [[-12.5, -12.5, 3.2], [12.5, -12.5, 3.2]],
-  "colour": "mask"
+  "color": "mask"
  },
  "parts": [
-  {"what": "the socket's body", "colour": "blue", "shape": "box", "box": [-15.305, -8.89, 1.6, 15.425, -0.77, 12.6]},
-  {"what": "the socket's flange", "colour": "metal", "shape": "box", "box": [-15.335, -0.77, 1.6, 15.465, 0.13, 14.1]},
-  {"what": "the socket's shell", "colour": "metal", "shape": "dshape", "y": [0.13, 6.03], "centre": [0.065, 7.85], "top": 16.43, "bottom": 13.5, "height": 8.3, "r": 1.0,
-   "less": [{"shape": "dshape", "y": [0.12, 6.04], "centre": [0.065, 7.85], "top": 15.63, "bottom": 12.97, "height": 7.5, "r": 0.7}]},
-  {"what": "the socket's insert", "colour": "blue", "shape": "dshape", "y": [0.13, 5.03], "centre": [0.065, 7.85], "top": 15.63, "bottom": 12.97, "height": 7.5, "r": 0.7},
-  {"what": "the socket's jack posts", "colour": "metal", "shape": "hex", "axis": "y", "y": [0.13, 4.95], "flats": 4.76, "at": [[-12.437, 7.85], [12.563, 7.85]],
+  {"what": "the socket's body", "color": "blue", "shape": "box", "box": [-15.305, -8.89, 1.6, 15.425, -0.77, 12.6]},
+  {"what": "the socket's flange", "color": "metal", "shape": "box", "box": [-15.335, -0.77, 1.6, 15.465, 0.13, 14.1]},
+  {"what": "the socket's shell", "color": "metal", "shape": "dshape", "y": [0.13, 6.03], "center": [0.065, 7.85], "top": 16.43, "bottom": 13.5, "height": 8.3, "r": 1.0,
+   "less": [{"shape": "dshape", "y": [0.12, 6.04], "center": [0.065, 7.85], "top": 15.63, "bottom": 12.97, "height": 7.5, "r": 0.7}]},
+  {"what": "the socket's insert", "color": "blue", "shape": "dshape", "y": [0.13, 5.03], "center": [0.065, 7.85], "top": 15.63, "bottom": 12.97, "height": 7.5, "r": 0.7},
+  {"what": "the socket's jack posts", "color": "metal", "shape": "hex", "axis": "y", "y": [0.13, 4.95], "flats": 4.76, "at": [[-12.437, 7.85], [12.563, 7.85]],
    "less": [{"shape": "rod", "axis": "y", "y": [2.0, 5.0], "d": 2.5, "at": [[-12.437, 7.85], [12.563, 7.85]]}]},
-  {"what": "the socket's pins, under the board", "colour": "tin", "shape": "rod", "axis": "z", "z": [-2.5, 0], "d": 0.6,
+  {"what": "the socket's pins, under the board", "color": "tin", "shape": "rod", "axis": "z", "z": [-2.5, 0], "d": 0.6,
    "at": [[-4.517, -2.973], [-2.227, -2.973], [0.063, -2.973], [2.353, -2.973], [4.643, -2.973],
           [-5.662, -4.953], [-3.372, -4.953], [-1.082, -4.953], [1.208, -4.953], [3.498, -4.953],
           [-4.517, -6.933], [-2.227, -6.933], [0.063, -6.933], [2.353, -6.933], [4.643, -6.933]]},
-  {"what": "the socket's board locks, under the board", "colour": "metal", "shape": "rod", "axis": "z", "z": [-3.0, 0], "d": 3.0, "at": [[-12.437, -4.953], [12.563, -4.953]]},
-  {"what": "the flat cable's socket", "colour": "ffc", "shape": "box", "box": [-3.875, -18.18, 1.6, 4.005, -15.28, 3.0]},
-  {"what": "the flat cable socket's lever", "colour": "lever", "shape": "box", "box": [-3.875, -18.58, 1.6, 4.005, -18.18, 3.1]}
+  {"what": "the socket's board locks, under the board", "color": "metal", "shape": "rod", "axis": "z", "z": [-3.0, 0], "d": 3.0, "at": [[-12.437, -4.953], [12.563, -4.953]]},
+  {"what": "the flat cable's socket", "color": "ffc", "shape": "box", "box": [-3.875, -18.18, 1.6, 4.005, -15.28, 3.0]},
+  {"what": "the flat cable socket's lever", "color": "lever", "shape": "box", "box": [-3.875, -18.58, 1.6, 4.005, -18.18, 3.1]}
  ],
- "colours": {
+ "colors": {
   "mask": [0.07, 0.07, 0.08],
   "blue": [0.05, 0.3, 0.75],
   "metal": [0.78, 0.78, 0.8],

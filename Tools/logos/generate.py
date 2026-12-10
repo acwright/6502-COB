@@ -15,21 +15,21 @@ Font License in OFL.txt). It is drawn from the font's own outlines, so it is vec
 
   H        the logo's height: "6502" from the top of its 6 and 0 to their bottom, overshoots included (720 of the
            font's 1000 units), so a 5 mm logo is 5 mm tall on the board
-  name     half the scale of "6502", its capitals centred on the digits' centre line
+  name     half the scale of "6502", its capitals centered on the digits' center line
   gap      from the end of the 2 (its advance) to the start of the name's first letter (its origin)
   spacing  the font's advances and its kerning (GPOS kern), within a word only; a word space is the font's space
 
 The numbers were measured from the 50 footprints the Image Converter traced from the PNGs (2026-11-14), which agree to
 the pixel: see design.json.
 
-The footprint's origin is the centre of its printed shapes. Each letter is one filled polygon on F.SilkS, its holes
+The footprint's origin is the center of its printed shapes. Each letter is one filled polygon on F.SilkS, its holes
 joined to its outline by KiCad's own SHAPE_POLY_SET.Fracture(), run in KiCad's Python (kicad_poly.py, beside this
 file). The reference (G***) and value (LOGO) are hidden, as a board shows them, and the footprint is board only, out
 of the BOM and the placement file.
 
 The check: each library footprint is matched to the logo generated from its name and height, letter by letter. Its
 size must agree to design.json "size_tolerance" and each letter's outline to "outline_tolerance" times H (the furthest any
-point of either outline is from the other's, after the two logos' printed shapes are centred on each other). A difference that the owner has ruled on is listed in Tools/data/logos.json "differences", with the ruling.
+point of either outline is from the other's, after the two logos' printed shapes are centered on each other). A difference that the owner has ruled on is listed in Tools/data/logos.json "differences", with the ruling.
 """
 import os, re, sys, json, glob, math, subprocess
 H_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -40,7 +40,7 @@ from common import K, SCOPE, KPY
 D = json.load(open(os.path.join(H_DIR, 'design.json')))
 FONT = os.path.join(H_DIR, D['font'])
 UPM_HEIGHT = D['height_units']          # 720: the digits from overshoot to overshoot
-CENTRE = D['centre_units']              # 350: the font height that falls on the logo's centre line
+CENTER = D['center_units']              # 350: the font height that falls on the logo's center line
 LIB = 'Libraries/6502 Logos.pretty'
 NAME_RE = re.compile(r'^6502 (.+?)(?: Logo)? (\d+(?:\.\d+)?)mm$')
 
@@ -86,7 +86,7 @@ def outline(glyph, scale, ox, tol):
     from fontTools.pens.basePen import BasePen
     class Pen(BasePen):
         def __init__(s, gs): super().__init__(gs); s.c = []; s.cur = None
-        def P(s, p): return (ox + p[0] * scale, (CENTRE - p[1]) * scale)
+        def P(s, p): return (ox + p[0] * scale, (CENTER - p[1]) * scale)
         def _moveTo(s, p): s.cur = [s.P(p)]; s.last = p
         def _lineTo(s, p): s.cur.append(s.P(p)); s.last = p
         def _qCurveToOne(s, p1, p2):
@@ -114,7 +114,7 @@ def outline(glyph, scale, ox, tol):
     return pen.c
 
 def layout(name, height):
-    """The logo's letters: [(character, [contour, ...]), ...] in mm, the origin at the centre of the printed shapes."""
+    """The logo's letters: [(character, [contour, ...]), ...] in mm, the origin at the center of the printed shapes."""
     f, gs, cm, hm, kern = font()
     s = height / UPM_HEIGHT
     tol = D['flatten_tolerance']

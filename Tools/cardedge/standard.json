@@ -2,7 +2,7 @@
  "_about": "One card edge for every card and cart (the owner's rules of 2026-11-07). Every length is in mm, in the board's own frame: x from its left edge, y down from its top edge. Tools/cardedge/cardedge.py applies it to a board and checks every newest revision against it. The outline is placed by the fingers, never the fingers by the outline.",
  "footprint": "6502 Card Edge",
  "fingers": {
-  "_about": "40 pads, 20 a side, 2.54 mm apart. They span 49.53 mm across the tab and are 5.08 mm long, so they sit centred across the 51.8 mm tab and 1.27 mm from each end of the 7.62 mm tab.",
+  "_about": "40 pads, 20 a side, 2.54 mm apart. They span 49.53 mm across the tab and are 5.08 mm long, so they sit centered across the 51.8 mm tab and 1.27 mm from each end of the 7.62 mm tab.",
   "count": 40,
   "span": 49.53,
   "length": 5.08,
@@ -20,12 +20,12 @@
   "line": 0.05
  },
  "card": {
-  "_about": "Every board with the footprint that isn't a cart. Its tab is not centred.",
+  "_about": "Every board with the footprint that isn't a cart. Its tab is not centered.",
   "width": 100.0,
   "tab_left": 15.0
  },
  "cart": {
-  "_about": "The carts for the VCS's cartridge slot. The tab is 15 mm from each side, so centred. Four holes hold the cart in its shell: two M3 5 mm from the top edge and the sides, and two M2 13 mm from the sides, just above the tab; each pair is centred on the cart (owner, 2026-11-09). Before this standard the M3s were 4.849 and 4.95 mm from the sides and the M2s 12.849 and 12.95, a slip in Fusion 360. The shell's posts in today's Fusion export sit at those old holes; when the printed parts are generated, they come from these.",
+  "_about": "The carts for the VCS's cartridge slot. The tab is 15 mm from each side, so centered. Four holes hold the cart in its shell: two M3 5 mm from the top edge and the sides, and two M2 13 mm from the sides, just above the tab; each pair is centered on the cart (owner, 2026-11-09). Before this standard the M3s were 4.849 and 4.95 mm from the sides and the M2s 12.849 and 12.95, a slip in Fusion 360. The shell's posts in today's Fusion export sit at those old holes; when the printed parts are generated, they come from these.",
   "boards": ["Flash Cart", "ROM Cart"],
   "width": 81.8,
   "tab_left": 15.0,

@@ -123,7 +123,7 @@
 ;   slot, a TMS9918A, and a PICOVDP without the built-in font all count as
 ;   no card.  The raw NVRAM pair RtcReadNVRAM / RtcWriteNVRAM is the
 ;   exception: it does not check, so test HW_RTC before calling it.
-;   The per-routine notes below say which behaviour each one has.
+;   The per-routine notes below say which behavior each one has.
 ;
 ;   CARTRIDGE SUPPORT
 ;   -----------------
@@ -260,7 +260,7 @@ NV_ID               := $0390             ; 1 byte  — Owner ID input for NvWrit
 ; Boot CF probe diagnostics (v2.1): left by the probe for a PEEK after boot.
 CF_PROBE_POLLS      := $0376             ; 2 bytes — Polls (100 cycles each, 0.1 ms at 1 MHz) that found the
                                          ;   CF card not ready.  30,000 = it never came ready; 0 with HW_CF
-                                         ;   clear = the slot was empty (recognised in two reads)
+                                         ;   clear = the slot was empty (recognized in two reads)
 CF_PROBE_STAT       := $0378             ; 1 byte  — The first status byte the probe read: $80 from a busy
                                          ;   card, $8C from an empty slot (open bus)
 
@@ -405,11 +405,11 @@ VideoScroll         := $A024             ; Scroll screen up one line, in hardwar
                                          ;   Modifies: Flags, A, X, Y
 
 VideoSetColor       := $A027             ; Set the pen for later output, and the border
-                                         ;   In: A = fg<<4 | bg (palette row 0, see Colour Constants)
+                                         ;   In: A = fg<<4 | bg (palette row 0, see Color Constants)
                                          ;   VID_PEN = A, VID_BORDER = A & $0F, and register 7
                                          ;   (VC_REG_COLOR) = A: its low nibble is the border, so
                                          ;   the border follows the background.  Characters
-                                         ;   already on screen keep their colours; VideoClear
+                                         ;   already on screen keep their colors; VideoClear
                                          ;   fills with the pen
                                          ;   Brings the console up
                                          ;   Skips silently if no video card is fitted
@@ -1310,7 +1310,7 @@ VC_LCTRL_OPAQUE     = $20                ; b5 index 0 opaque
 VC_LCTRL_SCRX8      = $40                ; b6 horizontal scroll bit 8 (Full mode's 320 pixels)
 
 ; --- AC6502-PICOVDP: attribute byte (layers at 2/4/8bpp, and sprites) ---
-;   At 1bpp a layer's colour byte is foreground (b7:4) and background (b3:0).
+;   At 1bpp a layer's color byte is foreground (b7:4) and background (b3:0).
 VC_ATTR_SUBPAL      = $0F                ; b3:0 sub-palette (ignored by an 8bpp layer)
 VC_ATTR_FLIPH       = $10                ; b4 flip horizontally
 VC_ATTR_FLIPV       = $20                ; b5 flip vertically
@@ -1393,9 +1393,9 @@ VC_FONT_CP437       = $00                ; Font $00: CP437, 6×8, 2,048 bytes (g
 VC_PALETTE          = $FC00              ; Palette at reset PALBASE: 256 entries of %0000RRRR, %GGGGBBBB
 VC_SPRITE_END       = $D0                ; Sprite Y that ends the list while VC_SPRCTRL_TERM is set
 
-; --- Colour Constants (palette row 0) ---
-;   The PICOVDP's default palette puts the sixteen TMS9918 colours in row 0
-;   at their TMS9918 indices, so these name the same colours they always did.
+; --- Color Constants (palette row 0) ---
+;   The PICOVDP's default palette puts the sixteen TMS9918 colors in row 0
+;   at their TMS9918 indices, so these name the same colors they always did.
 ;   At 1bpp they are the foreground and background nibbles, and for
 ;   VideoSetColor (the pen; its background nibble is also the border).
 ;   Index 0 is transparent unless the layer is opaque.

@@ -18,7 +18,7 @@ def _num(s):
 
 
 def _arc(p0, r, large, sweep, p1):
-    """The arc's centre, start angle and turn."""
+    """The arc's center, start angle and turn."""
     (x0, y0), (x1, y1) = p0, p1
     dx, dy = (x0 - x1) / 2, (y0 - y1) / 2
     d2 = dx * dx + dy * dy

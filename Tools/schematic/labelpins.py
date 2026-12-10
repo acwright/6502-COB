@@ -32,7 +32,7 @@ def sym_pins(S, UP, sym):
         if sym['mirror'] == 'y': x = -x
         res[num] = ((R(sym['X'] + x), R(sym['Y'] + y)), name, typ, unit)
     return res
-def analyse(path):
+def analyze(path):
     S = Sch(path); UP = unit_pins(S)
     pts = {}  # point -> list of (ref, num, name, type, lib)
     for sym in S.symbols:
@@ -93,4 +93,4 @@ def analyse(path):
     return out
 
 if __name__ == '__main__':
-    print(json.dumps(analyse(sys.argv[1]), indent=1))
+    print(json.dumps(analyze(sys.argv[1]), indent=1))

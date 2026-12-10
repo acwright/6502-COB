@@ -27,7 +27,7 @@ forge make and forge check for that board (and forge measure, where the board is
 
 The model is made by build123d (Tools/work/venv; forge runs it there), from its data file in Models/: the body a rounded
 block on its tape; a hole through its top skin for every tie point, over a dark block that stands for the contacts, so
-the holes read dark; the centre channel and the seams cut in; the rails' lines and the print a thin layer on top, in
+the holes read dark; the center channel and the seams cut in; the rails' lines and the print a thin layer on top, in
 Bebas Neue. Many small holes make a large STEP, so it is gzipped (.stpZ, which KiCad reads as it reads a STEP). Its
 bytes are kept by what they're made from (Tools/forge/kicad.py), and a model made again that is the same STEP in all but
 OpenCASCADE's order is kept as it was (Tools/forge/same.py), so its bytes stay the same in every repository that has it.
@@ -81,7 +81,7 @@ def rail_columns(d):
 
 
 def lines(d):
-    """[(y, colour, sign)]: a red line on the back side of each + row, a blue one on the front side of each - row."""
+    """[(y, color, sign)]: a red line on the back side of each + row, a blue one on the front side of each - row."""
     R = d.get('rails')
     if not R:
         return []
@@ -113,7 +113,7 @@ def _box(x0, y0, z0, x1, y1, z1):
 
 
 def _solids(d):
-    """[(colour name, label, solid)] of the breadboard."""
+    """[(color name, label, solid)] of the breadboard."""
     from build123d import (Align, BuildPart, BuildSketch, Location, Locations, Pos, RectangleRounded, Text, extrude,
                            Box, Mode, Compound)
     sys.path.insert(0, HERE)
@@ -125,7 +125,7 @@ def _solids(d):
     out = []
     if tape:
         i = B.get('tape_inset', 0)
-        out.append((B['tape_colour'], 'tape', _box(-L / 2 + i, -W / 2 + i, 0, L / 2 - i, W / 2 - i, tape)))
+        out.append((B['tape_color'], 'tape', _box(-L / 2 + i, -W / 2 + i, 0, L / 2 - i, W / 2 - i, tape)))
 
     # the contacts: a dark block under each run of holes, inside the body, so a hole shows dark at its foot
     T = d['terminals']
@@ -163,43 +163,43 @@ def _solids(d):
     if S:
         for y in seams(d):
             body = body - _box(-L / 2 - 1, y - S['width'] / 2, top - S['depth'], L / 2 + 1, y + S['width'] / 2, top + 1)
-    out.insert(0, (B['colour'], 'body', body))
-    out.append((H['colour'], 'contacts', contacts))
+    out.insert(0, (B['color'], 'body', body))
+    out.append((H['color'], 'contacts', contacts))
 
     # the rails' lines, and the print
     R = d.get('rails')
     if R:
         rc = rail_columns(d)
         x0, x1 = column_x(d, rc[-1]) - p / 2, column_x(d, rc[0]) + p / 2
-        for y, colour, sign in lines(d):
-            out.append((colour, f'{colour} line', _box(x0, y - R['line_width'] / 2, top, x1, y + R['line_width'] / 2, top + PRINT)))
+        for y, color, sign in lines(d):
+            out.append((color, f'{color} line', _box(x0, y - R['line_width'] / 2, top, x1, y + R['line_width'] / 2, top + PRINT)))
     X = d.get('text')
     if X:
-        words = []                                         # (text, x, y, colour)
+        words = []                                         # (text, x, y, color)
         n = T['columns']
         a, j = row_y(d, 0), row_y(d, len(T['rows']) - 1)
         for c in [1] + list(range(X['numbers_every'], n + 1, X['numbers_every'])):
             for y in (a + p, j - p):
-                words.append((str(c), column_x(d, c), y, X['colour']))
+                words.append((str(c), column_x(d, c), y, X['color']))
         if X.get('letters'):
             for i, r in enumerate(T['rows']):
                 for x in (column_x(d, 1) + p, column_x(d, n) - p):
-                    words.append((r, x, row_y(d, i), X['colour']))
+                    words.append((r, x, row_y(d, i), X['color']))
         if X.get('signs') and R:
-            for y, colour, sign in lines(d):
+            for y, color, sign in lines(d):
                 for x in (column_x(d, 1), column_x(d, n)):
-                    words.append(('+' if sign == '+' else '−', x, y, colour))
+                    words.append(('+' if sign == '+' else '−', x, y, color))
         by = {}
-        for t, x, y, colour in words:
-            by.setdefault(colour, []).append((t, x, y))
-        for colour, ws in sorted(by.items()):
+        for t, x, y, color in words:
+            by.setdefault(color, []).append((t, x, y))
+        for color, ws in sorted(by.items()):
             with BuildPart() as tp:
                 with BuildSketch():
                     for t, x, y in ws:
                         with Locations(Location((x, y))):
                             Text(t, X['height'] / CAP, font_path=_ttf(), align=(Align.CENTER, Align.CENTER))
                 extrude(amount=PRINT)
-            out.append((colour, f'print {colour}', Pos(0, 0, top) * tp.part))
+            out.append((color, f'print {color}', Pos(0, 0, top) * tp.part))
     return out
 
 
@@ -216,10 +216,10 @@ def seams(d):
 
 def _step(d):
     from build123d import Color, Compound, export_step
-    pal = d['colours']
+    pal = d['colors']
     kids = []
-    for colour, label, s in _solids(d):
-        s.color = Color(*pal[colour])
+    for color, label, s in _solids(d):
+        s.color = Color(*pal[color])
         s.label = label
         kids.append(s)
     whole = Compound(children=kids)

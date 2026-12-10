@@ -16,10 +16,10 @@ with its socket and every render, the STEP and the measured data get it. Which c
 socket footprint, so every footprint of that name gets the same card, fully inserted. Where it sits is measured from
 the socket's own 3D model as the footprint places it, which the entry keeps (its "socket" model block) and every
 footprint must still have: the face the card's front stops on ("stop", a y in the footprint's frame, y up), the way
-the card runs out of the socket ("runs"), and the x and z the card is centred on ("centre": the middle of a
+the card runs out of the socket ("runs"), and the x and z the card is centered on ("center": the middle of a
 CompactFlash socket's pins, which the card's contact holes take and its grooves' ribs share; the floor of an SD
-socket's slot, which the card rests on). The card's model has its front edge at y 0, centred on x, its underside at
-z 0, running back towards -y, so it is drawn at (centre x, stop, z) and turned 180 when it runs towards +y.
+socket's slot, which the card rests on). The card's model has its front edge at y 0, centered on x, its underside at
+z 0, running back towards -y, so it is drawn at (center x, stop, z) and turned 180 when it runs towards +y.
 
 Only the footprints' model lists change, as text, so the production files, the BOM and the drawings don't; this may be
 run on a made revision too. Running it twice changes nothing, and --remove gives the file back byte for byte. Then
@@ -50,7 +50,7 @@ def _box(b):
 
 
 def _solids(d):
-    """[(colour name, label, solid)] of the card."""
+    """[(color name, label, solid)] of the card."""
     from build123d import (Align, BuildPart, BuildSketch, Cylinder, Location, Locations, Polygon, Pos, Rot,
                            RectangleRounded, Text, extrude, fillet)
     sys.path.insert(0, HERE)
@@ -75,7 +75,7 @@ def _solids(d):
                 body = body - Pos(first + i * H['pitch'], -H['depth'] / 2, z) * Rot(90, 0, 0) * \
                     Cylinder(H['diameter'] / 2, H['depth'] + 0.002)
     out = []
-    parts = [(p['colour'], p['what'], _box(p['box'])) for p in d.get('parts', [])]
+    parts = [(p['color'], p['what'], _box(p['box'])) for p in d.get('parts', [])]
     for _, _, s in parts:
         body = body - s
     L, T = d.get('label'), d.get('text')
@@ -96,17 +96,17 @@ def _solids(d):
                 extrude(amount=L['depth'])
             words = Pos(0, 0, t - L['depth']) * tp.part
             label = label - words
-            out.append((T['colour'], T['text'], words))
-        out.insert(0, (L['colour'], 'label', label))
-    return [(B['colour'], 'body', body)] + out + parts
+            out.append((T['color'], T['text'], words))
+        out.insert(0, (L['color'], 'label', label))
+    return [(B['color'], 'body', body)] + out + parts
 
 
 def _step(d):
     from build123d import Color, Compound, export_step
-    pal = d['colours']
+    pal = d['colors']
     kids = []
-    for colour, label, s in _solids(d):
-        s.color = Color(*pal[colour])
+    for color, label, s in _solids(d):
+        s.color = Color(*pal[color])
         s.label = label
         kids.append(s)
     whole = Compound(children=kids)
@@ -155,7 +155,7 @@ def card_data(rule):
 def seat(rule, d=None):
     """The card's model block's offset and turn, in the footprint's frame: ((x, y, z), turn)."""
     d = d or card_data(rule)
-    x, z = rule['centre']
+    x, z = rule['center']
     if rule['rest'] == 'middle':
         z -= d['body']['thickness'] / 2
     elif rule['rest'] != 'floor':

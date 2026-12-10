@@ -11,13 +11,13 @@ generate.py. Distances are measured on its printed shapes and on the
 board's outline, so they don't depend on where a footprint's origin sits.
 
   A card or cart    (it has the 6502 Card Edge footprint) The logo reads bottom to top, at 90°, its left edge
-                    card.edge_gap from the board's left edge, centred on the body (the card.body above the tab).
+                    card.edge_gap from the board's left edge, centered on the body (the card.body above the tab).
   A breadboard      (two straight 1xN pin headers of one length, breadboard.row_pitch apart, side by side) The logo
-  helper            lies flat, at 0°, under the lower row: centred on the rows, its top breadboard.gap below the
-                    lower row's pad centres.
-  Any other board   The logo runs along the edge it is nearest. If that edge has corner mounting holes, its centre
-                    line is on their line, and along the edge it is centred or has its end board.end_gap from the
-                    corner. If not, it takes the card rule, centred on the board's whole height.
+  helper            lies flat, at 0°, under the lower row: centered on the rows, its top breadboard.gap below the
+                    lower row's pad centers.
+  Any other board   The logo runs along the edge it is nearest. If that edge has corner mounting holes, its center
+                    line is on their line, and along the edge it is centered or has its end board.end_gap from the
+                    corner. If not, it takes the card rule, centered on the board's whole height.
 
 Moving a logo edits the footprint's (at …) as text and nothing else. It is silk only: no copper moves, and a label
 stays as it is. On a board the owner routed, agents propose the move and the owner approves it.
@@ -49,7 +49,7 @@ def status(O, repo, board, rev):
 
 
 def outline(root):
-    """The board's outline box (x0, y0, x1, y1), on the cut's centre line."""
+    """The board's outline box (x0, y0, x1, y1), on the cut's center line."""
     pts = []
     for n in root.kids:
         if n.name in ('gr_line', 'gr_arc', 'gr_rect', 'gr_poly') and kpcb.layer(n) == 'Edge.Cuts':
@@ -76,7 +76,7 @@ def shapes_box(fp):
 
 
 def breadboard_rows(fps):
-    """(x0, x1, upper y, lower y) of the pad centres, if two straight 1xN pin headers of one length lie side by side
+    """(x0, x1, upper y, lower y) of the pad centers, if two straight 1xN pin headers of one length lie side by side
     breadboard.row_pitch apart, as a breadboard helper's do; else None."""
     rows = []
     for f in fps:
@@ -115,18 +115,18 @@ class Board:
         L = shapes_box(fp); w, h = L[2] - L[0], L[3] - L[1]
         rot = round(kpcb.at(fp)[2]) % 360
         if self.card:
-            return L, self._card(L, w, h, y0 + C['body'] / 2), f'card, {C["edge_gap"]} mm from the left, centred on the body'
+            return L, self._card(L, w, h, y0 + C['body'] / 2), f'card, {C["edge_gap"]} mm from the left, centered on the body'
         if self.rows:
             r0, r1, top, low = self.rows
             nx, ny = (r0 + r1) / 2 - w / 2, low + BB['gap']
-            return L, (nx, ny, nx + w, ny + h), f'breadboard helper, centred under the pin rows, {BB["gap"]} mm below the lower row'
+            return L, (nx, ny, nx + w, ny + h), f'breadboard helper, centered under the pin rows, {BB["gap"]} mm below the lower row'
         upright = rot in (90, 270)   # the logo's long side runs up and down
         cx, cy = (L[0] + L[2]) / 2, (L[1] + L[3]) / 2
         if upright: side, off = ('left', cx - x0) if cx - x0 <= x1 - cx else ('right', x1 - cx)
         else: side, off = ('top', cy - y0) if cy - y0 <= y1 - cy else ('bottom', y1 - cy)
         line = self._hole_line(side)
         if line is None:
-            return L, self._card(L, w, h, (y0 + y1) / 2), f'no corner holes by its edge: {C["edge_gap"]} mm from the left, centred'
+            return L, self._card(L, w, h, (y0 + y1) / 2), f'no corner holes by its edge: {C["edge_gap"]} mm from the left, centered'
         if upright:
             nx = x0 + line - w / 2 if side == 'left' else x1 - line - w / 2
             ny = self._along(L[1], L[3], y0, y1)
@@ -152,11 +152,11 @@ class Board:
 
     @staticmethod
     def _along(a0, a1, lo, hi):
-        """Where the logo should start along its edge: as it is, if it is centred or its end is end_gap from a corner;
+        """Where the logo should start along its edge: as it is, if it is centered or its end is end_gap from a corner;
         otherwise the nearer of the two."""
-        n = a1 - a0; centred = (lo + hi) / 2 - n / 2
+        n = a1 - a0; centered = (lo + hi) / 2 - n / 2
         ends = (lo + B['end_gap'], hi - B['end_gap'] - n)
-        best = min((centred,) + ends, key=lambda v: abs(v - a0))
+        best = min((centered,) + ends, key=lambda v: abs(v - a0))
         return best
 
 

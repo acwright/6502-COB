@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""First draft of the parts catalogue, read from every schematic: which real part each symbol is, and every
+"""First draft of the parts catalog, read from every schematic: which real part each symbol is, and every
 supplier number the repos give it today. Read-only: python3 draft.py [out.json]"""
 import re,os,glob,json,collections,sys
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));import common;from common import K,SCOPE,files,load,save
@@ -79,7 +79,7 @@ if __name__=='__main__':
             v=p['f'].get(k,'').strip()
             if v: g['nums'][k][v]+=1
     out={k:dict(n=g['n'],desc=g['desc'],fp=dict(g['fp']),val=dict(g['val']),nums={a:dict(b) for a,b in g['nums'].items() if b},boards=sorted(g['boards'])) for k,g in sorted(C.items())}
-    json.dump(out,open(sys.argv[1] if len(sys.argv)>1 else os.path.dirname(os.path.abspath(__file__))+'/catalogue-draft.json','w'),indent=1,ensure_ascii=False)
+    json.dump(out,open(sys.argv[1] if len(sys.argv)>1 else os.path.dirname(os.path.abspath(__file__))+'/catalog-draft.json','w'),indent=1,ensure_ascii=False)
     print('fitted parts',tot,'real parts',len(C))
     dk=sum(1 for g in C.values() if g['nums']['Digikey']);mo=sum(1 for g in C.values() if g['nums']['Mouser']);lc=sum(1 for g in C.values() if g['nums']['LCSC']);am=sum(1 for g in C.values() if any('amazon' in x.lower() for x in g['nums']['Other']))
     print('with Digi-Key',dk,'Mouser',mo,'both',sum(1 for g in C.values() if g['nums']['Digikey'] and g['nums']['Mouser']),'LCSC',lc,'Amazon',am,'nothing',sum(1 for g in C.values() if not any(g['nums'][k] for k in('Digikey','Mouser','LCSC','Other'))))

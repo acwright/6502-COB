@@ -2,9 +2,9 @@
  "_about": "A module's 3D model, which forge makes from this file (Tools/cad/modules.py): Models/VDP Module DIP-40.step beside it. cad/chips.py seats it in each socket whose Value names it.",
  "kind": "module model",
  "name": "VDP Module DIP-40",
- "what": "The pico9918 v1.3 on its pin headers: the VDP the ACE, the COB's VGA Card and the VCS take in place of a TMS9918A. Its face up carries the flat cable's socket at pin 1's end, the USB-C socket at the other, the BOOT button and its name, centred on the board and reading top to bottom, as the ARMSID's does (owner, 2026-12-03).",
- "source": "Measured from the pico9918 project's published v1.3 files (github.com/visrealm/pico9918, pcb/v1.3): the outline from its Gerber, the fitted pins and the parts' places from its placement file; the USB-C socket's size from its maker's drawing (Amphenol USB4105-GF-A). The flat cable socket's height (AFC05-S12FIA-00) isn't in anything found: 1.5 mm, a 0.5 mm flip-lock socket's usual, provisional until the owner's is measured; the made ACE's top fits over the real one. Only the numbers: the name is written in the project's font, not copied from the pico9918's artwork, whose licence (CERN-OHL-S) differs from this repository's. Its face up is the one the photos of the made ACE show.",
- "frame": "KiCad's DIP model's, as cad/modules.py says: pin 1 at the origin, pins 1 to N/2 down -y at 2.54 mm, the rest back up the row at x = row; z 0 the seating plane, on the socket's top. Millimetres.",
+ "what": "The pico9918 v1.3 on its pin headers: the VDP the ACE, the COB's VGA Card and the VCS take in place of a TMS9918A. Its face up carries the flat cable's socket at pin 1's end, the USB-C socket at the other, the BOOT button and its name, centered on the board and reading top to bottom, as the ARMSID's does (owner, 2026-12-03).",
+ "source": "Measured from the pico9918 project's published v1.3 files (github.com/visrealm/pico9918, pcb/v1.3): the outline from its Gerber, the fitted pins and the parts' places from its placement file; the USB-C socket's size from its maker's drawing (Amphenol USB4105-GF-A). The flat cable socket's height (AFC05-S12FIA-00) isn't in anything found: 1.5 mm, a 0.5 mm flip-lock socket's usual, provisional until the owner's is measured; the made ACE's top fits over the real one. Only the numbers: the name is written in the project's font, not copied from the pico9918's artwork, whose license (CERN-OHL-S) differs from this repository's. Its face up is the one the photos of the made ACE show.",
+ "frame": "KiCad's DIP model's, as cad/modules.py says: pin 1 at the origin, pins 1 to N/2 down -y at 2.54 mm, the rest back up the row at x = row; z 0 the seating plane, on the socket's top. Millimeters.",
  "pins": {
   "count": 40,
   "row": 15.24,
@@ -40,18 +40,18 @@
   ],
   "below": 3.3,
   "above": 4.9,
-  "colour": "tin",
+  "color": "tin",
   "_about": "Only these pins are fitted on the pico9918 v1.3 (its headers H1 to H4); each pin runs from 3.3 below the seat, in the socket as a chip's lead is, to its solder on the board's top."
  },
  "headers": {
   "height": 2.5,
-  "colour": "plastic",
+  "color": "plastic",
   "_about": "The pin headers' plastic, under the board, standing on the socket."
  },
  "board": {
   "z": 2.5,
   "thickness": 1.6,
-  "colour": "mask",
+  "color": "mask",
   "outline": [
    [
     16.764,
@@ -292,7 +292,7 @@
     0,
     1.4
    ],
-   "colour": "ffc"
+   "color": "ffc"
   },
   {
    "what": "flat cable socket's lever",
@@ -306,7 +306,7 @@
     0,
     1.5
    ],
-   "colour": "lever"
+   "color": "lever"
   },
   {
    "what": "USB-C socket",
@@ -320,7 +320,7 @@
     0,
     3.16
    ],
-   "colour": "metal",
+   "color": "metal",
    "cuts": [
     {
      "box": [
@@ -348,7 +348,7 @@
     0,
     0.9
    ],
-   "colour": "metal"
+   "color": "metal"
   },
   {
    "what": "BOOT button's plunger",
@@ -362,7 +362,7 @@
     0.9,
     1.4
    ],
-   "colour": "lever",
+   "color": "lever",
    "round": true
   }
  ],
@@ -375,10 +375,10 @@
    ],
    "height": 4.6,
    "angle": -90,
-   "colour": "silk"
+   "color": "silk"
   }
  ],
- "colours": {
+ "colors": {
   "mask": [
    0.07,
    0.07,

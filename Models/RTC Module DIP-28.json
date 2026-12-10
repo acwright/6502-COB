@@ -4,7 +4,7 @@
  "name": "RTC Module DIP-28",
  "what": "The DS1511Y, the real-time clock with its battery and crystal sealed in: a black block on a chip's leads, in the ACE's and the COB's RTC Card's socket. Plain, as the other chips are.",
  "source": "The owner (2026-12-03): the DS1511Y is the DIP-28 socket's own width and length, and 9.4 mm tall, which stands it about flush with the ACE's top. Its leads are KiCad's DIP chip's.",
- "frame": "KiCad's DIP model's, as cad/modules.py says: pin 1 at the origin, pins 1 to N/2 down -y at 2.54 mm, the rest back up the row at x = row; z 0 the seating plane, on the socket's top. Millimetres.",
+ "frame": "KiCad's DIP model's, as cad/modules.py says: pin 1 at the origin, pins 1 to N/2 down -y at 2.54 mm, the rest back up the row at x = row; z 0 the seating plane, on the socket's top. Millimeters.",
  "pins": {
   "count": 28,
   "row": 15.24,
@@ -14,7 +14,7 @@
   ],
   "below": 3.3,
   "above": 0.5,
-  "colour": "tin"
+  "color": "tin"
  },
  "body": {
   "box": [
@@ -28,9 +28,9 @@
    9.4
   ],
   "radius": 0.5,
-  "colour": "body"
+  "color": "body"
  },
- "colours": {
+ "colors": {
   "mask": [
    0.07,
    0.07,

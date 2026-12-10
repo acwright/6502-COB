@@ -1,5 +1,5 @@
 {
- "_about": "Which catalogue entry (Tools/bom/catalogue.json) each part on each revision is. Tools/bom/apply.py keeps it.",
+ "_about": "Which catalog entry (Tools/bom/catalog.json) each part on each revision is. Tools/bom/apply.py keeps it.",
  "COB|Backplane Helper|1.0|J1": "conn-card-edge",
  "COB|Backplane Helper|1.0|J2": "conn-card-edge",
  "COB|Backplane Helper|1.0|J3": "conn-bus",

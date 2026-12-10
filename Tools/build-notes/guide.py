@@ -208,7 +208,7 @@ def changes_table(rows):
 
 
 def power_warning(where):
-    return warn(f'<b>Power:</b> use a centre-positive 5 V supply only. {where} Nothing protects the boards from a reversed supply.')
+    return warn(f'<b>Power:</b> use a center-positive 5 V supply only. {where} Nothing protects the boards from a reversed supply.')
 
 
 def _lines(rows, cpl):

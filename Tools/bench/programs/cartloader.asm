@@ -41,7 +41,7 @@ Loop:
   lda #>$0800
   sta XFER_PTR+1
   jsr XModemLoad
-  bcs Loop                      ; timed out or cancelled: wait again
+  bcs Loop                      ; timed out or canceled: wait again
 .endif
   stz BANK
   jsr $080C

@@ -6,7 +6,7 @@ pcbnew (guides.py does, through forge/kicad.py, once per PCB content):
 
 Everything is in mm, in the PCB file's own frame (x right, y down).
   box       the board's edges' bounding box, line width included: the area kicad-cli's board-only SVG export covers
-  parts     every footprint: reference, value, side, the box round its pads, and each pad's number, centre, size and net
+  parts     every footprint: reference, value, side, the box round its pads, and each pad's number, center, size and net
 """
 import json, os, sys
 import pcbnew

@@ -16,11 +16,11 @@ The top is drawn as the board sits on the plate, seen from above, with its back-
     side) and JST XH headers, card slots, box headers
     for ribbon cables (bus and GPIO) and DIP switches, by footprint; a Ø3.3 hole over a reset button; and whatever the top's spec names;
   - a crystal gets a slot with round ends, and keys a window round them (round the switches, under their caps);
-  - a ZIF socket gets a window along its lever's swing, from the centre of its knob on past the socket's end (its
+  - a ZIF socket gets a window along its lever's swing, from the center of its knob on past the socket's end (its
     knob is what stands above the lever's height, and above any module in the ZIF);
-  - a round hole the spec names is centred on the round feature at the top of the part's 3D model (a
+  - a round hole the spec names is centered on the round feature at the top of the part's 3D model (a
     trimmer's rotor), or on its body if it has none;
-  - each opening is the part's 3D body grown by its kind's margin, then grown again to whole 0.5 mm, centred; an
+  - each opening is the part's 3D body grown by its kind's margin, then grown again to whole 0.5 mm, centered; an
     opening the spec gives an outline goes round that instead (a module's board, a box header), and a module's
     goes round the socket under it (cad/chips.py's models: the pico9918, the ARMSID, the DS1511Y);
   - acrylic the spec keeps (the keyboard's tab) stays, whatever opening it lies in;
@@ -121,7 +121,7 @@ def module_top(p, root):
 
 
 def round_out(b, step):
-    """A box grown to whole multiples of step on each side, keeping its centre."""
+    """A box grown to whole multiples of step on each side, keeping its center."""
     cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
     w = math.ceil(round((b[2] - b[0]) / step, 6)) * step
     h = math.ceil(round((b[3] - b[1]) / step, 6)) * step
@@ -156,7 +156,7 @@ class Top:
         self.radius = q.data['radius']
         self.mount = [P(h['x'], h['y']) for h in assembly.top_mount(a, q)]
         # a mounting hole the top leaves out, at (x, y) from the board's back-left corner in its PCB file: the GPIO
-        # Helper's centre hole, the D-pad's pivot, which the D-pad's opening goes round
+        # Helper's center hole, the D-pad's pivot, which the D-pad's opening goes round
         e = q.data['edge_box']
         for s in spec.get('skip_holes', []):
             sx, sy = P(e[0] + s['at'][0], e[1] + s['at'][1])
@@ -175,7 +175,7 @@ class Top:
 
     def through(self, p):
         """The box an opening goes round for a part that reaches into the top: the part as it is in the top's sheet,
-        so a tab or pin at board level doesn't pull the opening off centre; grown only if something of it above the
+        so a tab or pin at board level doesn't pull the opening off center; grown only if something of it above the
         sheet (a ZIF socket's lever, standing up) wouldn't pass through the opening."""
         b = self.tb(p['slice'])
         up = band(p, self.z1)
@@ -187,7 +187,7 @@ class Top:
         return b
 
     def lever(self, p, lv):
-        """A window for a ZIF socket's lever, whose knob swings out past the socket's end: from the centre of what of
+        """A window for a ZIF socket's lever, whose knob swings out past the socket's end: from the center of what of
         the part stands above lv['above'] mm (its knob), lv['length'] mm along the socket's long side, away from the
         socket (or towards lv['towards']: back, front, left or right, as the board sits on the plate)."""
         k = self.tb(band(p, max(lv['above'], module_top(p, repo_dir(self.q.repo)) + 1)))   # bands are 1 mm: past the module's
@@ -206,7 +206,7 @@ class Top:
         return box
 
     def outline_box(self, p, size):
-        """A box of size [short, long] centred on the part's pads and lying along them, in place of its 3D body: the
+        """A box of size [short, long] centered on the part's pads and lying along them, in place of its 3D body: the
         board of a module that plugs into the part's socket, or the box header a revision should have had."""
         c = self.tb(p['pads'])
         cx, cy = (c[0] + c[2]) / 2, (c[1] + c[3]) / 2
@@ -417,7 +417,7 @@ class Top:
                     self.notes.append(f"{'+'.join(o['refs'][:3])}: one side pulled back {area(b) and round(max(abs(p - q) for p, q in zip(b, best)), 2)} mm to keep {R} mm round a mounting hole")
 
     def add_cross(self, o):
-        """A cross of two slots with round ends, for a printed D-pad: 'span' end to end, each arm 'arm' wide, centred at
+        """A cross of two slots with round ends, for a printed D-pad: 'span' end to end, each arm 'arm' wide, centered at
         'at' from the board's back-left corner in its PCB file, its inside corners rounded 'inner_radius'."""
         c = o['cross']
         e = self.q.data['edge_box']
@@ -607,7 +607,7 @@ class Top:
             return shape
         # taking a piece off leaves a spike of no width along the edge it shared, from the rounded corner back to the
         # sharp one: a path that doubles back on itself, which crosses itself once the SVG rounds it.
-        # Shrinking and growing by 0.001 mm, with mitred corners, drops the spike and leaves every real corner.
+        # Shrinking and growing by 0.001 mm, with mitered corners, drops the spike and leaves every real corner.
         e = 0.001
         return shape.difference(unary_union(off)).buffer(-e, join_style=2, mitre_limit=10).buffer(e, join_style=2, mitre_limit=10).simplify(0.001)
 

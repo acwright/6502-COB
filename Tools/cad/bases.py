@@ -13,11 +13,11 @@ The base, from the bottom up: a floor, the board's outline grown by the wall on 
 the board's own radius plus the wall; a rim round the board's outline, as thick as the wall, up to the base's height;
 and under each mounting hole a round boss, as wide as the data file gives for the hole's drill, on which the board
 rests. The board drops into the rim, its outline the rim's inside. A boss that touches a straight edge of the rim is
-joined to it by its own width, a D-shaped pad, and one on a corner's centre and as wide as the corner follows the
+joined to it by its own width, a D-shaped pad, and one on a corner's center and as wide as the corner follows the
 corner's curve: as Fusion's bases have them. Each boss's foot is rounded into the floor. Every mounting hole goes
 through its boss and the floor, at the board's drill. The numbers are Fusion's bases' (measured 2026-11-30): a 2 mm
 floor, a 2 mm wall, 5 mm in all, Ø10 bosses under M3 holes and Ø6 under M2, 1.5 mm high, with a 1 mm round at the
-foot. The board must be a rounded rectangle, as every helper is: the base is modelled from true arcs, which OCCT can
+foot. The board must be a rounded rectangle, as every helper is: the base is modeled from true arcs, which OCCT can
 round a boss's foot against where the boss meets the rim (a polygon's facets split that edge into pieces it can't).
 
 Nothing may hang below the board but its parts' leads: a part on the underside is a fault, as the base has no

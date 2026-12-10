@@ -71,7 +71,7 @@ def pages(G):
     c2 = f'''
 {h2(5, "Clock Card: a wire link in place of D2")}
 <p>D2, a 1N5819 between the barrel jack and <code>VCC</code> in Rev 1.0's files, dropped <code>VCC</code> to about 4.6 V, and Rev 1.1 has none. Fit a wire link from one of its pads to the other; on a card already built with the diode, remove it and fit the link.</p>
-{side(marked('clock', [{'ref': 'D2', 'label': 'D2: the link'}, {'pad': 'J2:1', 'label': 'J2 pin 1', 'color': BLUE_, 'at': 'right'}], margin=4, size=1.3), "<b>Figure 3.</b> D2, beside the barrel jack, J2.", "A wire link across D2's two pads.", "With the meter, power off: J2 pin 1, the jack's centre, beeps to <code>VCC</code>.")}
+{side(marked('clock', [{'ref': 'D2', 'label': 'D2: the link'}, {'pad': 'J2:1', 'label': 'J2 pin 1', 'color': BLUE_, 'at': 'right'}], margin=4, size=1.3), "<b>Figure 3.</b> D2, beside the barrel jack, J2.", "A wire link across D2's two pads.", "With the meter, power off: J2 pin 1, the jack's center, beeps to <code>VCC</code>.")}
 {h2(6, "CPU Card: R1–R6 are 10 kΩ")}
 <p>Rev 1.0's files first said 1 kΩ (0805) for R1–R6, the pull-ups on the shared lines; Rev 1.1 has 10 kΩ. With a 1 kΩ pull-up, a device that pulls <code>IRQB</code> low sinks 5 mA, more than the 3.2 mA that the W65C22's and W65C21's IRQ outputs are rated for. If your card came with 1 kΩ fitted, replace them.</p>
 {side(marked('cpu', [{'ref': r, 'grow': .3, 'label': ''} for r in ('R1', 'R2', 'R3', 'R4', 'R5', 'R6')], margin=3, size=1.2), "<b>Figure 4.</b> R1–R6 on the CPU Card 1.0, highlighted.", "All six read 10 kΩ (103). Replace any 1 kΩ (102).")}

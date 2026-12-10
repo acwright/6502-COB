@@ -138,7 +138,7 @@ def solids(g):
     ts, sc, pn, cl, gr, lb = (sp[k] for k in ('tab_slot', 'screw', 'pin', 'clip', 'grips', 'label'))
     in_r = max(sp['corner'] - w, 0.5)
 
-    # the whole shell: the body with its bevelled faces, less the cavity, and the sleeve on its end
+    # the whole shell: the body with its beveled faces, less the cavity, and the sleeve on its end
     body = Pos(0, 0, -T) * extrude(_rr(x0, y0, x1, y1, sp['corner']), amount=2 * T)
     body = body.chamfer(sp['chamfer'], None, body.edges().filter_by(lambda e: abs(e.bounding_box().size.Z) < 1e-6))
     body -= Pos(0, 0, -T + face) * extrude(_rr(c0, d0, c1, d1, in_r), amount=2 * (T - face))
@@ -292,7 +292,7 @@ def _cut(part, axis, at):
 
 
 def drawing(repo, g, parts):
-    from dimensioned import DIM, FAINT, GREY, INK, _wrap, esc, status_of
+    from dimensioned import DIM, FAINT, GRAY, INK, _wrap, esc, status_of
     sp, T = g['spec'], g['T']
     name = sp['name']
     sc, pn, cl, lb, sl, s, ts = sp['screw'], sp['pin'], sp['clip'], sp['label'], g['sleeve'], sp['sleeve'], sp['tab_slot']
@@ -359,7 +359,7 @@ def drawing(repo, g, parts):
     vdim(Y(y0), Y(y1), X(x0) - 8, X(x0) - 1, f2(g['body_H']))
     hdim(X(sl['out'][0]), X(sl['out'][1]), Y(sl['y1']) + 5.5, Y(sl['y1']) + 1, f2(sl['out'][1] - sl['out'][0]), True)
     lx0, ly0, lx1, ly1 = g['label']
-    t(X(g['cx']), Y((ly0 + ly1) / 2) - 3, 'The label', 4.2, 'middle', GREY, 'bold')
+    t(X(g['cx']), Y((ly0 + ly1) / 2) - 3, 'The label', 4.2, 'middle', GRAY, 'bold')
     t(X(g['cx']), Y((ly0 + ly1) / 2) + 2.5, f"{lb['size'][0]:g} × {lb['size'][1]:g}, R{lb['radius']:g}", 3.6, 'middle', DIM)
     t(X(g['cx']), Y((ly0 + ly1) / 2) + 7.5, f"(3 × 1½ in), inside a groove {lb['groove']:g} wide, {lb['depth']:g} deep", 3, 'middle', DIM)
     gr = sp['grips']
@@ -383,17 +383,17 @@ def drawing(repo, g, parts):
             A(f'<circle cx="{px:g}" cy="{py:g}" r="2.6" fill="{DIM}"/>')
             t(px, py + 1.1, str(i + 1), 3, 'middle', '#fff', 'bold')
     vdim(Y(cl['from']), Y(cl['from'] + cl['length']), X(x0) - 8, X(x0) - 1, f2(cl['length']))
-    t(X(g['cx']), Y(30), 'The card, 81.8 × 57.62, in grey', 3, 'middle', GREY)
+    t(X(g['cx']), Y(30), 'The card, 81.8 × 57.62, in gray', 3, 'middle', GRAY)
     cw, cb, tall, t0, t1, cr, _, _ = g['card']
     A(f'<path d="M{X(cr):g},{Y(0):g} H{X(cw - cr):g} A{cr * k:g},{cr * k:g} 0 0 1 {X(cw):g},{Y(cr):g} V{Y(cb - cr):g} A{cr * k:g},{cr * k:g} 0 0 1 {X(cw - cr):g},{Y(cb):g} '
       f'H{X(t1):g} V{Y(tall):g} H{X(t0):g} V{Y(cb):g} H{X(cr):g} A{cr * k:g},{cr * k:g} 0 0 1 {X(0):g},{Y(cb - cr):g} V{Y(cr):g} A{cr * k:g},{cr * k:g} 0 0 1 {X(cr):g},{Y(0):g}z" '
-      f'fill="none" stroke="{GREY}" stroke-width="0.25" stroke-dasharray="2 1.2"/>')
+      f'fill="none" stroke="{GRAY}" stroke-width="0.25" stroke-dasharray="2 1.2"/>')
 
     # the right-hand column
     RX = cols[1] + VW + 34
     ry = TT - 20
     t(RX, ry, "The card's holes", 4.4, weight='bold')
-    t(RX + 40, ry, "centres from the card's top-left corner, component side up", 3, fill=GREY)
+    t(RX + 40, ry, "centers from the card's top-left corner, component side up", 3, fill=GRAY)
     ry += 7
     cc = (0, 9, 24, 36, 48, 96)
     for c, q in zip(cc, ('No.', 'Hole', 'x', 'y', 'Back half', 'Front half')):
@@ -446,7 +446,7 @@ def drawing(repo, g, parts):
         for p in vv:
             A('<polyline points="' + ' '.join(f'{ex + (x - mx) * ek:.2f},{ry + (my - y) * ek:.2f}' for x, y in p) + '"/>')
         A('</g>')
-        t(ex + 44, ry + wy * ek + 7, cap, 3.2, 'middle', GREY)
+        t(ex + 44, ry + wy * ek + 7, cap, 3.2, 'middle', GRAY)
         eb = ry + wy * ek + 12
     SW = RX + 200
     bx, bw = RX, SW - 12 - RX
@@ -463,7 +463,7 @@ def drawing(repo, g, parts):
         yy = by + rh * i
         if i:
             line(bx, yy, bx + bw, yy, INK, 0.2)
-        t(bx + 2.5, yy + 5, kk, 2.9, fill=GREY)
+        t(bx + 2.5, yy + 5, kk, 2.9, fill=GRAY)
         t(bx + 26, yy + 5, v, 3.3, weight='bold' if i == 0 else 'normal', fill='#b4561e' if kk == 'Status' and 'Draft' in v else INK)
     line(bx + 23.5, by, bx + 23.5, by + rh * len(rows), INK, 0.2)
     # the sections, 3:1, the back half on the left and the front half on the right
@@ -483,7 +483,7 @@ def drawing(repo, g, parts):
                   + f'" fill="{fill}" stroke="{INK}" stroke-width="0.3" fill-rule="evenodd"/>')
         A('</g>')
         t(Z(-T), V(lo) - 14, title, 3.6, weight='bold')
-        t(Z(-T), V(lo) - 9.5, tag, 2.9, fill=GREY)
+        t(Z(-T), V(lo) - 9.5, tag, 2.9, fill=GRAY)
         sx.append(0)
         sx[0] = Z(T) + 40
         return Z, V
@@ -498,7 +498,7 @@ def drawing(repo, g, parts):
     hdim(Z(b2), Z(b2 + sc['pilot_depth']), yb + 14, yb + 1, f2(sc['pilot_depth']), True)
     hdim(Z(-T), Z(-T + sp['face']), yb + 14, yb + 1, f2(sp['face']), True)
     yy = V(xs[0][1])
-    line(Z(-T) - 3, yy, Z(T) + 2, yy, GREY, 0.15, ' stroke-dasharray="3 1 0.6 1"')
+    line(Z(-T) - 3, yy, Z(T) + 2, yy, GRAY, 0.15, ' stroke-dasharray="3 1 0.6 1"')
     for zz, txt in ((b2 + 5, f"Ø{sc['pilot']:g}"), (-2.6, f"Ø{sc['hole']:g}"), (-9.8, f"Ø{sc['head']:g}")):
         t(Z(zz), yy + 1.1, txt, 2.8, 'middle', DIM, 'bold')
     px = g['holes'][pn['holes'][0]][0]
@@ -533,10 +533,10 @@ def drawing(repo, g, parts):
 
     SH = bottom + 20
     t(12, 17, f'{name}: dimensioned drawing', 7.2, weight='bold')
-    t(12, 25, 'The two halves as they are printed, sections through the closed shell with a card in it, and where its label goes.', 3.6, fill=GREY)
+    t(12, 25, 'The two halves as they are printed, sections through the closed shell with a card in it, and where its label goes.', 3.6, fill=GRAY)
     line(12, SH - 11, SW - 12, SH - 11)
-    t(12, SH - 6, f'AC6502-{repo} · CAD/Drawings/{name} Drawing.svg', 3, fill=GREY)
-    t(SW - 12, SH - 6, '© 2026 A.C. Wright Design', 3, 'end', GREY)
+    t(12, SH - 6, f'AC6502-{repo} · CAD/Drawings/{name} Drawing.svg', 3, fill=GRAY)
+    t(SW - 12, SH - 6, '© 2026 A.C. Wright Design', 3, 'end', GRAY)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
             f'font-family="Helvetica, Arial, sans-serif"><!-- Made by Tools/forge from CAD/Parts/{name}/{name}.json. Edit that, not this file. -->'
             '<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
@@ -555,14 +555,14 @@ def _label_head(w, h, name):
 
 def label_svg(g, repo):
     """One label at full size: draw on it, out to the bleed, and keep the words inside the safe area.
-    The symbols (symbols.py) go in the white strip along the bottom, centred."""
+    The symbols (symbols.py) go in the white strip along the bottom, centered."""
     lb = g['spec']['label']
     sy = json.load(open(os.path.join(repo_dir(repo), 'CAD', 'Parts', g['spec']['name'], 'Symbols', 'Symbols.json')))
     (w, h), b, sf, r = lb['size'], lb['bleed'], lb['safe'], lb['radius']
     m = 12
     W, H = w + 2 * m, h + 2 * m + 11.8
     st, tl = sy['strip'], sy['tile']
-    ty = m + h - (st + tl) / 2      # the tiles' top: centred in the strip
+    ty = m + h - (st + tl) / 2      # the tiles' top: centered in the strip
     if ty + tl > m + h - sf + 1e-6:
         raise SystemExit(f"the label's symbols run {ty + tl - m - h + sf:.2f} past its safe area")
     o = [_label_head(W, H, g['spec']['name'])]
@@ -573,12 +573,12 @@ def label_svg(g, repo):
              f'<rect id="trim" x="{m:g}" y="{m:g}" width="{w:g}" height="{h:g}" rx="{r:g}" stroke="#16202c"/>'
              f'<rect id="safe" x="{m + sf:g}" y="{m + sf:g}" width="{w - 2 * sf:g}" height="{h - 2 * sf:g}" rx="{max(r - sf, 0):g}" stroke="#1f5fbf" stroke-dasharray="1.5 1"/>'
              f'<rect id="symbols" x="{m + sf:g}" y="{ty:g}" width="{w - 2 * sf:g}" height="{tl:g}" stroke="#2e7d4f" stroke-dasharray="0.6 0.6"/>'
-             f'<path id="centre" d="M{m + w / 2:g} {m + h - st:g}V{m + h:g}" stroke="#2e7d4f" stroke-dasharray="0.6 0.6"/></g>')
+             f'<path id="center" d="M{m + w / 2:g} {m + h - st:g}V{m + h:g}" stroke="#2e7d4f" stroke-dasharray="0.6 0.6"/></g>')
     px = lambda v: round(v / 25.4 * 300)
     o.append('<g id="notes" font-size="2.4" fill="#7b8794">'
              f'<text x="{W / 2:g}" y="6.5" text-anchor="middle">AC6502 cartridge label: {w:g} × {h:g} mm (3 × 1½ in), corners R{r:g}</text>'
              f'<text x="{W / 2:g}" y="{m + h + 6:g}" text-anchor="middle" fill="#16202c">Black: cut here, {px(w)} × {px(h)} pixels at 300 dpi</text>'
              f'<text x="{W / 2:g}" y="{m + h + 9.8:g}" text-anchor="middle" fill="#c0392b">Red: run the background out to here, {b:g} mm past the cut</text>'
              f'<text x="{W / 2:g}" y="{m + h + 13.6:g}" text-anchor="middle" fill="#1f5fbf">Blue: keep words and logos inside, {sf:g} mm from the cut</text>'
-             f'<text x="{W / 2:g}" y="{m + h + 17.4:g}" text-anchor="middle" fill="#2e7d4f">Green: the symbols, centred, {sy["gap"]:g} mm apart; keep the strip white</text></g>')
+             f'<text x="{W / 2:g}" y="{m + h + 17.4:g}" text-anchor="middle" fill="#2e7d4f">Green: the symbols, centered, {sy["gap"]:g} mm apart; keep the strip white</text></g>')
     return '\n'.join(o) + '</svg>\n'

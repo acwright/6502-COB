@@ -61,7 +61,7 @@
    "make": "cad/modules.py:make"
   },
   "keycap-models": {
-   "about": "The keycaps' 3D models (cad/keycaps3d.py): a cap for each width and colour and a legend for each printed legend, every one the boards on the keycap sheets use, in Models/; cad/keycaps3d.py puts them on the key switches.",
+   "about": "The keycaps' 3D models (cad/keycaps3d.py): a cap for each width and color and a legend for each printed legend, every one the boards on the keycap sheets use, in Models/; cad/keycaps3d.py puts them on the key switches.",
    "when": "CAD/Parts/Keycaps/Keycaps.json",
    "data": "CAD/Parts/Keycaps/Keycaps.json",
    "inputs": [
@@ -86,7 +86,7 @@
    "make": "cad/keycaps3d.py:make"
   },
   "adapter-model": {
-   "about": "A pico9918 video adapter's 3D model (the VGA, HDMI and SCART adapters), from its data file beside it (cad/adapters.py): a board with its socket and flat cable socket as simple solids, coloured. cad/adapters.py places it in its printed holder on each board that takes one.",
+   "about": "A pico9918 video adapter's 3D model (the VGA, HDMI and SCART adapters), from its data file beside it (cad/adapters.py): a board with its socket and flat cable socket as simple solids, colored. cad/adapters.py places it in its printed holder on each board that takes one.",
    "each": "Models/{model}.json",
    "data_kind": "adapter model",
    "outputs": [
@@ -241,13 +241,13 @@
    "check": "forge/checks.py:audit"
   },
   "bom": {
-   "about": "BOM.md and the Digi-Key and Mouser carts, from the PCBs, the catalogue and each revision's parts-list data (bom/gen_bom.py:bom).",
+   "about": "BOM.md and the Digi-Key and Mouser carts, from the PCBs, the catalog and each revision's parts-list data (bom/gen_bom.py:bom).",
    "inputs": [
     "Hardware/*.kicad_pcb",
     "Tools/data/assignment.json",
     "Tools/data/orders.json",
     "Tools/data/jumpers.json",
-    "Tools/bom/catalogue.json",
+    "Tools/bom/catalog.json",
     "Tools/data/bom.json"
    ],
    "outputs": [
@@ -1039,7 +1039,7 @@
     "Models/",
     "Libraries/",
     "Tools/data/orders.json",
-    "Tools/bom/catalogue.json"
+    "Tools/bom/catalog.json"
    ],
    "code": [
     "Tools/forge/checks.py",
@@ -1070,7 +1070,7 @@
    "cwd": "Tools"
   },
   "bom-check": {
-   "about": "BOM.md, the carts and the boards' part fields against the catalogue (bom/check.py).",
+   "about": "BOM.md, the carts and the boards' part fields against the catalog (bom/check.py).",
    "inputs": [
     "Hardware/",
     "BOM.md",
@@ -1400,7 +1400,7 @@
  "apply": {
   "_about": "The editors: tools that change the KiCad files or the data themselves, which forge runs by name and never by staleness (forge apply NAME ARGS…). run: the command, from the repository's root, the arguments after NAME added at its end. After one, forge make and forge check.",
   "bom-fields": {
-   "about": "Write the parts catalogue into every schematic and PCB: supplier fields, BOM flags, DNP, and Value where the silk doesn't print it (--dry to report only, --all for five).",
+   "about": "Write the parts catalog into every schematic and PCB: supplier fields, BOM flags, DNP, and Value where the silk doesn't print it (--dry to report only, --all for five).",
    "run": [
     "python3",
     "Tools/bom/apply.py"
@@ -1451,7 +1451,7 @@
    ]
   },
   "new-revision": {
-   "about": "Start a silk and value revision: new-revision REPO \"Board\" OLD NEW 'REF=Value;…' ['REF=catalogue id;…'].",
+   "about": "Start a silk and value revision: new-revision REPO \"Board\" OLD NEW 'REF=Value;…' ['REF=catalog id;…'].",
    "run": [
     "python3",
     "Tools/revision-audit/newrev.py"

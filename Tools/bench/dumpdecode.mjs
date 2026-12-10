@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Decodes a memory dump that a card build saved to the CompactFlash card (RRDUMP.BIN from
 // romreads, BMDUMP.BIN from busmargin) back into the lines the serial build prints, then
-// summarises and logs it as run.mjs would. The card builds print to the screen and save their
+// summarizes and logs it as run.mjs would. The card builds print to the screen and save their
 // memory to the card, for a machine with no serial port to spare:
 //
 //   node build.mjs --card                      Tools/work/bench/cf/ROMREADS.PRG and BUSMARG.PRG, and their labels
@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { BUILD } from './lib/bench.mjs'
 import { Session } from './lib/benchlog.mjs'
-import { summariseBusmargin, summariseRom } from './summarise.mjs'
+import { summarizeBusmargin, summarizeRom } from './summarize.mjs'
 const [name, dumpPath] = process.argv.slice(2)
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined }
 if (!['romreads', 'busmargin'].includes(name) || !dumpPath) {
@@ -66,7 +66,7 @@ const label = arg('--label') ?? ''
 const session = new Session(name)
 const started = new Date()
 const base = `${session.base(name + '-cf', started, label)}`
-const summary = name === 'romreads' ? summariseRom(raw, arg('--bios')) : summariseBusmargin(raw, arg('--bios'))
+const summary = name === 'romreads' ? summarizeRom(raw, arg('--bios')) : summarizeBusmargin(raw, arg('--bios'))
 writeFileSync(`${base}.txt`, raw)
 writeFileSync(`${base}.json`, JSON.stringify({ ...summary, label, source: dumpPath, decoded: started.toISOString() }, null, 2) + '\n')
 session.addRun({ name: `${name} (card build)`, label, started, summary, files: [`${base}.txt`, `${base}.json`] })

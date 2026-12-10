@@ -5,14 +5,14 @@
 
 The part from above and from below, two sections, and every step of the data file as a numbered row. The views are
 projected and cut from the solid printed.py makes, so the drawing shows what is printed. The ordinates are the edges and
-centres the steps name. The data file's "sections" says where the two sections go, {"y": .., "x": ..}; without it they go through
+centers the steps name. The data file's "sections" says where the two sections go, {"y": .., "x": ..}; without it they go through
 the first hole.
 """
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import printed  # noqa: E402
 
-INK, DIM, GREY, FAINT, FILL = '#16202c', '#1f5fbf', '#7b8794', '#c9d1da', '#dfe5ec'
+INK, DIM, GRAY, FAINT, FILL = '#16202c', '#1f5fbf', '#7b8794', '#c9d1da', '#dfe5ec'
 G = lambda v: f'{round(v, 3) + 0.0:g}'
 esc = lambda s: str(s).replace('&', '&amp;').replace('<', '&lt;')
 
@@ -226,8 +226,8 @@ def svg(data):
         pts = [(Y(p[1]), XX(p[0]), i) for i, (sd, p) in seen.items() if sd == side]
         pts.sort()
         for (py, px, i), q in zip(pts, spread([p[0] for p in pts], 6.2)):
-            line(px, py, right + 12, q, GREY, 0.14)
-            A(f'<circle cx="{px:.2f}" cy="{py:.2f}" r="0.5" fill="{GREY}"/><circle cx="{right + 14.6:.2f}" cy="{q:.2f}" r="2.6" fill="{DIM}"/>')
+            line(px, py, right + 12, q, GRAY, 0.14)
+            A(f'<circle cx="{px:.2f}" cy="{py:.2f}" r="0.5" fill="{GRAY}"/><circle cx="{right + 14.6:.2f}" cy="{q:.2f}" r="2.6" fill="{DIM}"/>')
             t(right + 14.6, q + 1.05, i + 1, 2.9, 'middle', '#fff', 'bold')
     ordinates(ys, Y, ox - 10, ox, False)
     for axis, lab in (('y', 'A'), ('x', 'B')):      # where the sections go
@@ -279,7 +279,7 @@ def svg(data):
         a, b = wrap(s['what'], 54), wrap(sh, 62)
         do = {'add': 'add', 'cut': 'cut out', 'keep': 'trim to'}[s['do']]
         t(RX, ry, i + 1, 3, weight='bold')
-        t(RX + cols[1], ry, do, 3, fill=GREY)
+        t(RX + cols[1], ry, do, 3, fill=GRAY)
         for j, q in enumerate(a):
             t(RX + cols[2], ry + j * 4.2, q[:1].upper() + q[1:] if j == 0 else q)
         for j, q in enumerate(b):
@@ -299,15 +299,15 @@ def svg(data):
     ok = data.get('approved')
     for a, b in (('Part', data['name']), ('Data', 'the part\'s own .json, which its STL is made from'), ('Scale', f'views {G(k)}:1, sections {G(ks)}:1'),
                  ('Status', f'Approved by the owner, {ok}' if ok else 'Draft, for the owner’s approval')):
-        t(RX, ry, a, 3, fill=GREY)
+        t(RX, ry, a, 3, fill=GRAY)
         t(RX + 18, ry, b, 3, weight='bold' if a == 'Status' else 'normal')
         ry += 5
     SW, SH = RX + 244, max(bottom, ry) + 20
     t(12, 15, f"{data['name']}: dimensioned drawing", 7, weight='bold')
-    t(12, 22.5, data['what'] + ' All dimensions in mm.', 3.6, fill=GREY)
+    t(12, 22.5, data['what'] + ' All dimensions in mm.', 3.6, fill=GRAY)
     line(12, SH - 11, SW - 12, SH - 11)
-    t(12, SH - 6, f"AC6502 · {data['name']} Drawing.svg", 3, fill=GREY)
-    t(SW - 12, SH - 6, '© 2026 A.C. Wright Design', 3, 'end', GREY)
+    t(12, SH - 6, f"AC6502 · {data['name']} Drawing.svg", 3, fill=GRAY)
+    t(SW - 12, SH - 6, '© 2026 A.C. Wright Design', 3, 'end', GRAY)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:.2f} {SH:.2f}" width="{SW:.2f}mm" height="{SH:.2f}mm" '
             f'font-family="Helvetica, Arial, sans-serif"><!-- Made by Tools/forge from the part\'s data file. Edit that, not this file. -->'
             f'<rect width="{SW:.2f}" height="{SH:.2f}" fill="#fff"/>' + '\n'.join(o) + '</svg>\n')

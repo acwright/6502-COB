@@ -87,7 +87,7 @@ def holes(t):
         hs.append((min(X-min(xs),max(xs)-X),min(Y-min(ys),max(ys)-Y)))
     return W,H,hs
 def gerb(p):
-    """lines and flash centres, ignoring aperture sizes; arcs and regions are not compared"""
+    """lines and flash centers, ignoring aperture sizes; arcs and regions are not compared"""
     t=open(p,errors='replace').read();fs=1e6;x=y=0;s=set()
     for line in re.split(r'[\n*]+',t):
         line=line.strip().lstrip('%')

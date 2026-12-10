@@ -11,7 +11,7 @@ They change only when the board's outline, holes or parts do. When the PCB gives
 the files already hold, nothing is measured and nothing is written; --again measures all the same (a 3D model changed). A trace, the
 silkscreen or a production export is none of these.
 
-Millimetres, in the PCB file's own frame (x right, y down); heights are above the board's top face.
+Millimeters, in the PCB file's own frame (x right, y down); heights are above the board's top face.
 """
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))

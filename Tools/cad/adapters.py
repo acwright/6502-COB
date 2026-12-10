@@ -13,11 +13,11 @@ Card VGA Adapter and Card HDMI SCART Adapter on the VGA Card 1.1 and the Output 
 flat cable is left out here.
 
 The model. A data file in Models/ is the adapter as it is built: its board, a rounded rectangle with its mounting holes,
-and its parts as simple solids (boxes, rods, hex posts, a D-shaped shell), each with a colour from the data's palette.
+and its parts as simple solids (boxes, rods, hex posts, a D-shaped shell), each with a color from the data's palette.
 Its frame: x across the board, 0 at the middle of its width; y 0 at the socket's edge, the socket pointing +y and the
 board running back to y = -depth; z 0 the board's underside. The numbers are measurements, from the pico9918 project's
 published Gerbers and placement files where there are some, from the owner's adapter and printed holders where there
-aren't; nothing of its artwork is copied (its licence, CERN-OHL-S, differs from this repository's), and a model has no
+aren't; nothing of its artwork is copied (its license, CERN-OHL-S, differs from this repository's), and a model has no
 text. The model's bytes are kept by what they're made from (Tools/forge/kicad.py), and one made again that is the same
 STEP in all but OpenCASCADE's order is kept as it was (Tools/forge/same.py), so its bytes stay the same in every
 repository that carries it.
@@ -77,7 +77,7 @@ def _shape(s):
             out = r if out is None else out + r
     elif k == 'dshape':                                    # a D-sub's shell, along y: wide at its top
         y0, y1 = s['y']
-        x, z = s['centre']
+        x, z = s['center']
         t, b, h = s['top'] / 2, s['bottom'] / 2, s['height'] / 2
         with BuildSketch() as sk:
             Polygon((-b, -h), (b, -h), (t, h), (-t, h), align=None)
@@ -116,10 +116,10 @@ def board_solid(d):
 
 
 def _solids(d):
-    """[(colour name, label, solid)] of the whole adapter, in its own frame."""
-    out = [(d['board']['colour'], 'board', board_solid(d))]
+    """[(color name, label, solid)] of the whole adapter, in its own frame."""
+    out = [(d['board']['color'], 'board', board_solid(d))]
     for p in d['parts']:
-        out.append((p['colour'], p['what'], _shape(p)))
+        out.append((p['color'], p['what'], _shape(p)))
     return out
 
 
@@ -131,10 +131,10 @@ def solid(d):
 
 def _step(d):
     from build123d import Color, Compound, export_step
-    pal = d['colours']
+    pal = d['colors']
     kids = []
-    for colour, label, s in _solids(d):
-        s.color = Color(*pal[colour])
+    for color, label, s in _solids(d):
+        s.color = Color(*pal[color])
         s.label = label
         kids.append(s)
     whole = Compound(children=kids)

@@ -12,9 +12,9 @@ footprint is updated there. So after generate.py redraws a logo, every board not
 A made or ordered revision keeps the logo it was made with, and isn't checked.
 
 Putting a logo in replaces the footprint's drawn shapes (its fp_poly items, as text) with the library's and keeps
-everything else: its place, reference, uuid and properties. The library's origin is the centre of the print, where a
-traced logo's was the centre of its picture, so the footprint's (at …) then moves by the difference, keeping the
-print's centre where it was. Run placement.py --check after: a logo that changed size can need placement.py to put its
+everything else: its place, reference, uuid and properties. The library's origin is the center of the print, where a
+traced logo's was the center of its picture, so the footprint's (at …) then moves by the difference, keeping the
+print's center where it was. Run placement.py --check after: a logo that changed size can need placement.py to put its
 ends back in place. Silk only: no copper moves, and a label stays as it is."""
 import os, re, sys
 H = os.path.dirname(os.path.abspath(__file__))
@@ -91,7 +91,7 @@ def apply_one(path):
     st2 = state(path)[4]
     if st2 != 'same': raise SystemExit(f'{repo} {board} {rev}: still {st2} after putting the logo in')
     c = (lambda b: ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2))(shapes_box(logo(t3)))
-    if abs(c[0] - cx0) > 1e-4 or abs(c[1] - cy0) > 1e-4: raise SystemExit(f'{repo} {board} {rev}: the print\'s centre moved')
+    if abs(c[0] - cx0) > 1e-4 or abs(c[1] - cy0) > 1e-4: raise SystemExit(f'{repo} {board} {rev}: the print\'s center moved')
     return 'put in'
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BOM.md and the Digi-Key and Mouser cart files of a repository, from its PCB files, assignment.json, catalogue.json,
+"""BOM.md and the Digi-Key and Mouser cart files of a repository, from its PCB files, assignment.json, catalog.json,
 rules.json and Tools/data/bom.json. forge makes them (bom(ctx)); gen_bom.py [--all] writes them directly."""
 import re,os,sys,glob,json,csv,io,math,collections,urllib.parse
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','revision-audit'));import labels
@@ -27,7 +27,7 @@ def L_ot(o):
     if not o: return ''
     if not o.startswith('http'): return o
     u=urllib.parse.urlparse(o);h=u.netloc.replace('www.','');n=RULES['shops'].get(h,h)
-    # A through-hole part the builder buys from LCSC keeps its number here, not in the catalogue's lcsc: that one becomes
+    # A through-hole part the builder buys from LCSC keeps its number here, not in the catalog's lcsc: that one becomes
     # the KiCad LCSC field, which puts the part in the JLCPCB bom.csv for the factory to fit. It reads as an lcsc one does.
     q=urllib.parse.parse_qs(u.query).get('q')
     if h=='lcsc.com' and q: return 'LCSC '+L_lc(q[0])
@@ -55,7 +55,7 @@ SKIP=_per('skip',set);EXTRA_NOTE=_per('note');EXTRA_STRIP=_per('strip')
 REF_NOTE={(*k,ref):t for k,v in _per('notes').items() for ref,t in v.items()}
 REF_ISSUE={(*k,ref):t for k,v in _per('issues').items() for ref,t in v.items()}
 # Shunts, from Tools/data/jumpers.json: one row per revision, for every header a builder fits a shunt on; the part is the
-# catalogue's "shunt-2.54"
+# catalog's "shunt-2.54"
 def _shunts():
     S=C['shunt-2.54'];row=(f"Shunt, 2.54 mm, white: {part_name(S)}",S['digikey'],S['mouser'])
     acc=collections.OrderedDict()

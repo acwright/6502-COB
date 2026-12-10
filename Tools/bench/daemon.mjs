@@ -19,7 +19,7 @@ import { join } from 'node:path'
 import { Ace } from './lib/ace.mjs'
 import { arg, biosImage, BUILD, buildPrg, sleep, stamp } from './lib/bench.mjs'
 import { Session } from './lib/benchlog.mjs'
-import { summarise } from './summarise.mjs'
+import { summarize } from './summarize.mjs'
 
 const QUEUE = join(BUILD, 'queue')
 mkdirSync(QUEUE, { recursive: true })
@@ -73,7 +73,7 @@ for (;;) {
     const raw = ace.rx.toString('latin1')
     const base = session.base(job.name, started, job.label)
     writeFileSync(`${base}.txt`, raw)
-    const summary = { ...summarise(job.name, raw, { image: job.image, bios: () => biosImage() }), label: job.label,
+    const summary = { ...summarize(job.name, raw, { image: job.image, bios: () => biosImage() }), label: job.label,
       started: started.toISOString(), finished: new Date().toISOString() }
     writeFileSync(`${base}.json`, JSON.stringify(summary, null, 2) + '\n')
     const run = session.addRun({ name: job.name, label: job.label, started, summary, files: [`${base}.txt`, `${base}.json`] })

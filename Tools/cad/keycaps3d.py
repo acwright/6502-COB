@@ -6,14 +6,14 @@
   keycaps3d.py REPO "Board" REV --remove take them off again
 
 Two models stand on each switch, as the chips stand in their sockets (cad/chips.py): the cap, one for each width and
-colour (Keycap 1u White, Keycap 2.25u Black …), and its legend, one for each printed legend (Keycap Legend 1u A, …), a
-thin print on the cap's top. The cap's shape and colours are in keycaps.json's "model"; a character key is white with a
+color (Keycap 1u White, Keycap 2.25u Black …), and its legend, one for each printed legend (Keycap Legend 1u A, …), a
+thin print on the cap's top. The cap's shape and colors are in keycaps.json's "model"; a character key is white with a
 black legend, any other key black with a white one, as the sheet prints them, and the space bar, which has no legend,
 white (the made ACE's). The legend is drawn by the sheet's own code, so the two can't disagree. Each model is a
 gzipped STEP (.stpZ), which KiCad reads as it reads a STEP: a legend's outline makes a STEP of hundreds of kilobytes,
 a tenth of that gzipped, and a keyboard has some seventy of them.
 
-A cap stands centred on its switch, its skirt's foot at the model's seat above the board, the height KiCad's Cherry MX
+A cap stands centered on its switch, its skirt's foot at the model's seat above the board, the height KiCad's Cherry MX
 model needs it at. Only the footprints' model lists change, as text: the production files, the BOM and the drawings
 don't, and a made revision may take them too. Then forge make (the models), forge measure the board, forge make and
 forge check.
@@ -123,7 +123,7 @@ def _glyph_polys(s, cap, cx, base, maxw):
 
 
 def legend_shape(k, shifted):
-    """The legend as shapely geometry centred on the key, y up (the model's frame)."""
+    """The legend as shapely geometry centered on the key, y up (the model's frame)."""
     from shapely.affinity import scale
     from shapely.geometry import LineString, Polygon
     from shapely.ops import unary_union
@@ -169,10 +169,10 @@ def _legend(k, shifted):
     return Pos(0, 0, M['height']) * part.part
 
 
-def _export(shape, colour, label):
+def _export(shape, color, label):
     import tempfile
     from build123d import Color, Compound, export_step
-    shape.color = Color(*M['colours'][colour])
+    shape.color = Color(*M['colors'][color])
     shape.label = label
     whole = Compound(children=[shape])
     whole.label = label
@@ -205,7 +205,7 @@ def legend_step(k, shifted):
 
 def sheet_keys(repo, board, rev):
     """[(Key, ref)] for each key switch of one revision, with its legend: by its own value, or, on a revision its sheet
-    lists unlabelled, by place from the sheet's first board. And the sheet's shift map."""
+    lists unlabeled, by place from the sheet's first board. And the sheet's shift map."""
     import boards
     for sh in keycaps.sheets(repo):
         for b in sh['boards']:
@@ -213,7 +213,7 @@ def sheet_keys(repo, board, rev):
                 shifted = keycaps.shift_map(repo, sh['shift']) if sh.get('shift') else {}
                 ks = keycaps.keys(repo, board, rev)
                 refs = _refs(repo, board, rev, ks)
-                if rev in b.get('unlabelled', []):
+                if rev in b.get('unlabeled', []):
                     first = sh['boards'][0]
                     named = keycaps.keys(repo, first['board'], first['revs'][0])
                     for k in ks:      # the nearest key within 0.3 mm, as the sheet's check matches them
@@ -226,7 +226,7 @@ def sheet_keys(repo, board, rev):
 
 
 def _refs(repo, board, rev, ks):
-    """{Key: its switch's reference}, matched by the courtyard's centre as keycaps.keys reads it."""
+    """{Key: its switch's reference}, matched by the courtyard's center as keycaps.keys reads it."""
     import boards
     d = boards.board(repo, board, rev)
     sw = [p for p in d['parts'] if MX.search(p['fpid'])]

@@ -1,7 +1,7 @@
 """The same file, made again: for the tools that stamp the time into what they write, or order it as they please.
 
 KiCad writes the time it ran into every Gerber, drill file and schematic PDF, and OpenCASCADE writes a STEP model's
-colours in a different order each run. So a revision made again from unchanged sources never comes out byte for byte
+colors in a different order each run. So a revision made again from unchanged sources never comes out byte for byte
 the same. A generator for one of these keeps the file that's there when the one it just made is the same file in all
 but that: so forge writes it only when the board really changed, and a zip made from the Fabrication Toolkit's button
 in KiCad's window (with its own time in it) stays as good as one made here.
@@ -74,23 +74,23 @@ def _entities(b):
 
 
 def _styles(b):
-    """Which colour each styled item ends up with, counted by colour and the kind of item it styles. _entities drops
-    every reference, so a recolour that only moves faces between colours the file already has would count as the same
-    (it did, 2026-12-04: the power switch's second colour pass kept the boards' old STEPs). Following each STYLED_ITEM
-    down to its colour catches that, still without the entity numbers that differ from run to run."""
+    """Which color each styled item ends up with, counted by color and the kind of item it styles. _entities drops
+    every reference, so a recolor that only moves faces between colors the file already has would count as the same
+    (it did, 2026-12-04: the power switch's second color pass kept the boards' old STEPs). Following each STYLED_ITEM
+    down to its color catches that, still without the entity numbers that differ from run to run."""
     t = b.decode('latin-1')
     t = t[t.index('DATA;'):]
     ents = {m.group(1): re.sub(r'\s+', '', m.group(2))
             for m in re.finditer(r'#(\d+)\s*=\s*(.*?);\s*\n(?=#|ENDSEC)', t, re.S)}
 
-    def colour(i, depth=0):
+    def color(i, depth=0):
         e = ents.get(i, '')
         if e.startswith(('COLOUR_RGB', 'DRAUGHTING_PRE_DEFINED_COLOUR')):
             return re.sub(r"^(COLOUR_RGB)\('[^']*'", r"\1(''", e)
         if depth > 8:
             return None
         for r in re.findall(r'#(\d+)', e):
-            c = colour(r, depth + 1)
+            c = color(r, depth + 1)
             if c:
                 return c
         return None
@@ -100,7 +100,7 @@ def _styles(b):
         m = re.match(r"(?:OVER_RIDING_)?STYLED_ITEM\('[^']*',\(([^)]*)\),#(\d+)", e)
         if m:   # STYLED_ITEM('name', (styles), item), and OVER_RIDING_ adds the item it overrides after
             item = ents.get(m.group(2), '').split('(', 1)[0]
-            c = next(filter(None, (colour(r) for r in re.findall(r'#(\d+)', m.group(1)))), None)
+            c = next(filter(None, (color(r) for r in re.findall(r'#(\d+)', m.group(1)))), None)
             out[(item, c)] += 1
     return out
 
@@ -112,8 +112,8 @@ def step_same(a, b):
 def png_same(a, b, levels=32):
     """No channel of any pixel more than levels apart (of 255): another Pillow's resampling moves a few pixels by
     up to thirty at an antialiased edge, where a real change (a part, a line of silk) moves them by a hundred and more.
-    An image with transparency is compared as it shows: its colour weighted by its alpha, and the alpha itself, so a
-    pixel almost wholly transparent can't differ by a colour no one sees."""
+    An image with transparency is compared as it shows: its color weighted by its alpha, and the alpha itself, so a
+    pixel almost wholly transparent can't differ by a color no one sees."""
     from PIL import Image, ImageChops
     A, B = Image.open(io.BytesIO(a)), Image.open(io.BytesIO(b))
     if A.size != B.size or A.mode != B.mode:

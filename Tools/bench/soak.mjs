@@ -21,7 +21,7 @@
 //
 //   ACE_PORT=/dev/cu.usbserial-XXXX node soak.mjs [--hours 3] [--jobs step4d,...] [--bios FILE]
 //                                                  [--session NAME] [--setup FILE] [--loader-up]
-//   node soak.mjs --summarise writecheck|step4d|bankreads|check-ram FILE    a saved log's summary
+//   node soak.mjs --summarize writecheck|step4d|bankreads|check-ram FILE    a saved log's summary
 //
 // --jobs runs only the named jobs, in the same order. --bios gives the ROM image the write check's
 // ROM sum is checked against (default Tools/work/bench/BIOS.bin): the BIOS the machine's EEPROM holds.
@@ -33,7 +33,7 @@ import { join } from 'node:path'
 import { Ace } from './lib/ace.mjs'
 import { arg, biosImage, BUILD, buildPrg, cartImage, repoDir, sleep, stamp as stampOf } from './lib/bench.mjs'
 import { Session } from './lib/benchlog.mjs'
-import { BANKREADS, STEP4D, summariseStep4 } from './summarise.mjs'
+import { BANKREADS, STEP4D, summarizeStep4 } from './summarize.mjs'
 
 const ACE_TESTS = join(repoDir('ACE'), 'Tests')
 const IMAGE = cartImage()
@@ -76,7 +76,7 @@ const SECTIONS = ['RAM', 'RAMBULK', 'VDP', 'CFREG', 'CFBUF', 'CFREAD', 'BANKREG'
 // ---- Summaries --------------------------------------------------------------------------
 
 let firstQ = null
-function summariseWrite(raw) {
+function summarizeWrite(raw) {
   const hw = /^H ([0-9A-F]{2})/m.exec(raw)
   const sections = {}
   for (const m of raw.matchAll(/^S ([0-9A-F]{2}) ([0-9A-F]{6}) ([0-9A-F]{4})/gm)) {
@@ -109,25 +109,25 @@ function summariseWrite(raw) {
     aciaLines: xs.length, passes, problems, clean: problems.length === 0 }
 }
 
-function summariseCheckRam(raw) {
+function summarizeCheckRam(raw) {
   const total = /^TOTAL ([0-9A-F]{6})/m.exec(raw)
   const lines = raw.split(/\r?\n/).filter((l) => /FAILS|TOTAL/.test(l))
   const errors = total ? parseInt(total[1], 16) : null
   return { job: 'check-ram', errors, lines, clean: errors === 0 }
 }
 
-// node soak.mjs --summarise writecheck|step4d|check-ram FILE: a saved log's summary, no port.
-const si = process.argv.indexOf('--summarise')
+// node soak.mjs --summarize writecheck|step4d|check-ram FILE: a saved log's summary, no port.
+const si = process.argv.indexOf('--summarize')
 if (si > 0) {
   const [kind, file] = process.argv.slice(si + 1)
   const raw = readFileSync(file, 'latin1')
-  const s = kind === 'writecheck' ? summariseWrite(raw) : kind === 'step4d' ? summariseStep4(raw, IMAGE, STEP4D)
-    : kind === 'bankreads' ? summariseStep4(raw, IMAGE, BANKREADS)
-    : summariseCheckRam(raw)
+  const s = kind === 'writecheck' ? summarizeWrite(raw) : kind === 'step4d' ? summarizeStep4(raw, IMAGE, STEP4D)
+    : kind === 'bankreads' ? summarizeStep4(raw, IMAGE, BANKREADS)
+    : summarizeCheckRam(raw)
   console.log(JSON.stringify(s, null, 2))
   process.exit(0)
 }
-// After --summarise, which needs no log folder: the session, then this soak's own folder in it.
+// After --summarize, which needs no log folder: the session, then this soak's own folder in it.
 const session = new Session('soak')
 DIR = process.env.SOAK_DIR ?? join(session.dir, `soak-${stamp}`)
 mkdirSync(DIR, { recursive: true })
@@ -236,20 +236,20 @@ try {
         break
       }
       if (job === 'writecheck') {
-        const s = summariseWrite(r.raw)
+        const s = summarizeWrite(r.raw)
         hw ??= s.hw
         const skipped = Object.entries(s.sections).filter(([, v]) => v === 'skipped').map(([k]) => k)
         const note = [...s.refused, ...(skipped.length ? [`skipped ${skipped.join(' ')}`] : [])].join('; ')
         record(job, r.at, r.raw, s, s.clean ? 'clean' : 'FAIL',
           [s.problems.join('; ') || `HW ${s.hw}`, note].filter(Boolean).join('; '), s.errors)
       } else if (job === 'step4d') {
-        const s = summariseStep4(r.raw, IMAGE, STEP4D)
+        const s = summarizeStep4(r.raw, IMAGE, STEP4D)
         const via = hw && !(parseInt(hw, 16) & 0x20) ? '' : ' (VIAON build)'
         const passes = s.progress?.length ?? 0
         const clean = s.total === 0 && passes === 16
         record(job, r.at, r.raw, s, clean ? 'clean' : 'FAIL', `${s.total} failures, ${passes} passes${via}`, s.total)
       } else if (job === 'bankreads') {
-        const s = summariseStep4(r.raw, IMAGE, BANKREADS)
+        const s = summarizeStep4(r.raw, IMAGE, BANKREADS)
         const passes = s.progress?.length ?? 0
         const skipped = [...r.raw.matchAll(/^V ([0-9A-F]{2})/gm)].map((m) => BANKREADS[parseInt(m[1], 16)])
         const none = /^N\s*$/m.test(r.raw)
@@ -261,7 +261,7 @@ try {
           `${s.total} failures, ${passes} passes: control ${ctl}, main abs ${main}, banked ${bank}` +
           (skipped.length ? `; copy failed: ${skipped.join(', ')}` : ''), s.total)
       } else {
-        const s = summariseCheckRam(r.raw)
+        const s = summarizeCheckRam(r.raw)
         record(job, r.at, r.raw, s, s.clean ? 'clean' : 'FAIL', s.lines.join('; '), s.errors)
       }
     }

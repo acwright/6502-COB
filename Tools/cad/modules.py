@@ -12,7 +12,7 @@ at x = row; z 0 the seating plane, which sits on the socket's top. A module is o
     outline extruded, and its parts and its name sit on its top face;
   - a body on leads: one block, its leads under it, as KiCad draws a chip's.
 
-Every solid has a colour from the data's palette, so KiCad's renders and the board's STEP show it. A name is written in
+Every solid has a color from the data's palette, so KiCad's renders and the board's STEP show it. A name is written in
 Bebas Neue, the project's own font, never copied from another project's artwork: the numbers in a data file are
 measurements, from the maker's published files where there are some, from the owner's module where there aren't.
 
@@ -60,7 +60,7 @@ def runs(pins, count):
 
 
 def _solids(d):
-    """[(colour name, label, solid)] of the whole module."""
+    """[(color name, label, solid)] of the whole module."""
     from build123d import (Align, Box, BuildPart, BuildSketch, Cylinder, Location, Locations, Polygon, Pos,
                            RectangleRounded, Text, extrude)
     out = []
@@ -78,7 +78,7 @@ def _solids(d):
         x, y = pin_xy(n, count, row)
         p = box(x - w / 2, y - t / 2, -P['below'], x + w / 2, y + t / 2, P['above'])
         pins = p if pins is None else pins + p
-    out.append((P['colour'], 'pins', pins))
+    out.append((P['color'], 'pins', pins))
 
     if 'body' in d:                                        # a body on leads
         B = d['body']
@@ -88,7 +88,7 @@ def _solids(d):
                 with Locations(((x0 + x1) / 2, (y0 + y1) / 2)):
                     RectangleRounded(x1 - x0, y1 - y0, B.get('radius', 0.01))
             extrude(amount=B['z'][1] - B['z'][0])
-        out.append((B['colour'], 'body', Pos(0, 0, B['z'][0]) * body.part))
+        out.append((B['color'], 'body', Pos(0, 0, B['z'][0]) * body.part))
     else:                                                  # a board on pin headers
         H, BD = d['headers'], d['board']
         plastic = None
@@ -96,13 +96,13 @@ def _solids(d):
             (xa, ya), (xb, yb) = pin_xy(a, count, row), pin_xy(b, count, row)
             s = box(xa - 1.27, max(ya, yb) + 1.27, 0, xa + 1.27, min(ya, yb) - 1.27, H['height'])
             plastic = s if plastic is None else plastic + s
-        out.append((H['colour'], 'header plastic', plastic))
+        out.append((H['color'], 'header plastic', plastic))
         z0, z1 = BD['z'], BD['z'] + BD['thickness']
         with BuildPart() as board:
             with BuildSketch():
                 Polygon(*[tuple(p) for p in BD['outline']], align=None)
             extrude(amount=BD['thickness'])
-        out.append((BD['colour'], 'board', Pos(0, 0, z0) * board.part - pins))
+        out.append((BD['color'], 'board', Pos(0, 0, z0) * board.part - pins))
         for part in d.get('parts', []):
             x0, y0, x1, y1 = part['box']
             h = part['z']
@@ -112,23 +112,23 @@ def _solids(d):
                 s = s - box(cx0, cy0, z1 + c['z'][0], cx1, cy1, z1 + c['z'][1])
             if part.get('round'):
                 s = Pos((x0 + x1) / 2, (y0 + y1) / 2, z1 + (h[0] + h[1]) / 2) * Cylinder(abs(x1 - x0) / 2, h[1] - h[0])
-            out.append((part['colour'], part['what'], s))
+            out.append((part['color'], part['what'], s))
         for tx in d.get('text', []):
             with BuildPart() as words:
                 with BuildSketch():
                     with Locations(Location(tuple(tx['at']), tx.get('angle', 0))):
                         Text(tx['text'], tx['height'] / CAP, font_path=_ttf(), align=(Align.CENTER, Align.CENTER))
                 extrude(amount=SILK)
-            out.append((tx['colour'], tx['text'], Pos(0, 0, z1) * words.part))
+            out.append((tx['color'], tx['text'], Pos(0, 0, z1) * words.part))
     return out
 
 
 def _step(d):
     from build123d import Color, Compound, export_step
-    pal = d['colours']
+    pal = d['colors']
     kids = []
-    for colour, label, s in _solids(d):
-        s.color = Color(*pal[colour])
+    for color, label, s in _solids(d):
+        s.color = Color(*pal[color])
         s.label = label
         kids.append(s)
     whole = Compound(children=kids)

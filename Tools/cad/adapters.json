@@ -1,5 +1,5 @@
 {
- "_about": "Where the pico9918's video adapters sit (Tools/cad/adapters.py places them and checks the fit): which printed holder holds which adapter on which board, and the heights the holders' data doesn't say. The models are Models/<model>.json's. The VGA adapter is the default on every board; the HDMI and SCART adapters are the alternatives. Millimetres.",
+ "_about": "Where the pico9918's video adapters sit (Tools/cad/adapters.py places them and checks the fit): which printed holder holds which adapter on which board, and the heights the holders' data doesn't say. The models are Models/<model>.json's. The VGA adapter is the default on every board; the HDMI and SCART adapters are the alternatives. Millimeters.",
  "adapters": {"VGA": "VDP VGA Adapter", "HDMI": "VDP HDMI Adapter", "SCART": "VDP SCART Adapter"},
  "_holders": "Each printed holder (CAD/Parts/<name>/<name>.json): board is where the board it bolts to sits in its frame, the board's underside at that z (under) or its top face (top); to_board names its cut step for the screws to the board, matched in order, left to right, to the board's holes adapters.json lists; for_adapter names its cut step for the adapter's own screws, matched to the adapter's holes; seat is the z in its frame the adapter's underside rests at. Every holder's frame has the socket towards +y.",
  "holders": {

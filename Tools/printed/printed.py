@@ -20,7 +20,7 @@ inside one (do: add, cut or keep). A piece is a plan (a flat shape seen from abo
   round_top  the radius its top edge is rounded with
   what     what the step is, for the drawing and the reader
 
-Millimetres. x to the right, y towards the back, z up, as a slicer and every STL here has them.
+Millimeters. x to the right, y towards the back, z up, as a slicer and every STL here has them.
 """
 import json, math, os, struct, sys
 

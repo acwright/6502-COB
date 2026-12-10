@@ -5,7 +5,7 @@
 
 Everything is in mm, in the PCB file's own frame (x right, y down).
   edge      the board's outline as one polygon, and its bounding box (without the edge line's width)
-  holes     every mounting hole: reference, centre, drill
+  holes     every mounting hole: reference, center, drill
   radius    the largest arc on the outline: the corner radius
   zones     every named rule area: its name and box
   parts     every footprint: reference, value, footprint, side, position, rotation, the box round its pads, its

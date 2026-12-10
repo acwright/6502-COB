@@ -4,7 +4,7 @@
  "name": "SID Module DIP-28",
  "what": "The ARMSID on its pin headers, in a SID's socket: the ACE, the COB's Sound Card and the VCS. A flat black board with its name.",
  "source": "The owner's ARMSID (owner, 2026-12-03): a flat black board on pin headers, about the DIP-28 socket's own size, 1 to 2 mm past the pins all round; taken as the socket's outline, 1.27 mm past the pins. The name in the project's font.",
- "frame": "KiCad's DIP model's, as cad/modules.py says: pin 1 at the origin, pins 1 to N/2 down -y at 2.54 mm, the rest back up the row at x = row; z 0 the seating plane, on the socket's top. Millimetres.",
+ "frame": "KiCad's DIP model's, as cad/modules.py says: pin 1 at the origin, pins 1 to N/2 down -y at 2.54 mm, the rest back up the row at x = row; z 0 the seating plane, on the socket's top. Millimeters.",
  "pins": {
   "count": 28,
   "row": 15.24,
@@ -14,17 +14,17 @@
   ],
   "below": 3.3,
   "above": 4.9,
-  "colour": "tin"
+  "color": "tin"
  },
  "headers": {
   "height": 2.5,
-  "colour": "plastic",
+  "color": "plastic",
   "_about": "The pin headers' plastic, under the board, standing on the socket."
  },
  "board": {
   "z": 2.5,
   "thickness": 1.6,
-  "colour": "mask",
+  "color": "mask",
   "outline": [
    [
     -1.27,
@@ -53,7 +53,7 @@
    ],
    "height": 4.2,
    "angle": -90,
-   "colour": "silk"
+   "color": "silk"
   },
   {
    "text": "NOBOMI",
@@ -63,10 +63,10 @@
    ],
    "height": 1.6,
    "angle": -90,
-   "colour": "silk"
+   "color": "silk"
   }
  ],
- "colours": {
+ "colors": {
   "mask": [
    0.07,
    0.07,

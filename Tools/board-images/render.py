@@ -11,7 +11,7 @@
                                none when there's no bom.csv
 
 Each render uses a temporary copy of the project: the copy gets a stackup with black solder mask and white silk, as
-every board is made, over FR4 in its own pale colour, which shows wherever there is no mask, such as a card's tab. For
+every board is made, over FR4 in its own pale color, which shows wherever there is no mask, such as a card's tab. For
 the other two states the copy then loses 3D models (models()): first all but the factory-fitted parts' own models (so
 not a memory card in its socket), then every one, so the bare board shows only what the board house makes: mask, silk,
 copper, pads, holes, the edge and any tab. All three are rendered with the same camera and lighting, and cropped and

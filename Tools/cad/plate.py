@@ -2,7 +2,7 @@
 
   holes(a)        [Hole]: every plate hole, numbered in reading order (back to front, then left to right)
   positions(a)    [Hole]: the listed board holes with no plate hole under them (S1, S2), numbered after the plate's
-  svg(a)          the cut file's text: drawn as the computer is used, seen from above, in millimetres
+  svg(a)          the cut file's text: drawn as the computer is used, seen from above, in millimeters
   flat(a)         its shape, for its STL (flat.py)
 
 A Hole has x, y, d (None for a listed position), its number or name, and uses: {build name: [(what, kind)]}, where
@@ -20,7 +20,7 @@ from flat import Flat, path
 
 class Hole:
     def __init__(self, x, y, d):
-        # to 0.01 mm: a board's edge can sit a few micrometres off its holes (the COB Backplane Helper's does), and
+        # to 0.01 mm: a board's edge can sit a few micrometers off its holes (the COB Backplane Helper's does), and
         # that shouldn't reach the plate
         self.x, self.y, self.d = round(x, 2), round(y, 2), d
         self.name = ''
@@ -145,7 +145,7 @@ def flat(a):
 
 
 def svg(a):
-    """The cut file: the outline black, the holes white, as LightBurn takes it; in millimetres, drawn as the computer is used and seen from above."""
+    """The cut file: the outline black, the holes white, as LightBurn takes it; in millimeters, drawn as the computer is used and seen from above."""
     W, H = plate_size(a)
     out = [f'<?xml version="1.0" encoding="utf-8"?>',
            f'<!-- Made by Tools/forge from {a["_data"]} and its boards\' measured data, CAD/Boards. Edit that, not this file. -->',

@@ -109,7 +109,7 @@ def power_on(G):
     return f'''
 {h2(None, "First power-on")}
 <p>For a COB with the cards the BIOS uses: a CPU Card and a Memory Card, a RAM Card on IO 1 and IO 2, an RTC Card on IO 3, a Storage Card on IO 4, a Serial Card on IO 5, a GPIO Card on IO 6 with the Keyboard Encoder Helper, a Sound Card on IO 7 and a Video Card or VGA Card on IO 8, on a Backplane Pro, or on a Backplane with a Clock Card.</p>
-{boxes("Every card's window jumper on its own window, as the jumper table says. No two cards on one window.", "A monitor on the video card, and a keyboard on the Keyboard Encoder Helper.", "A centre-positive 5 V supply in the Backplane Pro's or the Clock Card's barrel jack. Switch on.")}
+{boxes("Every card's window jumper on its own window, as the jumper table says. No two cards on one window.", "A monitor on the video card, and a keyboard on the Keyboard Encoder Helper.", "A center-positive 5 V supply in the Backplane Pro's or the Clock Card's barrel jack. Switch on.")}
 <p>The screen shows the BIOS's start screen, <code>-- 6502 BIOS v1.8 --</code> and <code>ENTER=BASIC  ESC=MONITOR</code>, and the Sound Card beeps. After about five seconds, or ENTER, BASIC starts. With no video card, the same start screen comes on the Serial Card's port.</p>
 <h3>Which cards did the BIOS find?</h3>
 <p>Type <code>PRINT PEEK(781)</code> at BASIC. With every card above it prints <b>255</b>. Each card the BIOS doesn't find takes its own value off that total:</p>

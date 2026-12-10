@@ -129,7 +129,7 @@ How to build each board, where it needs more than its parts list.
 
 **Building a board made as Rev 1.1** (order Y93, the boards on sale): The [COB Rev 1.1 Build Guide](Docs/Build%20Guide/Rev%201.1/COB%20Build%20Guide.pdf) says the same.
 - **Leave R5 unfitted.** R5 is a 1kΩ pull-up on `RESB`, in parallel with the CPU Card's. The CPU Card's pull-up is the only one a COB needs, and the Backplane Pro's reset circuit only pulls `RESB` low, through Q1. Without a CPU Card on the bus, `RESB` then has no pull-up, so whatever drives the bus instead (a [Mega Helper](#mega-helper), for example) must hold `RESB` high itself.
-- **Use a centre-positive 5 V supply only.** Nothing on the board protects it from a reversed supply; today's Rev 1.1 is the same.
+- **Use a center-positive 5 V supply only.** Nothing on the board protects it from a reversed supply; today's Rev 1.1 is the same.
 - **Parts:** today's Rev 1.1 parts list. R5 isn't on it, so there's nothing to leave out.
 
 **Building a Rev 1.0:**
@@ -150,7 +150,7 @@ How to build each board, where it needs more than its parts list.
 
 **Clock Card**
 
-**Building a Rev 1.0:** fit a wire link in D2's place, from one pad to the other, not a 1N5819: the diode dropped `VCC` to about 4.6 V, and Rev 1.1 has none. On a card already built with the diode, remove it and fit the link. Use a centre-positive 5 V supply: nothing on the card protects it from a reversed one. Rev 1.1's other changes, its card edge, which has no solder mask on its tab, and its silkscreen, need nothing; a Rev 1.0's masked edge works in the slot. It is change 5 in the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf), with a figure.
+**Building a Rev 1.0:** fit a wire link in D2's place, from one pad to the other, not a 1N5819: the diode dropped `VCC` to about 4.6 V, and Rev 1.1 has none. On a card already built with the diode, remove it and fit the link. Use a center-positive 5 V supply: nothing on the card protects it from a reversed one. Rev 1.1's other changes, its card edge, which has no solder mask on its tab, and its silkscreen, need nothing; a Rev 1.0's masked edge works in the slot. It is change 5 in the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf), with a figure.
 
 **Clock Helper**
 
@@ -265,7 +265,7 @@ Leave JP2 and JP3 as shipped: Rev 1.1 drops them and is wired the way they ship.
 
 One of Rev 1.1's changes can't be made on a Rev 1.0, and one can, with a wire:
 - **The pico9918 faces the other way.** On a Rev 1.0, U1's pin 1 faces away from the VGA adapter that comes with the pico9918, so the flat cable (FFC) between them leaves the left side of the pico9918, runs under the card, twists, and reaches the adapter. Use a cable long enough for that route. Rev 1.1 turns U1 round so a shorter cable runs straight to the jack, and moves the two mounting holes to suit the adapter. On a Rev 1.0 the adapter mounts on its own two holes. This can't be changed on a Rev 1.0.
-- **Optional, for BIOS 2.x: wire `A1` to the pico9918's `MODE1`.** On Rev 1.1, `A1` reaches U1 pin 11 (`MODE1`), as on the ACE, which opens the pico9918's second port pair; with a PICO9918 PRO running AC6502-PICOVDP, a COB can then run BIOS 2.x. A Rev 1.0's U1 pin 11 connects to nothing, and no track on the card carries `A1`, so take it from its finger. On the back, count the fingers from the `VCC` end: `VCC`, `GND`, `A0` (the one with a track), then `A1`, the fourth. Solder a thin insulated wire to the top end of the `A1` finger, the end nearest the card's body, which the slot doesn't reach; keep the joint small and flat, so the card still plugs in. Run the wire across the back to U1 pin 11 and solder it there. With the power off, check with a meter that the `A1` finger beeps to U1 pin 11, and to neither of its neighbours, `A0` and `A2`. On the PICO9918 PRO, solder a header pin into its `MDE1` pad, as the [ACE's video card](https://github.com/AC6502/AC6502-ACE#video-card) has, so `MODE1` reaches the module. Without the wire, a COB with a Rev 1.0 has the pico9918's two standard ports only and runs BIOS 1.x. This wire hasn't been tried on a card yet.
+- **Optional, for BIOS 2.x: wire `A1` to the pico9918's `MODE1`.** On Rev 1.1, `A1` reaches U1 pin 11 (`MODE1`), as on the ACE, which opens the pico9918's second port pair; with a PICO9918 PRO running AC6502-PICOVDP, a COB can then run BIOS 2.x. A Rev 1.0's U1 pin 11 connects to nothing, and no track on the card carries `A1`, so take it from its finger. On the back, count the fingers from the `VCC` end: `VCC`, `GND`, `A0` (the one with a track), then `A1`, the fourth. Solder a thin insulated wire to the top end of the `A1` finger, the end nearest the card's body, which the slot doesn't reach; keep the joint small and flat, so the card still plugs in. Run the wire across the back to U1 pin 11 and solder it there. With the power off, check with a meter that the `A1` finger beeps to U1 pin 11, and to neither of its neighbors, `A0` and `A2`. On the PICO9918 PRO, solder a header pin into its `MDE1` pad, as the [ACE's video card](https://github.com/AC6502/AC6502-ACE#video-card) has, so `MODE1` reaches the module. Without the wire, a COB with a Rev 1.0 has the pico9918's two standard ports only and runs BIOS 1.x. This wire hasn't been tried on a card yet.
 
 Rev 1.1's other changes need nothing on a built board: its card edge has no solder mask on the tab, where a Rev 1.0's masked edge works in the slot; D1 is a BAT85 on both revisions, Rev 1.1 only naming it in its value; and U1's socket outline is silkscreen, so the same 40-pin sockets fit a Rev 1.0's holes.
 
@@ -334,7 +334,7 @@ Cart files: [digikey.csv](BOM/Backplane%20Pro/Rev%201.1/digikey.csv), [mouser.cs
 | X1 | 1 | 1 MHz | ECS Inc. ECS-100AX-010 | [X937-ND](https://www.digikey.com/en/products/filter?keywords=X937-ND) | [520-TCF100-X](https://www.mouser.com/ProductDetail/520-TCF100-X) |  |
 | U1 | 1 | Socket | IC socket, 8-pin, 0.3 in | [3M5473-ND](https://www.digikey.com/en/products/filter?keywords=3M5473-ND) | [517-4808-3004-CP](https://www.mouser.com/ProductDetail/517-4808-3004-CP) | |
 
-- **D1:** Green shown. The colour is the builder's choice.
+- **D1:** Green shown. The color is the builder's choice.
 - **J1:** Replaces GCT DCJ200-10-A-K1-K, now obsolete, which older builds used. Its pads and body match this footprint on the datasheet. No board has been built with it yet.
 - **J9:** Male box header with a keying notch, for a 40-way ribbon cable.
 - **SW2:** 5 mm tall, from the board to the top of its button. 6 mm switches come in many heights, and a printed button over one is drawn for this height.
@@ -612,7 +612,7 @@ Cart files: [digikey.csv](BOM/Clock%20Card/Rev%201.1/digikey.csv), [mouser.csv](
 | X1 | 1 | 1 MHz | ECS Inc. ECS-100AX-010 | [X937-ND](https://www.digikey.com/en/products/filter?keywords=X937-ND) | [520-TCF100-X](https://www.mouser.com/ProductDetail/520-TCF100-X) |  |
 | U1 | 1 | Socket | IC socket, 8-pin, 0.3 in | [3M5473-ND](https://www.digikey.com/en/products/filter?keywords=3M5473-ND) | [517-4808-3004-CP](https://www.mouser.com/ProductDetail/517-4808-3004-CP) | |
 
-- **D1:** Green shown. The colour is the builder's choice.
+- **D1:** Green shown. The color is the builder's choice.
 - **J2:** Replaces GCT DCJ200-10-A-K1-K, now obsolete, which older builds used. Its pads and body match this footprint on the datasheet. No board has been built with it yet.
 - **SW1:** 5 mm tall, from the board to the top of its button. 6 mm switches come in many heights, and a printed button over one is drawn for this height.
 
@@ -642,7 +642,7 @@ Cart files: [digikey.csv](BOM/Clock%20Card/Rev%201.0/digikey.csv), [mouser.csv](
 
 **Do not fit** D2: see the build notes.
 
-- **D1:** Green shown. The colour is the builder's choice.
+- **D1:** Green shown. The color is the builder's choice.
 - **J2:** Replaces GCT DCJ200-10-A-K1-K, now obsolete, which older builds used. Its pads and body match this footprint on the datasheet. No board has been built with it yet.
 - **SW1:** 5 mm tall, from the board to the top of its button. 6 mm switches come in many heights, and a printed button over one is drawn for this height.
 
@@ -671,7 +671,7 @@ Cart files: [digikey.csv](BOM/Clock%20Helper/Rev%201.1/digikey.csv), [mouser.csv
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
-- **D1, D2:** Green shown. The colour is the builder's choice.
+- **D1, D2:** Green shown. The color is the builder's choice.
 - **SW1, SW2:** Latching. LCSC only.
 - **SW3:** Momentary, for STEP. LCSC only.
 
@@ -697,7 +697,7 @@ Cart files: [digikey.csv](BOM/Clock%20Helper/Rev%201.0/digikey.csv), [mouser.csv
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
-- **D1, D2:** Green shown. The colour is the builder's choice.
+- **D1, D2:** Green shown. The color is the builder's choice.
 - **SW1, SW2:** Latching. LCSC only.
 - **SW3:** Momentary, for STEP. LCSC only.
 
@@ -840,7 +840,7 @@ Cart files: [digikey.csv](BOM/GPIO%20Helper/Rev%201.1/digikey.csv), [mouser.csv]
 | SW7 | 1 | PA1 | Same Sky (Formerly CUI Devices) TS02-66-50-BK-160-LCR-D | [2223-TS02-66-50-BK-160-LCR-D-ND](https://www.digikey.com/en/products/filter?keywords=2223-TS02-66-50-BK-160-LCR-D-ND) | [179-TS026650BK160LCR](https://www.mouser.com/ProductDetail/179-TS026650BK160LCR) |  |
 | SW8 | 1 | PA0 | Same Sky (Formerly CUI Devices) TS02-66-50-BK-160-LCR-D | [2223-TS02-66-50-BK-160-LCR-D-ND](https://www.digikey.com/en/products/filter?keywords=2223-TS02-66-50-BK-160-LCR-D-ND) | [179-TS026650BK160LCR](https://www.mouser.com/ProductDetail/179-TS026650BK160LCR) |  |
 
-- **D1–D8:** Green shown. The colour is the builder's choice.
+- **D1–D8:** Green shown. The color is the builder's choice.
 - **SW1–SW8:** 5 mm tall, from the board to the top of its button. 6 mm switches come in many heights, and a printed button over one is drawn for this height.
 
 ### GPIO Helper Rev 1.0
@@ -872,7 +872,7 @@ Cart files: [digikey.csv](BOM/GPIO%20Helper/Rev%201.0/digikey.csv), [mouser.csv]
 | SW7 | 1 | PA1 | Same Sky (Formerly CUI Devices) TS02-66-50-BK-160-LCR-D | [2223-TS02-66-50-BK-160-LCR-D-ND](https://www.digikey.com/en/products/filter?keywords=2223-TS02-66-50-BK-160-LCR-D-ND) | [179-TS026650BK160LCR](https://www.mouser.com/ProductDetail/179-TS026650BK160LCR) |  |
 | SW8 | 1 | PA0 | Same Sky (Formerly CUI Devices) TS02-66-50-BK-160-LCR-D | [2223-TS02-66-50-BK-160-LCR-D-ND](https://www.digikey.com/en/products/filter?keywords=2223-TS02-66-50-BK-160-LCR-D-ND) | [179-TS026650BK160LCR](https://www.mouser.com/ProductDetail/179-TS026650BK160LCR) |  |
 
-- **D1–D8:** Green shown. The colour is the builder's choice.
+- **D1–D8:** Green shown. The color is the builder's choice.
 - **SW1–SW8:** 5 mm tall, from the board to the top of its button. 6 mm switches come in many heights, and a printed button over one is drawn for this height.
 
 

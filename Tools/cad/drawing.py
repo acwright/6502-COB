@@ -9,7 +9,7 @@ import collections
 from assembly import plate_size, repo_dir
 from plate import holes, positions, layers as plate_layers
 
-INK, BLUE, GRN, RED, GREY, PUR = '#16202c', '#1f5fbf', '#17803d', '#c0392b', '#7b8794', '#7b3fbf'
+INK, BLUE, GRN, RED, GRAY, PUR = '#16202c', '#1f5fbf', '#17803d', '#c0392b', '#7b8794', '#7b3fbf'
 GUT, TOP, MARGIN, RH = 62, 62, 34, 5.05
 WORDS = {1: 'one', 2: 'two', 3: 'three', 4: 'four'}
 
@@ -195,7 +195,7 @@ def svg(a):
             t(lp[0], lp[1], q.spec.get('title', q.name), 3.8, 'middle', '#1d5236', 'bold')
             t(lp[0], lp[1] + 4.3, f"{bx[2] - bx[0]:g} × {bx[3] - bx[1]:g}" + (f", {turned(q.rot)}" if q.rot else ''), 2.9, 'middle', '#2c6e49')
         for sp in b.get('space', []):
-            t(sp['at'][0] + sp['size'][0] / 2, sp['at'][1] + sp['size'][1] / 2, sp['text'], 3.4, 'middle', GREY)
+            t(sp['at'][0] + sp['size'][0] / 2, sp['at'][1] + sp['size'][1] / 2, sp['text'], 3.4, 'middle', GRAY)
         for p in a.get('printed_parts', []):
             ol = p.get('outline')
             if ol and name in p['builds']:
@@ -221,11 +221,11 @@ def svg(a):
                 circ(h.x, h.y, h.d / 2, '#fff', PUR, 0.5)
                 col = PUR
             elif 'spare' in kinds:
-                circ(h.x, h.y, h.d / 2, '#fff', GREY, 0.3)
-                col = GREY
+                circ(h.x, h.y, h.d / 2, '#fff', GRAY, 0.3)
+                col = GRAY
             else:
-                circ(h.x, h.y, h.d / 2, '#fff', GREY, 0.3)
-                col = GREY
+                circ(h.x, h.y, h.d / 2, '#fff', GRAY, 0.3)
+                col = GRAY
             if h.added:
                 circ(h.x, h.y, h.d / 2 + 1.5, 'none', RED, 0.4)
                 col = RED
@@ -254,7 +254,7 @@ def svg(a):
     cols = [(0, 'Hole'), (13, 'x'), (27, 'y'), (41, 'Ø')] + [(52 + 62 * i, b.get('short', b['name'])) for i, b in enumerate(builds)]
     pcol = 52 + 62 * len(builds) - 6
     t(tx, ty, 'Plate holes', 4.2, weight='bold')
-    t(tx + 42, ty, "x and y in mm from the plate's back-left corner, as the computer is used", 3, fill=GREY)
+    t(tx + 42, ty, "x and y in mm from the plate's back-left corner, as the computer is used", 3, fill=GRAY)
     y = ty + 7
     for c, s in cols:
         t(tx + c, y, s, 3.1, weight='bold')
@@ -341,12 +341,12 @@ def svg(a):
             circ(cx, cy, 1.85, '#fff', PUR, 0.55)
             circ(cx, cy, 0.45, PUR, PUR, 0)
         elif kind == 'free':
-            circ(cx, cy, 1.6, '#fff', GREY, 0.3)
+            circ(cx, cy, 1.6, '#fff', GRAY, 0.3)
         elif kind == 'rest':
             circ(cx, cy, 1.85, '#fff', GRN, 0.55)
             circ(cx, cy, 0.45, GRN, GRN, 0)
         else:
-            circ(cx, cy, 1.6, '#fff', GREY, 0.3)
+            circ(cx, cy, 1.6, '#fff', GRAY, 0.3)
             circ(cx, cy, 3, 'none', RED, 0.4)
         ls = wrap(s, 100)
         for i, ln in enumerate(ls):
@@ -396,10 +396,10 @@ def svg(a):
         hy += len(ls) * 3.9 + 1.8
     SH = max(tbl_bottom, ry, hy) + 16
     t(MARGIN + 8, 15, f"{a['_plate']}: mounting drawing", 7.2, weight='bold')
-    t(MARGIN + 8, 23, dr.get('subtitle', 'Looking down on the plate, as the computer is used. All dimensions in mm.'), 3.6, fill=GREY)
+    t(MARGIN + 8, 23, dr.get('subtitle', 'Looking down on the plate, as the computer is used. All dimensions in mm.'), 3.6, fill=GRAY)
     line(MARGIN, SH - 11, SW - MARGIN, SH - 11)
-    t(MARGIN, SH - 6, f"AC6502-{a['_repo']} · CAD/Drawings/{a['_plate']} Mounting Drawing.svg · {WORDS[a['plate']['layers']]} layers of {a['_std']['sheet']:g} mm {a['plate']['material']}", 3, fill=GREY)
-    t(SW - MARGIN, SH - 6, '© ' + dr.get('year', '2026') + ' A.C. Wright Design', 3, 'end', GREY)
+    t(MARGIN, SH - 6, f"AC6502-{a['_repo']} · CAD/Drawings/{a['_plate']} Mounting Drawing.svg · {WORDS[a['plate']['layers']]} layers of {a['_std']['sheet']:g} mm {a['plate']['material']}", 3, fill=GRAY)
+    t(SW - MARGIN, SH - 6, '© ' + dr.get('year', '2026') + ' A.C. Wright Design', 3, 'end', GRAY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
             f'font-family="Helvetica, Arial, sans-serif">'
             '<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'

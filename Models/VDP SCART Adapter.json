@@ -3,32 +3,32 @@
  "kind": "adapter model",
  "name": "VDP SCART Adapter",
  "what": "The pico9918's SCART adapter v1.3: a black board with a 10-pin mini-DIN socket (for a SCART cable) at one edge, the flat cable's socket at the other, and a two-pin audio header. An alternative to the VGA adapter; the owner has none.",
- "source": "Measured from the pico9918 project's published files (github.com/visrealm/pico9918, pcb/scart): the board (18.67 × 31.37, R3.175 on the socket's side, R5.08 on the far side) from its Gerber; the mounting holes, the socket's three shield legs and ten pins and the audio header's pins from its drill file; the socket's body (14.86 wide, 10.92 deep, its face 2.22 in from the board's edge) and the flat cable socket's (3.30 deep, 7.88 wide, its front 0.2 past the far edge) from its silkscreen. Not in any file, and so typical values: the board 1.6 thick; the socket 13 tall (as the printed holders take it), its round opening Ø8.6 and 6 deep with a metal ring Ø9.6 round it, centred 6.5 above the board; the shield legs Ø1.6 and the pins Ø0.6; the audio header's plastic 2.5 tall and its pins 6.0 above it; every pin's and leg's tail 2.0 below the board (the depth the printed holders' clearance was checked to); the flat cable socket 1.4 tall, its lever 1.5 (as the VDP Module's). Only the numbers: none of the pico9918's artwork, whose licence (CERN-OHL-S) differs from this repository's.",
- "frame": "As Tools/cad/adapters.py says: x across the board, 0 at the middle of its width; y 0 at the socket's edge, the socket pointing +y and the board running back to y -18.67; z 0 the board's underside. Millimetres.",
+ "source": "Measured from the pico9918 project's published files (github.com/visrealm/pico9918, pcb/scart): the board (18.67 × 31.37, R3.175 on the socket's side, R5.08 on the far side) from its Gerber; the mounting holes, the socket's three shield legs and ten pins and the audio header's pins from its drill file; the socket's body (14.86 wide, 10.92 deep, its face 2.22 in from the board's edge) and the flat cable socket's (3.30 deep, 7.88 wide, its front 0.2 past the far edge) from its silkscreen. Not in any file, and so typical values: the board 1.6 thick; the socket 13 tall (as the printed holders take it), its round opening Ø8.6 and 6 deep with a metal ring Ø9.6 round it, centered 6.5 above the board; the shield legs Ø1.6 and the pins Ø0.6; the audio header's plastic 2.5 tall and its pins 6.0 above it; every pin's and leg's tail 2.0 below the board (the depth the printed holders' clearance was checked to); the flat cable socket 1.4 tall, its lever 1.5 (as the VDP Module's). Only the numbers: none of the pico9918's artwork, whose license (CERN-OHL-S) differs from this repository's.",
+ "frame": "As Tools/cad/adapters.py says: x across the board, 0 at the middle of its width; y 0 at the socket's edge, the socket pointing +y and the board running back to y -18.67; z 0 the board's underside. Millimeters.",
  "board": {
   "width": 31.37,
   "depth": 18.67,
   "thickness": 1.6,
   "radius": {"socket_edge": 3.175, "far_edge": 5.08},
   "holes": [[-12.383, -3.302, 3.2], [12.331, -3.302, 3.2]],
-  "colour": "mask"
+  "color": "mask"
  },
  "parts": [
-  {"what": "the mini-DIN socket", "colour": "plastic", "shape": "box", "box": [-6.665, -13.14, 1.6, 8.195, -2.22, 14.6],
+  {"what": "the mini-DIN socket", "color": "plastic", "shape": "box", "box": [-6.665, -13.14, 1.6, 8.195, -2.22, 14.6],
    "less": [{"shape": "rod", "axis": "y", "y": [-8.22, -2.12], "d": 8.6, "at": [[0.765, 8.1]]}]},
-  {"what": "the mini-DIN socket's ring", "colour": "metal", "shape": "rod", "axis": "y", "y": [-2.22, -2.02], "d": 9.6, "at": [[0.765, 8.1]],
+  {"what": "the mini-DIN socket's ring", "color": "metal", "shape": "rod", "axis": "y", "y": [-2.22, -2.02], "d": 9.6, "at": [[0.765, 8.1]],
    "less": [{"shape": "rod", "axis": "y", "y": [-2.32, -1.92], "d": 8.6, "at": [[0.765, 8.1]]}]},
-  {"what": "the mini-DIN socket's shield legs, under the board", "colour": "metal", "shape": "rod", "axis": "z", "z": [-2.0, 0], "d": 1.6,
+  {"what": "the mini-DIN socket's shield legs, under the board", "color": "metal", "shape": "rod", "axis": "z", "z": [-2.0, 0], "d": 1.6,
    "at": [[0.761, -5.27], [-6.351, -5.524], [8.0, -5.524]]},
-  {"what": "the mini-DIN socket's pins, under the board", "colour": "tin", "shape": "rod", "axis": "z", "z": [-2.0, 0], "d": 0.6,
+  {"what": "the mini-DIN socket's pins, under the board", "color": "tin", "shape": "rod", "axis": "z", "z": [-2.0, 0], "d": 0.6,
    "at": [[-3.303, -8.953], [-1.271, -8.953], [0.761, -8.953], [2.793, -8.953], [4.825, -8.953],
           [-3.303, -11.493], [-1.271, -11.493], [0.761, -11.493], [2.793, -11.493], [4.825, -11.493]]},
-  {"what": "the audio header's plastic", "colour": "plastic", "shape": "box", "box": [-14.415, -10.922, 1.6, -9.335, -8.382, 4.1]},
-  {"what": "the audio header's pins", "colour": "tin", "shape": "pins", "size": 0.64, "z": [-2.0, 10.1], "at": [[-13.145, -9.652], [-10.605, -9.652]]},
-  {"what": "the flat cable's socket", "colour": "ffc", "shape": "box", "box": [-3.115, -18.47, 1.6, 4.765, -15.57, 3.0]},
-  {"what": "the flat cable socket's lever", "colour": "lever", "shape": "box", "box": [-3.115, -18.87, 1.6, 4.765, -18.47, 3.1]}
+  {"what": "the audio header's plastic", "color": "plastic", "shape": "box", "box": [-14.415, -10.922, 1.6, -9.335, -8.382, 4.1]},
+  {"what": "the audio header's pins", "color": "tin", "shape": "pins", "size": 0.64, "z": [-2.0, 10.1], "at": [[-13.145, -9.652], [-10.605, -9.652]]},
+  {"what": "the flat cable's socket", "color": "ffc", "shape": "box", "box": [-3.115, -18.47, 1.6, 4.765, -15.57, 3.0]},
+  {"what": "the flat cable socket's lever", "color": "lever", "shape": "box", "box": [-3.115, -18.87, 1.6, 4.765, -18.47, 3.1]}
  ],
- "colours": {
+ "colors": {
   "mask": [0.07, 0.07, 0.08],
   "metal": [0.78, 0.78, 0.8],
   "plastic": [0.08, 0.08, 0.08],
