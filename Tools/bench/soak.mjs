@@ -9,7 +9,7 @@
 //   step4d       the read fault: (zp),y reads of the cart's pages through pointers in zero page, 16
 //                passes (~75 s); with the VIA found, the VIAON build, whose two VIA-window
 //                conditions read the cart instead
-//   check-ram    6502-ACE Tests/check-ram.asm: the ACE's banked RAM, all 256 banks of both windows
+//   check-ram    AC6502-ACE Tests/check-ram.asm: the ACE's banked RAM, all 256 banks of both windows
 //                (~65 s); left out where that file isn't beside this repository
 //   bankreads    step4d's loop run from main RAM and from each banked window, with two of step4d's
 //                conditions as the control (~75 s); only when named with --jobs

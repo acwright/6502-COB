@@ -177,7 +177,7 @@ def gen(repo):
     for f in F:
         p=f.split('/');B.setdefault(p[-3],[]).append((p[-2][4:],f))
     Notes=build_notes(repo);Iss=known(repo)
-    o=[f'# Bill of materials: 6502-{repo}\n',INTRO]
+    o=[f'# Bill of materials: AC6502-{repo}\n',INTRO]
     o.append('## Which revision do I have?\n\nLook on the board: the silk prints the revision next to the copyright line. [REVISIONS.md](REVISIONS.md) has the facts for each one, and its history lists what changed between them.\n\n**To make a new board, make the newest revision**, and check its label first. The README\'s [Which revision to make](README.md#which-revision-to-make) explains the three labels: **Tested**, **Proven design** and **Untested**.\n\n| Board | Revision | What the silk says | Status | Label |\n|---|---|---|---|---|')
     for b,rs in B.items():
         for rev,f in rs:

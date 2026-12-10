@@ -564,5 +564,5 @@
 <text x="12" y="17" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">Keyboard Jig: dimensioned drawing</text>
 <text x="12" y="25" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">The jig as it is printed, each switch hole numbered, and the boards it fits.</text>
 <line x1="12" y1="325.85" x2="625" y2="325.85" stroke="#16202c" stroke-width="0.25"/>
-<text x="12" y="330.85" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">6502-COB · CAD/Drawings/Keyboard Jig Drawing.svg</text>
+<text x="12" y="330.85" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">AC6502-COB · CAD/Drawings/Keyboard Jig Drawing.svg</text>
 <text x="625" y="330.85" font-size="3" text-anchor="end" fill="#7b8794" font-weight="normal">© 2026 A.C. Wright Design</text></svg>

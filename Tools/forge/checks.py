@@ -6,7 +6,7 @@ returns its faults, one line each; none is a pass. forge check runs them (regist
   plan_refs(ctx)   no tracked text cites the owner's plans (KICAD.md, CAD.md, PLAN.md, TOOLING.md, BENCH.md, or an
                    item number such as K33), which live outside the repositories: but Hardware/ (KiCad's files; a made
                    revision's are as made) and Bench/ (the bench record, kept as written); a repository's own PLAN.md
-                   (6502-VCS's, the Flash Cart contract) may be cited
+                   (AC6502-VCS's, the Flash Cart contract) may be cited
   guide_lines(ctx) every computer has a build guide for each revision line, rev10.py and rev11.py in
                    Tools/data/build-notes/, even one with no hand work (owner)
   revision(ctx)    one board revision's derived files against its PCB: bom.csv, positions.csv, a socket under every
@@ -49,7 +49,7 @@ def plan_refs(ctx):
                 or not os.path.isfile(ctx.path(f)):
             continue
         for i, line in enumerate(open(ctx.path(f), errors='replace')):
-            line = re.sub(r'6502-VCS `?PLAN\.md`?', '', line)
+            line = re.sub(r'AC6502-VCS `?PLAN\.md`?', '', line)
             if own:
                 line = line.replace('PLAN.md', '')
             m = _PLAN.search(line)

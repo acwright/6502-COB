@@ -20,7 +20,7 @@ class Board(dict):
         try:
             super().__init__(json.load(open(f'{self.dir}/Outline.json')))
         except FileNotFoundError:
-            raise SystemExit(f'{name} Rev {rev} has never been measured: in 6502-{repo}, forge measure "{name}/{rev}"')
+            raise SystemExit(f'{name} Rev {rev} has never been measured: in AC6502-{repo}, forge measure "{name}/{rev}"')
 
     def __missing__(self, key):
         if key != 'parts':

@@ -535,7 +535,7 @@ def drawing(repo, g, parts):
     t(12, 17, f'{name}: dimensioned drawing', 7.2, weight='bold')
     t(12, 25, 'The two halves as they are printed, sections through the closed shell with a card in it, and where its label goes.', 3.6, fill=GREY)
     line(12, SH - 11, SW - 12, SH - 11)
-    t(12, SH - 6, f'6502-{repo} · CAD/Drawings/{name} Drawing.svg', 3, fill=GREY)
+    t(12, SH - 6, f'AC6502-{repo} · CAD/Drawings/{name} Drawing.svg', 3, fill=GREY)
     t(SW - 12, SH - 6, '© 2026 A.C. Wright Design', 3, 'end', GREY)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
             f'font-family="Helvetica, Arial, sans-serif"><!-- Made by Tools/forge from CAD/Parts/{name}/{name}.json. Edit that, not this file. -->'

@@ -1016,7 +1016,7 @@ TestBankReg:
   stz BANK
   rts
 
-; ---- The flash command sequences (the Flash Cart's specification in 6502-VCS, §3) -----------------------------
+; ---- The flash command sequences (the Flash Cart's specification in AC6502-VCS, §3) -----------------------------
 
 ; Write A to the bank register.
 WrBank:

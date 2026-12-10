@@ -11,7 +11,7 @@ include and linker files are in `lib/`. The 6502-EMULATOR command, `6502`, is ne
 ## A session
 
 A session is one sitting at the bench on one machine. It is logged in the repository of that machine: an ACE in
-6502-ACE, a KIM in 6502-KIM whatever boards it's built from, a COB in 6502-COB, a VCS in 6502-VCS. A board tested on
+AC6502-ACE, a KIM in AC6502-KIM whatever boards it's built from, a COB in AC6502-COB, a VCS in 6502-VCS. A board tested on
 its own, such as a Flash Cart on the Flash Helper, is logged in that board's repository. Every other repository whose
 board the session used gets a one-line pointer in its own `Bench/LOG.md`, under *Sessions on other machines*.
 
@@ -48,13 +48,13 @@ board the session used gets a one-line pointer in its own `Bench/LOG.md`, under 
 | `dumpdecode.mjs` | Decodes the memory a card build saved to the CF card into the serial build's lines, and logs it. |
 | `summarise.mjs` | Turns a run's raw text into its summary; on its own, `node summarise.mjs PROGRAM LOG.txt` summarises a saved log. |
 | `build.mjs` | Builds every program, the loader cart's images and, with `--card`, the card builds. |
-| `devctl.mjs COMMAND` | The DEV Board's agent port: one command as typed, its answer printed as JSON; `devctl.mjs upload FILE /PATH` puts a file on its SD card. `--net` sends the same over the network, to `--net=HOST[:PORT]`, `DEV_NET`, or devsim's own address. The commands are in 6502-DEV's `Firmware/DB Controller/README.md`. |
+| `devctl.mjs COMMAND` | The DEV Board's agent port: one command as typed, its answer printed as JSON; `devctl.mjs upload FILE /PATH` puts a file on its SD card. `--net` sends the same over the network, to `--net=HOST[:PORT]`, `DEV_NET`, or devsim's own address. The commands are in AC6502-DEV's `Firmware/DB Controller/README.md`. |
 | `index.py --board NAME` | One board's bench history from all five logs: its sessions and the pointers to them. |
 | `lib/bench.mjs`, `lib/benchlog.mjs` | Where things are and how a program is built; the session, its log entry and its pointers. |
 | `lib/dev.mjs` | The DEV Board's three ports (the menu, the console, the agent port), its agent port's client, and the same client over the network. |
 | `lib/ace.mjs` | The serial driver: raw tty, no npm packages, BASIC typed at the prompt, XMODEM. Copied from 6502-PICOVDP `tools/lib/ace.mjs` at `d43b9c2`. |
 | `lib/machine.inc`, `lib/prg.cfg` | The machine's ports and the BASIC stub of a `.prg`, and its linker file. From 6502-PICOVDP `tests/machine/` at `d43b9c2`. |
-| `lib/6502-VDP.inc`, `lib/6502-1M.cfg`, `lib/6502-512K.cfg` | The BIOS entry points and the Flash Cart's linker files, for the loader cart. From 6502-ASM at `9177db5`. |
+| `lib/6502-VDP.inc`, `lib/6502-1M.cfg`, `lib/6502-512K.cfg` | The BIOS entry points and the Flash Cart's linker files, for the loader cart. From AC6502-ASM at `9177db5`. |
 
 `ACE_PORT` names the serial port; without it the first `/dev/cu.usbserial-*` is used. **The DEV Board** has three
 USB serial ports; the runners use its console, the second. `DEV_PORTS` names a folder that `devsim --serve FOLDER`
@@ -97,9 +97,9 @@ ROM and cart images aren't kept in git, so put them in `Tools/work/bench/`, wher
 `sync.py` leave `Tools/work/` alone), or name them:
 
 - **The BIOS** the machine runs, which the summaries decode ROM pages from: `Tools/work/bench/BIOS.bin`, `--bios FILE` or
-  `BIOS_IMAGE`. Copy it from the 6502-BIOS release.
+  `BIOS_IMAGE`. Copy it from the AC6502-BIOS release.
 - **The loader cart's image**: `node build.mjs` writes `Tools/work/bench/CartReads-1M.crt` (crc32 `c39505a9`) and
   `CartReads-512K.crt` (`5747c0f7`), the images the sessions of 2026-11-09 to 2026-11-27 ran. Program it with
   `6502-flash program --verify`.
-- **The ACE's banked RAM test** for `soak.mjs` is 6502-ACE's `Tests/check-ram.asm`, found beside this repository;
+- **The ACE's banked RAM test** for `soak.mjs` is AC6502-ACE's `Tests/check-ram.asm`, found beside this repository;
   without it, the soak leaves that job out.

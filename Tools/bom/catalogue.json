@@ -1805,7 +1805,7 @@
   "mouser_stock": 96,
   "lcsc": null,
   "other": null,
-  "note": "Or the RTC Adapter (6502-COB), a DS1501 on a plug, for less, on any revision. See the build notes.",
+  "note": "Or the RTC Adapter (AC6502-COB), a DS1501 on a plug, for less, on any revision. See the build notes.",
   "review": null,
   "jameco": null
  },

@@ -228,7 +228,7 @@ def plate_svg(a):
     t(L - 46, 17, f"{a['_plate']}: dimensioned drawing", 7.2, weight='bold')
     t(L - 46, 25, 'The plate as it is cut. Where its holes are for, and how it goes together, is the mounting drawing.', 3.6, fill=GREY)
     line(12, SH - 11, SW - 12, SH - 11)
-    t(12, SH - 6, f"6502-{a['_repo']} · CAD/Drawings/{a['_plate']} Drawing.svg · {WORDS[layers]} layers of {sheet:g} mm {mat}", 3, fill=GREY)
+    t(12, SH - 6, f"AC6502-{a['_repo']} · CAD/Drawings/{a['_plate']} Drawing.svg · {WORDS[layers]} layers of {sheet:g} mm {mat}", 3, fill=GREY)
     t(SW - 12, SH - 6, '© ' + a.get('drawing', {}).get('year', '2026') + ' A.C. Wright Design', 3, 'end', GREY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
             f'font-family="Helvetica, Arial, sans-serif">'
@@ -418,7 +418,7 @@ def jig_svg(a, name, spec, g):
     t(L - 46, 17, f'{name}: dimensioned drawing', 7.2, weight='bold')
     t(L - 46, 25, 'The jig as it is printed, each switch hole numbered, and the boards it fits.', 3.6, fill=GREY)
     line(12, SH - 11, SW - 12, SH - 11)
-    t(12, SH - 6, f"6502-{a['_repo']} · CAD/Drawings/{name} Drawing.svg", 3, fill=GREY)
+    t(12, SH - 6, f"AC6502-{a['_repo']} · CAD/Drawings/{name} Drawing.svg", 3, fill=GREY)
     t(SW - 12, SH - 6, '© 2026 A.C. Wright Design', 3, 'end', GREY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
             f'font-family="Helvetica, Arial, sans-serif">'
@@ -728,7 +728,7 @@ def base_svg(a, board, rev, spec, g):
     line(12, SH - 11, SW - 12, SH - 11)
     rel = f'CAD/Drawings/{board}/{board} Enclosure Base Drawing.svg' if group else \
         f'CAD/Drawings/{board}/Rev {rev}/{board} Enclosure Base Drawing.svg'
-    t(12, SH - 6, f"6502-{a['_repo']} · {rel}", 3, fill=GREY)
+    t(12, SH - 6, f"AC6502-{a['_repo']} · {rel}", 3, fill=GREY)
     t(SW - 12, SH - 6, '© 2026 A.C. Wright Design', 3, 'end', GREY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
             f'font-family="Helvetica, Arial, sans-serif">'
@@ -885,7 +885,7 @@ def top_drawing(ctx):
     line(12, SH - 11, SW - 12, SH - 11)
     rel = f"CAD/Drawings/{board}/{board} Enclosure Top Drawing.svg" if group else \
         f"CAD/Drawings/{board}/Rev {rev}/{board} {'Enclosure ' if enclosure else ''}Top Drawing.svg"
-    t(12, SH - 6, f"6502-{ctx.repo} · {rel}", 3, fill=GREY)
+    t(12, SH - 6, f"AC6502-{ctx.repo} · {rel}", 3, fill=GREY)
     t(SW - 12, SH - 6, f"© {d.get('year', 2026)} A.C. Wright Design", 3, 'end', GREY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW:g} {SH:g}" width="{SW:g}mm" height="{SH:g}mm" '
             f'font-family="Helvetica, Arial, sans-serif">'

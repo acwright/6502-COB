@@ -64,7 +64,7 @@ def boards(rev):
     out = []
     for _, names in GROUPS:
         for n in names:
-            if os.path.isdir(f'{K}6502-COB/Hardware/{n}/Rev {rev}'):
+            if os.path.isdir(f'{K}AC6502-COB/Hardware/{n}/Rev {rev}'):
                 out.append(('COB', n, rev))
     return out
 
@@ -95,10 +95,10 @@ def jumper_pages(G, first=56):
 
 def programmed(G):
     rows = [
-        ['Memory Card U4, AT28C256', 'BIOS 1.x, from the <code>v1.x</code> branch of 6502-BIOS, the COB\'s BIOS', 'An EEPROM programmer, such as a TL866, before the chip goes in its socket. A COB with a VGA Card ' + ('1.1' if G['rev'] == '1.1' else '1.0 and change 10') + ' and a PICO9918 PRO can run BIOS 2.x instead'],
+        ['Memory Card U4, AT28C256', 'BIOS 1.x, from the <code>v1.x</code> branch of AC6502-BIOS, the COB\'s BIOS', 'An EEPROM programmer, such as a TL866, before the chip goes in its socket. A COB with a VGA Card ' + ('1.1' if G['rev'] == '1.1' else '1.0 and change 10') + ' and a PICO9918 PRO can run BIOS 2.x instead'],
         ['Keyboard Encoder Helper U1, ATmega1284', 'The KEH Controller firmware in this repository', 'Out of its socket, in a TL866-class programmer, with PlatformIO, in <code>Firmware/KEH Controller/</code>: <code>pio run -e atmega1284 -t upload</code>. It writes the fuses too'],
         ['PS2 Helper U2, ATmega328P', 'The PS2 Keyboard Controller firmware in this repository', 'With PlatformIO, in <code>Firmware/PS2 Keyboard Controller/</code>: <code>pio run -e atmega328p --target upload</code>'],
-        ['VGA Card U1, the pico9918', 'Its own firmware, as it comes, for BIOS 1.x', 'For BIOS 2.x: a PICO9918 PRO running 6502-PICOVDP, set up as the 6502-ACE README\'s <i>Video card</i> section says'],
+        ['VGA Card U1, the pico9918', 'Its own firmware, as it comes, for BIOS 1.x', 'For BIOS 2.x: a PICO9918 PRO running 6502-PICOVDP, set up as the AC6502-ACE README\'s <i>Video card</i> section says'],
     ]
     if G['rev'] == '1.1':
         rows.append(['Storage Card Pro, its Pico 2', 'The SCP Controller firmware in this repository', 'Hold the Pico 2\'s BOOTSEL button, plug it into a computer, and copy <code>SCP Controller.uf2</code> to the drive that appears'])

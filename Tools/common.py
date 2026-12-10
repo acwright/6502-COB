@@ -1,6 +1,6 @@
 """Where things are, for every tool in Tools/.
 
-Tools/ is the same in all five AC6502 KiCad repositories (6502-ACE, -COB, -DEV, -KIM and -VCS), apart from
+Tools/ is the same in all five AC6502 KiCad repositories (AC6502-ACE, -COB, -DEV, -KIM and -VCS), apart from
 Tools/data/, which holds this repository's own records, and any folder listed in sync.py as belonging to one
 repository. The five repositories sit side by side in one folder, as GitHub clones them.
 
@@ -8,7 +8,7 @@ A tool acts on this repository by default. With --all it acts on all five, which
 one.
 
   ROOT    this repository                       K      the folder that holds the five, ending in '/'
-  THIS    'COB' for 6502-COB                    ALL    the five short names
+  THIS    'COB' for AC6502-COB                    ALL    the five short names
   SCOPE   the repositories this run acts on: (THIS,), or ALL with --all
 
 Data. Each repository's records live in its own Tools/data/*.json, keyed by repository ('COB|Board|1.0' or an
@@ -25,7 +25,7 @@ ROOT=os.path.dirname(TOOLS)
 K=os.path.dirname(ROOT)+'/'
 ALL=('ACE','COB','DEV','KIM','VCS')
 THIS=os.path.basename(ROOT).split('-')[-1]
-if THIS not in ALL: raise SystemExit(f'Tools/ must sit in one of 6502-{"/".join(ALL)}, not in {ROOT}')
+if THIS not in ALL: raise SystemExit(f'Tools/ must sit in one of AC6502-{"/".join(ALL)}, not in {ROOT}')
 WORK=os.path.join(TOOLS,'work')
 # KiCad's paths, and its exports made once per file content (forge/kicad.py): the one place either is named
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'forge'));import kicad;from kicad import KC,KPY,SHARED,MODELS
@@ -36,7 +36,7 @@ def scope(argv=None):
     argv=sys.argv if argv is None else argv
     if '--all' in argv:
         missing=[r for r in ALL if r not in present()]
-        if missing: raise SystemExit(f'--all needs every repository beside this one; missing: {", ".join("6502-"+r for r in missing)}')
+        if missing: raise SystemExit(f'--all needs every repository beside this one; missing: {", ".join("AC6502-"+r for r in missing)}')
         return ALL
     return (THIS,)
 SCOPE=scope()

@@ -338,5 +338,5 @@
 <text x="12" y="17" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">COB Multi-Board Plate: dimensioned drawing</text>
 <text x="12" y="25" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">The plate as it is cut. Where its holes are for, and how it goes together, is the mounting drawing.</text>
 <line x1="12" y1="289.1" x2="556" y2="289.1" stroke="#16202c" stroke-width="0.25"/>
-<text x="12" y="294.1" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">6502-COB · CAD/Drawings/COB Multi-Board Plate Drawing.svg · three layers of 3 mm opaque acrylic</text>
+<text x="12" y="294.1" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">AC6502-COB · CAD/Drawings/COB Multi-Board Plate Drawing.svg · three layers of 3 mm opaque acrylic</text>
 <text x="556" y="294.1" font-size="3" text-anchor="end" fill="#7b8794" font-weight="normal">© 2026 A.C. Wright Design</text></svg>

@@ -1,5 +1,5 @@
 ; What the Phase 14 programs share: the AC6502's ports, and the BASIC stub that
-; makes a .prg (prg.cfg). Addresses are BIOS 2.0's (6502-BIOS BIOS.inc).
+; makes a .prg (prg.cfg). Addresses are BIOS 2.0's (AC6502-BIOS BIOS.inc).
 
 VC_DATA             := $9C00     ; port A: VRAM data (§4)
 VC_REG              := $9C01     ; port A: command

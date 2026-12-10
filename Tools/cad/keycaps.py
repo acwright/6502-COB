@@ -263,7 +263,7 @@ def svg(repo, sheet):
         x, y = pos[k]
         o += legend(k, ox + x, oy + y, shifted)
     src = f"the {first['board']}'s PCB" + (f" and {sheet['shift'].split('/src/')[0]}'s shift table" if sheet.get('shift') else '')
-    t(mx, PH - my - 2, f"6502-{repo} · CAD/Parts/Keycaps/{sheet['name']} Keycaps.svg", 3, fill=GREY)
+    t(mx, PH - my - 2, f"AC6502-{repo} · CAD/Parts/Keycaps/{sheet['name']} Keycaps.svg", 3, fill=GREY)
     t(PW - mx, PH - my - 2, '© 2026 A.C. Wright Design', 3, 'end', GREY)
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW:g}mm" height="{PH:g}mm" viewBox="0 0 {PW:g} {PH:g}" '
             f'font-family="Helvetica, Arial, sans-serif">'

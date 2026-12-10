@@ -54,11 +54,11 @@ def main():
     found.sort(key=lambda f: f[0], reverse=True)
     for date, r, kind, head, body in found:
         if kind == 'entry':
-            print(f'6502-{r} Bench/LOG.md: {head}')
+            print(f'AC6502-{r} Bench/LOG.md: {head}')
             if '-v' in sys.argv:
                 print('\n'.join('    ' + ln for ln in body.splitlines()) + '\n')
         else:
-            print(f'6502-{r} pointer: {head[2:]}')
+            print(f'AC6502-{r} pointer: {head[2:]}')
     print(f'{len(found)} entries and pointers name "{name}"')
     return 0
 

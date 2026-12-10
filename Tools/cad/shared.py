@@ -26,7 +26,7 @@ def check(repo):
             for r in ALL:
                 other = f'{repo_dir(r)}/{rel}'
                 if r != repo and os.path.exists(other) and open(other, 'rb').read() != mine:
-                    bad.append(f"{repo}: {rel} differs from 6502-{r}'s: a part kept in more than one repository is the same part")
+                    bad.append(f"{repo}: {rel} differs from AC6502-{r}'s: a part kept in more than one repository is the same part")
     return bad
 
 

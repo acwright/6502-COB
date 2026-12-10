@@ -1,7 +1,7 @@
 // The bench log, written by the tools themselves, so a session can't be run without being logged.
 //
 // A session is a sitting at the bench on one machine. Its log goes in the repository of that
-// machine (an ACE session in 6502-ACE, a KIM session in 6502-KIM whatever it's built from), or,
+// machine (an ACE session in AC6502-ACE, a KIM session in AC6502-KIM whatever it's built from), or,
 // for a board tested on its own, in that board's repository:
 //
 //   Bench/logs/<date>-<session>/   every run's raw text and summary, setup.json and runs.jsonl
@@ -153,7 +153,7 @@ export class Session {
 
   entry() {
     const s = this.setup
-    const boards = (s.boards ?? []).map((b) => `the ${b.board} Rev ${b.rev}${b.repo && b.repo !== this.repo ? ` (6502-${b.repo})` : ''}${b.note ? `, ${b.note}` : ''}`)
+    const boards = (s.boards ?? []).map((b) => `the ${b.board} Rev ${b.rev}${b.repo && b.repo !== this.repo ? ` (AC6502-${b.repo})` : ''}${b.note ? `, ${b.note}` : ''}`)
     const lines = [this.heading(), this.marker, '']
     const field = (k, v) => { if (v !== undefined && v !== null && v !== '') lines.push(`- **${k}:** ${fmt(v)}`) }
     field('Machine', s.machine && boards.length ? `${s.machine}: ${boards.join('; ')}` : s.machine ?? boards.join('; '))
@@ -202,8 +202,8 @@ export class Session {
       const path = join(repoDir(r), 'Bench', 'LOG.md')
       if (!existsSync(repoDir(r))) continue
       mkdirSync(join(repoDir(r), 'Bench'), { recursive: true })
-      addPointer(path, r, `<!-- pointer: 6502-${this.repo} logs/${this.folder}/ -->`,
-        `- **${this.date} · ${names.join(', ')}:** used on the ${this.setup.machine ?? this.repo} for "${title}". See 6502-${this.repo} [\`Bench/LOG.md\`](${link}).`)
+      addPointer(path, r, `<!-- pointer: AC6502-${this.repo} logs/${this.folder}/ -->`,
+        `- **${this.date} · ${names.join(', ')}:** used on the ${this.setup.machine ?? this.repo} for "${title}". See AC6502-${this.repo} [\`Bench/LOG.md\`](${link}).`)
     }
   }
 }

@@ -165,7 +165,7 @@ def labels(boards):
 
 def html(G, pages):
     n = len(pages)
-    ft = f"{G['computer']} Rev {G['rev']} build guide · github.com/acwright/6502-{G['repo']}"
+    ft = f"{G['computer']} Rev {G['rev']} build guide · github.com/AC6502/AC6502-{G['repo']}"
     body = ''.join(f'<div class="page">{p}<div class="foot"><span>{ft}</span><span>© 2026 A.C. Wright Design</span>'
                    f'<span>Page {i + 1} of {n}</span></div></div>' for i, p in enumerate(pages))
     return (f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{G["computer"]} Rev {G["rev"]}: Build Guide</title>'
@@ -195,7 +195,7 @@ def boards_table(G, needs, boards=None):
     for repo, board, r in boards:
         status, label = lab.get((repo, board, r), ('', ''))
         status = re.sub(r'^Made\. Yes, ', 'Made, tested ', status)
-        rows.append([f'<b>{board}</b>' + (f'<br><span style="font-size:8pt">6502-{repo}</span>' if repo != G['repo'] else ''),
+        rows.append([f'<b>{board}</b>' + (f'<br><span style="font-size:8pt">AC6502-{repo}</span>' if repo != G['repo'] else ''),
                      r, f'<b>{label}</b>. {status}', needs[(board, r)]])
     return table(['Board', 'Rev', 'Label', 'What it needs'], rows, ['100pt', '26pt', '140pt', None])
 

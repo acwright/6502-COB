@@ -33,7 +33,7 @@ def nat(s): return [int(x) if x.isdigit() else x for x in re.split(r'(\d+)',s)]
 lib={r:blocks(open(K+f'AC6502-{r}/Libraries/6502 Parts.kicad_sym',encoding='utf-8').read(),'\t') for r in REPOS}
 used=collections.defaultdict(set);cache={}
 for f in sorted(files('Hardware/*/Rev */*.kicad_sch',REPOS),key=lambda f:nat(f.split('/Rev ')[1])):
-    r=f.split('/6502-')[1].split('/')[0];t=open(f,encoding='utf-8').read()
+    r=f.split('/AC6502-')[1].split('/')[0];t=open(f,encoding='utf-8').read()
     used[r]|={x for x in re.findall(r'\(lib_id "6502 Parts:([^"]+)"\)',t)}
     ls=t[t.find('(lib_symbols'):]
     for n,b in blocks(ls,'\t\t').items():

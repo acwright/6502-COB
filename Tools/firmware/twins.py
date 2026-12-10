@@ -58,7 +58,7 @@ def check_pair(pair):
     faults=[];copies=pair['copies'];have=present()
     missing=[r for r in copies if r not in have]
     if missing:
-        print(f'{pair["name"]}: skipped, needs 6502-{", 6502-".join(missing)} beside this repository');return faults
+        print(f'{pair["name"]}: skipped, needs AC6502-{", AC6502-".join(missing)} beside this repository');return faults
     folders={r:f'{K}AC6502-{r}/{p}' for r,p in copies.items()}
     for r,f in folders.items():
         if not os.path.isdir(f): faults.append(f'{r}: {copies[r]} is missing')

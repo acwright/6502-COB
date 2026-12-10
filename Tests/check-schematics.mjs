@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-schematics — evaluate the COB cards' address decoding from the schematics themselves.
 //
-// The same method as 6502-ACE's Tests/check-schematics.mjs, whose RAM bank latches were wrong
+// The same method as AC6502-ACE's Tests/check-schematics.mjs, whose RAM bank latches were wrong
 // twice while the logic looked right on paper. This does not trust anyone's reading of the
 // gates. It asks KiCad for each card's netlist, builds the glue logic from the parts it finds
 // there, fits the card's jumpers, and then drives every address, as a read and as a write, with

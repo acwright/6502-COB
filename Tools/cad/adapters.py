@@ -180,7 +180,7 @@ def _json(repo, pattern, what):
     from common import repo_dir
     hits = glob.glob(f'{repo_dir(repo)}/{pattern}')
     if len(hits) != 1:
-        raise SystemExit(f'6502-{repo}: no {what} at {pattern}')
+        raise SystemExit(f'AC6502-{repo}: no {what} at {pattern}')
     return json.load(open(hits[0]))
 
 

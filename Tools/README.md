@@ -2,9 +2,9 @@
 
 The scripts that keep this repository's files consistent: the BOMs, the revision register, the generated README
 sections, the board images and the checks that hold it all together. They are the same in all five AC6502 KiCad
-repositories ([6502-ACE](https://github.com/AC6502/AC6502-ACE), [6502-COB](https://github.com/AC6502/AC6502-COB),
-[6502-DEV](https://github.com/AC6502/AC6502-DEV), [6502-KIM](https://github.com/AC6502/AC6502-KIM) and
-[6502-VCS](https://github.com/AC6502/AC6502-VCS)).
+repositories ([AC6502-ACE](https://github.com/AC6502/AC6502-ACE), [AC6502-COB](https://github.com/AC6502/AC6502-COB),
+[AC6502-DEV](https://github.com/AC6502/AC6502-DEV), [AC6502-KIM](https://github.com/AC6502/AC6502-KIM) and
+[AC6502-VCS](https://github.com/AC6502/AC6502-VCS)).
 
 They need Python 3, KiCad 10 in `/Applications/KiCad`, Node.js for the repository's `Tests/`, Pillow for the
 board images, and fontTools with brotli for the board logos (`pip3 install --user pillow fonttools brotli`). They are
@@ -17,7 +17,7 @@ in one folder:
 
 ```text
 Kicad/
-  6502-ACE/  6502-COB/  6502-DEV/  6502-KIM/  6502-VCS/
+  AC6502-ACE/  AC6502-COB/  AC6502-DEV/  AC6502-KIM/  AC6502-VCS/
 ```
 
 ## forge
@@ -49,7 +49,7 @@ and says what it costs first. A board is measured once, by `forge measure "Board
 | `board-images/` | Renders the board images in `CAD/Images/`, for `forge make`. |
 | `cad/` | The CAD parts and their drawings: each plate and each top from its own data file beside it, the jigs, the enclosure bases and the keycap sheets, made by `forge` and checked against the PCBs. `forge derive` proposes a top's shape from its board by the rules in `cad/tops.py`. The family's standards for plates and tops are in its README. `chips.py` puts each socketed chip into its socket in a board's 3D models, by the one rule in `chips.json` (a socket's size gives its chip, KiCad's plain chip seated on the socket's top; a module's socket is left for the module's own model), so the images, the STEP and the measured data show the board as built; `forge apply chips` runs it. |
 | `consistency/` | `table.py --all` prints every board's newest revision against the family's rules. |
-| `firmware/` | `twins.json` lists the firmware kept as copies in more than one repository, such as the Storage Card Pro's SCP Controller (6502-COB) and the ACE SD Adapter's ASDA Controller (6502-ACE). `twins.py` fails if a copy differs from its twin anywhere but the files it may differ in, or if a tracked `.uf2` wasn't built from the sources beside it. |
+| `firmware/` | `twins.json` lists the firmware kept as copies in more than one repository, such as the Storage Card Pro's SCP Controller (AC6502-COB) and the ACE SD Adapter's ASDA Controller (AC6502-ACE). `twins.py` fails if a copy differs from its twin anywhere but the files it may differ in, or if a tracked `.uf2` wasn't built from the sources beside it. |
 | `measure/` | Measures one board, from its PCB and its STEP, into `CAD/Boards/`: the data every CAD part is made from. `forge measure` runs it. |
 | `printed/` | The printed parts, each from a data file that lists its shape as plain steps (a block, a boss, a hole, a cut). `printed.py` makes the STL, `drawing.py` the dimensioned drawing. A new part needs a data file and no new script. |
 | `cardedge/` | `standard.json` is the one card edge every card and cart shares: the outline, a cart's shell holes, no mask on the tab and no paste on the fingers. `cardedge.py` applies it to a revision not yet made, and checks every newest revision against it; revisions still waiting for their fix are listed in `Tools/data/cardedge.json`. |

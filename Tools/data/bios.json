@@ -63,7 +63,7 @@
   ],
   "category": "compatible",
   "reason": "The 65C02 that runs the BIOS.",
-  "source": "[6502-BIOS](https://github.com/AC6502/AC6502-BIOS)'s README: a WDC 65C02S"
+  "source": "[AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS)'s README: a WDC 65C02S"
  },
  {
   "repo": "COB",
@@ -256,7 +256,7 @@
    "1.1"
   ],
   "category": "compatible",
-  "reason": "Its DS1501 is the chip inside the DS1511Y, so the BIOS finds the clock and its battery-backed RAM in the host board's socket, at IO 3 (`$8800`). Use BIOS 1.8 or 2.2.0 or later, which clear the DS1501's Crystal Select bit at every boot ([6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); an older BIOS leaves it as the chip powered up, and set it runs the clock slow. Not yet built: its label is in [Which revision to make](#which-revision-to-make).",
+  "reason": "Its DS1501 is the chip inside the DS1511Y, so the BIOS finds the clock and its battery-backed RAM in the host board's socket, at IO 3 (`$8800`). Use BIOS 1.8 or 2.2.0 or later, which clear the DS1501's Crystal Select bit at every boot ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); an older BIOS leaves it as the chip powered up, and set it runs the clock slow. Not yet built: its label is in [Which revision to make](#which-revision-to-make).",
   "source": "DS1501/DS1511 datasheet; BIOS 1.x and 2.x `Kernal.asm` `ProbeRTC`"
  },
  {
@@ -267,7 +267,7 @@
    "1.1"
   ],
   "category": "compatible",
-  "reason": "Its DS1511Y answers in IO 3 (`$8800`), where the BIOS looks for the clock and its battery-backed RAM. Any revision also takes the RTC Adapter, and Rev 1.1 a DS1501 at U1: either needs BIOS 1.8 or 2.2.0 or later, which clears the DS1501's Crystal Select bit ([6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); see the build notes in [BOM.md](BOM.md#build-notes).",
+  "reason": "Its DS1511Y answers in IO 3 (`$8800`), where the BIOS looks for the clock and its battery-backed RAM. Any revision also takes the RTC Adapter, and Rev 1.1 a DS1501 at U1: either needs BIOS 1.8 or 2.2.0 or later, which clears the DS1501's Crystal Select bit ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); see the build notes in [BOM.md](BOM.md#build-notes).",
   "source": "BIOS 1.x `Kernal.asm` `ProbeRTC`"
  },
  {
@@ -322,7 +322,7 @@
   ],
   "category": "compatible",
   "reason": "Designed for it: the card answers in IO 4 (`$8C00`) as the Storage Card's CompactFlash card does, so the BIOS uses its SD card, or its built-in drive, with no change. Not yet built: its label is in [Which revision to make](#which-revision-to-make). The ACE SD Adapter 1.1, the same circuit and firmware on the ACE, does this with the stock BIOS 2.2.0 at 1 and 2 MHz.",
-  "source": "Its design (owner, 2026-11-15); the ACE SD Adapter's bench, 2026-12-09 (6502-ACE)"
+  "source": "Its design (owner, 2026-11-15); the ACE SD Adapter's bench, 2026-12-09 (AC6502-ACE)"
  },
  {
   "repo": "COB",

@@ -330,7 +330,7 @@
   ],
   "COB|Storage Card Pro|1.1": [
    "Untested",
-   "Redesigned: an SD card the stock BIOS takes for CompactFlash, with a built-in drive. Not yet made. Its circuit and firmware are the ACE SD Adapter 1.1's, Tested on an ACE (6502-ACE, 2026-12-09)"
+   "Redesigned: an SD card the stock BIOS takes for CompactFlash, with a built-in drive. Not yet made. Its circuit and firmware are the ACE SD Adapter 1.1's, Tested on an ACE (AC6502-ACE, 2026-12-09)"
   ],
   "COB|Storage Card|1.1": [
    "Proven design",

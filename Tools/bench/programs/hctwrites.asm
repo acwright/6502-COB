@@ -13,7 +13,7 @@
 ;        $AA), CREPS times. Not saved or restored: the owner said the card's contents
 ;        don't matter (2026-11-11).
 ;
-; The banked RAM is covered by 6502-ACE Tests/check-ram.mjs, run separately.
+; The banked RAM is covered by AC6502-ACE Tests/check-ram.mjs, run separately.
 ;
 ; Output: HW hh; RTC lines; R kk aa ee gg records (kind, address, expected, read);
 ; K kk rr eeee cc per CF round (kind, rep, running mismatches, command errors);

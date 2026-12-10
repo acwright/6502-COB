@@ -790,7 +790,7 @@ def cmd_measure(a):
     pcb, step = f'Hardware/{b}/Rev {v}/{b}.kicad_pcb', f'CAD/Models/{b}/Rev {v}/{b}.step'
     for f in (pcb, step):
         if not os.path.exists(f'{d}/{f}'):
-            raise SystemExit(f'forge measure: no {f} in 6502-{repo}')
+            raise SystemExit(f'forge measure: no {f} in AC6502-{repo}')
     sys.path.insert(0, os.path.join(TOOLS, 'measure'))
     import measure
     out = f'{d}/CAD/Boards/{b}/Rev {v}'

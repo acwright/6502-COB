@@ -10,7 +10,7 @@ bios.json is hand-written: for each board, the revisions an entry covers, its ca
 reason's source (the BIOS's probe in Kernal.asm, a bench result, the netlist or a README). Every revision in
 Hardware/ needs exactly one entry.
 
-The stock BIOS is the one a board's machine ships with: BIOS 2.x on the ACE, BIOS 1.x (6502-BIOS's v1.x branch) on
+The stock BIOS is the one a board's machine ships with: BIOS 2.x on the ACE, BIOS 1.x (AC6502-BIOS's v1.x branch) on
 the COB, DEV, KIM and VCS. A card counts as the BIOS finds it when its window jumper is on the window the BIOS
 expects, as the README's Jumpers table says; a card set to another window is the builder's experiment."""
 import os,sys,re,collections,glob
@@ -38,7 +38,7 @@ DEFINE="""- **Compatible:** the BIOS finds the board and uses it, built from its
 def nat(s): return [int(x) if x.isdigit() else x for x in re.split(r'(\d+)',s)]
 def intro(repo):
     v=BIOS[repo]
-    where='the `main` branch of [6502-BIOS](https://github.com/AC6502/AC6502-BIOS)' if v=='2.x' else 'the `v1.x` branch of [6502-BIOS](https://github.com/AC6502/AC6502-BIOS)'
+    where='the `main` branch of [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS)' if v=='2.x' else 'the `v1.x` branch of [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS)'
     other='The other machines run BIOS 1.x, for a TMS9918A.' if v=='2.x' else 'The ACE runs BIOS 2.x, for a 6502-PICOVDP.'
     return (f"## Works with the stock BIOS\n\nWhether each board works with the stock BIOS, and what it takes if not. "
             f"The stock BIOS for {MACHINE[repo]} is **BIOS {v}**, from {where}. {other} {TWO[repo]}"

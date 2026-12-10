@@ -85,7 +85,7 @@ anything.
 
 ## The ROMs
 
-The two BIOS versions the boards run, copied from [6502-BIOS](https://github.com/AC6502/AC6502-BIOS) (MIT). Each
+The two BIOS versions the boards run, copied from [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) (MIT). Each
 was rebuilt from its tag with `make` and matched the binary tracked there byte for byte.
 
 | File | For | Tag | Commit | SHA-256 |

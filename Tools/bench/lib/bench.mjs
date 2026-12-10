@@ -52,7 +52,7 @@ export function buildPrg(name, { defines = [], out = name, sub = '' } = {}) {
 /**
  * The machine's BIOS image, which the summaries decode ROM pages from: --bios FILE, BIOS_IMAGE,
  * or Tools/work/bench/BIOS.bin. ROM images aren't kept in git: copy the release the machine runs (from
- * 6502-BIOS) to Tools/work/bench/BIOS.bin, or name it.
+ * AC6502-BIOS) to Tools/work/bench/BIOS.bin, or name it.
  */
 export function biosImage(args = process.argv) {
   const p = arg('--bios', args) ?? process.env.BIOS_IMAGE ?? join(BUILD, 'BIOS.bin')
