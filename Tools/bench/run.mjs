@@ -21,7 +21,7 @@
 // or the first /dev/cu.usbserial-* is used. --bios names the BIOS image the summaries decode ROM
 // pages from (default Tools/work/bench/BIOS.bin); --image the cart's (default Tools/work/bench/CartReads-1M.crt).
 //
-// --emulator runs the program in 6502-EMULATOR instead (the `6502` command, headless, on the BIOS
+// --emulator runs the program in AC6502-EMULATOR instead (the `6502` command, headless, on the BIOS
 // image given or Tools/work/bench/BIOS.bin), typed RUN at its prompt: the way to prove a program, and its
 // summary, before the bench. It logs like any run, so give it --log-dir: an emulator run isn't a
 // bench session. Programs that need the loader cart can't run this way.

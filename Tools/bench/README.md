@@ -6,7 +6,7 @@ comes back, and writes the session into the log of the machine's repository, `Be
 without being logged. Each repository's `Bench/README.md` says what is in its own record.
 
 They need Node 22 or later, cc65 (`cl65`, `ca65`, `ld65`) and Python 3, and nothing else: the serial driver and the
-include and linker files are in `lib/`. The 6502-EMULATOR command, `6502`, is needed only for `--emulator` runs.
+include and linker files are in `lib/`. The AC6502-EMULATOR command, `6502`, is needed only for `--emulator` runs.
 
 ## A session
 
@@ -41,7 +41,7 @@ board the session used gets a one-line pointer in its own `Bench/LOG.md`, under 
 
 | File | What it does |
 |---|---|
-| `run.mjs PROGRAM` | One run: builds, LOADs and RUNs it from BASIC's prompt over XMODEM, or with `--cart` sends it to the loader cart; streams its lines, saves and summarises them, and logs the run. `--emulator` runs it in 6502-EMULATOR instead, to prove a program and its summary before the bench. |
+| `run.mjs PROGRAM` | One run: builds, LOADs and RUNs it from BASIC's prompt over XMODEM, or with `--cart` sends it to the loader cart; streams its lines, saves and summarises them, and logs the run. `--emulator` runs it in AC6502-EMULATOR instead, to prove a program and its summary before the bench. |
 | `daemon.mjs` | Holds the serial port for a whole session with the loader cart, which hangs if it prints into a closed port, and runs programs from a queue: `node daemon.mjs queue PROGRAM [--after-boot]`. |
 | `soak.mjs` | An unattended soak through the loader cart: the write check, `step4d` and the ACE's banked RAM test, round after round for `--hours`. Its own report, `SOAK.md`, goes in the session's folder. |
 | `loadloop.mjs` | XMODEM loads over and over, counting the failed loads and any replayed input. |

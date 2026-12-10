@@ -7,8 +7,8 @@ AC6502-COB
 
 An **AC6502** retro-style 8-bit computer based on the **65C02** microprocessor.
 
-> 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/) — the user's and programmer's guide for the whole family.
-> See [COB's page in the family appendix](https://acwright.github.io/6502-DOCS/family/cob).
+> 📖 **Guide:** [AC6502 Documentation](https://docs.ac6502.org/) — the user's and programmer's guide for the whole family.
+> See [COB's page in the family appendix](https://docs.ac6502.org/family/cob).
 
 ---
 
@@ -80,14 +80,14 @@ All AC6502 computers share:
 | Project | Description |
 |---------|-------------|
 | [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) | The shared BIOS (kernel, monitor, BASIC) for all AC6502 computers |
-| [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) | Emulator for the whole family — desktop app, browser build, and a command line for scripted runs |
+| [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) | Emulator for the whole family — desktop app, browser build, and a command line for scripted runs |
 | [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) | Template project for writing assembly language programs |
 | [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) | Template project for writing assembly language cartridges |
 | [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) | Assembly language example programs and demos |
 | [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) | BASIC program listings |
 | [AC6502-WOZMON](https://github.com/AC6502/AC6502-WOZMON) | Wozmon as a standalone ROM |
 | [AC6502-NOP](https://github.com/AC6502/AC6502-NOP) | An all-NOP ROM, for probing a board during bring-up |
-| [6502-DOCS](https://github.com/acwright/6502-DOCS) | The documentation site — the guide, the printable reference cards, branding and label artwork |
+| [AC6502-DOCS](https://github.com/AC6502/AC6502-DOCS) | The documentation site — the guide, the printable reference cards, branding and label artwork |
 | [cffs](https://github.com/AC6502/AC6502-CFFS) | Builds CompactFlash disk images for the BIOS filesystem |
 | [bastok](https://github.com/AC6502/AC6502-BASTOK) | Tokenizes BASIC listings into `.prg` images, and back |
 | [bin2woz](https://github.com/acwright/bin2woz) | Converts a binary into a Wozmon serial upload |
