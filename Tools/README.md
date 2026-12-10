@@ -2,9 +2,9 @@
 
 The scripts that keep this repository's files consistent: the BOMs, the revision register, the generated README
 sections, the board images and the checks that hold it all together. They are the same in all five AC6502 KiCad
-repositories ([6502-ACE](https://github.com/acwright/6502-ACE), [6502-COB](https://github.com/acwright/6502-COB),
-[6502-DEV](https://github.com/acwright/6502-DEV), [6502-KIM](https://github.com/acwright/6502-KIM) and
-[6502-VCS](https://github.com/acwright/6502-VCS)).
+repositories ([6502-ACE](https://github.com/AC6502/AC6502-ACE), [6502-COB](https://github.com/AC6502/AC6502-COB),
+[6502-DEV](https://github.com/AC6502/AC6502-DEV), [6502-KIM](https://github.com/AC6502/AC6502-KIM) and
+[6502-VCS](https://github.com/AC6502/AC6502-VCS)).
 
 They need Python 3, KiCad 10 in `/Applications/KiCad`, Node.js for the repository's `Tests/`, Pillow for the
 board images, and fontTools with brotli for the board logos (`pip3 install --user pillow fonttools brotli`). They are

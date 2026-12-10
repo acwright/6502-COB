@@ -45,7 +45,7 @@ firmware's first instruction (`tests/bench/README.md`).
 - `test_bios` runs every case on one ROM, at 1 MHz and 2 MHz, and ends with the table of busy times against the
   BIOS's wait. That wait is 65,536 polls of 13 cycles: 852 ms at 1 MHz and 426 ms at 2 MHz. CTest runs it on
   both ROMs (`bios_1.8`, `bios_2.2.0`).
-- `cffs_interop.py` checks the disk format against [cffs](https://github.com/acwright/cffs), whose images are the
+- `cffs_interop.py` checks the disk format against [cffs](https://github.com/AC6502/AC6502-CFFS), whose images are the
   format's reference. An image cffs writes is read through the BIOS, and files the BIOS saves, on the SD card and
   on the built-in drive, list and extract with cffs. CTest runs it when `cffs` and Python 3 are on the PATH
   (`cffs_1.8`, `cffs_2.2.0`).
@@ -85,7 +85,7 @@ anything.
 
 ## The ROMs
 
-The two BIOS versions the boards run, copied from [6502-BIOS](https://github.com/acwright/6502-BIOS) (MIT). Each
+The two BIOS versions the boards run, copied from [6502-BIOS](https://github.com/AC6502/AC6502-BIOS) (MIT). Each
 was rebuilt from its tag with `make` and matched the binary tracked there byte for byte.
 
 | File | For | Tag | Commit | SHA-256 |
@@ -98,5 +98,5 @@ To take a new BIOS, copy its `BIOS.bin` here under its version and add it to the
 ## vrEmu6502
 
 `vrEmu6502/` is Troy Schrapel's [vrEmu6502](https://github.com/visrealm/vrEmu6502), under its MIT licence
-(`vrEmu6502/LICENSE`), copied unchanged from [6502-PICOCALC](https://github.com/acwright/6502-PICOCALC)'s
+(`vrEmu6502/LICENSE`), copied unchanged from [6502-PICOCALC](https://github.com/AC6502/AC6502-PICOCALC)'s
 `src/cpu/vrEmu6502/`. It is built as it comes, without this firmware's warning flags.

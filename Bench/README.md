@@ -7,7 +7,7 @@ The COB's bench record: every bench session on the COB, what it ran on, what it 
 - **`logs/<date>-<label>/`:** each session's raw logs and summaries, as the tools wrote them.
 
 What the COB's session of 2026-11-23 showed belongs to a fault found on the ACE, whose record is 6502-ACE's
-[`Bench/ALLIANCE-RAM.md`](https://github.com/acwright/6502-ACE/blob/main/Bench/ALLIANCE-RAM.md).
+[`Bench/ALLIANCE-RAM.md`](https://github.com/AC6502/AC6502-ACE/blob/main/Bench/ALLIANCE-RAM.md).
 
 ## What a log entry holds
 

@@ -24,7 +24,7 @@ import { join, relative } from 'node:path'
 import { arg, repoDir, THIS_REPO } from './bench.mjs'
 
 export const MACHINES = { ACE: 'ACE', KIM: 'KIM', COB: 'COB', VCS: 'VCS', DEV: 'DEV' }
-const GITHUB = 'https://github.com/acwright/6502-'
+const GITHUB = 'https://github.com/AC6502/AC6502-'
 const OTHER = '## Sessions on other machines'
 
 const localDate = (d = new Date()) => d.toLocaleDateString('sv-SE')   // YYYY-MM-DD, the bench's own day

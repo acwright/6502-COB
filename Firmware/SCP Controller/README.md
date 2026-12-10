@@ -9,12 +9,12 @@ Version 1.0.0. `SCP Controller.uf2`, in this folder, is the build to flash.
 
 > **Untested on a card.** No Storage Card Pro 1.1 has been made yet, so this firmware hasn't answered a real 6502 on
 > one. Its twin, the ASDA Controller on the ACE SD Adapter 1.1 (the same circuit), is tested on an ACE with the stock
-> BIOS 2.2.0 at 1 and 2 MHz ([6502-ACE](https://github.com/acwright/6502-ACE)).
+> BIOS 2.2.0 at 1 and 2 MHz ([6502-ACE](https://github.com/AC6502/AC6502-ACE)).
 > The controller's logic is tested on the Mac, against the stock BIOS 1.8 and 2.2.0 in an emulator. On Pico 2 test
 > rigs its bus is timed, its SD card and flash drivers run on real media, and the stock BIOS runs against it, both
 > on real media and through its bus (`tests/bench/`, where the measured times are).
 
-The ACE SD Adapter 1.1 in [6502-ACE](https://github.com/acwright/6502-ACE) has the same circuit. Its firmware, the
+The ACE SD Adapter 1.1 in [6502-ACE](https://github.com/AC6502/AC6502-ACE) has the same circuit. Its firmware, the
 **ASDA Controller**, is a copy of this one: the two are the same, file for file, except `product.h` (the board's name)
 and this README. `Tools/firmware/twins.py --check --all` checks that.
 
@@ -45,7 +45,7 @@ medium is there. A card pulled during a command ends that command with an error.
 holds *N* disks, and a higher disk number reaches disk number mod *N*. On the 16 MB built-in drive, `DISK 16` is
 `DISK 0` and `DISK 20` is `DISK 4`, so a `SAVE` to a higher disk lands on the lower one. An SD card of 256 MB or more
 holds all 256 disks. Sector *n* on the SD card is the BIOS's sector *n*, as on a CompactFlash card, so an image of a
-CompactFlash card written to an SD card works unchanged, and [cffs](https://github.com/acwright/cffs) reads and
+CompactFlash card written to an SD card works unchanged, and [cffs](https://github.com/AC6502/AC6502-CFFS) reads and
 writes either on a computer. A computer can't open the card as a drive: it holds the BIOS's own file system, not FAT.
 
 **The built-in drive.** A W25Q128JVFIQ, 16 MB. It stores each byte inverted, so a blank chip reads as zeros rather
