@@ -138,9 +138,9 @@ def jumpers(boards):
 
 
 def readme_refs(s):
-    """The records point at README sections ("see *Clock*", "See *The KIM enable jumper* above"): on paper, name the
-    README."""
-    return re.sub(r'\b([Ss])ee \*([^*]+)\*(?: (?:above|below))?', lambda m: f"{m.group(1)}ee the README's *{m.group(2)}*", s)
+    """The records point at Hardware/README.md's sections ("see *Clock*", "See *The KIM enable jumper* above"): on
+    paper, name that README."""
+    return re.sub(r'\b([Ss])ee \*([^*]+)\*(?: (?:above|below))?', lambda m: f"{m.group(1)}ee the hardware README's *{m.group(2)}*", s)
 
 
 def jumper_table(boards, empty='None of these boards has a jumper to set.'):

@@ -905,13 +905,13 @@
    "make": "build-notes/guides.py:guide"
   },
   "readme-jumpers": {
-   "about": "The README's Jumpers section (jumpers/gen.py).",
+   "about": "Hardware/README.md's Jumpers section (jumpers/gen.py).",
    "inputs": [
     "Tools/data/jumpers.json",
     "Hardware/*.kicad_sch"
    ],
    "outputs": [
-    "README.md"
+    "Hardware/README.md"
    ],
    "code": [
     "Tools/jumpers/",
@@ -925,7 +925,7 @@
    "make": "jumpers/gen.py:readme"
   },
   "readme-offboard": {
-   "about": "The README's Off-board headers section (offboard/gen.py).",
+   "about": "Hardware/README.md's Off-board headers section (offboard/gen.py).",
    "inputs": [
     "Tools/offboard/offboard.json",
     "Tools/data/offboard.json",
@@ -933,7 +933,7 @@
     "Hardware/*.kicad_pcb"
    ],
    "outputs": [
-    "README.md"
+    "Hardware/README.md"
    ],
    "code": [
     "Tools/offboard/*.py",
@@ -952,13 +952,13 @@
    "make": "offboard/gen.py:readme"
   },
   "readme-bios": {
-   "about": "The README's Works with the stock BIOS section (bios/gen.py).",
+   "about": "Hardware/README.md's Works with the stock BIOS section (bios/gen.py).",
    "inputs": [
     "Tools/data/bios.json",
     "exists:Hardware/*.kicad_pcb"
    ],
    "outputs": [
-    "README.md"
+    "Hardware/README.md"
    ],
    "code": [
     "Tools/bios/",

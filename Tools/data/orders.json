@@ -187,7 +187,7 @@
  },
  "made_unchecked": {},
  "notes": {
-  "COB|Keyboard Encoder Helper|1.0": "to fit the COB plate, drill plate holes 9 and 21 out to 5 mm: see the README",
+  "COB|Keyboard Encoder Helper|1.0": "to fit the COB plate, drill plate holes 9 and 21 out to 5 mm: see CAD/README.md",
   "COB|CPU Card Pro|1.1": "title block credits bahamutkotd, who contributed",
   "COB|Backplane Pro|1.0": "the board's silk says 6502 BACKPLANE, its name when ordered"
  },

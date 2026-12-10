@@ -71,7 +71,7 @@ on the ACE Board, a plate's data). It fails if an edit marks more or less, or if
 ## The same file, made again
 
 Some tools never write the same bytes twice: KiCad stamps the time into every Gerber, drill file and schematic PDF,
-Chrome into a build guide, OpenCASCADE orders a STEP model's colours as it pleases, and an image saved by another
+Chrome into a build guide, OpenCASCADE orders a STEP model's colors as it pleases, and an image saved by another
 Pillow compresses differently. Their generators keep the file that's there when the new one is the same in all but
 that (`same.py`): so a file changes in git only when the board, the guide or the picture really did, and a production
 zip made from the Fabrication Toolkit's button in KiCad stays as good as one made here.

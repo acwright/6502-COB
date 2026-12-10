@@ -100,3 +100,53 @@ def save(name,obj,repos=None):
         if old!=new:
             os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf-8').write(new);wrote.append(p)
     return wrote
+
+
+# Hardware/README.md holds the board-by-board detail and the tables bios/gen.py, jumpers/gen.py and offboard/gen.py
+# write. Their text, much of it from Tools/data, is written as if from the repository's top, so it is rewritten here
+# for a page one folder down: a path goes up a level, and an anchor that isn't on that page points at the README
+# that has it (the front README, or a folder's).
+HARDWARE_README = 'Hardware/README.md'
+FOLDER_READMES = ('README.md', 'Firmware/README.md', 'Tests/README.md', 'CAD/README.md', 'Production/README.md',
+                  'Libraries/README.md')
+
+
+def hardware_readme(repo):
+    return f'{K}AC6502-{repo}/{HARDWARE_README}'
+
+
+def _slug(heading):
+    h = re.sub(r'<[^>]+>', '', heading).strip().lower()
+    return re.sub(r'[^\w\- ]', '', h).replace(' ', '-')
+
+
+def anchors(text):
+    """The anchors GitHub gives a Markdown page's headings (# headings and underlined ones)."""
+    text = re.sub(r'```.*?```', '', text, flags=re.S)
+    heads = re.findall(r'^#{1,6}\s+(.+?)\s*#*\s*$', text, re.M)
+    heads += [h for h in re.findall(r'^([^\n|\-\s][^\n]*)\n(?:=+|-+)[ \t]*$', text, re.M)]
+    out, seen = set(), {}
+    for h in heads:
+        s = _slug(h); n = seen.get(s, 0); out.add(s if not n else f'{s}-{n}'); seen[s] = n + 1
+    return out
+
+
+def hardware_links(repo, text, page=''):
+    """text's links, rewritten for Hardware/README.md, whose other content is page."""
+    root = f'{K}AC6502-{repo}/'
+    here = anchors(page + '\n' + text)
+    def find(a):
+        for f in FOLDER_READMES:
+            p = root + f
+            if os.path.exists(p) and a in anchors(open(p, encoding='utf-8').read()):
+                return '../' + f
+        return None
+    def fix(m):
+        target = m.group(1)
+        if re.match(r'[a-z]+:', target) or target.startswith('../'): return m.group(0)
+        if target.startswith('#'):
+            if target[1:] in here: return m.group(0)
+            f = find(target[1:])
+            return f'({f}{target})' if f else m.group(0)
+        return f'(../{target})'
+    return re.sub(r'(?<=\])\(([^)\s]+)\)', fix, text)

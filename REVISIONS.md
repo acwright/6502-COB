@@ -47,7 +47,7 @@ Every revision of every board in this repository, and what is known about each. 
 | GPIO Helper | 1.1 | Drawn | **Proven design**: mounting holes moved to the standard, silkscreen |  |  |  | — | 100×50 | 6 mm | yes | yes |  |
 | Joystick Helper | 1.0 | Made, matches order | **Tested** | Y73 | 2025-11-16 | `4f73288` | 4 | 50×50 | 5.32–5.68 mm | yes | yes |  |
 | Joystick Helper | 1.1 | Drawn | **Proven design**: mounting holes moved to the standard, silkscreen |  |  |  | — | 50×50 | 6 mm | yes | yes |  |
-| Keyboard Encoder Helper | 1.0 | Made, matches order | **Tested** | Y72 | 2025-11-14 | `4470a4f` | 4 | 100×50 | 5.32–6.25 mm | yes | yes | to fit the COB plate, drill plate holes 9 and 21 out to 5 mm: see the README |
+| Keyboard Encoder Helper | 1.0 | Made, matches order | **Tested** | Y72 | 2025-11-14 | `4470a4f` | 4 | 100×50 | 5.32–6.25 mm | yes | yes | to fit the COB plate, drill plate holes 9 and 21 out to 5 mm: see CAD/README.md |
 | Keyboard Encoder Helper | 1.1 | Drawn | **Proven design**: mounting holes, silkscreen, and 10k pull-ups on the PS/2 lines, a textbook circuit not yet tried on these lines |  |  |  | — | 100×50 | 6 mm | yes | yes |  |
 | Keyboard Helper | 1.0 | Made, matches order | **Tested** | Y70 | 2025-10-27 | `3b654ed` | 4 | 335×125 | 5 mm | — | yes |  |
 | Keyboard Helper | 1.1 | Drawn | **Proven design**: JLCPCB's marker removed and the logo moved; silkscreen only |  |  |  | — | 335×125 | 5 mm | — | yes |  |
@@ -112,7 +112,7 @@ What changed in each revision of each board, newest first. The table above has t
 
 **JLCPCB's order-number marker, 2026-11-13.** The `JLCJLCJLCJLC` text is gone from the silkscreen of every revision not yet made: Backplane Pro 1.2, Blinkenlights Card 1.1, Breadboard Helper 1.1, CPU Card Pro 1.0, CPU Card 1.1, Clock Card 1.1, Clock Helper 1.1, DB25 Helper 1.1, GPIO Breadboard Helper 1.1, GPIO Card 1.1, GPIO Helper 1.1, Joystick Helper 1.1, Keyboard Encoder Helper 1.1, LCD Card 1.1, Memory Card 1.1, PS2 Helper 1.1, Prototype Card 1.1, RAM Card 1.1, RTC Card 1.1, Serial Card Pro 1.1, Serial Card 1.1, Sound Card 1.1, Storage Card Pro 1.1, Storage Card 1.1, VERA Helper 1.1, VGA Card Pro 1.1 (then numbered 1.0), VGA Card 1.1, Video Card Pro 1.0 and Video Card 1.1. It told JLCPCB where to print its order number. JLCPCB stopped printing order numbers in May 2026, and its help page now asks for the text not to be there. Only the front silkscreen changed, so no label did. The made revisions keep the text, which JLCPCB ignores.
 
-**Schematic drawing, 2026-11-06.** Every schematic's 6502 bus, cart and card connectors are drawn one way, made revisions included: a short wire and a global label on each used pin, a no-connect flag on each unused one, and GND and VCC as global labels. Bus lines, bus entries and local labels for the bus are gone. Each label's name matches the board's silk. Where pins 4 and 6 carry `EXP1` and `EXP0`, or a cartridge grounds them, a note on the schematic says what `HRDB` does with them (see the README's *Extra pins*). No netlist changed, so no board did: the schematic PDFs are regenerated, and a few PCB files carry the new net names, as text only.
+**Schematic drawing, 2026-11-06.** Every schematic's 6502 bus, cart and card connectors are drawn one way, made revisions included: a short wire and a global label on each used pin, a no-connect flag on each unused one, and GND and VCC as global labels. Bus lines, bus entries and local labels for the bus are gone. Each label's name matches the board's silk. Where pins 4 and 6 carry `EXP1` and `EXP0`, or a cartridge grounds them, a note on the schematic says what `HRDB` does with them (see the hardware README's [Extra pins](Hardware/README.md#extra-pins-exp0exp3-and-hrdb)). No netlist changed, so no board did: the schematic PDFs are regenerated, and a few PCB files carry the new net names, as text only.
 
 ### Backplane
 
@@ -222,7 +222,7 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 - Pull-up resistors R1–R6 changed from 1kΩ to 10kΩ. With a 1kΩ pull-up, a device that pulls `IRQB` low sinks 5 mA, more than the 3.2 mA that the W65C22's and W65C21's IRQ outputs are rated for; every CPU board in the family uses 10kΩ.
 - Some tracks are rerouted, as a tidy-up: no part moved, and the circuit is Rev 1.0's.
-- The silkscreen labels U1 `W65C02S`, the WDC part the parts list orders (`65C02` until 2026-12-02), and J3 `EXP`, the bus pins it joins, and adds a `6502` label. It drops Rev 1.0's "Jumper J2 for original 6502" note: J2 stays, and the README's *Jumpers* table says what it is for.
+- The silkscreen labels U1 `W65C02S`, the WDC part the parts list orders (`65C02` until 2026-12-02), and J3 `EXP`, the bus pins it joins, and adds a `6502` label. It drops Rev 1.0's "Jumper J2 for original 6502" note: J2 stays, and the hardware README's [Jumpers](Hardware/README.md#jumpers) table says what it is for.
 - The card edge is bare: no solder mask on the tab, front or back, from where its fillets end, so the fingers seat better in the slot and make better contact. Rev 1.0 has mask between the fingers. The fingers carry no solder paste, so no stencil prints paste onto them. The outline is redrawn to the one card shape every card shares, placed by the fingers: it moved up to 0.1 mm from Rev 1.0's, and no track, pad or hole moved. The ground pours are refilled to suit.
 
 **Rev 1.0**
@@ -309,7 +309,7 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 **Rev 1.0**
 
 - Initial release, and the board on sale. `Hardware/Keyboard Encoder Helper/Rev 1.0/` and `Production/Keyboard Encoder Helper/Rev 1.0/` match the boards JLCPCB made (order Y72). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
-- To mount it on the COB's base plate, two plate holes have to be drilled wider: see [CAD](README.md#cad).
+- To mount it on the COB's base plate, two plate holes have to be drilled wider: see [CAD/README.md](CAD/README.md).
 
 ### Keyboard Helper
 

@@ -28,7 +28,7 @@ window had it on. The placement files of 22 unmade revisions came out with their
 | `EXCLUDE DNP` | `true` | Leaves parts marked *Do not populate* out of `bom.csv`. They're left out of `positions.csv` either way. |
 | `ALL_ACTIVE_LAYERS` | `false` | Off: the zip holds what JLCPCB uses, namely copper, mask, paste, silkscreen, the outline and the drill files. On, it also adds Fab, Courtyard, User and Adhesive layers, which JLCPCB ignores. Some older made zips have them. |
 | `EXTRA_LAYERS` | `""` | No extra layers. |
-| `EXTEND_EDGE_CUT` | `false` | Would send User.1 as a V-cut layer. No board is panelised. |
+| `EXTEND_EDGE_CUT` | `false` | Would send User.1 as a V-cut layer. No board is panelized. |
 | `ALTERNATIVE_EDGE_CUT` | `false` | Would send User.2 as the outline instead of Edge.Cuts. The outline is Edge.Cuts. |
 | `ARCHIVE_NAME` | `""` | Empty: the plugin names the zip `<title>_<rev>.zip` from the title block, with spaces as `_`, and the CSVs plainly. This is the name the window and `forge make` both give. When the title changes (to `AC6502 <Board>`, for example), a regenerated revision's zip takes the new name, and `forge make` removes the old one. A made revision's zip is never regenerated. |
 | `BACKUP_OPT` | `true` | In plugin 5.3.0 the logic is inverted: it makes a timestamped backup zip when this is **false** (`thread.py`, `if not self.options[BACKUP_OPT]`). `true` means no backups. The git history keeps every version. |

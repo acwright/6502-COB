@@ -15,12 +15,12 @@ the COB, DEV, KIM and VCS. A card counts as the BIOS finds it when its window ju
 expects, as the README's Jumpers table says; a card set to another window is the builder's experiment."""
 import os,sys,re,collections,glob
 H=os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0,os.path.dirname(H));from common import K,SCOPE,ALL,PLAN_REF,load
+sys.path.insert(0,os.path.dirname(H));from common import K,SCOPE,ALL,PLAN_REF,load,hardware_readme,hardware_links
 BALL=load('bios.json')   # every repository's, for any one's section (forge makes each from one process)
 B=[e for e in BALL if e['repo'] in SCOPE]
 BIOS={'ACE':'2.x'};BIOS.update({r:'1.x' for r in ALL if r!='ACE'})
 MACHINE={'ACE':'the ACE','COB':'the COB','DEV':'the DEV','KIM':'the KIM','VCS':'the VCS'}
-PRO='a PICO9918 PRO running AC6502-PICOVDP, set up as the [ACE\'s video card](https://github.com/AC6502/AC6502-ACE#video-card) is'
+PRO='a PICO9918 PRO running AC6502-PICOVDP, set up as the [ACE\'s video card](https://github.com/AC6502/AC6502-ACE/blob/main/Firmware/README.md#video-card) is'
 TWO={'ACE':'',
      'COB':f'A COB can also run BIOS 2.x with a VGA Card 1.1, or a VGA Card 1.0 with the optional wire in its build note, carrying {PRO}. Today\'s COBs, built with a VGA Card 1.0 or a Video Card, stay on BIOS 1.x. ',
      'VCS':f'A VCS can also run BIOS 2.x with an Output Board 1.1, or an Output Board 1.0 with the optional wire in its build note, carrying {PRO}. Today\'s VCSs, built with an Output Board 1.0, stay on BIOS 1.x. ',
@@ -53,9 +53,9 @@ def section(repo):
     return intro(repo)+''.join(f"| {b} | {r} | **{c}** | {w} | {s} |\n" for b,r,c,w,s in rows(repo))+'\n'
 def readme(ctx):
     """forge make: the README with its Works with the stock BIOS section made again."""
-    return {'README.md':updated(ctx.repo)[1]}
+    return {'Hardware/README.md':updated(ctx.repo)[1]}
 def updated(repo):
-    p=f'{K}AC6502-{repo}/README.md';t0=open(p,encoding='utf8').read();body=BEGIN+'\n'+section(repo)+END+'\n'
+    p=hardware_readme(repo);t0=open(p,encoding='utf8').read();body=BEGIN+'\n'+hardware_links(repo,section(repo),t0)+END+'\n'
     if BEGIN in t0:
         i=t0.index(BEGIN);j=t0.index(END,i)+len(END)+1;new=t0[:i]+body+t0[j:]
     else:
@@ -65,7 +65,7 @@ def updated(repo):
         new=new.replace(toc,toc+'- [Works with the stock BIOS](#works-with-the-stock-bios)\n',1)
     return t0,new
 def write(repo,check):
-    p=f'{K}AC6502-{repo}/README.md';t0,new=updated(repo)
+    p=hardware_readme(repo);t0,new=updated(repo)
     if check: return new==t0
     if new!=t0: open(p,'w',encoding='utf8').write(new)
     return True

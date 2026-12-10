@@ -41,12 +41,12 @@ board the session used gets a one-line pointer in its own `Bench/LOG.md`, under 
 
 | File | What it does |
 |---|---|
-| `run.mjs PROGRAM` | One run: builds, LOADs and RUNs it from BASIC's prompt over XMODEM, or with `--cart` sends it to the loader cart; streams its lines, saves and summarises them, and logs the run. `--emulator` runs it in AC6502-EMULATOR instead, to prove a program and its summary before the bench. |
+| `run.mjs PROGRAM` | One run: builds, LOADs and RUNs it from BASIC's prompt over XMODEM, or with `--cart` sends it to the loader cart; streams its lines, saves and summarizes them, and logs the run. `--emulator` runs it in AC6502-EMULATOR instead, to prove a program and its summary before the bench. |
 | `daemon.mjs` | Holds the serial port for a whole session with the loader cart, which hangs if it prints into a closed port, and runs programs from a queue: `node daemon.mjs queue PROGRAM [--after-boot]`. |
 | `soak.mjs` | An unattended soak through the loader cart: the write check, `step4d` and the ACE's banked RAM test, round after round for `--hours`. Its own report, `SOAK.md`, goes in the session's folder. |
 | `loadloop.mjs` | XMODEM loads over and over, counting the failed loads and any replayed input. |
 | `dumpdecode.mjs` | Decodes the memory a card build saved to the CF card into the serial build's lines, and logs it. |
-| `summarise.mjs` | Turns a run's raw text into its summary; on its own, `node summarise.mjs PROGRAM LOG.txt` summarises a saved log. |
+| `summarize.mjs` | Turns a run's raw text into its summary; on its own, `node summarize.mjs PROGRAM LOG.txt` summarizes a saved log. |
 | `build.mjs` | Builds every program, the loader cart's images and, with `--card`, the card builds. |
 | `devctl.mjs COMMAND` | The DEV Board's agent port: one command as typed, its answer printed as JSON; `devctl.mjs upload FILE /PATH` puts a file on its SD card. `--net` sends the same over the network, to `--net=HOST[:PORT]`, `DEV_NET`, or devsim's own address. The commands are in AC6502-DEV's `Firmware/DB Controller/README.md`. |
 | `index.py --board NAME` | One board's bench history from all five logs: its sessions and the pointers to them. |
