@@ -81,7 +81,7 @@
    "CAD/Boards/GPIO Helper/Rev 1.0/Parts.json",
    "CAD/Boards/GPIO Helper/Rev 1.1/Outline.json",
    "CAD/Boards/GPIO Helper/Rev 1.1/Parts.json",
-   "Tools/cad/standards.json"
+   "FORGE:cad/standards.json"
   ],
   "notes": [
    "J1: opening reaches the board's edge, a notch in the outline",

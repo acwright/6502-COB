@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Made by Tools/forge from CAD/Parts/COB Multi-Board Plate/COB Multi-Board Plate.json and its boards' measured data, CAD/Boards. Edit that, not this file. -->
+<!-- Made by forge from CAD/Parts/COB Multi-Board Plate/COB Multi-Board Plate.json and its boards' measured data, CAD/Boards. Edit that, not this file. -->
 <!-- The plate as the computer is used, seen from above: front edge at the bottom. One 3 mm layer; cut 3. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="350mm" height="120mm" viewBox="0 0 350 120" version="1.1" style="background-color:rgb(255,255,255)">
 <path d="M5,0 L345,0 A5,5 0 0,1 350,5 L350,115 A5,5 0 0,1 345,120 L5,120 A5,5 0 0,1 0,115 L0,5 A5,5 0 0,1 5,0z" fill="rgb(0,0,0)" stroke-linecap="round" stroke-linejoin="round" />

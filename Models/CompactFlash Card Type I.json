@@ -1,5 +1,5 @@
 {
- "_about": "A CompactFlash card's 3D model, which forge makes from this file (Tools/cad/cards.py): Models/CompactFlash Card Type I.step beside it. cards.py puts it in each CompactFlash socket, fully inserted, by Tools/cad/cards.json.",
+ "_about": "A CompactFlash card's 3D model, which forge makes from this file (forge's cad/cards.py): Models/CompactFlash Card Type I.step beside it. cards.py puts it in each CompactFlash socket, fully inserted, by forge's cad/cards.json.",
  "kind": "card model",
  "name": "CompactFlash Card Type I",
  "what": "A Type I CompactFlash card, plain: a dark body with a light label, the 50 contact holes in its connector face and the keying grooves along its sides. No maker's name or artwork.",

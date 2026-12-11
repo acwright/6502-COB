@@ -113,7 +113,7 @@ These change what you buy or fit. The boards themselves stay as they were made.
 
 How to build each board, where it needs more than its parts list.
 
-<!-- Build notes: hand-written. Tools/bom/gen_bom.py keeps everything between these two markers. -->
+<!-- Build notes: hand-written. forge keeps everything between these two markers. -->
 
 **Build guides:** each revision of the COB has a printed guide for the whole computer, in `Docs/Build Guide/`: the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf) and the [COB Rev 1.1 Build Guide](Docs/Build%20Guide/Rev%201.1/COB%20Build%20Guide.pdf). Each follows these notes, step by step, with figures, the jumpers, the meter checks and the first power-on.
 

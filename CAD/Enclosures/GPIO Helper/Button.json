@@ -1,5 +1,5 @@
 {
- "_about": "A printed part, which forge makes from this file (Tools/printed/printed.py explains the steps). Measured once from Fusion's model, 2026-12-02. approved is the date the owner approved its drawing; the STL is made from then on.",
+ "_about": "A printed part, which forge makes from this file (forge's printed/printed.py explains the steps). Measured once from Fusion's model, 2026-12-02. approved is the date the owner approved its drawing; the STL is made from then on.",
  "kind": "printed part",
  "revs": ["1.1", "1.0"],
  "name": "GPIO Helper Button",

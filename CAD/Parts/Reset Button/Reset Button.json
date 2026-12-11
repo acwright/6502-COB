@@ -1,5 +1,5 @@
 {
- "_about": "A printed part, which forge makes from this file (Tools/printed/printed.py explains the steps). Measured once from Fusion's model, 2026-12-02. The body was 5 mm, which on the 5 mm switch reached the top's underside exactly; 4.7 since 2026-12-06 leaves 0.3 mm of play under a 3 mm top on 10 mm standoffs, so a switch at the tall end of its ± 0.2 is never pressed at rest, and the stem still stands 4.0 above the top. approved is the date the owner approved its drawing; the STL is made from then on.",
+ "_about": "A printed part, which forge makes from this file (forge's printed/printed.py explains the steps). Measured once from Fusion's model, 2026-12-02. The body was 5 mm, which on the 5 mm switch reached the top's underside exactly; 4.7 since 2026-12-06 leaves 0.3 mm of play under a 3 mm top on 10 mm standoffs, so a switch at the tall end of its ± 0.2 is never pressed at rest, and the stem still stands 4.0 above the top. approved is the date the owner approved its drawing; the STL is made from then on.",
  "kind": "printed part",
  "name": "Reset Button",
  "what": "Sits in its hole in the top, over the reset switch, and presses it.",

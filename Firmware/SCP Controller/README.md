@@ -16,7 +16,7 @@ Version 1.0.0. `SCP Controller.uf2`, in this folder, is the build to flash.
 
 The ACE SD Adapter 1.1 in [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) has the same circuit. Its firmware, the
 **ASDA Controller**, is a copy of this one: the two are the same, file for file, except `product.h` (the board's name)
-and this README. `Tools/firmware/twins.py --all` checks that.
+and this README. forge's `firmware/twins.py --all` checks that.
 
 ## What it does
 
@@ -168,7 +168,7 @@ build leaves out, and the firmware is built to run from RAM (`copy_to_ram`), cop
 
 The build stamps the version and a hash of the sources into the `.uf2`. After changing the firmware, copy the
 `board` build over `SCP Controller.uf2` in this folder, and in the ASDA Controller's folder its own build over
-`ASDA Controller.uf2`. `Tools/firmware/twins.py` fails while a tracked `.uf2` was built from other sources.
+`ASDA Controller.uf2`. forge's `firmware/twins.py` fails while a tracked `.uf2` was built from other sources.
 
 ## Folders
 

@@ -1,5 +1,5 @@
 {
- "_about": "The pins of a DIP-28 plug, as a 3D model, which forge makes from this file (Tools/cad/plugs.py): Models/DIP-28 Plug Machined Pins.step beside it. plugs.py puts it on each DIP-28 Plug footprint Tools/cad/plugs.json names.",
+ "_about": "The pins of a DIP-28 plug, as a 3D model, which forge makes from this file (forge's cad/plugs.py): Models/DIP-28 Plug Machined Pins.step beside it. plugs.py puts it on each DIP-28 Plug footprint forge's cad/plugs.json names.",
  "kind": "plug model",
  "name": "DIP-28 Plug Machined Pins",
  "what": "Two 14-pin strips of machined round pins under a board, 15.24 mm apart, their plastic under the board and their tails through it, standing 1.40 mm out of the board's top as soldered: a plug for a DIP-28 socket (the RTC Adapter's J1).",

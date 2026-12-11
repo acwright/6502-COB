@@ -1,8 +1,8 @@
 {
- "_about": "A jumper shunt's 3D model, which forge makes from this file (Tools/cad/shunts.py): Models/Jumper Shunt 2.54mm.step beside it. shunts.py seats it on each pair of header pins Tools/cad/shunts.json says a builder fits a shunt on.",
+ "_about": "A jumper shunt's 3D model, which forge makes from this file (forge's cad/shunts.py): Models/Jumper Shunt 2.54mm.step beside it. shunts.py seats it on each pair of header pins forge's cad/shunts.json says a builder fits a shunt on.",
  "kind": "shunt model",
  "name": "Jumper Shunt 2.54mm",
- "what": "A 2-pin shunt for 2.54 mm headers, white, open on top: the one every BOM orders (its Shunt row, Tools/data/jumpers.json), and the color of the owner's builds.",
+ "what": "A 2-pin shunt for 2.54 mm headers, white, open on top: the one every BOM orders (its Shunt row, Data/jumpers.json), and the color of the owner's builds.",
  "source": "The BOM's shunt, Amphenol 63429-202LF (Digi-Key 609-2997-ND, Mouser 649-63429-202LF): white glass-filled polyester, open top, 5.05 long, 2.49 wide and 6.00 tall, with two 0.68 mm square openings on top over its contacts, 2.54 apart, by Amphenol's customer drawing 63429 (rev K). KiCad's library has no shunt model. Left out: the small features of the drawing's top and sides, which a render at board scale doesn't show.",
  "frame": "Centered between its two contacts, which are on the x axis 2.54 apart (x -1.27 and +1.27); z 0 its underside, which rests on the header's plastic. Millimeters.",
  "pitch": 2.54,

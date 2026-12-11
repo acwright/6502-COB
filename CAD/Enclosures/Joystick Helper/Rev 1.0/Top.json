@@ -29,7 +29,7 @@
    "CAD/Boards/Joystick Helper/Rev 1.0/Parts.json",
    "CAD/Boards/Joystick Helper/Rev 1.1/Outline.json",
    "CAD/Boards/Joystick Helper/Rev 1.1/Parts.json",
-   "Tools/cad/standards.json"
+   "FORGE:cad/standards.json"
   ],
   "notes": [
    "J2: one side pulled back 1.06 mm to keep 3.5 mm round a mounting hole",

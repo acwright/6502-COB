@@ -28,7 +28,7 @@
   "from": [
    "CAD/Boards/Keyboard Encoder Helper/Rev 1.1/Outline.json",
    "CAD/Boards/Keyboard Encoder Helper/Rev 1.1/Parts.json",
-   "Tools/cad/standards.json"
+   "FORGE:cad/standards.json"
   ],
   "notes": [
    "J4+J3: opening reaches the board's edge, a notch in the outline",

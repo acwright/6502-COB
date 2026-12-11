@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Made by Tools/forge from Backplane Top.json, beside it. Edit that, not this file. -->
+<!-- Made by forge from Backplane Top.json, beside it. Edit that, not this file. -->
 <!-- Backplane Rev 1.0: its top, as the board sits on the plate, seen from above. 3 mm clear acrylic. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="100mm" viewBox="0 0 100 100" version="1.1" style="background-color:rgb(255,255,255)">
 <path d="M5,0 L95,0 A5,5 0 0,1 100,5 L100,95 A5,5 0 0,1 95,100 L5,100 A5,5 0 0,1 0,95 L0,5 A5,5 0 0,1 5,0z" fill="rgb(0,0,0)" stroke-linecap="round" stroke-linejoin="round" />

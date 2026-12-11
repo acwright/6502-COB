@@ -59,7 +59,7 @@
    "CAD/Boards/Keyboard Helper/Rev 1.0/Parts.json",
    "CAD/Boards/Keyboard Helper/Rev 1.1/Outline.json",
    "CAD/Boards/Keyboard Helper/Rev 1.1/Parts.json",
-   "Tools/cad/standards.json"
+   "FORGE:cad/standards.json"
   ],
   "notes": [
    "SW13+SW63+SW2: keeps acrylic for the keyboard's strip, the keyboard's tab",

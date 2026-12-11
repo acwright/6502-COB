@@ -31,7 +31,7 @@
    "CAD/Boards/PS2 Helper/Rev 1.0/Parts.json",
    "CAD/Boards/PS2 Helper/Rev 1.1/Outline.json",
    "CAD/Boards/PS2 Helper/Rev 1.1/Parts.json",
-   "Tools/cad/standards.json"
+   "FORGE:cad/standards.json"
   ],
   "notes": [
    "Y1: would have left 2.73 mm of acrylic at the board's edge, less than 3 mm, so it runs out through the edge",

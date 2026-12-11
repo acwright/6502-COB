@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Made by Tools/forge from CAD/Parts/Keyboard Jig/Keyboard Jig.json and its boards' measured data, CAD/Boards. Edit that, not this file. -->
+<!-- Made by forge from CAD/Parts/Keyboard Jig/Keyboard Jig.json and its boards' measured data, CAD/Boards. Edit that, not this file. -->
 <!-- Keyboard Jig: a keyswitch jig, seen from above as it sits on the board. 2 mm, printed. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="335mm" height="105mm" viewBox="0 0 335 105" version="1.1" data-thickness="2" style="background-color:rgb(255,255,255)">
 <path d="M330,0 A5,5 0 0,1 335,5 L335,100 A5,5 0 0,1 330,105 L5,105 A5,5 0 0,1 0,100 L0,5 A5,5 0 0,1 5,0z" fill="rgb(0,0,0)" stroke-linecap="round" stroke-linejoin="round" />

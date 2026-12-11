@@ -1,5 +1,5 @@
 {
- "_about": "A module's 3D model, which forge makes from this file (Tools/cad/modules.py): Models/RTC Module DIP-28.step beside it. cad/chips.py seats it in each socket whose Value names it.",
+ "_about": "A module's 3D model, which forge makes from this file (forge's cad/modules.py): Models/RTC Module DIP-28.step beside it. cad/chips.py seats it in each socket whose Value names it.",
  "kind": "module model",
  "name": "RTC Module DIP-28",
  "what": "The DS1511Y, the real-time clock with its battery and crystal sealed in: a black block on a chip's leads, in the ACE's and the COB's RTC Card's socket. Plain, as the other chips are.",

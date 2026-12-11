@@ -1,5 +1,5 @@
 {
- "_about": "An SD card's 3D model, which forge makes from this file (Tools/cad/cards.py): Models/SD Card.step beside it. cards.py puts it in each SD card socket, fully inserted, by Tools/cad/cards.json.",
+ "_about": "An SD card's 3D model, which forge makes from this file (forge's cad/cards.py): Models/SD Card.step beside it. cards.py puts it in each SD card socket, fully inserted, by forge's cad/cards.json.",
  "kind": "card model",
  "name": "SD Card",
  "what": "A full-size SD card, plain: a dark body with a light label, the corner cut off beside pin 9, the side notch, the write-protect slider (set to write) and the nine contact pads on its underside. No maker's name or artwork.",

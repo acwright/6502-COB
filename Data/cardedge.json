@@ -1,0 +1,4 @@
+{
+ "_about": "Newest revisions with the 6502 Card Edge footprint that don't meet forge's cardedge/standard.json yet, each with what fixes it. cardedge.py --check reports them without failing, and fails on an entry that is no longer needed.",
+ "pending": {}
+}

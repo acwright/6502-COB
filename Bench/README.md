@@ -16,9 +16,9 @@ the jumpers and switches; the clock; the ROM; the program; the result; the log f
 session is logged in the repository of the machine it ran on, so a COB card used in the ACE or the KIM has its
 session there, and a pointer here.
 
-The bench tools in `Tools/bench/` write this log themselves: each run needs a session and its setup, saves its raw
+The bench tools in forge's `bench/` write this log themselves: each run needs a session and its setup, saves its raw
 text and summary in the session's `logs/<date>-<label>/`, rewrites the session's entry at the top of `LOG.md`, and
-adds the pointers ([`Tools/bench/README.md`](../Tools/bench/README.md)).
+adds the pointers ([forge's `bench/README.md`](https://github.com/AC6502/AC6502-FORGE/blob/main/bench/README.md)).
 
 ## The folders
 

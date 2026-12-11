@@ -1,5 +1,5 @@
 {
- "_about": "A printed part, which forge makes from this file (Tools/printed/printed.py explains the steps). approved is the date the owner approved its drawing; the STL is made from then on. It goes under the board, on the two M3 holes by its notch (25 apart, 12 in from the edge), and the VGA adapter v1.3 sits on the board's top face, its own holes (25 apart, 12.5 from the socket's edge) over the board's.",
+ "_about": "A printed part, which forge makes from this file (forge's printed/printed.py explains the steps). approved is the date the owner approved its drawing; the STL is made from then on. It goes under the board, on the two M3 holes by its notch (25 apart, 12 in from the edge), and the VGA adapter v1.3 sits on the board's top face, its own holes (25 apart, 12.5 from the socket's edge) over the board's.",
  "kind": "printed part",
  "name": "Card VGA Adapter",
  "what": "Holds the pico9918's VGA adapter on the COB's VGA Card or the VCS's Output Board: it goes under the board, takes the nuts, and supports the socket's end over the notch.",

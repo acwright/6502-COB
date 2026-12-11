@@ -48,7 +48,7 @@
    "CAD/Boards/Clock Helper/Rev 1.0/Parts.json",
    "CAD/Boards/Clock Helper/Rev 1.1/Outline.json",
    "CAD/Boards/Clock Helper/Rev 1.1/Parts.json",
-   "Tools/cad/standards.json"
+   "FORGE:cad/standards.json"
   ],
   "notes": []
  }

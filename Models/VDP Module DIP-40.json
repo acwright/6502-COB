@@ -1,5 +1,5 @@
 {
- "_about": "A module's 3D model, which forge makes from this file (Tools/cad/modules.py): Models/VDP Module DIP-40.step beside it. cad/chips.py seats it in each socket whose Value names it.",
+ "_about": "A module's 3D model, which forge makes from this file (forge's cad/modules.py): Models/VDP Module DIP-40.step beside it. cad/chips.py seats it in each socket whose Value names it.",
  "kind": "module model",
  "name": "VDP Module DIP-40",
  "what": "The pico9918 v1.3 on its pin headers: the VDP the ACE, the COB's VGA Card and the VCS take in place of a TMS9918A. Its face up carries the flat cable's socket at pin 1's end, the USB-C socket at the other, the BOOT button and its name, centered on the board and reading top to bottom, as the ARMSID's does (owner, 2026-12-03).",

@@ -1,0 +1,365 @@
+{
+ "_about": "What is known about each revision beyond its files: made (JLCPCB's order, its date, and the commit it was made from, byte-matched to the export in git), drawn, never made, ordered, notes, tested, and the label each revision carries. forge's revision-audit/register.py writes REVISIONS.md from it.",
+ "made": {
+  "COB|Backplane|1.0": [
+   "Y50",
+   "2024-07-03",
+   "3e494e3"
+  ],
+  "COB|Blinkenlights Card|1.0": [
+   "Y40",
+   "2024-06-08",
+   "7d050b0"
+  ],
+  "COB|CPU Card|1.0": [
+   "Y18",
+   "2024-04-03",
+   "da975a6"
+  ],
+  "COB|Clock Helper|1.0": [
+   "Y74",
+   "2025-11-21",
+   "65a5e49"
+  ],
+  "COB|DB25 Helper|1.0": [
+   "Y65",
+   "2025-10-06",
+   "013b131"
+  ],
+  "COB|GPIO Breadboard Helper|1.0": [
+   "Y57",
+   "2025-10-06",
+   "0dd90c8"
+  ],
+  "COB|GPIO Card|1.0": [
+   "Y45",
+   "2024-06-19",
+   "390cb17"
+  ],
+  "COB|GPIO Helper|1.0": [
+   "Y66",
+   "2025-10-06",
+   "013b131"
+  ],
+  "COB|Joystick Helper|1.0": [
+   "Y73",
+   "2025-11-16",
+   "4f73288"
+  ],
+  "COB|Keyboard Encoder Helper|1.0": [
+   "Y72",
+   "2025-11-14",
+   "4470a4f"
+  ],
+  "COB|Keyboard Helper|1.0": [
+   "Y70",
+   "2025-10-27",
+   "3b654ed"
+  ],
+  "COB|LCD Card|1.0": [
+   "Y27",
+   "2024-04-22",
+   "f77fc20"
+  ],
+  "COB|PS2 Helper|1.0": [
+   "Y61",
+   "2025-10-06",
+   "0969243"
+  ],
+  "COB|Prototype Card|1.0": [
+   "Y22",
+   "2024-04-03",
+   "da975a6"
+  ],
+  "COB|RTC Card|1.0": [
+   "Y62",
+   "2025-10-06",
+   "0969243"
+  ],
+  "COB|Serial Card|1.0": [
+   "Y67",
+   "2025-10-06",
+   "013b131"
+  ],
+  "COB|Serial Card Pro|1.0": [
+   "Y36",
+   "2024-05-20",
+   "ffafeba"
+  ],
+  "COB|Sound Card|1.0": [
+   "Y84",
+   "2026-01-13",
+   "3b4c7bb"
+  ],
+  "COB|VGA Card|1.0": [
+   "Y64",
+   "2025-10-06",
+   "0dd90c8"
+  ],
+  "COB|Video Card|1.0": [
+   "Y53",
+   "2024-07-09",
+   "f890f21"
+  ],
+  "COB|VERA Helper|1.0": [
+   "Y71",
+   "2025-11-04",
+   "e74f44e"
+  ],
+  "COB|Storage Card|1.0": [
+   "Y47",
+   "2024-06-22",
+   "b8f89eb"
+  ],
+  "COB|RAM Card|1.0": [
+   "Y69",
+   "2025-10-28",
+   "9b9e95d"
+  ],
+  "COB|Memory Card|1.0": [
+   "Y20",
+   "2024-04-03",
+   "da975a6"
+  ],
+  "COB|Mega Helper|1.0": [
+   "Y81",
+   "2026-01-10",
+   "affcc47"
+  ],
+  "COB|Backplane Helper|1.0": [
+   "Y77",
+   "2025-12-02",
+   "4115600"
+  ],
+  "COB|Backplane Pro|1.0": [
+   "Y30",
+   "2024-04-30",
+   "305dab8"
+  ],
+  "COB|Breadboard Helper|1.0": [
+   "Y39",
+   "2024-06-08",
+   "7d050b0"
+  ],
+  "COB|Clock Card|1.0": [
+   "Y101",
+   "2026-11-02",
+   "ca9de28"
+  ]
+ },
+ "drawn": [
+  "COB|Backplane Helper|1.1",
+  "COB|Backplane Pro|1.1",
+  "COB|Backplane|1.1",
+  "COB|Blinkenlights Card|1.1",
+  "COB|Breadboard Helper|1.1",
+  "COB|CPU Card|1.1",
+  "COB|Clock Card|1.1",
+  "COB|Clock Helper|1.1",
+  "COB|DB25 Helper|1.1",
+  "COB|GPIO Breadboard Helper|1.1",
+  "COB|GPIO Card|1.1",
+  "COB|GPIO Helper|1.1",
+  "COB|Joystick Helper|1.1",
+  "COB|Keyboard Encoder Helper|1.1",
+  "COB|Keyboard Helper|1.1",
+  "COB|LCD Card|1.1",
+  "COB|Mega Helper|1.1",
+  "COB|Memory Card|1.1",
+  "COB|PS2 Helper|1.1",
+  "COB|Prototype Card|1.1",
+  "COB|RAM Card|1.1",
+  "COB|RTC Card|1.1",
+  "COB|Serial Card Pro|1.1",
+  "COB|Serial Card|1.1",
+  "COB|Sound Card|1.1",
+  "COB|Storage Card Pro|1.1",
+  "COB|Storage Card|1.1",
+  "COB|VERA Helper|1.1",
+  "COB|VGA Card|1.1",
+  "COB|Video Card|1.1"
+ ],
+ "never": [
+  "COB|CPU Card Pro|1.1"
+ ],
+ "ordered": {
+  "COB|RTC Adapter|1.1": "JLCPCB order Y103, 2026-11-28 (PCBs only); not yet arrived"
+ },
+ "made_unchecked": {},
+ "notes": {
+  "COB|Keyboard Encoder Helper|1.0": "to fit the COB plate, drill plate holes 9 and 21 out to 5 mm: see CAD/README.md",
+  "COB|CPU Card Pro|1.1": "title block credits bahamutkotd, who contributed",
+  "COB|Backplane Pro|1.0": "the board's silk says 6502 BACKPLANE, its name when ordered"
+ },
+ "tested": {
+  "COB|Backplane Helper|1.0": "Yes",
+  "COB|Mega Helper|1.0": "Yes",
+  "COB|Memory Card|1.0": "Yes",
+  "COB|RAM Card|1.0": "Yes",
+  "COB|Storage Card|1.0": "Yes",
+  "COB|VERA Helper|1.0": "Yes",
+  "COB|Backplane Pro|1.0": "Yes",
+  "COB|Backplane|1.0": "Yes",
+  "COB|Blinkenlights Card|1.0": "Yes",
+  "COB|CPU Card|1.0": "Yes",
+  "COB|Clock Helper|1.0": "Yes",
+  "COB|DB25 Helper|1.0": "Yes",
+  "COB|GPIO Breadboard Helper|1.0": "Yes",
+  "COB|GPIO Card|1.0": "Yes",
+  "COB|GPIO Helper|1.0": "Yes",
+  "COB|Joystick Helper|1.0": "Yes",
+  "COB|Keyboard Encoder Helper|1.0": "Yes",
+  "COB|Keyboard Helper|1.0": "Yes",
+  "COB|LCD Card|1.0": "Yes",
+  "COB|PS2 Helper|1.0": "Yes",
+  "COB|Prototype Card|1.0": "Yes",
+  "COB|RTC Card|1.0": "Yes",
+  "COB|Serial Card|1.0": "Yes",
+  "COB|Serial Card Pro|1.0": "Yes",
+  "COB|Sound Card|1.0": "Yes",
+  "COB|VGA Card|1.0": "Yes",
+  "COB|Video Card|1.0": "Yes",
+  "COB|Breadboard Helper|1.0": "Yes",
+  "COB|Clock Card|1.0": "Yes"
+ },
+ "_labels": "Tested, Proven design or Untested, with a one-line reason. A revision whose 'tested' entry starts with Yes is Tested unless it is listed here; every other revision must be listed. forge's revision-audit/labels.py reads this for REVISIONS.md, BOM.md and the README.",
+ "labels": {
+  "COB|Backplane Helper|1.1": [
+   "Proven design",
+   "JLCPCB's marker removed and the logo moved; silkscreen only"
+  ],
+  "COB|Backplane Pro|1.1": [
+   "Proven design",
+   "The tested boards made as Rev 1.1, with R5, a second pull-up on `RESB` beside the CPU Card's, left off. Nothing else changed"
+  ],
+  "COB|Backplane|1.1": [
+   "Proven design",
+   "JLCPCB's marker removed and the logo moved; silkscreen only"
+  ],
+  "COB|Blinkenlights Card|1.1": [
+   "Untested",
+   "Decoupling capacitors added, the RESB, IRQB and NMIB LEDs driven through inverters, every inverter a 74HC3G04, tracks rerouted, and the bare card edge"
+  ],
+  "COB|Breadboard Helper|1.1": [
+   "Proven design",
+   "J1 takes the box header's footprint, with the same holes, and the outline grows to hold it"
+  ],
+  "COB|CPU Card Pro|1.1": [
+   "Untested",
+   "Never made"
+  ],
+  "COB|CPU Card|1.1": [
+   "Proven design",
+   "10k pull-ups, some tracks rerouted, silkscreen, the bare card edge"
+  ],
+  "COB|Clock Card|1.1": [
+   "Proven design",
+   "The bare card edge only"
+  ],
+  "COB|Clock Helper|1.1": [
+   "Proven design",
+   "Mounting holes moved to the standard, silkscreen"
+  ],
+  "COB|DB25 Helper|1.1": [
+   "Proven design",
+   "Mounting holes moved to the standard, silkscreen"
+  ],
+  "COB|GPIO Breadboard Helper|1.1": [
+   "Proven design",
+   "Outline clean-up"
+  ],
+  "COB|GPIO Card|1.1": [
+   "Proven design",
+   "The bare card edge, and the silkscreen"
+  ],
+  "COB|GPIO Helper|1.1": [
+   "Proven design",
+   "Mounting holes moved to the standard, silkscreen"
+  ],
+  "COB|Joystick Helper|1.1": [
+   "Proven design",
+   "Mounting holes moved to the standard, silkscreen"
+  ],
+  "COB|Keyboard Encoder Helper|1.1": [
+   "Proven design",
+   "Mounting holes, silkscreen, and 10k pull-ups on the PS/2 lines, a textbook circuit not yet tried on these lines"
+  ],
+  "COB|Keyboard Helper|1.1": [
+   "Proven design",
+   "JLCPCB's marker removed and the logo moved; silkscreen only"
+  ],
+  "COB|LCD Card|1.1": [
+   "Proven design",
+   "The bare card edge, and the silkscreen"
+  ],
+  "COB|Mega Helper|1.1": [
+   "Proven design",
+   "JLCPCB's marker removed, J1's reference resized and the logo moved; silkscreen only"
+  ],
+  "COB|Memory Card|1.1": [
+   "Proven design",
+   "The bare card edge only"
+  ],
+  "COB|PS2 Helper|1.1": [
+   "Proven design",
+   "Resistors moved and tracks rerouted, mounting holes, silkscreen, and 10k pull-ups on the PS/2 lines, a textbook circuit not yet tried on these lines"
+  ],
+  "COB|Prototype Card|1.1": [
+   "Proven design",
+   "The bare card edge only"
+  ],
+  "COB|RAM Card|1.1": [
+   "Proven design",
+   "The ACE's banked-RAM circuit, tested as the ACE RAM Patch 1.1: a bank latch for each window and a diode chip select (BAT54s in the BAT85s' place). The window decode is Rev 1.0's, and the `LATCH EN` and `BANK ADDR` headers are gone. Tracks rerouted, with the decode check passing in every window"
+  ],
+  "COB|RTC Card|1.1": [
+   "Proven design",
+   "The bare card edge, and JP2 and JP3 removed, wired as Rev 1.0 ships them. The DS1501 option at U1, with its crystal `Y1`, is untested"
+  ],
+  "COB|Serial Card Pro|1.1": [
+   "Proven design",
+   "The DB-9 moved to KiCad's standard footprint (the same connector), tracks rerouted, silkscreen, the bare card edge"
+  ],
+  "COB|Serial Card|1.1": [
+   "Proven design",
+   "Silkscreen text and the bare card edge"
+  ],
+  "COB|Sound Card|1.1": [
+   "Proven design",
+   "Silkscreen text, the bare card edge, and a second RCA jack on the same signal, as on the ACE"
+  ],
+  "COB|Storage Card Pro|1.1": [
+   "Untested",
+   "Redesigned: an SD card the stock BIOS takes for CompactFlash, with a built-in drive. Not yet made. Its circuit and firmware are the ACE SD Adapter 1.1's, Tested on an ACE (AC6502-ACE, 2026-12-09)"
+  ],
+  "COB|Storage Card|1.1": [
+   "Proven design",
+   "The bare card edge only"
+  ],
+  "COB|VERA Helper|1.1": [
+   "Proven design",
+   "Mounting holes, capacitor pitch, JP2 ships open, JP1 and JP3 removed and wired as Rev 1.0 ships them"
+  ],
+  "COB|VGA Card|1.1": [
+   "Proven design",
+   "`A1` wired to the pico9918's `MODE1`, as on the tested ACE; JP1 open, so `/INT` passes only through D1, as the ACE's video card runs; `PHI2` wired to U3 as Rev 1.0 ships, with JP2 and JP3 gone. The pico9918 is turned around with its tracks rerouted, the notch and holes for its VGA adapter moved, and the card edge bare"
+  ],
+  "COB|Video Card|1.1": [
+   "Proven design",
+   "JP7, a solder jumper, ships bridged (fine with a real TMS9918A's open-drain `/INT`), JP1–JP6 removed and wired as Rev 1.0 ships them, sockets, silkscreen, the bare card edge"
+  ],
+  "COB|RTC Adapter|1.1": [
+   "Untested",
+   "A new board: a DS1501 in SOIC and its crystal on a DIP-28 plug, for the DS1511Y's socket on any RTC Card or ACE Board. Not yet made"
+  ]
+ },
+ "_replaced": "A made revision whose number a newer design took, by the owner's ruling. Each entry keeps the made boards' JLCPCB order, its date, the commit they were made from, and the last commit that holds the made files; the revision itself is drawn, in 'drawn'. The tools treat it as drawn; register.py names the made boards in its notes.",
+ "replaced": {
+  "COB|Backplane Pro|1.1": [
+   "Y93",
+   "2026-06-21",
+   "7486bd6",
+   "1b94d135"
+  ]
+ }
+}

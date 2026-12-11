@@ -4,51 +4,41 @@ For anyone changing this repository's files. To build a COB, the [README](../REA
 
 ## What you need
 
-- A Mac with KiCad 10, and the Python and Node.js tools that [Tools/README.md](../Tools/README.md) lists.
-- forge's Python environment, set up once with `zsh Tools/forge/setup.sh`
-  ([Tools/forge/README.md](../Tools/forge/README.md#the-python-environment)).
-- For a change to the shared `Tools/` or the libraries, all five AC6502 KiCad repositories (AC6502-ACE, -COB, -DEV,
-  -KIM and -VCS) cloned side by side in one folder.
+- KiCad 10, for a change to a schematic or a PCB. Any computer it runs on will do.
+- Node.js, for the machine's own tests in `Tests/`.
+- Nothing else. [AC6502-FORGE](https://github.com/AC6502/AC6502-FORGE), the command that makes this repository's generated files, is optional: we run it on
+  your pull request.
 
 ## Changing a board or a data file
 
-Much of this repository is written by the tools in `Tools/`, from the KiCad files and the data files beside them. You
-change the source, and `Tools/forge/forge` makes the rest.
-
 1. **Start a new revision to change a made board.** A revision that has been ordered is never changed: a fix goes
-   into a new revision. `REVISIONS.md` says which revisions are made. `Tools/forge/forge apply new-revision` starts one
-   from the last. Designators carry over from one revision to the next.
-2. **Change the source.** Edit the schematic or the PCB in KiCad, this repository's records in `Tools/data/`, or a CAD
+   into a new revision. `REVISIONS.md` says which revisions are made. If the change needs a new one, say so in an issue
+   or the pull request, and we start it from the last. Designators carry over from one revision to the next.
+2. **Change the source.** Edit the schematic or the PCB in KiCad, this repository's records in `Data/`, or a CAD
    part's data file. Never edit a generated file or section by hand: the table below says what makes each one.
-3. **See what's out of date.** `Tools/forge/forge status` lists every target your change made stale, and why. If it
-   says a board needs measuring, run `Tools/forge/forge measure "Backplane/1.1"` first.
-4. **Make it, by name.** `Tools/forge/forge make "Backplane/1.1"` makes what's out of date for that board and
-   revision, and `Tools/forge/forge make "Corner"` for a part.
-5. **Check it, by name.** `Tools/forge/forge check "Backplane/1.1"` must report 0 faults (see [Checks](#checks)).
-6. **Change the prose.** No tool rewrites hand-written text. Search for the old wording in the READMEs, `BOM.md`'s
+3. **Change the prose.** No tool rewrites hand-written text. Search for the old wording in the READMEs, `BOM.md`'s
    build notes, `REVISIONS.md`'s History and the firmware READMEs, and change it there too.
+4. **Send it** ([Sending a change](#sending-a-change)), with the source change only. We make the generated files.
 
-Recording an order, and the boards' arrival, is in
-[Tools/README.md](../Tools/README.md#recording-an-order-and-an-arrival). The common parts a new board is drawn with are
-in [Parts for a new board](../Tools/README.md#parts-for-a-new-board). Each firmware's README in
-[Firmware/](../Firmware/README.md) says how to build it.
+The common parts a new board is drawn with are in forge's [Parts for a new board](https://github.com/AC6502/AC6502-FORGE/blob/main/docs/parts.md). Each
+firmware's README in [Firmware/](../Firmware/README.md) says how to build it.
 
 ## Files you don't edit by hand
 
-[Tools/README.md](../Tools/README.md) lists every tool and what it makes.
+forge makes these. Its [list of tools](https://github.com/AC6502/AC6502-FORGE/blob/main/docs/tools.md) says what each one does.
 
-| Generated | From | By |
+| Generated | From | By, in forge |
 |---|---|---|
-| The README's *Which revision to make* table, `REVISIONS.md` | `Tools/data/orders.json`, `tindie.json`, the revision audit | `Tools/revision-audit/register.py` |
-| `BOM.md`, the Digi-Key and Mouser carts in `BOM/` | the PCBs, the parts catalog (`Tools/bom/catalog.json`), `Tools/data/assignment.json`, `bom.json`, `jumpers.json` | `Tools/bom/gen_bom.py` |
-| `Hardware/README.md`'s *Works with the stock BIOS*, *Jumpers* and *Off-board headers* | `Tools/data/bios.json`, `jumpers.json`, `offboard.json`, the rules in `Tools/offboard/offboard.json`, and the PCBs | `Tools/bios/gen.py`, `Tools/jumpers/gen.py`, `Tools/offboard/gen.py` |
-| `Production/`, the schematic PDFs in `Schematics/`, the STEP models in `CAD/Models/` | the KiCad files, `Tools/production/options.json` | `Tools/production/` |
-| The board images in `CAD/Images/` | the PCBs and their 3D models | `Tools/board-images/` |
-| The build guides in `Docs/Build Guide/` | `Tools/data/build-notes/`, the PCBs | `Tools/build-notes/` |
+| The README's *Which revision to make* table, `REVISIONS.md` | `Data/orders.json`, `tindie.json`, the revision audit | `revision-audit/register.py` |
+| `BOM.md`, the Digi-Key and Mouser carts in `BOM/` | the PCBs, the parts catalog (forge's `bom/catalog.json`), `Data/assignment.json`, `bom.json`, `jumpers.json` | `bom/gen_bom.py` |
+| `Hardware/README.md`'s *Works with the stock BIOS*, *Jumpers* and *Off-board headers* | `Data/bios.json`, `jumpers.json`, `offboard.json`, the rules in forge's `offboard/offboard.json`, and the PCBs | `bios/gen.py`, `jumpers/gen.py`, `offboard/gen.py` |
+| `Production/`, the schematic PDFs in `Schematics/`, the STEP models in `CAD/Models/` | the KiCad files, forge's `production/options.json` | `production/` |
+| The board images in `CAD/Images/` | the PCBs and their 3D models | `board-images/` |
+| The build guides in `Docs/Build Guide/` | `Data/build-notes/`, the PCBs | `build-notes/` |
 | A board's measured data in `CAD/Boards/` | its PCB and STEP model | `forge measure` |
-| The cut files, STLs, drawings and mock-ups in `CAD/` | each part's data file, `CAD/Boards/` | `Tools/cad/`, `Tools/printed/` |
-| The module and part models in `Models/` made from a data file | the data file beside each | `Tools/cad/` |
-| The board logos in `Libraries/6502 Logos.pretty/` and `CAD/Logos/` | `Tools/logos/design.json`, `Tools/data/logos.json` | `Tools/logos/generate.py` |
+| The cut files, STLs, drawings and mock-ups in `CAD/` | each part's data file, `CAD/Boards/` | `cad/`, `printed/` |
+| The module and part models in `Models/` made from a data file | the data file beside each | `cad/` |
+| The board logos in `Libraries/6502 Logos.pretty/` and `CAD/Logos/` | forge's `logos/design.json`, `Data/logos.json` | `logos/generate.py` |
 
 A generated section of a README is fenced by a `<!-- … generated by … -->` comment that names its source, and an
 `<!-- End of … -->` comment. Two generated files keep a hand-written part: `BOM.md`'s build notes, between their two
@@ -56,37 +46,33 @@ markers, and `REVISIONS.md`'s History.
 
 ## Checks
 
-Run these before sending a change, naming what you changed:
+- **KiCad's own:** ERC on a schematic you changed, and DRC with schematic parity on a PCB.
+- **The machine's own tests,** after a change to a schematic: `node Tests/check-schematics.mjs` drives the glue logic,
+  built from the netlist, through every bus state against the memory map. [Tests/README.md](../Tests/README.md) says
+  what it checks.
 
-- **`Tools/forge/forge status`** reports nothing stale. Every commit holds generated files that match its data. forge
-  judges what's out of date against `origin/main`, so run it before you push.
-- **`Tools/forge/forge check "Backplane/1.1"`**, for each board, part or kind you changed, reports 0 faults. It
-  checks a made file by making it again in memory and comparing, and runs the checks that make nothing: the BOM
-  against the catalog, the libraries, the schematics' bus connectors and label shapes, the card edges, the logos, the
-  production settings and `Tools/` in step. [Tools/forge/README.md](../Tools/forge/README.md#checks) has the whole list.
-- **The machine's own tests.** `Tests/check-schematics.mjs` drives the glue logic, built from the netlist,
-  through every bus state against the memory map. `forge check` runs it when a schematic changes.
-  [Tests/README.md](../Tests/README.md) says what it checks and how to run it alone.
-- **`python3 Tools/sync.py --check`**, after a change to `Tools/`, reports no differences between the five copies.
+**With forge,** if you have it set up, you can do what we do on your pull request:
 
-Work on one board, one part or one tool never needs `--all` or `--every`: name the targets you changed. Before a push
-that touched several things, `Tools/forge/forge check --changed` runs every check that's out of date.
+```sh
+forge status                  # what your change made out of date, and why
+forge make "Backplane/1.1"    # make it, by the name of the board or part
+forge check "Backplane/1.1"   # check it: 0 faults
+```
+
+If it says a board needs measuring, run `forge measure "Backplane/1.1"` first. Commit the files it makes with their source.
 
 ## Conventions
 
-- **`Tools/` is one copy in five repositories** (AC6502-ACE, -COB, -DEV, -KIM and -VCS). Change it in one, run
-  `python3 Tools/sync.py` to copy it to the other four, and commit all five. `Tools/data/` is not shared: it is this
-  repository's own ([Tools/README.md](../Tools/README.md#changing-a-tool)).
-- **The KiCad libraries and their 3D models are the same in all five repositories,** and forge's `library-check`
-  compares them. A CAD part kept in several repositories, such as the Corner, is the same file in each (`cad-shared`).
+- **The KiCad libraries and their 3D models are the same in all five repositories** (AC6502-ACE, -COB, -DEV, -KIM and
+  -VCS). A CAD part kept in several repositories, such as the Corner, is the same file in each. Change it in one, and we
+  carry it to the others.
 - **The SD controller's firmware is kept in two repositories.** `Firmware/SCP Controller/` is a copy of
-  AC6502-ACE's `Firmware/ASDA Controller/`, except `product.h` and the README. Change both, and rebuild each `.uf2`
-  from the sources beside it. forge's `firmware-twins` check (`Tools/firmware/twins.py`) compares them.
-- **Commit the generated files with their source,** in the same commit. The production files are tracked, their CSVs
-  included.
+  AC6502-ACE's `Firmware/ASDA Controller/`, except `product.h` and the README. A change goes into both, and each `.uf2`
+  is rebuilt from the sources beside it.
+- **Generated files are tracked,** and committed with their source. The production files are too, their CSVs included.
 - US English, and the names: AC6502 (the family), A.C. Wright (the author), A.C. Wright Design (the copyright holder).
 
 ## Sending a change
 
-Open a pull request. Keep to one change, with the files forge made from it, and say which targets you made and
-checked. A change to `Tools/` is the same change in all five repositories: open a pull request in each, and link them.
+Open a pull request. Keep to one change, and say what it fixes or adds and how you tested it. We run forge on it, make
+the generated files, and work through anything it finds with you.

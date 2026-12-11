@@ -1,5 +1,5 @@
 {
- "_about": "A solderless breadboard's 3D model, which forge makes from this file (Tools/cad/breadboards.py): Models/Breadboard 170 Black.stpZ beside it, gzipped STEP. breadboards.py stands one on each Breadboard Mini footprint (the Prototype Card's B1 and B2), by Tools/cad/breadboards.json.",
+ "_about": "A solderless breadboard's 3D model, which forge makes from this file (forge's cad/breadboards.py): Models/Breadboard 170 Black.stpZ beside it, gzipped STEP. breadboards.py stands one on each Breadboard Mini footprint (the Prototype Card's B1 and B2), by forge's cad/breadboards.json.",
  "kind": "breadboard model",
  "name": "Breadboard 170 Black",
  "what": "A mini solderless breadboard, black, 170 tie points: 17 columns of 5 + 5 holes either side of the center channel, no power rails, no numbers or letters.",
