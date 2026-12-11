@@ -5,7 +5,7 @@
  "name": "GPIO Helper Button",
  "what": "Sits in its hole in the enclosure's top, over a switch, and presses it.",
  "approved": "2026-12-02",
- "frame": "centred on the button; z 0 is its underside",
+ "frame": "centered on the button; z 0 is its underside",
  "sections": {"y": 0, "x": 0},
  "steps": [
   {"do": "add", "what": "the flange, under the top", "z": [0, 4.2], "plan": {"circle": [0, 0], "d": 13.8}},

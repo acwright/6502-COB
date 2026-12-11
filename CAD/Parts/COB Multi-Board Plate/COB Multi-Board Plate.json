@@ -5,7 +5,7 @@
   "subtitle": "Looking down on the plate, as the computer is used. All dimensions in mm.",
   "notes": [
    "Each Backplane position takes a Backplane or a Backplane Pro. They have the same size and the same holes, in every revision. The Backplanes and the Backplane Helper are turned 180° from their PCB files, with their bus connectors to the left and their card slots toward the front.",
-   "The Keyboard Encoder Helper is turned 90° anticlockwise from its PCB file, with its ribbon connectors to the left.",
+   "The Keyboard Encoder Helper is turned 90° counterclockwise from its PCB file, with its ribbon connectors to the left.",
    "Keyboard Encoder Helper Rev 1.0, the board on sale, has 88 × 39 mm holes. To fit one, drill holes 9 and 21 out to 5 mm, and put their screws 1 mm to the left of center."
   ]
  },

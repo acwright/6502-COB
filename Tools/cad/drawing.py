@@ -19,7 +19,7 @@ def esc(s):
 
 
 def turned(r):
-    return 'turned 90° anticlockwise' if r == 270 else ('turned 90° clockwise' if r == 90 else f'turned {r}°')
+    return 'turned 90° counterclockwise' if r == 270 else ('turned 90° clockwise' if r == 90 else f'turned {r}°')
 
 
 def wrap(s, width):

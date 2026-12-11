@@ -4,7 +4,7 @@
  "name": "Center Support",
  "what": "Goes under the middle of the plate, with the Center Support Retainer on top. A rubber foot goes in the ring underneath.",
  "approved": "2026-12-02",
- "frame": "centred on the plate's four holes; z 0 is the plate's underside",
+ "frame": "centered on the plate's four holes; z 0 is the plate's underside",
  "sections": {"y": 7.5, "x": 0},
  "steps": [
   {"do": "add", "what": "the block", "z": [-3, 0], "plan": {"rect": [-12.5, -12.5, 12.5, 12.5], "r": 1}},

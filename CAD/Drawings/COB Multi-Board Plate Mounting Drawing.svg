@@ -12,7 +12,7 @@
 <text x="255" y="60" font-size="3.8" text-anchor="middle" fill="#1d5236" font-weight="bold">Backplane Helper</text>
 <text x="255" y="64.3" font-size="2.9" text-anchor="middle" fill="#2c6e49" font-weight="normal">50 × 100, turned 180°</text>
 <text x="315" y="60" font-size="3.8" text-anchor="middle" fill="#1d5236" font-weight="bold">Keyboard Encoder Helper</text>
-<text x="315" y="64.3" font-size="2.9" text-anchor="middle" fill="#2c6e49" font-weight="normal">50 × 100, turned 90° anticlockwise</text>
+<text x="315" y="64.3" font-size="2.9" text-anchor="middle" fill="#2c6e49" font-weight="normal">50 × 100, turned 90° counterclockwise</text>
 <rect x="162.5" y="47.5" width="25" height="25" rx="0.6" fill="none" stroke="#7b3fbf" stroke-width="0.3" stroke-dasharray="1.6 1"/>
 <text x="175" y="76.5" font-size="2.9" text-anchor="middle" fill="#7b3fbf" font-weight="normal">Center Support</text>
 <circle cx="5" cy="5" r="1.6" fill="#fff" stroke="#7b3fbf" stroke-width="0.5"/>
@@ -237,7 +237,7 @@
 <text x="418" y="72.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Keyboard Encoder Helper Rev 1.1</text>
 <text x="480" y="72.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">50 × 100</text>
 <text x="502" y="72.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">(290, 10)</text>
-<text x="534" y="72.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">turned 90° anticlockwise</text>
+<text x="534" y="72.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">turned 90° counterclockwise</text>
 <text x="418" y="83.2" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">Key</text>
 <circle cx="421" cy="88.7" r="1.85" fill="#fff" stroke="#1f5fbf" stroke-width="0.55"/>
 <circle cx="421" cy="88.7" r="0.45" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0"/>
@@ -259,8 +259,8 @@
 <text x="418" y="158" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Each Backplane position takes a Backplane or a Backplane Pro. They have the same size and the same holes, in</text>
 <text x="418" y="161.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">every revision. The Backplanes and the Backplane Helper are turned 180° from their PCB files, with their bus</text>
 <text x="418" y="165.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">connectors to the left and their card slots toward the front.</text>
-<text x="418" y="171.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The Keyboard Encoder Helper is turned 90° anticlockwise from its PCB file, with its ribbon connectors to the</text>
-<text x="418" y="175.4" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">left.</text>
+<text x="418" y="171.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The Keyboard Encoder Helper is turned 90° counterclockwise from its PCB file, with its ribbon connectors to</text>
+<text x="418" y="175.4" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">the left.</text>
 <text x="418" y="181.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Keyboard Encoder Helper Rev 1.0, the board on sale, has 88 × 39 mm holes. To fit one, drill holes 9 and 21</text>
 <text x="418" y="185" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">out to 5 mm, and put their screws 1 mm to the left of center.</text>
 <text x="418" y="190.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The plate is a stack of three 3 mm opaque acrylic layers, white, black and white, from the bottom, each cut</text>

@@ -5,7 +5,7 @@
  "name": "Clock Helper Button",
  "what": "Sits in its hole in the enclosure's top, over a switch, and presses it.",
  "approved": "2026-12-02",
- "frame": "centred on the switch; z 0 is its underside",
+ "frame": "centered on the switch; z 0 is its underside",
  "sections": {"y": 0, "x": 0},
  "steps": [
   {"do": "add", "what": "the flange, under the top", "z": [0, 1.8], "plan": {"circle": [0, 0], "d": 8.5}},

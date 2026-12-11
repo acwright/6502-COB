@@ -4,7 +4,7 @@
  "name": "Center Support Retainer",
  "what": "Goes on top of the plate, over the Center Support.",
  "approved": "2026-12-02",
- "frame": "centred on the plate's four holes; z 0 is the top of the plate",
+ "frame": "centered on the plate's four holes; z 0 is the top of the plate",
  "steps": [
   {"do": "add", "what": "the block", "z": [0, 3], "plan": {"rect": [-12.5, -12.5, 12.5, 12.5], "r": 1}},
   {"do": "cut", "what": "each M3 screw's hole", "z": [0, 3], "plan": {"circle": [0, 0], "d": 3.2}, "at": [[-7.5, -7.5], [7.5, -7.5], [7.5, 7.5], [-7.5, 7.5]]},

@@ -72,7 +72,7 @@
 <text x="558.80" y="53.20" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">4.2 to 9.2</text>
 <text x="350.80" y="65.40" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">Notes</text>
 <text x="350.80" y="71.40" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">3D-printed, one piece, 13.8 × 13.8 × 9.2 overall.</text>
-<text x="350.80" y="75.80" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Measured centred on the button; z 0 is its underside. x to the right, y towards the back, z up.</text>
+<text x="350.80" y="75.80" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Measured centered on the button; z 0 is its underside. x to the right, y towards the back, z up.</text>
 <text x="350.80" y="80.20" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The section lines A and B are red; the numbers on the views are the rows above.</text>
 <text x="350.80" y="90.60" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Part</text>
 <text x="368.80" y="90.60" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">GPIO Helper Button</text>

@@ -4,7 +4,7 @@
  "name": "SMD Reset Button",
  "what": "Sits in its hole in the top, over a low surface-mount push button, and presses it.",
  "approved": "2026-12-06",
- "frame": "centred on the switch; z 0 rests on the switch's plunger",
+ "frame": "centered on the switch; z 0 rests on the switch's plunger",
  "sections": {"y": 0, "x": 0},
  "steps": [
   {"do": "add", "what": "the body, under the top; its flat underside rests on the switch's plunger", "z": [0, 8.2], "plan": {"circle": [0, 0], "d": 6}},

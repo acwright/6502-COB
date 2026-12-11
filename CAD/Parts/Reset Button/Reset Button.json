@@ -4,7 +4,7 @@
  "name": "Reset Button",
  "what": "Sits in its hole in the top, over the reset switch, and presses it.",
  "approved": "2026-12-06",
- "frame": "centred on the switch; z 0 rests on the switch",
+ "frame": "centered on the switch; z 0 rests on the switch",
  "sections": {"y": 0, "x": 0},
  "steps": [
   {"do": "add", "what": "the body, under the top", "z": [0, 4.7], "plan": {"circle": [0, 0], "d": 6}},

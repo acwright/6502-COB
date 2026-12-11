@@ -184,7 +184,7 @@
 <text x="540.80" y="53.20" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">4.2 to 9.2</text>
 <text x="332.80" y="69.60" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">Notes</text>
 <text x="332.80" y="75.60" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">3D-printed, one piece, 33.8 × 33.8 × 9.2 overall.</text>
-<text x="332.80" y="80.00" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Measured centred on the D-pad; z 0 is its underside. x to the right, y towards the back, z up.</text>
+<text x="332.80" y="80.00" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Measured centered on the D-pad; z 0 is its underside. x to the right, y towards the back, z up.</text>
 <text x="332.80" y="84.40" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The section lines A and B are red; the numbers on the views are the rows above.</text>
 <text x="332.80" y="94.80" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Part</text>
 <text x="350.80" y="94.80" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">GPIO Helper D-Pad</text>
