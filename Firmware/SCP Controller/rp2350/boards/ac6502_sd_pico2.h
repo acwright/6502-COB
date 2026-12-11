@@ -76,7 +76,8 @@
 // The SPI clocks after start-up. The SD card's is half its 25 MHz limit: at 25 MHz
 // the card's replies have about 20 ns to come back, and the card alone may take
 // 14 ns. A sector costs 0.2 ms more, against the 6502's 3.8 ms to move it at
-// 2 MHz. To be tried again at 25 MHz on the first boards made.
+// 2 MHz. The boards passed their tests at this clock, with the 6502 at
+// 1 and 2 MHz, so it stays.
 #define FW_SD_HZ        12500000
 #define FW_FLASH_HZ     25000000
 
