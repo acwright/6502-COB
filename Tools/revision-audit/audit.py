@@ -20,7 +20,8 @@ KNOWN_TITLE={('CPU Card Pro','1.1'):'A.C. Wright Design / bahamutkotd'}  # a del
 KNOWN_UNCONNECTED={}
 # Copper in the order that today's KiCad draws differently from the same file (2026-11-05). Every version in the file's history
 # shows it. Keypad Helper: the zip has thermal spokes on the second row of pads, which KiCad 10 doesn't draw. Storage Card: 18
-# segments differ in every version, and 24 come from the 2025-09-29 footprint refresh that changed pad shapes, accepted in P10.
+# segments differ in every version, and 24 come from the 2025-09-29 footprint refresh that changed pad shapes, accepted
+# when the board files were compared with the boards made (2026-11-04).
 KNOWN_COPPER={('Keypad Helper','1.0'):{'gtl':62,'gbl':35},('Storage Card','1.0'):{'gtl':42}}
 KNOWN_NET={('Mega Helper','1.0'):'Arduino header pins',('Mega Helper','1.1'):'Arduino header pins',('Flash Helper','1.0'):'Arduino Mega pads with no symbol pin',('Flash Helper','1.1'):'Arduino Mega pads with no symbol pin',('Backplane Pro','1.0'):'J2 shield pin',('DEV Board','1.0'):'J6 shield pads',('DEV Board','1.1'):'J6 shield pads',('Main Board','1.0'):'J3 shield pads'}
 def run(*a): return subprocess.run(a,capture_output=True)

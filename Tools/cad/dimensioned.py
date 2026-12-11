@@ -253,7 +253,7 @@ def _wrap(s, width):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# A board's top (C8, the tops): drawn from the top's own SVG, which is what's cut, and the generator's report of each
+# A board's top: drawn from the top's own SVG, which is what's cut, and the generator's report of each
 # opening (its parts, its rule, its box), with the mounting and round holes dimensioned from the top's back-left corner.
 
 KIND = {'access': 'to reach a header or switch', 'tall': 'round a tall part', 'module': 'round a module',

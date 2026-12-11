@@ -25,7 +25,7 @@ repository that carries it.
 Where it sits: adapters.json. The board's frame, because the holder bolts to the board alone: the ACE Board and VCS
 Board, on a plate, and the VGA Card, which stands in a Backplane's slot with no place on a plate, are all treated alike.
 A Pose's x and y are the PCB file's (mm, y towards the board's front as KiCad draws it); z is up from the board's top
-face, as a footprint's 3D model's is; angle is the model's turn about its own z, in degrees anticlockwise looking down,
+face, as a footprint's 3D model's is; angle is the model's turn about its own z, in degrees counterclockwise looking down,
 done before it is moved. So a renderer that reads the PCB file's frame, y flipped, puts the model at
 Pos(x, -y, z) * Rot(0, 0, angle).
 

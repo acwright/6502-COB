@@ -12,7 +12,7 @@ Exit 1 on any fault.
 
 Placing a board. Each board's position is its top-left corner, as the computer is used: looking down on the plate,
 front edge at the bottom. "rot" turns the board from its PCB file: 0, 90 (clockwise, looking down), 180 or 270
-(anticlockwise). Positions are mm in the plate's frame, x to the right and y towards the front.
+(counterclockwise). Positions are mm in the plate's frame, x to the right and y towards the front.
 
 The geometry of a placed board is its measured data's (boards.py, forge measure).
 """

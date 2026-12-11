@@ -3,10 +3,11 @@ returns its faults, one line each; none is a pass. forge check runs them (regist
 
   audit(ctx)       the revision audit (revision-audit/audit.py), run for the repository: every issue it finds on a
                    revision is a fault. It writes Tools/work/audit.json, which the README and register checks read
-  plan_refs(ctx)   no tracked text cites the owner's plans (KICAD.md, CAD.md, PLAN.md, TOOLING.md, BENCH.md, or an
-                   item number such as K33), which live outside the repositories: but Hardware/ (KiCad's files; a made
-                   revision's are as made) and Bench/ (the bench record, kept as written); a repository's own PLAN.md
-                   (AC6502-VCS's, the Flash Cart contract) may be cited
+  plan_refs(ctx)   no tracked text cites the owner's plans (KICAD.md, CAD.md, PLAN.md, TOOLING.md, BENCH.md,
+                   CONSISTENCY.md, the working folder 6502-WORKING, or an item number such as K33), which live outside
+                   the repositories: but Hardware/ (KiCad's files; a made revision's are as made) and Bench/ (the bench
+                   record, kept as written); a repository's own PLAN.md (AC6502-VCS's, the Flash Cart contract) may be
+                   cited
   guide_lines(ctx) every computer has a build guide for each revision line, rev10.py and rev11.py in
                    Tools/data/build-notes/, even one with no hand work (owner)
   revision(ctx)    one board revision's derived files against its PCB: bom.csv, positions.csv, a socket under every
@@ -33,7 +34,7 @@ def audit(ctx):
     return [f"{a['board']} {a['rev']}: {a['issues']}" for a in found if a.get('repo') == ctx.repo and a.get('issues')]
 
 
-_PLAN = re.compile(r'\b(?:KICAD|CAD|PLAN|TOOLING|BENCH)\.md\b|(?<![\w-])K\d{1,2}[a-z]?(?![\w-])')
+_PLAN = re.compile(r'\b(?:KICAD|CAD|PLAN|TOOLING|BENCH|CONSISTENCY)\.md\b|\b6502-WORKING\b|(?<![\w-])K\d{1,2}[a-z]?(?![\w-])')
 _DEFINES = ('Tools/common.py', 'Tools/forge/checks.py')   # where the guard itself names what it looks for
 _TEXT = ('.md', '.py', '.json', '.mjs', '.js', '.sh', '.txt', '.html', '.c', '.h', '.ino', '.cpp', '.asm', '.inc', '.s', '.yml')
 
