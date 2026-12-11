@@ -99,7 +99,8 @@ repository, `REPO:path` one repository's; a path ending in `/` is everything und
 
 `setup.sh` builds `Tools/work/venv` (ignored by git) from `requirements.txt`, the packages pinned, the same in every
 repository. The tools that read and write 3D models and render the drawings run in it; `status`, `list` and
-`explain` don't need it. Run it once, and again after `requirements.txt` changes:
+`explain` don't need it. It needs Python 3.12 from Homebrew (`brew install python@3.12`), since the pinned packages
+need 3.12 or newer. Run it once, and again after `requirements.txt` changes:
 
 ```sh
 zsh Tools/forge/setup.sh

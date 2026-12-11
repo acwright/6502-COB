@@ -3,7 +3,7 @@
 The KiCad designs for the backplanes, cards, helpers and adapters that make up the COB, one folder for each board,
 with a folder for each revision inside it. This page has each board in detail, and what applies to them all. Which
 revision to make is in the [front README](../README.md#which-revision-to-make), and every revision's history is in
-[REVISIONS.md](../REVISIONS.md). The designs open in KiCad 7.0 or later.
+[REVISIONS.md](../REVISIONS.md). The designs open in KiCad 10 or later.
 
 ## Backplanes
 

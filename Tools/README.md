@@ -7,7 +7,8 @@ repositories ([AC6502-ACE](https://github.com/AC6502/AC6502-ACE), [AC6502-COB](h
 [AC6502-VCS](https://github.com/AC6502/AC6502-VCS)).
 
 They need Python 3, KiCad 10 in `/Applications/KiCad`, Node.js for the repository's `Tests/`, Pillow for the
-board images, and fontTools with brotli for the board logos (`pip3 install --user pillow fonttools brotli`). They are
+board images, and fontTools with brotli for the board logos (`pip3 install --user pillow fonttools brotli`). forge's
+Python environment (`Tools/forge/setup.sh`) needs Python 3.12 from Homebrew (`brew install python@3.12`). They are
 written for macOS.
 
 ## This repository, or all five
