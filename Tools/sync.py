@@ -7,7 +7,12 @@
 
 Shared means every file in Tools/ except Tools/data/ (each repository's own records), Tools/work/ (generated, ignored
 by git), .env, and the folders in ONE_REPO, which belong to one repository. Edit a shared tool in any repository, run
-sync.py there, and commit all five."""
+sync.py there, and commit all five.
+
+A copy keeps the source file's modification time (shutil.copy2). forge takes a target as made when its outputs are
+newer than its changed inputs and tooling, so a tool edit copied into another repository can look older than outputs
+already made there, and forge skips them. After copying a tool change, touch the tool in each repository, or
+forge make --force the targets it makes, before trusting "nothing stale"."""
 import os,sys,hashlib
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import K,THIS,present
