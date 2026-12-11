@@ -11,9 +11,10 @@ For anyone changing this repository's files. To build a COB, the [README](../REA
 
 ## Changing a board or a data file
 
-1. **Start a new revision to change a made board.** A revision that has been ordered is never changed: a fix goes
-   into a new revision. `REVISIONS.md` says which revisions are made. If the change needs a new one, say so in an issue
-   or the pull request, and we start it from the last. Designators carry over from one revision to the next.
+1. **Know whether the board has been made.** `REVISIONS.md` says which revisions are. A change to what a made board
+   physically is (its copper, holes, silkscreen or parts' places) goes into a new revision: say so in an issue or the
+   pull request, and we start it from the last. Anything else, such as a part number, a note or a comment, is corrected
+   in place. Designators carry over from one revision to the next.
 2. **Change the source.** Edit the schematic or the PCB in KiCad, this repository's records in `Data/`, or a CAD
    part's data file. Never edit a generated file or section by hand: the table below says what makes each one.
 3. **Change the prose.** No tool rewrites hand-written text. Search for the old wording in the READMEs, `BOM.md`'s

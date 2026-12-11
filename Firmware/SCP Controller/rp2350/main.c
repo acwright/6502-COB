@@ -18,7 +18,7 @@
 #include "source_hash.h"
 #include "version.h"
 
-// The build's source hash, where Tools/firmware/twins.py finds it in the .uf2.
+// The build's source hash, where AC6502-FORGE's firmware/twins.py finds it in the .uf2.
 const char fw_source_marker[] = "AC6502-SRC:" FW_SOURCE_HASH;
 
 // The program's name comes from PICO_PROGRAM_NAME (rp2350/CMakeLists.txt): the

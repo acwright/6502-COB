@@ -166,6 +166,10 @@ The Pico 2 builds are for testing the firmware without a board. Each one's wirin
 `PICO_FLASH_SPI_CLKDIV` has no effect on this build. The SDK reads it only in the boot stage 2, which an RP2350
 build leaves out, and the firmware is built to run from RAM (`copy_to_ram`), copied there before the clocks are set.
 
+The tracked `.uf2` was built with Arm GNU Toolchain 15.3.Rel1, the version tested on the boards. Built from these
+sources with that version, it comes out the same but for the build date. After a change to the code, test a new build
+on a board, and name its compiler here.
+
 The build stamps the version and a hash of the sources into the `.uf2`. After changing the firmware, copy the
 `board` build over `SCP Controller.uf2` in this folder, and in the ASDA Controller's folder its own build over
 `ASDA Controller.uf2`. forge's `firmware/twins.py` fails while a tracked `.uf2` was built from other sources.

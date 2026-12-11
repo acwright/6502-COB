@@ -1,6 +1,6 @@
 # Writes OUT, a header defining FW_SOURCE_HASH: one SHA-256 over every file that
 # goes into the firmware. The build stamps it into the .uf2, and
-# Tools/firmware/twins.py computes the same hash from the files to check that a
+# AC6502-FORGE's firmware/twins.py computes the same hash from the files to check that a
 # tracked .uf2 was built from the sources beside it.
 #
 #   cmake -DROOT=<firmware folder> -DOUT=<header> -P source_hash.cmake

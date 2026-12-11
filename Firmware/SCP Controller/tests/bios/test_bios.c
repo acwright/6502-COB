@@ -396,7 +396,7 @@ static void sd_write(const media_timing_t *t, double mhz, bool expect_ok)
 
 TEST(busy_times_against_the_bios_waits)
 {
-    // K33's predictions: everything fits at 1 MHz; at 2 MHz the flash's worst
+    // The design's predictions: everything fits at 1 MHz; at 2 MHz the flash's worst
     // erase and an SDXC card's worst write run over the BIOS's 0.43 s.
     worst_flash_write(&FLASH_TYPICAL, 1, true);
     worst_flash_write(&FLASH_TYPICAL, 2, true);

@@ -3,7 +3,7 @@
 // This firmware is kept in two copies: the SCP Controller in AC6502-COB, for the
 // Storage Card Pro, and the ASDA Controller in AC6502-ACE, for the ACE SD Adapter.
 // The two boards share one circuit, so the copies are the same, byte for byte,
-// except this file and README.md. Tools/firmware/twins.py checks that.
+// except this file and README.md. AC6502-FORGE's firmware/twins.py checks that.
 #pragma once
 
 #define PRODUCT_NAME     "Storage Card Pro"                       // USB product string
