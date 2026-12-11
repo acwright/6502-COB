@@ -13,10 +13,10 @@ written for macOS.
 ## This repository, or all five
 
 A tool works on this repository by default. Add `--all` to work on all five, which must then be cloned side by side
-in one folder:
+in one folder (any name; the other AC6502 repositories can sit beside them):
 
 ```text
-Kicad/
+AC6502/
   AC6502-ACE/  AC6502-COB/  AC6502-DEV/  AC6502-KIM/  AC6502-VCS/
 ```
 
