@@ -57,7 +57,7 @@ for (;;) {
     console.log(`${job.name} (${job.label}): waiting for the loader's NAK`)
     await ace.waitFor((buf) => buf.includes(0x15), 3600000)
     await ace.xmodemSend(data)
-    ace.drain()
+    // No drain here: the program's first lines (the write check's H line) come at once.
     started = new Date()
     console.log(`${job.name}: sent at ${started.toISOString().slice(11, 19)}`)
     let last = Date.now()

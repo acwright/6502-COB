@@ -85,7 +85,7 @@ try {
     ace.drain()
     await ace.waitFor((buf) => buf.includes(0x15), 600000)
     await ace.xmodemSend(data, onBlock)
-    ace.drain()
+    // No drain here: the program's first lines (the write check's H line) come at once.
     console.log('\nsent; waiting for the program')
   } else {
     // Back to the prompt, whatever the machine was doing.
