@@ -16,7 +16,7 @@ Version 1.0.0. `SCP Controller.uf2`, in this folder, is the build to flash.
 
 The ACE SD Adapter 1.1 in [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) has the same circuit. Its firmware, the
 **ASDA Controller**, is a copy of this one: the two are the same, file for file, except `product.h` (the board's name)
-and this README. `Tools/firmware/twins.py --check --all` checks that.
+and this README. `Tools/firmware/twins.py --all` checks that.
 
 ## What it does
 
@@ -33,7 +33,8 @@ The Pico 2 answers the eight registers of a CompactFlash card in 8-bit True IDE 
 
 The commands are Read Sectors (`$20`, `$21`), Write Sectors (`$30`, `$31`), IDENTIFY (`$EC`), Set Features (`$EF`),
 Erase Sectors (`$C0`) and Flush (`$E7`). Any other command answers with an error (`ABRT`). IDENTIFY gives the model
-"AC6502 Storage Card Pro", the firmware version, the Pico's own serial number and the medium's size. Its words
+"AC6502 Storage Card Pro", the firmware version, the Pico's own serial number and the medium's size. The size counts only whole disks: *N* × 2048 sectors (see
+*The disks*), not the card's own sector count. Its words
 128–137 carry the longest busy times, the medium answering, its *N* and the error count since power-on, for a 6502
 program to read (`core/identify.h` lists them).
 
@@ -90,6 +91,9 @@ Both LEDs light together for a quarter of a second at power-on.
 D0–D7 come through the 74LVC4245A, and `RESB`, `RB`, `WB`, `CS` and A0–A2 through the 74LVC541. `CS` is the select
 from the window jumper J5. The SD card is on SPI0 and the built-in drive on SPI1. `rp2350/boards/ac6502_sd_pico2.h`
 holds the map.
+
+A 74LVC245 can't stand in for the 74LVC4245A. On the Pico 2's 3.3 V, its highs reach only 3.3 V, below the
+lowest voltage the W65C02S reads as a 1 at 5 V, so the CPU would misread the data.
 
 ## Flashing it
 
@@ -159,9 +163,12 @@ cmake --preset host && cmake --build --preset host && ctest --preset host
 The Pico 2 builds are for testing the firmware without a board. Each one's wiring is at the top of its header in
 `rp2350/boards/`.
 
+`PICO_FLASH_SPI_CLKDIV` has no effect on this build. The SDK reads it only in the boot stage 2, which an RP2350
+build leaves out, and the firmware is built to run from RAM (`copy_to_ram`), copied there before the clocks are set.
+
 The build stamps the version and a hash of the sources into the `.uf2`. After changing the firmware, copy the
 `board` build over `SCP Controller.uf2` in this folder, and in the ASDA Controller's folder its own build over
-`ASDA Controller.uf2`. `Tools/firmware/twins.py --check` fails while a tracked `.uf2` was built from other sources.
+`ASDA Controller.uf2`. `Tools/firmware/twins.py` fails while a tracked `.uf2` was built from other sources.
 
 ## Folders
 
@@ -177,6 +184,6 @@ The build stamps the version and a hash of the sources into the `.uf2`. After ch
 ## License
 
 MIT; see [LICENSE](LICENSE). The board headers in `rp2350/boards/` include the Pico SDK's `pico2.h`,
-which is under the SDK's BSD-3-Clause licence. The tests carry two things from elsewhere, both MIT:
-Troy Schrapel's vrEmu6502 in `tests/bios/vrEmu6502/`, with its licence, and the BIOS ROMs from AC6502-BIOS in
+which is under the SDK's BSD-3-Clause license. The tests carry two things from elsewhere, both MIT:
+Troy Schrapel's vrEmu6502 in `tests/bios/vrEmu6502/`, with its license, and the BIOS ROMs from AC6502-BIOS in
 `tests/bios/roms/`.
