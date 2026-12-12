@@ -23,7 +23,7 @@ cards of your own. It runs the family's BIOS and BASIC.
 - **Serial:** the Serial Card or the Serial Card Pro, RS-232 on a DB-9.
 - **Clock:** the RTC Card, a battery-backed real-time clock.
 - **Keyboard and joysticks:** the GPIO Card's 65C22 VIA, with the Keyboard Encoder Helper for the Keyboard Helper's
-  64 keys or a PS/2 keyboard, and helpers for Atari-style joysticks.
+  67 keys or a PS/2 keyboard, and helpers for Atari-style joysticks.
 - **Slots:** backplanes of five card slots each, and cards and helpers for your own circuits.
 
 [Hardware/README.md](Hardware/README.md) has each board in detail.

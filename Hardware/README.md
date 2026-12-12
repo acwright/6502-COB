@@ -70,7 +70,7 @@ that reason.
 
 **`Hardware/PS2 Helper/`** — ATmega328p-based PS/2 keyboard bridge that drives an MT8808 analog crosspoint switch to emulate a matrix keyboard. Its output is a raw 8×8 matrix and feeds the matrix inputs of a Keyboard Encoder Helper, which is what talks to the 65C22 VIA — not the VIA directly.
 
-**`Hardware/Keyboard Helper/`** — 64-key matrix keyboard with Atari 2600-compatible joystick support.
+**`Hardware/Keyboard Helper/`** — 67-key matrix keyboard with Atari 2600-compatible joystick support.
 
 **`Hardware/GPIO Helper/`** — A dual-purpose board. Mainly it's a joystick, on one port: with its printed D-pad and buttons, in its enclosure, the eight buttons on J1 are wired to the bits `JOY()` reads (right, left, down, up, `Y`, `X`, `B`, `A`). It's the VCS's default joystick, and the ACE's box headers take it too. Its second port, J2, and its eight LEDs are for experimenting with the 65C22; the BIOS doesn't use them.
 
